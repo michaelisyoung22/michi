@@ -18,18 +18,18 @@
 
 [서울역 1호선 전용통로](https://michaelisyoung22.github.io/michi/station/?gtx=0150&to=0151&via=passage&run=1) · [서울역 1호선 엘리베이터 경로](https://michaelisyoung22.github.io/michi/station/?gtx=0150&to=0151&via=lift&run=1) · [서울교통공사 운행도 보기](https://michaelisyoung22.github.io/michi/station/?station=0150&line=4&live=1)
 
-출발 승강장과 방면을 맞춘 후 역의 연결시설에서 목적지를 고르세요. 137개 역에 연결시설 선택지 250건이 있습니다. [추가 자료와 이용 범위](SOURCES.md)에서 환승, 건물 및 기기 내 숫자 인식의 적용 범위를 볼 수 있습니다.
+출발 승강장과 방면을 맞춘 후 역의 연결시설에서 목적지를 고르세요. 137개 역에서 연결시설 250건을 고를 수 있습니다. 연천역은 승강기 관리번호와 출구 표지로 찾는 경로 4건을 별도로 제공합니다. [추가 자료와 이용 범위](SOURCES.md)에서 환승, 건물 및 기기 내 숫자 인식의 적용 범위를 볼 수 있습니다.
 
 ## Data coverage
 
 The public files are a snapshot. Open the source panel in the app, or check each station in [coverage.csv](coverage.csv). Counts refer to this build, not to a complete inventory of the Seoul network.
 
-- 655 station entries, 24 line groups, 2,991 numbered exits at 650 stations. At five stations only the station area is shown. Do not infer unrecorded exits.
+- 655 station entries, 24 line groups, 3,003 numbered exits with coordinates at 653 stations. Yeoncheon uses four signed exits with lift IDs. Incheon Airport Terminal 2 uses signs to the transportation center. Do not infer unrecorded exits.
 - 277 original station drawings at 240 stations. The 3D interior is a procedural, first-person illustration. Structural details and tenant locations are not surveyed. A schematic is not a measured floor plan.
 - 557 station, line and direction combinations across 250 stations have links between platform doors and facilities. Coverage varies by facility, platform and direction. An unlisted connection is unknown. Observed-floor mode is a preview based on the levels entered by the user.
 - 265 stations have at least one connected pair of exits in the local passage data. Connections are approximate and are not proof of accessibility.
-- Outdoor models are based on projected roads and building outlines, with inferred materials and signs. The shop layer contains points of interest, not verified storefront positions or opening hours. Eight exits have no nearby building geometry in the model. The Street View link opens a separate service, subject to its coverage.
-- Train animation uses confirmed station board readings, a user-entered countdown or an opt-in demo. There is no automatic train feed. The Seoul Metro live map opens separately. Camera images for number recognition are processed on device. GPS is not used to guess indoor floors. The app does not send GPS fixes, door numbers or preferences to an application server. External maps, device speech services and the hosting service have their own privacy practices.
+- Outdoor models are based on projected roads and building outlines, with inferred materials and signs. The shop layer contains points of interest, not verified storefront positions or opening hours. Ten exits have no nearby building geometry in the model. The Street View link opens a separate service, subject to its coverage.
+- Train animation uses confirmed station board readings, a user-entered countdown or an opt-in demo. There is no automatic train feed. The independent Seoul Metro live map is available in the app and via an external link. Camera images for number recognition are processed on device. GPS is not used to guess indoor floors. The app does not send GPS fixes, door numbers or preferences to an application server. External maps, device speech services and the hosting service have their own privacy practices.
 
 ## Source acknowledgements
 

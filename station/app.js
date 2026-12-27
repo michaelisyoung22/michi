@@ -47,6 +47,7 @@ function guideHint(){
  if(building())return hint('<b>'+esc(special12(building())+' · '+lane12(building()))+'</b><br>'+onSite12(),2);
  if(routeWarning())return routeWarning();
  const a=S[state.id],n=state.exit,p=underground(a,originExit(),n);
+ if(!n&&allLinks(a.id).some(x=>x[6]==='liftExit'))return hint(tr('출구를 선택해 승강기 번호와 표지로 길을 찾으세요.','Choose an exit to follow lift IDs and signs.','出口を選び、エレベーター番号と表示を確認してください。','选择出口，按电梯编号和标志前行。'));
  if(!n)return hint(t('noexit'),3);
  if(originExit())return hint(p?`<b>≈ ${Math.round(p.reduce((v,x)=>v+x.len,0))} m</b> · ${t('approx')}`:t('only'),3);
  if(state.easy&&a.lift.includes(n)){
@@ -110,7 +111,7 @@ function renderPanel(){
  <nav class="tabs">${tabs.map(([key,ic])=>bt('tab:'+key,icon(ic,18)+t(key),state.tab===key?'selected':'',t(key),`aria-pressed="${state.tab===key}"`)).join('')}</nav>
  <div class="panelbody">${f?opt('ref12','map',hubsTitle())+facilityPanel()+nearbyRows12():(T&&onPlatform()&&records12().length?bt('chooseTour',icon('arrow-right-left',16)+tourLabel12(),'verifybar'):T?'':shortcuts12())+formRows()+(onPlatform()?stationCard():'')+statusToggle('easy','priority','lift')+(T?journey():guideHint())+
  (state.poi&&!T?external(state.poi[5],state.poi[lang+1]):'')}</div>
- ${f?'':`<div class="panelbottom">${T&&!rides()?.length?bt('dest',icon('search')+t('dest'),'primary'):!T&&!state.exit&&!building()?bt(a.imgs.length?'view:original':'tab:transfer',icon('map')+t(a.imgs.length?'mapmore':'transfer'),'primary'):bt('go',icon('navigation',21,true)+t('go'),'primary')}</div>`}`);
+ ${f?'':`<div class="panelbottom">${T&&!rides()?.length?bt('dest',icon('search')+t('dest'),'primary'):!T&&!state.exit&&!building()&&allLinks(a.id).some(q=>q[6]==='liftExit')?bt('links',icon('exit')+t('pickExit'),'primary'):!T&&!state.exit&&!building()?bt(a.imgs.length?'view:original':'tab:transfer',icon('map')+t(a.imgs.length?'mapmore':'transfer'),'primary'):bt('go',icon('navigation',21,true)+t('go'),'primary')}</div>`}`);
  document.body.classList.toggle('hub12',!T&&!f&&!!(GTX12[state.id]||allLinks(state.id).length));document.body.classList.toggle('expanded',state.expanded);document.body.classList.toggle('travel-mode',T&&!state.guiding);
  document.body.classList.toggle('guiding',state.guiding);
  document.body.classList.toggle('full',state.full);
@@ -365,6 +366,7 @@ function setStation(id,p=null,platform=null){
  endGuide();Object.assign(state,{id,tab:'exits',from:platform&&a.l.includes(platform)?platform:id===Y?'6':a.l[0],poi:p,destinationPOI:null,
  exit:p?.[0]||(id===Y?'6':state.easy&&a.lift.length?a.lift[0]:exits[0]||''),img:0,
  view:'indoor',dir:'',anchorKey:'',altLift:false,door:'',full:false,expanded:false,dest:id==='0317'?'0150':'0317'});
+ if(!state.exit&&allLinks(id).length===1&&allLinks(id)[0][6]==='terminalAir')state.hub=allLinks(id)[0][0];
  state.recent=[id,...state.recent.filter(k=>k!==id)].slice(0,8);putLocal('recent',state.recent);
  render(true);$('#panel').scrollTop=0
 }

@@ -69,11 +69,17 @@ function calcOrigin(){
  o.knownHall=k==='0311:6'||k==='0311:3'||k==='0150:4'||k==='0150:1';
  o.hall=o.knownHall?'B1':'';
  if(unit9&&o.other&&!unit9[3]&&a9Name(o.id)!=='석촌'){o.knownHall=true;o.hall=o.other}
+ const span=hallSpan13(o);
+ if(span&&o.kind==='elevator'){
+  o.hall=span.to;o.floor=span.from;o.other=span.to;o.knownHall=true;
+  o.source13=true
+ }
  o.destination=building()?place12(building()):seaAlt()?streetLift():exitName(state.exit);
  return o
 }
 function walkText(o){
  const {index:i,end:j,target}=o;
+ if(state.anchorKey!==o.key&&!state.preview&&target)return tr('현재 문 번호를 입력하세요. 목표 표지는 ','Enter your current door. Look for ','現在のドア番号を入力してください。目印は ','请输入当前门号。目标标志为 ')+doorName(target)+' · '+devName(o.kind);
  if(i<0||j<0)return doorSupport();
  if(i===j)return tr('이미 해당 문 앞이에요. 승강장 안쪽의 시설 표지를 찾으세요.','You are at the matching door. Look for the sign toward the inside of the platform.','目的のドアです。ホーム内側の標識を確認。','已在目标门，请查看站台内侧标识。');
  const adj=doorLabel(i+Math.sign(j-i)),dist=Math.abs(i-j);
@@ -90,7 +96,7 @@ function crossing(o){
   if(to)detail+=' '+(o.knownHall?tr(to+' 대합실에서 내리세요.','Get off at '+to+' concourse.',to+' 改札階で降りてください。','请在 '+to+' 站厅下电梯。'):tr('운행 구간 '+span+' · 내리기 전 출구 연결을 확인하세요.','Serves '+span+'. Check the exit connection.',span+'。出口への接続を確認。',span+'。请确认出口连接。'));
   return {symbol:'lift',kind:'elevator',title:devName('elevator')+(unit?' '+unitLabel(unit[0]):'')+(to?' · '+span:''),body:detail,unit:ids,to:to,stage:'rise',target:o.l}
  }
- const which=devName(o.kind),where=o.knownHall?o.floor+' → B1':t('hall');
+ const which=devName(o.kind),where=o.knownHall?o.floor+' → '+o.hall:t('hall');
  return {symbol:'arrow-up-to-line',kind:o.kind,title:(o.target||'')+' '+which+' · '+where,body:o.inferred?tr('회현 쪽 계단 후보예요. ‘나가는 곳’ 표시가 있는지 먼저 확인하세요.','Stair candidate on the Hoehyeon side. Check for Exit before going up.','会賢側の階段候補です。出口標識を確認。','会贤方向楼梯候选，请核对出口标记。'):signs,stage:'rise',to:o.hall,target:o.l}
 }
 function platformWalk(o){
@@ -117,6 +123,7 @@ function doorSteps(fallback){
  }
  if(o.index<0||!o.target){
   if(o.l==='GTX'&&a.id===Y)return fallback;
+  if(o.source13&&state.easy)return [ride12(o.floor,o.hall,signOf12(o.hall+' · '+hall12())+' '+checkFloor12()),...fallback.slice(1)];
   return [{symbol:'info',title:lineName(o.l)+' · '+(localDetail(o.floor)||t('platform')),body:!o.record?equipHint12(o)||doorSupport():tr('이 방면의 엘리베이터 인접 문은 미확인입니다. 역무원에게 연결 위치를 확인하세요.','Lift door unconfirmed. Check with staff.','EVの位置は駅員にご確認ください。','电梯门号未确认，请咨询站务员。'),stage:'unknown'},...fallback.slice(1)]
  }
  steps.push(platformWalk(o));

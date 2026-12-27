@@ -12,11 +12,11 @@ function indoorView(){
  const platform=['platform','unknown','board'].includes(stage)&&o.id===state.id;
  const id=[lang,state.streetOnly,s?.from,s?.to,s?.kind,o.key,o.start,o.target,o.facing,o.kind,state.reduce,state.tab,stage,state.step,state.guiding,state.exit,state.altLift,state.hub,s?.title].join('/');
  if(id!==lastScene){streetPin=state.preview==='exit6'&&stage==='finish'?'exit':'';lastScene=id;sceneTime=performance.now();doorOffset=0;moveAt=0;indoorReset()}
- const here=o.index>=0?doorLabel(o.index+o.sign*doorOffset):'';
- const have=stage==='platform'&&o.target&&here&&(o.record||o.field||o.fast12);
+ const here=o.index>=0&&(state.anchorKey===o.key||state.preview)?doorLabel(o.index+o.sign*doorOffset):'';
+ const have=stage==='platform'&&(state.anchorKey===o.key||state.preview)&&o.target&&here&&(o.record||o.field||o.fast12);
  const floor=platform?localDetail(o.floor):stage==='rise'?s.from||o.floor:stage==='finish'?'1F':s?.from||o.hall;
  const title=platform?(state.anchorKey!==o.key?tr('문 번호 입력','Set door','ドアを入力','输入门号')+(here?' · '+here:''):doorName(here)):s?.title||t('hall');
- const sub=[floor,platform?(o.l==='GTX'&&nextIds(o.l,o.id).length===1?tr('종착 승강장','Terminus','終点','终点站'):nm(S[o.dir])+(lang===0?' 방면':'')):nm(S[state.id]),platform&&state.anchorKey!==o.key?tr('예시','Sample','例','示例'):''].filter(Boolean).join(' · ');
+ const sub=[floor,platform?(o.l==='GTX'&&nextIds(o.l,o.id).length===1?tr('종착 승강장','Terminus','終点','终点站'):nm(S[o.dir])+(lang===0?' 방면':'')):nm(S[o.id]),platform&&state.anchorKey!==o.key?tr('예시','Sample','例','示例'):''].filter(Boolean).join(' · ');
  const remain=Math.abs(o.end-o.index)-doorOffset;
  let subrow=have?remain?shortWalk(doorIndex(here),o.end):tr('문 앞에서 안쪽 표지를 확인하세요','Check the sign at this door','このドアで標識を確認','请查看门边指示牌'):o.record&&!o.target?tr('선택한 수단과 가까운 문 미확인 · 시설 보기','Facility door unconfirmed · Details','設備の位置は未確認','设施门号未确认'):doorSupport();
  const info=have?`<div class="trackbar">
