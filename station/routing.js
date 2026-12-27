@@ -55,7 +55,7 @@ const srcText=(a,src)=>src.startsWith('e:')?exitName(src.slice(2)):src==='hall'?
 const exitsOf=a=>Object.keys(a.ex).sort((x,y)=>x.localeCompare(y,'en',{numeric:true}));
 const originExit=()=>state.from.startsWith('e:')?state.from.slice(2):null;
 const onPlatform=()=>state.from!=='hall'&&!originExit();
-const rides=()=>railPath(state.id,state.dest,onPlatform()?state.from:'',state.easy);
+const rides=()=>leg12()?[leg12()]:railPath(state.id,state.dest,onPlatform()?state.from:'',state.easy);
 function branchCheck(r){
  let note='';
  if(r.l==='6'&&r.from===Y)note=tr('응암순환 단방향 · 구산 쪽만 운행','One-way Eungam loop · Gusan only','鷹岩循環は亀山方面のみ','鹰岩环线单向行驶，仅往龟山');
@@ -66,7 +66,7 @@ function branchCheck(r){
  if(r.l==='2'&&r.branch!=='순환')note=tr(r.branch,'Branch line','支線','支线')+' · '+nm(S[r.terminal]);
  return note
 }
-function buildSteps(){return passageSteps(doorSteps(basicSteps()))}
+function buildSteps(){return enhance12(passageSteps(doorSteps(basicSteps())))}
 function basicSteps(){
  const a=S[state.id],n=state.exit,src=state.from,items=[],y=a.id===Y;
  const add=(symbol,title,body,target=null,extra={})=>items.push({symbol,title,body,target,...extra});

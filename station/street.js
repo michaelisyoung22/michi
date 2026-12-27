@@ -115,6 +115,12 @@ function projectDistrict(env){
  };
  for(const b of g.b)add(b);
  for(const [h,p] of env.extra||[])add([h,'',p],true);
+ const pt12=S[env.o.id].p;
+ for(const [ko,en,dx,dz] of PLANS12[env.o.id]?.[2]||[]){
+  const [x,z]=normalize(pt12[1]*88000-g.c[0]+dx,pt12[0]*111000-g.c[1]+dz);
+  const region=blocks.filter(b=>!b.name&&insideBlock(x,z,b.v));
+  if(region.length===1&&(!lang||en))region[0].name=lang?en:ko
+ }
  const greens=g.g.map(([type,name,pts])=>({type,name,v:unpack(pts)}));
  const points=g.p.map(([type,x,z,name])=>[type,...normalize(x,z),name]);
  const signs=(g.places||[]).map(([u,v,kind,ko,en])=>{

@@ -12,6 +12,12 @@
 4. 환승 중 방향이 다르면 현재 하차한 역을 다시 지정합니다. 다른 역으로 이동한 경우 기존 목적지를 유지합니다. 자동 실내 추적 기능은 없습니다.
 5. 지구본에서 언어를 선택하고 설정에서 음성을 시험합니다. 음성 지원은 기기와 브라우저의 해당 언어 음성 설치 상태에 따라 다릅니다. 원본 도면과 역무원에게 보여 주는 요청 카드는 한국어 원문을 유지합니다.
 
+## GTX-A와 건물 길찾기
+
+[서울역 GTX-A → KTX](https://michaelisyoung22.github.io/michi/station/?gtx=0150&hub=3&run=1) · [동탄역 GTX-A → SRT](https://michaelisyoung22.github.io/michi/station/?gtx=0011&hub=dt&run=1) · [경부·영동선](https://michaelisyoung22.github.io/michi/station/?station=0329&hub=bus&run=1) · [호남선](https://michaelisyoung22.github.io/michi/station/?station=0329&hub=89&run=1)
+
+출발 승강장과 방면을 맞춘 후 역의 연결시설에서 목적지를 고르세요. 137개 역에 연결시설 선택지 250건이 있습니다. [추가 자료와 이용 범위](SOURCES.md)에서 환승, 건물 및 기기 내 숫자 인식의 적용 범위를 볼 수 있습니다.
+
 ## Data coverage
 
 The public files are a snapshot. Open the source panel in the app, or check each station in [coverage.csv](coverage.csv). Counts refer to this build, not to a complete inventory of the Seoul network.
@@ -21,7 +27,7 @@ The public files are a snapshot. Open the source panel in the app, or check each
 - 557 station, line and direction combinations across 250 stations have links between platform doors and facilities. Coverage varies by facility, platform and direction. An unlisted connection is unknown. Observed-floor mode is a preview based on the levels entered by the user.
 - 265 stations have at least one connected pair of exits in the local passage data. Connections are approximate and are not proof of accessibility.
 - Outdoor models are based on projected roads and building outlines, with inferred materials and signs. The shop layer contains points of interest, not verified storefront positions or opening hours. Eight exits have no nearby building geometry in the model. The Street View link opens a separate service, subject to its coverage.
-- Train animation uses a timetable snapshot, a user-entered countdown, or a demonstration. There is no live train feed. GPS is not used to guess indoor floors. The app does not send GPS fixes, door numbers or preferences to an application server. External maps, device speech services and the hosting service have their own privacy practices.
+- Train animation uses confirmed station board readings, a user-entered countdown or an opt-in demo. There is no automatic train feed. The Seoul Metro live map opens separately. Camera images for number recognition are processed on device. GPS is not used to guess indoor floors. The app does not send GPS fixes, door numbers or preferences to an application server. External maps, device speech services and the hosting service have their own privacy practices.
 
 ## Source acknowledgements
 

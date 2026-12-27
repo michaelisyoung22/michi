@@ -36,11 +36,12 @@ function doorDrift(e){
  return againName()
 }
 function resumeAtStation(id,line){
- const dest=state.dest,poi=state.destinationPOI,orig=state.id,n=state.exit,goal=state.tab==='transfer'?dest:orig,p=state.tab==='transfer'?poi:S[orig].pois.find(q=>q[0]===n)||[n];
+ const savedHub=building()?[state.id,state.hub]:state.goalHub,dest=state.dest,poi=state.destinationPOI,orig=state.id,n=state.exit,goal=state.tab==='transfer'?dest:orig,p=state.tab==='transfer'?poi:S[orig].pois.find(q=>q[0]===n)||[n];
  closeModal();setStation(id,null,line);
  if(id===goal){if(p&&S[id].ex[p[0]]){state.exit=p[0];state.poi=p.length>1?p:null}state.tab='exits'}
  else Object.assign(state,{tab:'transfer',dest:goal,destinationPOI:p?.length>1?p:null,returnExit:p?.[0]||''});
  if(!line)state.from='hall';
+ if(savedHub){if(id===savedHub[0])setLink12(id,savedHub[1]);else state.goalHub=savedHub}
  if(state.tab==='transfer'&&!rides()?.length){state.view='lineMap';render(true);notify(t('routeFail'));return}
  render(true);startIndoor();notify(againName());speak(againName())
 }
@@ -50,7 +51,8 @@ function locateUnit(value=''){
  const q=normalizedID(value),a=S[state.id],arr=q.length>=7?all.flatMap(equipRows):equipRows(a);
  matches=arr.filter(it=>!q|| (q.length>=7?it.number===q:it.number.includes(q)));
  const el=$('#matchUnits');if(!el)return;
- el.innerHTML=matches.length?matches.map(({id,l,k,r},i)=>opt('unitHere:'+i,k==='e'?'lift':'arrow-up-to-line',`${badge(l)} ${esc(nm(S[id]))} · ${esc(devName(k==='e'?'elevator':'escalator'))}<small>${esc(r.slice(0,-1).map(localDetail).join(' · '))}</small>`,`<strong>${esc(r.at(-1))}</strong>`)).join(''):hint(t('unconfirmed'),3)
+ const rail12=unitResults12(q);el.innerHTML=rail12&&!matches.length?rail12:matches.length?matches.map(({id,l,k,r},i)=>opt('unitHere:'+i,k==='e'?'lift':'arrow-up-to-line',`${badge(l)} ${esc(nm(S[id]))} · ${esc(devName(k==='e'?'elevator':'escalator'))}<small>${esc(r.slice(0,-1).map(localDetail).join(' · '))}</small>`,`<strong>${esc(r.at(-1))}</strong>`)).join(''):hint(t('unconfirmed'),3)
+ if(matches.length)el.innerHTML+=rail12;
 }
 function foundUnit(i){
  const item=matches[i];if(!item)return;
@@ -67,11 +69,11 @@ function exitIn(text,a){
 function fromObserved(from,skip=0){
  state.observed=null;state.streetOnly=false;const wasTransfer=state.tab==='transfer';closeModal();endGuide();
  Object.assign(state,{from,anchorKey:'',dir:'',door:'',faces:0,tab:wasTransfer?'transfer':'exits',guiding:false,step:0,view:wasTransfer?'lineMap':'indoor',expanded:false,full:false});
- const same=!wasTransfer&&from==='e:'+state.exit;
+ const same=!building()&&!wasTransfer&&from==='e:'+state.exit;
  const steps=buildSteps();
- if(!steps.length||(!wasTransfer&&!state.exit)){render(true);notify(t('noexit'));return}
+ if(!steps.length||(!wasTransfer&&!state.exit&&!building())){render(true);notify(t('noexit'));return}
  state.guiding=true;state.step=same?steps.length-1:Math.min(skip,steps.length-1);
- if(!wasTransfer&&originExit()&&!same)state.view=steps[0]?.passage?'indoor':'2d';
+ if(!building()&&!wasTransfer&&originExit()&&!same)state.view=steps[0]?.passage?'indoor':'2d';
  guideStep();notify(againName());speak(againName())
 }
 
@@ -81,10 +83,10 @@ function relocate(){
  const selected=onPlatform()?calcOrigin():null;
  const quick=selected?.record?deviceTypes.flatMap(k=>selected.record[k].map((d)=>opt('doorHere:'+d,k==='elevator'?'lift':'signpost',devName(k)+' · '+doorName(d),esc(nm(S[selected.dir]))))).join(''):'';
  const tenants=(a.tenants||[]).map(([line,unit,cat])=>`<div class="lease">${badge(line)} ${esc(shopNames()[cat])}<code>${esc(localDetail(unit))}</code></div>`).join('');
- show('relocate',fixName()+' · '+nm(a),`<div class="rebase">${hint(platformPrompt())}
+ show('relocate',fixName()+' · '+nm(a),`<div class="rebase">${hint(platformPrompt())}${opt('ref12','map',tr('주변 시설과 연결통로','Landmarks & passages','周辺施設・連絡通路','附近设施与通道'))}${opt('sensor12','navigation',motionName12())}${opt('scan12:unit','scan-line',scanName12('unit'))}${levels12()}
  ${opt('setDoor','train-front',doorName(),selected&&state.anchorKey===selected.key?selected.start:'')}
  ${opt('findUnit','lift',unitName(),tr('스티커 확인','Check sticker','シールを確認','核对标签'))}
- ${onPlatform()&&state.tab==='exits'&&state.exit?opt('readSign','signpost',signPrompt()):''}
+ ${onPlatform()&&state.tab==='exits'&&state.from!=='GTX'&&(state.exit||building())?opt('readSign','signpost',signPrompt()):''}
  ${opt('hereHall','gate',tr('대합실에 있어요','I’m in the concourse','コンコースにいます','我在站厅'))}
  ${opt('switchOrigin','arrow-right-left',tr('다른 역에 내렸어요','I got off at a different station','別の駅で降りました','我在其他车站下车了'))}
  ${n.length?`<h4>${tr('지금 도착한 출구','Exit reached','今いる出口','所在出口')}</h4><div class="exitgrid">${n.map(x=>bt('hereExit:'+x,exLabel(x)+exitName(x))).join('')}</div>`:''}
@@ -150,7 +152,7 @@ function assistAction(kind,v,extra){
 
 
 function arriveAt(id,line){
- const n=state.returnExit,p=state.destinationPOI;setStation(id,p,line);
+ const keep=state.goalHub,n=state.returnExit,p=state.destinationPOI;setStation(id,p,line);if(keep&&keep[0]===id){setLink12(id,keep[1]);return}
  if(n&&S[id].ex[n])setExit(n)
 }
 function a9Name(id){return S[id]?.n}
@@ -190,7 +192,7 @@ function localDetail(input){
 }
 function coverageInfo(a){
  const records=Object.keys(DOOR).filter(k=>k.startsWith(a.id+':'));
- return `<section class="coverage"><strong>${tr('이 역의 자료 범위','Station data coverage','この駅の収録範囲','本站数据范围')}</strong>
+ return `<section class="coverage">${areaCoverage12(a)}<strong>${tr('이 역의 자료 범위','Station data coverage','この駅の収録範囲','本站数据范围')}</strong>
  <p>${tr('승강장 문 연결 방면','Directions with door data','ドア位置収録方面','有门号记录的方向')}　${records.length}<br>${unitName()}　${equipRows(a).length}<br>${tr('상가 임대 기록','Retail lease records','店舗区画記録','商铺记录')}　${a.tenants?.length||0}<br>${t('exit')}　${Object.keys(a.ex).length}</p>
  <p>${tr('기둥·벽·조명·광고·상가는 설명용 예시입니다. 상가 번호와 업종은 임대 자료 기준이며 현재 영업과 위치는 미확인입니다. 건물 높이·재질·간판·출구 시야는 일부 추정입니다.','Columns, finishes, lighting, ads and shops are illustrative. Unit numbers and categories are lease records. Locations, opening status, heights, signs and views are not field-verified.','柱・壁・照明・広告・店舗はイメージです。店舗番号と業種は賃貸資料に基づき、営業状況や位置、外観、看板、出口からの眺めは現地未確認です。','立柱、墙面、照明、广告和商铺均为示意。铺位编号与业态来自租赁资料，营业情况、位置、楼高、招牌及出口视野未经现场核实。')}</p></section>`
 }

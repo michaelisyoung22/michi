@@ -35,14 +35,16 @@ function chooseRow(start,value,detail='',ico='',act=''){
 function formRows(){
  const a=S[state.id],src=state.from,T=state.tab==='transfer',dest=S[state.dest],y=a.id===Y;
  const titleFrom=onPlatform()?(lang===0&&/^\d$/.test(src)?'호선 '+t('platform'):srcText(a,src)):srcText(a,src);
- const titleTo=seaAlt()?streetLift():T?esc(nm(dest,true)):state.exit?exitName(state.exit):t('pickExit');
- const toinfo=T?state.destinationPOI?.[lang+1]:state.poi?.[lang+1];
+ const target12=building(),targetRail=T&&state.goalHub&&allLinks(state.dest).find(x=>x[0]===state.goalHub[1]);
+ const titleTo=target12?esc(place12(target12)):seaAlt()?streetLift():T?esc(nm(dest,true)):state.exit?exitName(state.exit):t('pickExit');
+ const toinfo=target12?lane12(target12):targetRail?place12(targetRail):T?state.destinationPOI?.[lang+1]:state.poi?.[lang+1];
  return `<div class="fields">
- ${chooseRow(true,esc(titleFrom)+(y&&floorOf(src)?`<em>${floorOf(src)}</em>`:''),'',onPlatform()&&lang===0&&/^\d$/.test(src)?badge(src):'')}
- ${chooseRow(false,titleTo,toinfo?esc(toinfo):'',!T&&state.exit&&!seaAlt()?exLabel(state.exit):'',T?'dest':'to')}
+ ${chooseRow(true,esc(titleFrom)+(floor12(state.id,src)?`<em>${floor12(state.id,src)}</em>`:''),'',onPlatform()&&lang===0&&/^\d$/.test(src)?badge(src):'')}
+ ${chooseRow(false,titleTo,toinfo?esc(toinfo):'',!T&&!building()&&state.exit&&!seaAlt()?exLabel(state.exit):'',T?'dest':'to')}
  </div>`
 }
 function guideHint(){
+ if(building())return hint('<b>'+esc(special12(building())+' · '+lane12(building()))+'</b><br>'+onSite12(),2);
  if(routeWarning())return routeWarning();
  const a=S[state.id],n=state.exit,p=underground(a,originExit(),n);
  if(!n)return hint(t('noexit'),3);
@@ -89,12 +91,12 @@ function guidance(){
  return `<div class="guide"><div class="guidehead">${ib('stop','x',t('finish'))}<button class="overview" data-act="expandroute">${state.preview?tr("경로 미리보기","Route preview","経路プレビュー","路线预览"):t("step")} ${icon("chevron-down",15)}</button>${bt("reanchor",icon("locate-fixed",16)+"<span>"+fixName()+"</span>","fixnow",fixName())}<small>${state.step+1} / ${items.length}</small>${ib('voice',state.voice?'volume-2':'volume-x',t('voice'),state.voice?'on':'')}</div>
  <div class="steps">${items.map((_,i)=>`<i class="${i<=state.step?'done':''}"></i>`).join('')}</div>
  <div class="steptext"><i>${icon(s.symbol,29)}</i><div><h2>${esc(s.title)}</h2><p>${esc(s.body)}</p></div></div>
- ${s.symbol==='train-front'?bt('verify:'+s.leg,icon('circle-check',17)+verifyTitle(),'verifybar'):''}
+ ${s.symbol==='train-front'&&!s.anchor12?bt('verify:'+s.leg,icon('circle-check',17)+verifyTitle(),'verifybar'):''}
  ${s.card?`<div class="tapdemo" aria-label="${t('demo')}"><div class="reader">${icon('nfc',34)}<i></i></div><div class="tmoney"><b>T</b>money${icon('nfc',15)}</div><span>${icon('check',21)}</span><small>${t('demo')}</small></div>`:''}
  ${s.stage==='unknown'?bt('readSign',icon('signpost',17)+signPrompt(),'verifybar confirmsign'):''}
  ${onPlatform()&&state.view==='indoor'?bt('equipment',icon('lift',17)+tr('시설 위치와 승강기 번호','Equipment IDs','機器番号','设备号'),'verifybar'):''}
  ${state.voice?bt('replay',icon('volume-2',16)+sayAgain(),'verifybar'):''}
- ${hint(t('confirm'),last?0:2)}
+ ${s.record12?'<p class="micro">'+tr('국토교통부 환승 경로 · 현장 표지 우선','MOLIT route · check local signs','国土交通部経路・現地表示優先','国土交通部路线 · 以现场为准')+'</p>':''}${hint(t('confirm'),last?0:2)}
  ${lang?bt('help',icon('user-round',16)+helpTitle(),'helpbtn'):''}
  <div class="stepbuttons">${bt('back',icon('chevron-left',18)+t('prev'),'backbtn','',!state.step?'disabled':'')}${bt('next',(last?r?t('arrive'):t('finish'):t('next'))+icon(last?'check':'chevron-right',20),'primary')}</div></div>`
 }
@@ -106,10 +108,10 @@ function renderPanel(){
  <div class="stationhead"><div class="identity"><div class="stationname"><h1>${esc(nm(a,true))}</h1>${bt('star',icon('star',22,saved),'star '+(saved?'gold':''),t(saved?'unsave':'save'))}</div><small>${esc(subName(a))}</small></div><div class="badges">${badges(a)}</div></div>
  <div class="shortcuts">${bt("reanchor",icon("locate-fixed",16)+fixName(),"fixnow")}${bt("ground",icon("eye",16)+(state.streetOnly?indoorName():previewName()),"fixnow")}</div>
  <nav class="tabs">${tabs.map(([key,ic])=>bt('tab:'+key,icon(ic,18)+t(key),state.tab===key?'selected':'',t(key),`aria-pressed="${state.tab===key}"`)).join('')}</nav>
- <div class="panelbody">${f?facilityPanel():formRows()+(onPlatform()?stationCard():'')+statusToggle('easy','priority','lift')+(T?journey():guideHint())+
+ <div class="panelbody">${f?opt('ref12','map',hubsTitle())+facilityPanel()+nearbyRows12():(T&&onPlatform()&&records12().length?bt('chooseTour',icon('arrow-right-left',16)+tourLabel12(),'verifybar'):T?'':shortcuts12())+formRows()+(onPlatform()?stationCard():'')+statusToggle('easy','priority','lift')+(T?journey():guideHint())+
  (state.poi&&!T?external(state.poi[5],state.poi[lang+1]):'')}</div>
- ${f?'':`<div class="panelbottom">${T&&!rides()?.length?bt('dest',icon('search')+t('dest'),'primary'):!T&&!state.exit?bt(a.imgs.length?'view:original':'tab:transfer',icon('map')+t(a.imgs.length?'mapmore':'transfer'),'primary'):bt('go',icon('navigation',21,true)+t('go'),'primary')}</div>`}`);
- document.body.classList.toggle('expanded',state.expanded);document.body.classList.toggle('travel-mode',T&&!state.guiding);
+ ${f?'':`<div class="panelbottom">${T&&!rides()?.length?bt('dest',icon('search')+t('dest'),'primary'):!T&&!state.exit&&!building()?bt(a.imgs.length?'view:original':'tab:transfer',icon('map')+t(a.imgs.length?'mapmore':'transfer'),'primary'):bt('go',icon('navigation',21,true)+t('go'),'primary')}</div>`}`);
+ document.body.classList.toggle('hub12',!T&&!f&&!!(GTX12[state.id]||allLinks(state.id).length));document.body.classList.toggle('expanded',state.expanded);document.body.classList.toggle('travel-mode',T&&!state.guiding);
  document.body.classList.toggle('guiding',state.guiding);
  document.body.classList.toggle('full',state.full);
 }
@@ -117,7 +119,7 @@ const getViews=()=>['indoor',...(state.tab==='transfer'?['lineMap']:[]),'3d','2d
 function renderMap(reset=false){
  const a=S[state.id],views=getViews();if(!views.includes(state.view))state.view=views[0];
  const mode=state.view,orig=mode==='original',flat=mode==='2d',rail=mode==='lineMap';
- let name=k=>k==='indoor'?(state.streetOnly||state.guiding&&state.tab==='exits'&&state.step===buildSteps().length-1?streetTitle():indoorName()):t(k==='2d'&&!a.walk.length&&!Object.keys(a.ex).length?'station':k);
+ let name=k=>k==='indoor'?(state.streetOnly||!building()&&state.guiding&&state.tab==='exits'&&state.step===buildSteps().length-1?streetTitle():indoorName()):t(k==='2d'&&!a.walk.length&&!Object.keys(a.ex).length?'station':k);
  $('#map').classList.toggle('multi',orig&&a.imgs.length>1);
  $('#map').classList.toggle('trainmode',rail);
  const imgs=orig&&a.imgs.length>1?`<div class="imgpick">${a.imgs.map(([l],i)=>bt('image:'+i,l==='photo'?t('photo'):lineName(l),state.img===i?'active':'')).join('')}</div>`:'';
@@ -194,12 +196,13 @@ window.addEventListener('pointerup',e=>fingers.delete(e.pointerId));window.addEv
 scene.addEventListener('click',e=>{if(blockClick){e.stopPropagation();blockClick=false}},true);
 scene.ondblclick=e=>{if(!e.target.closest('[data-act]'))zoom(position.scale>1.6?1/position.scale:1.9)};
 function show(id,title,body,extra=''){
+ if(currentModal==='scan12'&&id!=='scan12')stopScan12();
  if(currentModal==='loc'&&id!=='loc'&&!following)stopGPS();
  currentModal=id;modal.className=extra;
  modal.innerHTML=`<div class="modalhead"><h2 id="modalTitle">${title}</h2>${ib('close','x',t('close'))}</div><div class="modalbody">${body}</div>`;
  if(!modal.open)modal.showModal()
 }
-function closeModal(){if(currentModal==='loc'&&!following){stopGPS();state.gps=null}currentModal='';modal.close()}
+function closeModal(){if(currentModal==='metro12')clearLive12();if(currentModal==='scan12')stopScan12();if(currentModal==='loc'&&!following){stopGPS();state.gps=null}currentModal='';modal.close()}
 modal.addEventListener('cancel',e=>{e.preventDefault();closeModal()});
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientY<r.top||e.clientY>r.bottom||e.clientX>r.right)closeModal()}});
 const stationRow=(a,poi=-1,after='')=>{
@@ -213,7 +216,7 @@ function search(kind='station'){
  searchKind=kind;searchFilter='all';searchVal='';
  show('search',kind==='relocate'?fixName():t(kind==='dest'?'dest':'search'),`<div class="searchbox">${icon('search',21)}<input id="searchInput" type="search" placeholder="${t('search')}" autocomplete="off" enterkeyhint="search"></div>
  <div id="filters"></div><div id="results"></div>`,'searchmodal');
- const input=$('#searchInput');input.oninput=()=>{searchVal=input.value;results()};input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('#results .stationrow')?.click()};
+ const input=$('#searchInput');input.oninput=()=>{searchVal=input.value;results()};input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('#results [data-act]')?.click()};
  results();input.focus()
 }
 function results(){
@@ -231,15 +234,16 @@ function results(){
   const ranked=catalog.filter(x=>f==='all'||(f==='poi'?x.i!==-1:x.i===-1&&state.saved.includes(x.a.id))).map(x=>[score(x),x]).filter(r=>r[0]<10).sort((a,b)=>a[0]-b[0]||a[1].i-b[1].i||a[1].a.n.localeCompare(b[1].a.n,'ko'));
   r=ranked.slice(0,90).map(([,x])=>stationRow(x.a,x.i)).join('')||hint(t(f==='saved'&&!state.saved.length?'nosave':'none'),3);
  }
- el.innerHTML=r;el.scrollTop=0
+ const more=search12(q,f);
+ el.innerHTML=more+(more&&r.indexOf('stationrow')<0?'':r);el.scrollTop=0
 }
 function openPosition(dest){
  const a=S[state.id],ex=exitsOf(a),current=dest?state.exit:state.from;
  const check=k=>k===current?icon('check',19):'';
- let r='';
+ let r=dest?linksUI():'';
  if(!dest){
   r+=opt('door','locate-fixed',tr('승강장 문 번호로 설정','Set platform door','乗車位置を入力','输入站台门号'));
-  r+=a.l.map(k=>opt('fromset:'+k,'train-front',badge(k)+' '+srcText(a,k),[a.id===Y?floorOf(k):'',check(k)].join(' '),false)).join('')+
+  r+=a.l.map(k=>opt('fromset:'+k,'train-front',badge(k)+' '+(lang===0&&/^\d$/.test(k)?'호선 '+t('platform'):srcText(a,k)),[floor12(a.id,k),check(k)].join(' '),false)).join('')+
   opt('fromset:hall','gate',t('hall'),(a.id===Y?'B1 ':'')+check('hall'),false)
  }else if(a.pois.length){
   r+=a.pois.map((poi,i)=>opt('herepoi:'+i,'landmark',esc(poi[lang+1]),exitName(poi[0]))).join('')
@@ -258,7 +262,7 @@ const helpTitle=()=>tr('역무원에게 보여주기','Show to station staff','�
 function showHelp(){
  const a=S[state.id],r=state.tab==='transfer',d=r?S[state.dest]:a;
  const current=nmKo(a)+' · '+(originExit()?originExit()+'번 출구':onPlatform()?L[state.from][0]+' 승강장':'대합실');
- const place=r?nmKo(d)+(state.destinationPOI?' '+state.destinationPOI[0]+'번 출구':''):state.exit?state.exit+'번 출구':nmKo(a)+' 대합실';
+ const place=building()?building()[2]:r?nmKo(d)+(state.destinationPOI?' '+state.destinationPOI[0]+'번 출구':''):state.exit?state.exit+'번 출구':nmKo(a)+' 대합실';
  const ask=r?'어느 방향으로 가는 열차를 타면 될까요?':'어느 쪽으로 가야 하나요?';
  show('help',helpTitle(),`${lang?'<p class="explain">'+tr('','This Korean card asks staff for directions to your destination'+(state.easy?' and the lift.':'.'),'以下の韓国語を駅員に見せて、目的地への行き方'+(state.easy?'とエレベーターの場所':'')+'を尋ねてください。','请向工作人员出示这张韩语卡，询问前往目的地的路线'+(state.easy?'和电梯位置。':'。'))+'</p>':''}<div class="helpko"  lang="ko"><img src="shiba3.webp" alt=""><small>${esc(current)}</small><p>안녕하세요.<br><b>${esc(place)}</b>로 가고 싶어요.</p><p>${ask}</p>${state.easy?'<p>계단을 피하고 싶어요. 엘리베이터 위치도 알려 주세요.</p>':''}<small>감사합니다.</small></div>`)
 }
@@ -282,7 +286,7 @@ function sources(){
  let r=`<div class="sourcetext"><b>${nm(a,true)}</b><p>${tr('약도는 이동 순서를 설명하는 참고용입니다. 지하 GPS로 층과 승강장을 식별하지 않습니다. 계단 없는 경로, 엘리베이터 가동 여부 및 열차 시간은 현장에서 확인하세요.','Schematic guide only. GPS cannot identify a floor or platform. Verify step-free access, elevator status and train times on site.','略図です。GPSで階やホームは判別できません。段差のない経路・エレベーター稼働・時刻は現地で確認してください。','此图仅供参考。GPS无法判断楼层及站台。无障碍通道、电梯运行及列车时刻请在现场确认。')}</p>
  ${a.id===Y?`<p>${tr('연신내역 입체도는 제공된 6호선 현장 사진과 3·6호선 도면을 참고했습니다. 중간층과 통로를 단순화해 방향이나 거리, 개찰구 위치가 실제와 다릅니다.','Yeonsinnae uses a Line 6 on-site photo and Metro plans. Intermediate levels, bearings, gates and distances are simplified.','延新内駅は6号線の案内板の写真と構内図をもとに中間階、方位や距離、改札位置を簡略化しています。','延新内站根据6号线现场照片及站内图制作，简化了中间层、方向、距离和闸机位置。')}</p>`:''}
  ${streetSources(a)}
- ${coverageInfo(a)}
+ ${coverageInfo(a)}${sources12()}
  ${external('https://data.seoul.go.kr/dataList/OA-12927/S/1/datasetView.do',tr('서울교통공사 · 상가 임대 현황','Seoul Metro · Retail leases','ソウル交通公社 · 店舗賃貸','首尔交通公社 · 商铺租赁'))}
  <h4>${indoorName()} · ${hintApprox()}</h4>
  <p>${tr('방면별 인접 문과 운행층 자료로 재현한 예시입니다. 문 순서로 방향을 확인하세요. 벽과 통로의 좌우, 거리, 시설 외형은 현장과 다를 수 있습니다. 시간표 예시에는 지연과 공휴일을 반영하지 않습니다.','Check door order. Side, distance and appearance are illustrative. Schedule examples omit holidays and delays.','ドア順を確認してください。左右・距離・外観は模式的です。休日・遅延未反映。','请核对门号顺序。左右、距离、外观为示意。未考虑节假日和延误。')}</p>
@@ -346,6 +350,7 @@ function speak(prefix='',force=false){
  announce([prefix,step.title,step.stage==='platform'&&$('.steptext p')?$('.steptext p').textContent:step.body].filter(Boolean).join('. '),force)
 }
 function endGuide(){
+ stopMotion12();
  if(state.preview){
   state.preview=false;state.anchorKey='';state.faces=0;state.door='';state.dir='';
   state.easy=getLocal('easy',true);state.preference='stair';
@@ -355,7 +360,7 @@ function endGuide(){
  state.observed=null;state.guiding=false;state.step=0;stopVoice()
 }
 function setStation(id,p=null,platform=null){
- const a=S[id];if(!a)return;state.streetOnly=false;state.returnExit='';
+ const a=S[id];if(!a)return;state.streetOnly=false;state.returnExit='';state.preferLine12=null;state.goalHub=null;state.hub=null;state.fieldTarget=null;
  const exits=exitsOf(a);
  endGuide();Object.assign(state,{id,tab:'exits',from:platform&&a.l.includes(platform)?platform:id===Y?'6':a.l[0],poi:p,destinationPOI:null,
  exit:p?.[0]||(id===Y?'6':state.easy&&a.lift.length?a.lift[0]:exits[0]||''),img:0,
@@ -365,15 +370,16 @@ function setStation(id,p=null,platform=null){
 }
 function setExit(n,p=null){
  if(!n)return;
- endGuide();state.altLift=false;state.tab='exits';state.exit=n;state.poi=p;state.expanded=false;
+ endGuide();state.hub=null;state.goalHub=null;state.altLift=false;state.tab='exits';state.exit=n;state.poi=p;state.expanded=false;
  if('e:'+n===state.from)state.from='hall';
  if(!S[state.id].ex[n]&&state.id!==Y){state.view=S[state.id].imgs.length?'original':'2d';notify(t('only'))}
  else if(onPlatform())state.view='indoor';else if(state.view!=='3d')state.view='2d';
  render(true);$('#panel').scrollTop=0
 }
 function guideStep(){
+ if(state.step>0)stopMotion12();
  const focus=buildSteps()[state.step];state.expanded=false;
- if((onPlatform()||focus?.passage||state.step===buildSteps().length-1&&state.tab==='exits')&&state.view!=='original')state.view=state.tab==='transfer'&&!focus?.stage?'lineMap':'indoor';
+ if((building()||onPlatform()||focus?.passage||state.step===buildSteps().length-1&&state.tab==='exits')&&state.view!=='original')state.view=state.tab==='transfer'&&!focus?.stage?'lineMap':'indoor';
  render();$('#panel').scrollTop=0;
  const step=buildSteps()[state.step];
  if(state.view==='lineMap'&&rides()?.length>3)focusPoint('leg'+step?.leg,1.12);
@@ -383,6 +389,10 @@ function guideStep(){
 }
 function dispatch(act,el){
  const [kind,v,extra]=act.split(':'),a=S[state.id];
+ if(['destHub','gtx'].includes(kind))state.preferLine12=null;
+ if(hubAction(kind,v,extra))return;
+ if(['select','fromset','tab','exit','destHub','door','rerail','gtx'].includes(kind))state.preferLine12=null;
+ if(kind==='tab'&&v==='transfer'||kind==='select'&&searchKind==='dest'){state.goalHub=null;if(state.hub&&!state.exit)state.exit=exitsOf(a)[0]||'';state.hub=null}
  if(assistAction(kind,v,extra))return;
  if(indoorAction(kind,v))return;
  if(['select','exit','herepoi','fromset','image','view','go','point','tab','startleg'].includes(kind))closeModal();
@@ -409,7 +419,7 @@ function dispatch(act,el){
   if(kind==='easy'){state.altLift=false;state.preference='stair'}
   state[kind]=!state[kind];putLocal(kind,state[kind]);
   if(kind==='voice'){if(!state.voice)stopVoice();else speak()}
-  if(kind==='easy'&&!state.guiding&&state.tab==='exits'&&state.easy&&!a.lift.includes(state.exit)&&a.lift.length)state.expanded=true;
+  if(kind==='easy'&&!building()&&!state.guiding&&state.tab==='exits'&&state.easy&&!a.lift.includes(state.exit)&&a.lift.length)state.expanded=true;
   render();if(currentModal==='settings')settings();break;
  case 'close':closeModal();break;
  case 'sources':sources();break;
@@ -460,7 +470,7 @@ function dispatch(act,el){
  case 'go':askGo();break;
  case 'back':if(state.step>0){state.step--;guideStep()}break;
  case 'next':if(state.step+1>=buildSteps().length){
-  if(state.tab==='transfer')arriveAt(state.dest,rides()?.at(-1)?.l);
+  if(state.tab==='transfer'){const hub=state.goalHub;arriveAt(state.dest,rides()?.at(-1)?.l);if(hub&&building())startIndoor()}
   else{endGuide();render(true)}
  }else{state.step++;guideStep()}break;
  case 'stop':endGuide();render(true);break;
@@ -481,9 +491,10 @@ let handleY;
 $('#panel').addEventListener('touchstart',e=>{handleY=e.target.closest('.handle,.stationhead')?e.touches[0].clientY:null},{passive:true});
 $('#panel').addEventListener('touchend',e=>{if(handleY===null||!e.changedTouches.length)return;const dy=e.changedTouches[0].clientY-handleY;if(Math.abs(dy)>32){state.expanded=dy<0;render()}handleY=null},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice()});
-window.addEventListener('pagehide',()=>{stopGPS();following=false;state.gps=null});
+window.addEventListener('pagehide',()=>{stopMotion12();stopScan12();clearLive12();stopGPS();following=false;state.gps=null});
 // Named, read-only examples. No location or user profile is accepted via URL.
 function routeExample(){
+ if(route12())return;
  const key=new URLSearchParams(location.search).get('michi');
  const scenes=new Map([
   ['lift',['3','elevator',s=>s.stage==='rise']],

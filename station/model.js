@@ -7,16 +7,16 @@ function indoorReset(){Object.assign(eye,{zoom:1,pan:0,tilt:0})}
 const indoorName=()=>tr('실내 3D','Inside 3D','構内3D','站内3D');
 const hintApprox=()=>tr('구조 재현 · 실측 아님','Illustration · not surveyed','模式図・実測外','示意 · 非实测');
 function indoorView(){
- const o=calcOrigin(),steps=buildSteps(),s=state.guiding?steps[state.step]:null;
+ const steps=buildSteps(),s=state.guiding?steps[state.step]:null,o=mapOrigin12(calcOrigin(),s);
  const stage=state.streetOnly?'finish':s?.stage||(s?.passage?'passage':s?.card?'gate':s&&state.tab==='exits'&&state.step===steps.length-1?'finish':s?.symbol==='exit'?'corridor':!onPlatform()?'junction':s?.symbol==='train-front'?'board':'platform');
- const platform=['platform','unknown','board'].includes(stage);
- const id=[lang,state.streetOnly,s?.from,s?.to,s?.kind,o.key,o.start,o.target,o.facing,o.kind,state.reduce,state.tab,stage,state.step,state.guiding,state.exit,state.altLift].join('/');
+ const platform=['platform','unknown','board'].includes(stage)&&o.id===state.id;
+ const id=[lang,state.streetOnly,s?.from,s?.to,s?.kind,o.key,o.start,o.target,o.facing,o.kind,state.reduce,state.tab,stage,state.step,state.guiding,state.exit,state.altLift,state.hub,s?.title].join('/');
  if(id!==lastScene){streetPin=state.preview==='exit6'&&stage==='finish'?'exit':'';lastScene=id;sceneTime=performance.now();doorOffset=0;moveAt=0;indoorReset()}
  const here=o.index>=0?doorLabel(o.index+o.sign*doorOffset):'';
- const have=stage==='platform'&&o.target&&here&&o.record;
+ const have=stage==='platform'&&o.target&&here&&(o.record||o.field||o.fast12);
  const floor=platform?localDetail(o.floor):stage==='rise'?s.from||o.floor:stage==='finish'?'1F':s?.from||o.hall;
  const title=platform?(state.anchorKey!==o.key?tr('문 번호 입력','Set door','ドアを入力','输入门号')+(here?' · '+here:''):doorName(here)):s?.title||t('hall');
- const sub=[floor,platform?(nm(S[o.dir])+(lang===0?' 방면':'')):nm(S[state.id]),platform&&state.anchorKey!==o.key?tr('예시','Sample','例','示例'):''].filter(Boolean).join(' · ');
+ const sub=[floor,platform?(o.l==='GTX'&&nextIds(o.l,o.id).length===1?tr('종착 승강장','Terminus','終点','终点站'):nm(S[o.dir])+(lang===0?' 방면':'')):nm(S[state.id]),platform&&state.anchorKey!==o.key?tr('예시','Sample','例','示例'):''].filter(Boolean).join(' · ');
  const remain=Math.abs(o.end-o.index)-doorOffset;
  let subrow=have?remain?shortWalk(doorIndex(here),o.end):tr('문 앞에서 안쪽 표지를 확인하세요','Check the sign at this door','このドアで標識を確認','请查看门边指示牌'):o.record&&!o.target?tr('선택한 수단과 가까운 문 미확인 · 시설 보기','Facility door unconfirmed · Details','設備の位置は未確認','设施门号未确认'):doorSupport();
  const info=have?`<div class="trackbar">
@@ -34,7 +34,7 @@ function indoorView(){
  ui.innerHTML=`${platform?`<div class="locbar">
  ${bt('door',`<i>${icon('locate-fixed',18)}</i><span><small>${esc(sub)}</small><strong>${esc(title)}</strong></span>${icon('chevron-down',14)}`,'locnow')}
  ${bt('arrivals',icon('train-front',16)+'<span id="count">'+trainText(trainStatus(o.key))+'</span>','railtime')}</div>`:''}
- ${platform&&!have?bt(state.tab==='exits'&&state.exit?'readSign':'equipment',state.tab==='exits'&&state.exit?signPrompt():subrow,'emptyhint'):''}
+ ${platform&&!have&&o.l!=='GTX'&&!building()?bt(state.tab==='exits'&&state.exit?'readSign':'equipment',state.tab==='exits'&&state.exit?signPrompt():subrow,'emptyhint'):''}
  <div class="modelbottom">${info}${playable?rideToolbar():''}<div>
  ${street?streetCredit(space):stage==='outside'?bt('sources',icon('info',14)+tr('재현','Model','再現','示意')+' · © OpenStreetMap'+(extraGeo[o.id]?' · GBA Zhu et al.':''),'proof creditRide'):bt('sources',icon('info',14)+hintApprox(),'proof')}
  ${!state.guiding?bt('tip','<img src="shiba2.webp" alt="">','doghelp',t('open')):''}</div></div>`;
@@ -224,7 +224,7 @@ function paintStation(c,w,h,env,now,train){
   for(let i=-2;i<=Math.min(45,Math.ceil(offset)+9);i++){
    const z=i*scale+off;
    if(z< -8||z>37)continue;
-   const idx=o.index+i*dir,valid=idx>=0&&idx<(o.record?.cars||12)*4;
+   const idx=o.index+i*dir,valid=idx>=0&&idx<count12(o.record,o.l)*width12(o.l);
    cells.push({i,z,door:valid&&o.index>=0&&!mirrored?doorLabel(idx):''})
   }
   side(x,0,3.3,-8,39,glass);
@@ -235,7 +235,7 @@ function paintStation(c,w,h,env,now,train){
     const x1=x-sign*.45;
     for(let i=-48;i<=48;i++){
      const absolute=(o.index<0?15:o.index)+i*dir;
-     if(absolute<0||absolute>=(o.record?.cars||10)*4)continue;
+     if(absolute<0||absolute>=count12(o.record,o.l)*width12(o.l))continue;
      const z=i*scale+off+shift;
      if(z< -9||z>40)continue;
      side(x1,.02,3.1,z-2.3,z+2.3,'#dddede');
@@ -303,7 +303,7 @@ function paintStation(c,w,h,env,now,train){
   {
    front(x-.26,x+.26,.95,2.36,z-.019,'#fcfcfa','#a3a5a8');
    front(x-.25,x+.25,2.11,2.36,z-.024,accent);
-   txt(o.record?.code||o.l,x,2.226,z-.033,.165,white,.44);
+   txt(o.record?.code||(o.l==='GTX'&&GTX12[o.id]?.[0])||o.l,x,2.226,z-.033,.165,white,.44);
    if(lang){const parts=nm(a).match(/.{1,5}/gu)||[];parts.slice(0,5).forEach((v,i)=>txt(v,x,1.87-i*.17,z-.032,.119,ink,.46))}
    else [...a.n].slice(0,5).forEach((v,i)=>txt(v,x,1.93-i*.192,z-.032,.16,'#253246',.4));
    front(x-.21,x+.21,.99,1.04,z-.03,accent)
@@ -380,11 +380,11 @@ function paintStation(c,w,h,env,now,train){
   front(x-1.1,x+1.1,2,2.32,z-.05,ink);txt('물품보관함   Lockers',x,2.161,z-.064,.166,white,1.94)
  }
  function panelBoard(x,z,idx){
-  const id=nextIds()[idx%Math.max(1,nextIds().length)],next=nm(S[id]);
+  const id=o.dir||nextIds(o.l,o.id)[0],next=nm(S[id]);
   box(x,.51,z,1.22,1.87,.19,ink,'#455769');
   front(x-.558,x+.558,.59,2.31,z-.017,'#f6faff');
   front(x-.565,x+.565,2,2.29,z-.022,accent);
-  txt(o.record?.code||lineName(o.l),x,2.15,z-.027,.152,white,1.02);
+  txt(o.record?.code||(o.l==='GTX'&&GTX12[o.id]?.[0])||lineName(o.l),x,2.15,z-.027,.152,white,1.02);
   const pal=['#d7eaed','#eee6db','#c9d6fa','#c7ebe5'][struct.id%4];
   front(x-.51,x+.51,1.293,1.94,z-.026,pal);
   for(let j=0;j<8;j++){
@@ -445,6 +445,7 @@ function paintStation(c,w,h,env,now,train){
    const z=(o.sign||1)*(doorIndex(d)-o.index)*scale+off;
    if(z> -3&&z<32)items.push({z,type,d,goal:d===o.target&&type===o.kind})
   }
+  if(have&&o.field&&!items.some(t=>t.goal))items.push({z:delta*scale+off,type:o.kind,goal:true,d:o.target});
   if(have&&o.kind==='transfer'&&!items.find(u=>u.d===o.target))items.push({z:delta*scale+off,type:'transfer',goal:true,d:o.target});
   const near=Math.max(-.16,(delta-offset)*scale);
   if(have)route(Math.min(29,near+.85),near<26?1.19:0);
@@ -455,7 +456,7 @@ function paintStation(c,w,h,env,now,train){
    if(z<-.5||items.some(f=>Math.abs(f.z+1-z)<2.68))continue;
    layers.push([z,()=>{
     const x=struct.deep?2.52:2.17;post(x,z);
-    if((i+struct.id)%3===0&&z>1.1)panelBoard(x+1.09,z+.25,i+1)
+    if((i+struct.id)%(V12.ad[o.k]?.lcd||V12.ad[o.k]?.tv?2:4)===0&&z>1.1)panelBoard(x+1.09,z+.25,i+1)
    }])
   }
   for(const {z,d,type,goal} of items){
@@ -471,8 +472,8 @@ function paintStation(c,w,h,env,now,train){
   }
   layers.sort((x,y)=>y[0]-x[0]).forEach(([,draw])=>draw());
   {
-   sign(.05,16.68+(off%scale),nm(a)+'   '+(o.record?.code||''),a.en,'●',false,3.9);
-   const topTitle=have?devName(o.kind)+'   '+o.target:nm(a)+'  '+(o.record?.code||'');
+   sign(.05,16.68+(off%scale),nm(a)+'   '+(o.record?.code||(o.l==='GTX'&&GTX12[o.id]?.[0])||''),a.en,'●',false,3.9);
+   const topTitle=have?devName(o.kind)+'   '+o.target:nm(a)+'  '+(o.record?.code||(o.l==='GTX'&&GTX12[o.id]?.[0])||'');
    const bottomTitle=have?(o.kind==='elevator'?'Elevator':o.kind==='escalator'?'Escalator':o.kind==='transfer'?'Transfer':'Stairs')+'  ·  '+(o.hall||a.en):a.en;
    sign(.08,narrow?(h<450?4.25:2.78):3.35,topTitle,bottomTitle,have&&env.remain===0?(o.relative>0?'↗':o.relative<0?'↖':'↕'):have?'↑':'●',true,narrow?(h<450?4.48:3.94):3.85)
   }
@@ -481,22 +482,23 @@ function paintStation(c,w,h,env,now,train){
   const gate=stage==='gate',detail=s?.detail;
   if(!gate&&stage!=='rise'){
    const leases=(a.tenants||[]).filter(row=>!o.l||o.l==='hall'||row[0]===o.l);
-   if(leases.length)storefront(3.01,5.2,leases[0]);
-   if(leases.length>1)storefront(-3.01,6.12,leases[1]);
+   if(!s?.dest12&&leases.length)storefront(3.01,5.2,leases[0]);
+   if(!s?.dest12&&leases.length>1)storefront(-3.01,6.12,leases[1]);
   }
   const signText=s?.sign||s?.to||(state.tab==='transfer'?lineName(rides()?.[s?.leg||0]?.l):seaAlt()?'12 · 13':state.exit);
-  const text1=gate?'나가는 곳':signText||nm(a);
-  const text2=gate?'Exit  /  Gates':detail||a.en;
+  const text1=gate?s?.sign||gateName():signText||nm(a);
+  const text2=gate?(s?.sign?nm(a):'Exit  /  Gates'):detail||a.en;
   {
    if(gate){gateway();route(1.19)}
    else{
-    if(detail?.includes('물품')||detail==='WC')lockers(-2.62,3.16);
+    if(s?.dest12)renderHub12({front,box,txt,flat,env,a,s,steel,wall,accent});
+    else if(detail?.includes('물품')||detail==='WC')lockers(-2.62,3.16);
     else if(detail==='고객안전실'){
      box(-2.59,0,3,2.84,2.5,2.8,'#e3e6e7','#8798a2','#aec4ca');
      front(-3.86,-1.31,.98,2.23,2.97,glass);
      txt('고객안전실',-2.59,2.39,2.94,.21,ink,2.41)
     }else post(-2.21,2.21);
-    if(!(a.tenants||[]).length)post(2.41,2.21);
+    if(!s?.dest12&&!(a.tenants||[]).length)post(2.41,2.21);
     if(stage==='corridor'||stage==='check'){
      const end=env.steps.find(p=>p.stage==='outside');
      if(end?.kind==='elevator')lift(0,8,'1F',end.unit);else if(end)stairs(0,8,end.kind==='escalator')
