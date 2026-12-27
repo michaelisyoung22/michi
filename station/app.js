@@ -76,7 +76,7 @@ function verifyRide(idx,choice=null){
 }
 function journey(){
  const legs=rides();if(!legs?.length)return hint(t('routeFail'),3);
- return `<div class="legs">${legs.map((r,i)=>`<button class="ride" data-act="ride:${i}"><span class="railname">${badge(r.l)}${(i||onPlatform()&&state.from!==r.l)?t('change'):t('board')}</span><span class="rideinfo">
+ return optionSeoul12(legs[0])+`<div class="legs">${legs.map((r,i)=>`<button class="ride" data-act="ride:${i}"><span class="railname">${badge(r.l)}${(i||onPlatform()&&state.from!==r.l)?t('change'):t('board')}</span><span class="rideinfo">
  <b>${t('nextstop')} <span>${esc(nm(S[r.ids[1]]))}</span></b><small>${esc(nm(S[r.from]))} → ${esc(nm(S[r.to]))} · ${r.count}${t('stops')}</small>${branchCheck(r)?`<small>${branchCheck(r)}</small>`:''}</span>${icon('chevron-right',17)}</button>`).join('')}</div><div class="verifyline">${bt('verify:0',icon('circle-check',17)+verifyTitle(),'linktext')}</div><p class="micro">${t('short')}</p>`
 }
 function facilityPanel(){
@@ -515,3 +515,4 @@ function routeExample(){
  if(key==='exit6')state.preview='exit6'
 }
 initSpace();routeExample();render(true);
+if(new URLSearchParams(location.search).get('live')==='1'&&/^[1-8]$/.test(state.from))requestLive12();

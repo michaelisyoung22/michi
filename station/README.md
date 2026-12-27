@@ -16,6 +16,8 @@
 
 [서울역 GTX-A → KTX](https://michaelisyoung22.github.io/michi/station/?gtx=0150&hub=3&run=1) · [동탄역 GTX-A → SRT](https://michaelisyoung22.github.io/michi/station/?gtx=0011&hub=dt&run=1) · [경부·영동선](https://michaelisyoung22.github.io/michi/station/?station=0329&hub=bus&run=1) · [호남선](https://michaelisyoung22.github.io/michi/station/?station=0329&hub=89&run=1)
 
+[서울역 1호선 전용통로](https://michaelisyoung22.github.io/michi/station/?gtx=0150&to=0151&via=passage&run=1) · [서울역 1호선 엘리베이터 경로](https://michaelisyoung22.github.io/michi/station/?gtx=0150&to=0151&via=lift&run=1) · [서울교통공사 운행도 보기](https://michaelisyoung22.github.io/michi/station/?station=0150&line=4&live=1)
+
 출발 승강장과 방면을 맞춘 후 역의 연결시설에서 목적지를 고르세요. 137개 역에 연결시설 선택지 250건이 있습니다. [추가 자료와 이용 범위](SOURCES.md)에서 환승, 건물 및 기기 내 숫자 인식의 적용 범위를 볼 수 있습니다.
 
 ## Data coverage

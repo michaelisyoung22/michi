@@ -67,10 +67,27 @@ function arriveUI12(){
  (/^[1-8]$/.test(l)?bt('fetch12',icon('train-front',18)+liveLabel12(),'verifybar')+external(smss12,tr('공식 운행도 새 창에서 열기','Open official map','公式運行図を開く','打开官方运行图')):l==='GTX'?external('https://www.gtx-a.com/stationIF.do','GTX-A · '+t('station')):'')+
  '<p>'+tr('전광판을 읽으면 해당 시점의 남은 시간을 기준으로 열차가 진입합니다. 지연 시 다시 읽으세요.','The train uses your board reading. Scan again after delays.','表示の残り時間に合わせて再生します。遅延時は再度読み取ってください。','以读取时的倒计时播放，延误时请重新扫描。')+'</p></div>'
 }
+const wideLive12=()=>tr('지도 넓게 보기','Widen map','地図を広げる','展开地图');
+function liveMode12(){
+ const frame=document.querySelector('.live12'),btn=document.querySelector('[data-act="widen12"]');
+ if(!frame||!btn)return;
+ const big=frame.classList.toggle('wide12');
+ btn.setAttribute('aria-pressed',String(big));
+ const intro=document.querySelector('.pick12 b');
+ if(intro){intro.dataset.initial??=intro.textContent;intro.textContent=big?nm(S[state.id],true)+' · '+tr('지도를 끌어서 열차를 찾으세요.','Drag to find your train.','地図をドラッグして列車を探せます。','拖动地图查找列车。'):intro.dataset.initial}
+ btn.textContent=big?tr('호선 선택','Choose line','路線を選択','选择线路'):wideLive12()
+}
 function requestLive12(){
  const l=state.from;if(!/^[1-8]$/.test(l))return;
- show('metro12',liveLabel12(),hint(tr('공사 화면에서 '+l+'호선을 누르고 '+nm(S[state.id],true)+' 위치를 확인하세요. 공사 관할 밖 구간은 표시되지 않을 수 있어요.','Select Line '+l+' on the operator map. Some sections are outside coverage.','公式画面で'+l+'号線を選択。管轄外の区間は表示されない場合があります。','请在运营方地图选择'+l+'号线。管辖范围外可能不显示。'))+
- external(smss12,tr('공식 화면 직접 열기','Open the operator page','公式ページを開く','打开官方页面'))+'<div class="live12"><iframe title="'+liveLabel12()+'" referrerpolicy="no-referrer" src="'+smss12+'"></iframe></div>'+bt('arrivals',t('prev'),'verifybar'),'liveModal12')
+ const target=nm(S[state.id],true);
+ const pick=tr('왼쪽에서 '+l+'호선을 누른 뒤 '+target+'을 찾으세요.','Choose Line '+l+' on the left. Find '+target+'.','左の'+l+'号線を選び、'+target+'を探してください。','在左侧选择'+l+'号线，查找'+target+'。');
+ const note=tr('공사 관할 밖 구간은 표시되지 않을 수 있어요.','Coverage varies by operator.','管轄外の区間は表示されない場合があります。','管辖范围外的区段可能不显示。');
+ const loading=tr('공사 운행도 불러오는 중…','Loading operator map…','運行図を読み込み中…','正在加载运行图…');
+ show('metro12',liveLabel12(),'<div class="pick12">'+badge(l)+'<b>'+esc(pick)+'</b></div><div class="bar12">'+bt('widen12',wideLive12(),'verifybar')+
+ external(smss12,tr('새 창에서 열기','Open separately','別画面で開く','新窗口打开'))+'</div><div class="live12"><div id="waitLive12" role="status">'+loading+'</div><iframe title="'+liveLabel12()+'" referrerpolicy="no-referrer" src="'+smss12+'"></iframe></div><small>'+note+'</small>'+bt('arrivals',t('prev'),'verifybar'),'liveModal12');
+ const el=document.querySelector('.live12 iframe'),msg=document.getElementById('waitLive12');if(!el||!msg)return;
+ el.addEventListener('load',()=>msg.remove(),{once:true});
+ setTimeout(()=>msg.remove(),12500)
 }
 function clearLive12(){const frame=document.querySelector('.live12 iframe');if(frame?.tagName==='IFRAME')frame.remove()}
 let capture12=null;

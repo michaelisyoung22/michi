@@ -7,12 +7,13 @@
 ## 환승과 승강장
 
 - 국토교통부 [승강장](https://www.data.go.kr/data/15130553/fileData.do)과 [환승 동선](https://www.data.go.kr/data/15130556/fileData.do), [빠른 환승](https://www.data.go.kr/data/15151816/fileData.do)을 역, 도착 노선과 방면, 갈아탈 노선과 방면으로 맞췄습니다. 101개 역 951건의 환승 기록, 74개 역 433건의 빠른 환승 기록을 수록했습니다. 빠른 환승 위치가 휠체어 이용에 적합한지는 별도 확인이 필요합니다.
+- 서울역 1호선 환승은 [국토교통부 전용 환승통로 위치도](https://gits.gg.go.kr/web/newboard/3386.do?idx=196356932&mode=view&pageIndex=1&pageUnit=8&schType=list)와 국토교통부 교통약자 환승 자료를 구분해 반영했습니다. 1호선 전용 통로에서는 B1을 거치지 않습니다. 엘리베이터 우선은 B1 환승대합실 경유입니다. [운행 구간 참고](https://mediahub.seoul.go.kr/archives/2020438)
 - [GTX-A 운영사 역 정보](https://www.gtx-a.com/stationIF.do)와 현장 안내도를 대조할 때 역번호와 층을 함께 확인하세요. 운정중앙~서울역, 수서~동탄 구간을 구분합니다. GTX-A의 승강장 층과 중간 이동층은 경로에 따라 달라집니다. 8량, 한쪽 3문 형식은 문 번호 입력용입니다. 특정 문 앞에서 어떤 승강기가 보이는지 모를 때는 현장 번호를 추가로 확인합니다.
 - [한국철도공사 승강설비](https://www.data.go.kr/data/15171070/fileData.do)의 관리번호 3,009개, [철도역 화장실](https://www.data.go.kr/data/15165846/fileData.do), [서울교통공사 광고 시설](https://data.seoul.go.kr/dataList/OA-22465/S/1/datasetView.do)을 역 단위로 연결했습니다. 광고 수량으로 개별 광고의 위치나 현재 내용을 알 수는 없습니다.
 
 ## 연결시설과 주변 지도
 
-- [서울교통공사 지하철역 연결 건물](https://data.seoul.go.kr/dataList/OA-22533/S/1/datasetView.do)과 개별 운영사 교통 안내를 이용했습니다. 건물명, 표지, 인접 출구 번호, 연결층 등의 자료를 조합했습니다. 한 건물에 여러 통로가 있을 수 있습니다. 선택지 250건 중 일부는 실외 이동이나 도착 시 표지를 대조할 지점까지 안내합니다.
+- [서울교통공사 지하철역 연결 건물](https://data.seoul.go.kr/dataList/OA-22533/S/1/datasetView.do)과 개별 운영사 교통 안내를 이용했습니다. 건물명, 표지, 인접 출구 번호, 연결층 등의 자료를 조합했습니다. 서울교통공사 자료 설명의 기준 시점은 2024년 10월입니다. 한 건물에 여러 통로가 있을 수 있습니다. 선택지 250건 중 일부는 실외 이동이나 도착 시 표지를 대조할 지점까지 안내합니다.
 - 출구 번호는 해당 출구 방향을 찾는 데 쓰입니다. 지상으로 올라가야 하는 곳과 지하 연결통로를 따르는 곳을 구분하세요. KTX, SRT, 고속버스의 탑승 위치는 발권 정보와 당일 전광판이 기준입니다.
 - [passages.js](passages.js)는 © [OpenStreetMap 기여자](https://www.openstreetmap.org/copyright) 자료를 [Geofabrik](https://download.geofabrik.de/asia/south-korea.html)에서 추출해 역 주변으로 자르고 좌표를 변환하고 단순화한 자료입니다. [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)을 적용합니다. 234개 역 주변의 통로, 계단, 승강장 선형 1,552건과 567개 역 주변 이름 후보 4,260건이 있습니다. 여러 층이 겹치며, 상호와 건물 재질은 현장과 다를 수 있습니다. 건물 높이 자료 이용 조건은 README를 참조하세요.
 

@@ -473,7 +473,7 @@ function paintStation(c,w,h,env,now,train){
   layers.sort((x,y)=>y[0]-x[0]).forEach(([,draw])=>draw());
   {
    sign(.05,16.68+(off%scale),nm(a)+'   '+(o.record?.code||(o.l==='GTX'&&GTX12[o.id]?.[0])||''),a.en,'●',false,3.9);
-   const topTitle=have?devName(o.kind)+'   '+o.target:nm(a)+'  '+(o.record?.code||(o.l==='GTX'&&GTX12[o.id]?.[0])||'');
+   const topTitle=have?devName(o.kind)+'   '+o.target:s?.direction12||nm(a)+'  '+(o.record?.code||(o.l==='GTX'&&GTX12[o.id]?.[0])||'');
    const bottomTitle=have?(o.kind==='elevator'?'Elevator':o.kind==='escalator'?'Escalator':o.kind==='transfer'?'Transfer':'Stairs')+'  ·  '+(o.hall||a.en):a.en;
    sign(.08,narrow?(h<450?4.25:2.78):3.35,topTitle,bottomTitle,have&&env.remain===0?(o.relative>0?'↗':o.relative<0?'↖':'↕'):have?'↑':'●',true,narrow?(h<450?4.48:3.94):3.85)
   }

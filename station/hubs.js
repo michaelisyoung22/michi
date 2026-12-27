@@ -65,12 +65,19 @@ function setLink12(id,key,from){
  else state.exit='';
  render(true);$('#panel').scrollTop=0
 }
+function optionSeoul12(leg){
+ if(state.id!=='0150'||!(state.from==='GTX'&&leg.l==='1'||state.from==='1'&&leg.l==='GTX'))return '';
+ const active=state.easy?tr('B1 환승대합실 · 엘리베이터','B1 hall · lifts','B1乗換階・エレベーター','B1 换乘大厅 · 电梯'):tr('1호선 전용 환승통로','Line 1 dedicated passage','1号線専用乗換通路','1 号线专用换乘通道');
+ return '<div class="connector12">'+esc(active)+'<small>'+tr('엘리베이터 우선 설정으로 경로를 바꿀 수 있어요.','Switch lift preference to change the route.','エレベーター優先設定で経路を変更できます。','可切换电梯优先设置来更改路线。')+'</small></div>'
+}
 function route12(){
  const p=new URLSearchParams(location.search),id=p.get('gtx')||p.get('station');
  if(!id||!S[id])return false;
  const a=S[id],b=allLinks(id).find(x=>x[0]===p.get('hub')&&x[6]!=='old');
  const l=p.has('gtx')&&GTX12[id]?'GTX':a.l.includes(p.get('line'))?p.get('line'):b?.[1]||a.l[0];
  Object.assign(state,{id,from:l,view:'indoor',exit:b?b[6]==='outdoor'?b[4]:'':exitsOf(a)[0]||'',hub:b?.[0]||'',tab:'exits',expanded:false});
+ if(p.get('via')==='lift')state.easy=true;
+ if(p.get('via')==='passage'&&id==='0150'&&l==='GTX'&&p.get('to')){state.easy=false;state.preference='escalator'}
  if(p.get('exit')&&!b&&a.ex[p.get('exit')])state.exit=p.get('exit');
  if(p.get('to')&&S[p.get('to')]&&id!==p.get('to'))Object.assign(state,{dest:p.get('to'),tab:'transfer',hub:null});
  if(p.get('run')==='1'&&buildSteps().length)state.guiding=true;
@@ -105,6 +112,7 @@ function hubAction(k,v,e){
  case 'scan12':scan12(v);break;
  case 'useTime12':useTime12();break;
  case 'fetch12':requestLive12();break;
+ case 'widen12':liveMode12();break;
  case 'stoplive12':clearLive12();closeModal();renderMap();break;
  default:return false
  }return true
@@ -125,9 +133,14 @@ function gtxPanel(){
  show('gtx',nm(S[state.id],true)+' · '+g[0],'<div class="gtxcard"><b>GTX-A　'+t('platform')+'　'+g[1]+'</b><p>'+g.slice(1).join('　→　')+'</p><small>'+tr('대합실 경유 기준 · 선택한 목적지에 따라 달라져요.','Concourse route varies by destination.','改札階経由の例。目的地により異なります。','经站厅示例，依目的地而异。')+'</small></div>'+opt('door','locate-fixed',doorName()+' · 1-1 ~ 8-3')+opt('to','exit',t('pickExit'))+linksUI()+opt('tab:transfer','arrow-right-left',t('change'))+hint(tr('운정중앙–서울역과 수서–동탄은 별도 구간입니다.','Unjeong Jungang–Seoul and Suseo–Dongtan operate separately.','雲井中央〜ソウルと水西〜東灘は別区間です。','云井中央至首尔、 水西至东滩分段运营。'),2)+opt('sources','info',t('src')))
 }
 
-function gtxSteps12(o,to='',b=null){
+function gtxSteps12(o,to='',b=null,r=null){
  const id=o.id,g=GTX12[id],[code,p,m,c]=g,n=state.exit,change=!!to,sign=change?lineName(to):b?place12(b):exitName(n);
+ const nextId=r?.ids[1],platformSign=nextId?lineName(to)+' · '+nm(S[nextId]):sign;
  const lift=devName('elevator'),hall=hall12(),list=[start12(o,sign)];
+ const up=id==='0150'?lineName('1')+' · '+lineName('4'):id==='0339'&&!change?'SRT · B1':m;
+ const firstSign=tr('올라가는 곳','Way up','上り','上行')+' · '+up;
+ list[0].body=tr('내린 뒤 ','After exiting the train, ','降車後、','下车后，')+signOf12(firstSign);
+ list[0].direction12=firstSign;
  if(o.target&&o.index>=0)list[0]=platformWalk(o);
  const go=(a,z,msg,unit='',k='elevator')=>list.push(ride12(a,z,msg,k,unit));
  const mark=(name,msg,fields)=>list.push(waypoint12(name,msg,fields));
@@ -137,20 +150,32 @@ function gtxSteps12(o,to='',b=null){
  const transfer=tr('환승통로','Transfer passage','乗換通路','换乘通道');
  const hallSign=tr('나가는 곳','Way out','出口','出口');
  const next=()=>signOf12(sign);
- const es=!state.easy&&state.preference==='escalator'&&['0150','9001','0311'].includes(id)?'escalator':'elevator';
+ const es=!state.easy&&(state.preference==='escalator'||(id==='0150'&&to==='1'))&&['0150','9001','0311'].includes(id)?'escalator':'elevator';
  if(id==='0011'&&b?.[6]==='shared'){
+  list[0].direction12='SRT · B6';
+  list[0].body=tr('먼저 승차권의 열차 번호와 맞은편 SRT 행선지를 비교하세요.','First match the train number and destination with the SRT across the platform.','まず向かいのSRTの列車番号と行先をきっぷと照合してください。','先核对车票与对面 SRT 的车次和目的地。');
   mark('B6 · SRT',tr('맞은편 열차의 번호와 내 표의 타는 곳이 일치하는지 먼저 확인하세요. GTX 하차 태그 후 별도 승차권으로 타세요.','Check the opposite train and track against your ticket. Tap out of GTX. A separate ticket is required.','向かいの列車番号と乗り場を照合し、GTXをタッチ出場。別途乗車券が必要です。','先核对对面列车和站台号，刷卡出 GTX，另需车票。'),{from:'B6'});
   mark('B5 · SRT',tr('다른 승강장이면 B5 개찰구로 올라가 승차권의 타는 곳 표지를 찾으세요.','Only for another track, go to the B5 gates and follow your track number.','別のホームの場合のみB5改札へ上がり、指定ホームを確認。','仅需换站台时，上至 B5 闸机并查找指定站台。'));return list
  }
  if(id==='0150'){
   go(p,m,tr('B3 승강장에서 B2로 한 층 먼저 올라가세요.','Go up one level from the B3 platform to B2.','B3ホームからまず1階分上がりB2へ。','从 B3 站台先上一层至 B2。'),'',es);
-  mark('B2 · 1 / 4',signOf12(lineName('1')+' · '+lineName('4'))+' '+(es==='elevator'?swap:tr('긴 상행 에스컬레이터를 찾으세요.','Find the long up escalator.','長い上りエスカレーターへ。','找长上行扶梯。')),{from:m});
+  if(to==='1'&&!state.easy){
+   mark('B2 · '+lineName('1')+' · '+transfer,tr('1호선 전용 환승통로 표지를 찾으세요. B1 대합실로 올라가기 전에 갈라집니다.','Look for the dedicated Line 1 passage before the ascent to the B1 hall.','B1コンコースへ上がる手前で1号線専用の乗換通路を探してください。','上到 B1 站厅前，找到 1 号线专用换乘通道。'),{from:m});
+   list.push(gate12(true,tr('1호선 전용 통로를 따라 환승 개찰구에서 카드를 찍으세요. 통제 중이면 B1 환승대합실을 이용하세요.','Follow the Line 1 passage. Tap at the transfer gate. If closed, use the B1 transfer hall.','専用通路の乗換改札でタッチ。閉鎖中はB1乗換コンコースへ。','在专用通道换乘闸机刷卡。若关闭，请经 B1 换乘大厅。')));
+   mark(platformSign,signOf12(platformSign),{stage:'corridor'});
+   return list
+  }
+  mark('B2 · '+lineName('1')+' / '+lineName('4'),signOf12(lineName('1')+' · '+lineName('4'))+' '+(es==='elevator'?swap:tr('긴 상행 에스컬레이터를 찾으세요.','Find the long up escalator.','長い上りエスカレーターへ。','找长上行扶梯。')),{from:m});
   go(m,c,tr('B1에서 내린 뒤 경의중앙선 쪽의 환승·출구 표지를 대조하세요.','At B1 look for transfer and exit signs toward Gyeongui–Jungang.','B1で京義・中央線側の乗換・出口案内を確認。','在 B1 京义中央线方向核对换乘和出口标识。'),'',es);
   if(change){
    gate(true);
    if(to==='K')mark('B1 · '+lineName('K'),signOf12(lineName('K')+' · '+lift+' → '+hall));
    else if(to==='A')mark('AREX',tr('1·4호선 환승통로에서 공항철도 표지를 확인하세요. 일반열차와 직통열차의 승차권이 달라요.','Check AREX signs in the Line 1/4 transfer passage. Express and all-stop tickets differ.','1・4号線連絡通路で空港鉄道の案内を確認。直通と一般は別の乗車券です。','在1、4号线换乘通道找机场铁路，直达和普通车票不同。'));
-   else mark('B1 · '+sign,next());
+   else if(to==='1'||to==='4'){
+    const title=to==='1'?platformSign:exitName('12')+' · '+platformSign;
+    mark('B1 · '+title,signOf12(title)+' '+tr('승강장행 엘리베이터를 찾으세요. 필요하면 호출 버튼을 누르세요.','Find the platform lift. Use the call button for help.','ホーム行きのエレベーターへ。必要なら呼出ボタンを押してください。','找到前往站台的电梯。需要帮助时请按呼叫按钮。'),{from:c});
+    go('B1','B2',signOf12(platformSign))
+   }else mark('B1 · '+sign,next());
   }else{mark('B1 · '+(rail12(b)?'KTX':hallSign),rail12(b)?tr('1·4호선 환승 게이트에 들어가기 전에 기차 타는 곳 표지를 찾으세요.','Look for KTX before entering the Line 1/4 transfer gates.','1・4号線の乗換改札に入る前にKTX表示を探してください。','进1、4号线换乘闸机前先找 KTX 标志。'):next());gate(false)}
   return list
  }
@@ -164,27 +189,41 @@ function gtxSteps12(o,to='',b=null){
   const z=old?'2F':'1F';
   mark('B7 · '+(old?'3 · '+lineName('SH')+' · '+lineName('K'):'6 · 7 · 8'),old?signOf12(transfer+' · '+lift):signOf12('GTX-A · '+hall),{from:m});
   go(m,z,checkFloor12());if(change&&to==='3')mark('2F · '+lineName('3'),tr('내려서 왼쪽 환승 게이트를 확인한 뒤 3호선 표지를 따라가세요.','Look left for the transfer gate, then follow Line 3.','降りて左の乗換改札から3号線へ。','出电梯后确认左侧换乘闸机，前往3号线。'),{from:z,turn:-1});
-  gate(change);if(to==='3')go('2F','3F',next())
+  if(change&&to==='3')Object.assign(list.at(-1),{from:'2F',turn:-1});
+  if(change&&['SH','K'].includes(to))mark('2F · '+lineName(to),tr('엘리베이터에서 내리면 오른쪽 서해선·경의중앙선 환승 게이트로 가세요.','Leave the lift and turn right for the Seohae and Gyeongui–Jungang transfer gates.','降りて右側の西海線・京義中央線乗換改札へ。','出电梯后右转，前往西海线、京义中央线换乘闸机。'),{from:'2F',turn:1});
+  gate(change);
+  if(to==='3')go('2F','3F',signOf12(platformSign));
+  if(change&&['SH','K'].includes(to)){
+   go('2F','3F',signOf12(transfer));
+   mark('3F · '+platformSign,signOf12(platformSign+' · '+lift),{from:'3F'});
+   go('3F','1F',signOf12(platformSign));
+  }
  }else if(id==='0311'){
   go(p,m,signOf12(transfer),'',es);
   const z=to==='6'?'B4':'B1';
   mark(m+' · '+lineName(to||'3'),signOf12(lineName(to||'3')+' · '+z),{from:m});
   go(m,z,to==='6'?tr('B4는 6호선 환승 대합실입니다. 승강장은 한 층 아래입니다.','B4 is the Line 6 transfer hall. Its platform is one level below.','B4は6号線乗換階です。ホームはさらに1階下です。','B4 是6号线换乘厅，站台在下一层。'):signOf12(lineName('3')+' · '+hall));
   gate(change);
-  if(change)go(z,to==='6'?'B5':'B2',next());
+  if(change)go(z,to==='6'?'B5':'B2',signOf12(platformSign));
   else mark('B1 · '+(['3','4','5'].includes(n)?'3 · 4 · 5':'1 · 2 · 6 · 7'),next(),{from:z})
  }else if(id==='0339'){
   if(change){
    go(p,m,signOf12(transfer+' · 3 / '+lineName('B')));
    mark('3 · '+lineName('B'),signOf12(transfer));gate(true);
-   mark(sign,tr('공개 경로에 휠체어리프트가 포함됩니다. 직원에게 이용을 요청하세요.','The published route includes a wheelchair lift. Ask staff for assistance.','公表経路には車いす用リフトがあります。係員にご相談ください。','公开路线含轮椅升降机，请联系工作人员。'))
+   mark(platformSign,tr('공개 경로에 휠체어리프트가 포함됩니다. 직원에게 이용을 요청하세요.','The published route includes a wheelchair lift. Ask staff for assistance.','公表経路には車いす用リフトがあります。係員にご相談ください。','公开路线含轮椅升降机，请联系工作人员。'))
+   if(to==='3')mark('B2 · '+platformSign,signOf12(platformSign),{from:'B2',stage:'corridor'});
+   if(to==='B'){
+    const dirSign=nextId==='1031'?tr('인천 · 수원','Incheon · Suwon','仁川・水原','仁川 · 水原'):tr('청량리 · 왕십리','Cheongnyangni · Wangsimni','清凉里・往十里','清凉里 · 往十里');
+    mark(dirSign+' · '+lift,signOf12(dirSign+' · '+lift));
+    mark('B4 · '+platformSign,signOf12(platformSign),{from:'B4',stage:'corridor'})
+   }
   }else{
    go(p,c,signOf12('B1 · '+(rail12(b)?'SRT':hall)), '',state.easy?'elevator':'escalator');
    gate(false);mark('B1 · '+(b?'SRT':hall),b?signOf12('SRT · '+walk12()):next(),{from:c})
   }
  }else if(id==='1512'){
   go(p,m,signOf12(transfer),o.dir==='0339'?'2268-770':'');
-  if(change){mark('B4 · '+lineName('KK'),signOf12(lineName('KK')+' · '+transfer));gate(true);go(m,'B3',next(),rides()?.[0]?.ids?.[1]&&S[rides()[0].ids[1]].n==='판교'?'2268-773':'2268-774')}
+  if(change){mark('B4 · '+lineName('KK'),signOf12(lineName('KK')+' · '+transfer));gate(true);go(m,'B3',signOf12(platformSign),nextId==='4311'?'2268-773':nextId==='1860'?'2268-774':'')}
   else{go(m,c,signOf12('B2 · '+hall),'2268-775');gate(false);
    const u=({1:'2268-790',4:'2268-790',3:'2268-789',5:'2268-769'})[n];if(u)mark('B2 · '+lift+' '+u,signOf12(['1','4'].includes(n)?'1 · 4':n),{from:c})}
  }else if(id==='1863'){
@@ -193,7 +232,7 @@ function gtxSteps12(o,to='',b=null){
   mark(m+' · '+ramp,signOf12('B2 · GTX-A · '+hall),{from:m});
   go(m,c,signOf12('B2 · '+hall),ramp);
   mark('B2 · '+(change||Number(n)<4?lineName('B'):'4 · 5'),tr('고객안전센터 옆 화장실을 기준으로 방향 표지를 확인하세요.','Look for signs near the restroom by the service center.','案内所横のお手洗いを目印に案内を確認。','以客服中心旁的洗手间为参照确认标志。'),{from:c});
-  if(change)go(c,'B3',next());else gate(false)
+  if(change)go(c,'B3',signOf12(platformSign));else gate(false)
  }else if(id==='0011'){
   go(p,m,signOf12('GTX-A · '+gateName()));gate(false);
   go(m,c,signOf12('SRT · '+hall));mark('B4 · SRT',tr('매표소와 역무실 앞에서 출구 안내판을 찾으세요.','Check exit signs near the ticket office and station office.','きっぷ売り場と駅事務室の前で出口案内を確認。','在售票处和站务室前查找出口标志。'),{from:c})
@@ -293,19 +332,27 @@ function transfer12(base){
   const key=pathKey12(o,r),tour=V12.tours[key],change=(!first||onPlatform())&&from!==r.l;
   let part=[];
   if(change&&from==='GTX'&&GTX12[r.from]){
-   part=gtxSteps12(o,r.l);edited=true
+   part=gtxSteps12(o,r.l,null,r);edited=true
   }else if(change&&r.l==='GTX'&&GTX12[r.from]&&(!tour||r.from==='0311')){
    const g=GTX12[r.from],id=r.from,mid=g[2],hall=id==='0311'&&from==='6'?'B4':id==='1953'?'2F':g[3];
    const sign='GTX-A · '+nm(S[r.ids[1]]);
+   const direct=r.from==='0150'&&from==='1'&&!state.easy;
+   if(direct){
+    part.push(waypoint12(lineName('1')+' → GTX-A',tr('승강장에서 GTX-A 전용 환승통로 표지를 따라가세요.','Follow the dedicated GTX-A passage signs on the platform.','ホームのGTX-A専用乗換通路の表示に従ってください。','在站台沿 GTX-A 专用换乘通道标志前行。'),{from:'B2'}));
+    part.push(gate12(true),ride12('B2','B3',signOf12(sign),'escalator'))
+   }else{
    if(first&&o.target&&o.index>=0&&o.kind==='elevator')part.push(platformWalk(o));
    if(id==='0150'&&['1','4'].includes(from)){
     part.push(ride12('B2','B1',signOf12('GTX-A · '+hall12()),'elevator',first?o.equipment?.[2]||'':''));
     part.push(waypoint12('B1 · GTX-A',tr('GTX-A 환승 표지를 확인하세요. 통과 요청이 필요한 개찰구에서는 호출 버튼으로 직원을 부르세요.','Check the GTX-A transfer sign. Use the call button if assistance is required at the gate.','GTX-A乗換表示を確認。必要な場合は改札で係員を呼んでください。','请确认 GTX-A 换乘标志，如需协助请按闸机呼叫按钮。'),{from:'B1'}))
    }else part.push(waypoint12(nm(S[id])+' · GTX-A',signOf12('GTX-A · '+walk12())+' '+matchLocal()));
    if(id==='0311')part.push(ride12(from==='6'?'B5':'B2',hall,signOf12('GTX-A')));
+   if(id==='1953'&&['K','SH'].includes(from))part.push(ride12('1F','3F',signOf12(walk12())),ride12('3F','2F',signOf12('GTX-A')));
+   if(id==='1953'&&from==='3')part.push(ride12('3F','2F',signOf12('GTX-A')));
    part.push(gate12(true));
    if(id!=='0339')part.push(ride12(hall,mid,signOf12('GTX-A · '+mid)));
-   part.push(ride12(id==='0339'?'B2':mid,g[1],signOf12(sign)));edited=true
+   part.push(ride12(id==='0339'?'B2':mid,g[1],signOf12(sign)));
+   }edited=true
   }else if(change&&tour){
    const fast=V12.fast[key],target=lineName(r.l)+' · '+nm(S[r.ids[1]]);
    let rows=tour.slice(1).filter(a=>a&&!/^승차\s*(\(|$)/.test(a)).map(a=>event12(a,r));
