@@ -10,7 +10,18 @@ const GTX12={
 };
 for(const [key,data] of Object.entries(V12.pf))if(!floor9(...key.split(':')))FIX.f[key]=data;
 for(const [id,[code,f]] of Object.entries(GTX12))FIX.f[id+':GTX']=[f,id==='0339'?'섬':['1863','1512'].includes(id)?'상':'',''];
-const floor12=(id,l)=>FIX.f[id+':'+l]?.[0]||floor9(id,l)||'';
+const floor12=(id,l)=>(id===state.id&&l===state.from&&state.anchorKey===currentKey()&&V12.pfdir[state.anchorKey])||FIX.f[id+':'+l]?.[0]||floor9(id,l)||'';
+function stationLevels13(id){
+ const rows=[];
+ for(const l of S[id].l){
+  const k=id+':'+l,[zone,hall,pass]=V12.levels[k]||[];
+  const dirs=nextIds(l,id).flatMap(u=>V12.pfdir[k+':'+u]?[nm(S[u])+' · '+V12.pfdir[k+':'+u]]:[]);
+  const floor=dirs.length?dirs.join(' / '):localDetail(floor12(id,l))||(zone==='g'?tr('지상','Above ground','地上','地面或高架'):zone==='u'?tr('지하','Underground','地下','地下'):'');
+  const parts=[floor&&t('platform')+' '+floor, hall&&hall12()+' '+hall,pass&&walk12()+' '+pass].filter(Boolean);
+  if(parts.length)rows.push('<p class="wc12">'+badge(l)+' '+esc(parts.join(' · '))+'</p>')
+ }
+ return rows.length?'<h4>'+tr('층별 표지 확인','Check level signs','階別の表示','核对楼层标志')+'</h4>'+rows.join(''):''
+}
 const width12=l=>l==='GTX'?3:4;
 const count12=(r,l)=>l==='GTX'?8:r?.cars||10;
 const allLinks=id=>V12.links[id]||[];
@@ -170,7 +181,11 @@ function gtxSteps12(o,to='',b=null,r=null){
   go(m,c,tr('B1에서 내린 뒤 경의중앙선 쪽의 환승·출구 표지를 대조하세요.','At B1 look for transfer and exit signs toward Gyeongui–Jungang.','B1で京義・中央線側の乗換・出口案内を確認。','在 B1 京义中央线方向核对换乘和出口标识。'),'',es);
   if(change){
    gate(true);
-   if(to==='K')mark('B1 · '+lineName('K'),signOf12(lineName('K')+' · '+lift+' → '+hall));
+   if(to==='K'){
+    mark('B1 · '+lineName('K'),signOf12(lineName('K')+' · '+lift+' → '+hall));
+    mark('2F · '+lineName('K'),tr('경의중앙선 맞이방에서 신촌 방면 전철 표지를 확인하세요. KTX 타는 곳과 구분하세요.','In the Gyeongui–Jungang concourse, look for the local train toward Sinchon. Check the KTX signs separately.','京義・中央線のコンコースで新村方面の電車の表示を確認してください。KTXのりばと区別してください。','在京义·中央线站厅确认开往新村的电车标志，注意区分 KTX 乘车区。'),{from:'2F',stage:'corridor'});
+    mark('1F · '+platformSign,signOf12(platformSign)+' '+checkFloor12(),{from:'1F',stage:'corridor'})
+   }
    else if(to==='A')mark('AREX',tr('1·4호선 환승통로에서 공항철도 표지를 확인하세요. 일반열차와 직통열차의 승차권이 달라요.','Check AREX signs in the Line 1/4 transfer passage. Express and all-stop tickets differ.','1・4号線連絡通路で空港鉄道の案内を確認。直通と一般は別の乗車券です。','在1、4号线换乘通道找机场铁路，直达和普通车票不同。'));
    else if(to==='1'||to==='4'){
     const title=to==='1'?platformSign:exitName('12')+' · '+platformSign;
@@ -255,7 +270,7 @@ for(const [key,steps] of Object.entries(V12.tours)){
  liftsToHall13.get(k).add(a[1]+'|'+b[1])
 }
 function hallSpan13(o){
- if(o.l==='GTX'||o.knownHall)return null;
+ if(o.l==='GTX'||o.knownHall||(V12.pfdir[o.key]&&state.anchorKey!==o.key))return null;
  const refs=liftsToHall13.get(o.key);
  if(refs?.size!==1)return null;
  const [from,to]=[...refs][0].split('|');
@@ -273,7 +288,7 @@ function toConcourse13(o,name){
  if(state.easy&&o.kind==='elevator'&&o.other&&o.floor&&o.equipment&&!o.knownHall){
   return ride12(o.floor,o.other,o.equipment[2]+' · '+tr('출구 방향과 정차층을 모두 확인한 뒤 타세요.','Check the exit direction and listed stop before boarding.','出口方面と停止階の両方を確認して乗ってください。','先核对出口方向和停靠楼层。'),'elevator',o.equipment[2])
  }
- const title=(o.floor?o.floor+' → ':'')+hall12();
+ const title=(o.floor?o.floor+' → ':'')+(o.hallSign?o.hallSign+' · ':'')+hall12();
  return waypoint12(title,signOf12((state.easy?devName('elevator')+' · ':'')+name)+' '+(equipHint12(o)||checkFloor12()),{stage:'unknown',from:o.floor})
 }
 const checkSticker13=no=>tr('승강기 번호 '+no+'를 확인하세요.','Check lift ID '+no+'.','エレベーター番号 '+no+' を確認してください。','请核对电梯编号 '+no+'。');
@@ -286,13 +301,13 @@ function korailExit13(o,base){
  if(id==='1750'){
   const west=Number(n)<=4,wing=west?tr('서편','West','西側','西侧'):tr('동편','East','東側','东侧');
   const ids=west?(Number(n)<3?'2043-171':'2043-172'):(Number(n)<7?'2043-173':'2043-240');
-  s.push(start12(o,hall12()+' · B1'),ride12('B2','B1',signOf12(hall12()+' · B1')),gate12(false));
+  s.push(start12(o,walk12()+' · B1'),ride12('B2','B1',signOf12(walk12()+' · B1')),gate12(false));
   prompt(wing+' · '+(west?'1 – 4':'5 – 8'),signOf12(wing+' · '+ex)+' '+tr('KTX 승강장으로 내려가는 통로와 구분하세요.','Keep clear of the passages down to KTX tracks.','KTXホームへ下りる通路と区別してください。','注意区分下行至 KTX 站台的通道。'),{from:'B1',stage:'corridor'});
   prompt(wing+' · '+ev+' · 1F',tr('같은 쪽에서 대조할 번호 ','Lift to check on this side ','同じ側の確認用番号 ','同侧电梯参考编号 ')+ids+' · '+checkFloor12(),{from:'B1',symbol:'lift'});
  }else if(id==='1206'){
   const ids={'1207':'2073-397','1205':'2073-398'},end=n==='1'?'2073-395':'2073-396';
   const confirmed=state.anchorKey===o.key&&ids[o.dir];
-  prompt(hall12()+' · '+ev,confirmed?nm(S[o.dir])+' · '+checkSticker13(confirmed):tr('용문 방면 2073-397, 문산 방면 2073-398. 현재 승강장 방면을 확인하세요.','Yongmun side 2073-397. Munsan side 2073-398. Check your platform.','龍門方面は2073-397、文山方面は2073-398。ホームの方面を確認してください。','龙门方向 2073-397，汶山方向 2073-398。请核对站台方向。'),{stage:'unknown',symbol:'lift'});
+  prompt('1F → 2F · '+walk12(),confirmed?nm(S[o.dir])+' · '+checkSticker13(confirmed):tr('용문 방면 2073-397, 문산 방면 2073-398. 현재 승강장 방면을 확인하세요.','Yongmun side 2073-397. Munsan side 2073-398. Check your platform.','龍門方面は2073-397、文山方面は2073-398。ホームの方面を確認してください。','龙门方向 2073-397，汶山方向 2073-398。请核对站台方向。'),{stage:'unknown',symbol:'lift'});
   s.push(gate12(false));
   prompt(ex+' · '+end,checkSticker13(end)+' '+signOf12(ex),{symbol:'lift',stage:'corridor'});
  }else if(id==='1917'){
@@ -300,7 +315,7 @@ function korailExit13(o,base){
   s.push(gate12(false));
   prompt(ex,n==='2'?tr('1층 화장실 쪽의 2번 출구 표지를 찾으세요.','Look for Exit 2 by the 1F restrooms.','1階トイレ側の2番出口を探してください。','请在一楼洗手间方向找2号出口。'):signOf12(ex),{stage:'corridor'});
  }else{
-  prompt(hall12()+' · '+ev,tr('상행 승강장 2230-612, 하행 승강장 2230-613. 대합실행 표지를 확인하세요.','Up platform 2230-612, down platform 2230-613. Check for the concourse.','上りホームは2230-612、下りは2230-613。改札階の表示を確認してください。','上行站台 2230-612，下行站台 2230-613。请确认站厅方向。'),{symbol:'lift',stage:'unknown'});
+  prompt('2F · '+ev+' · '+hall12(),tr('상행 승강장 2230-612, 하행 승강장 2230-613. 대합실행 표지를 확인하세요.','Up platform 2230-612, down platform 2230-613. Check for the concourse.','上りホームは2230-612、下りは2230-613。改札階の表示を確認してください。','上行站台 2230-612，下行站台 2230-613。请确认站厅方向。'),{symbol:'lift',stage:'unknown'});
   s.push(gate12(false));
   prompt(ex+' · '+ev,checkSticker13('2230-611')+' '+signOf12(ex),{stage:'corridor',symbol:'lift'})
  }
@@ -334,7 +349,7 @@ function hubPath12(o,x){
     list.push(ride12(o.floor,'B1',signOf12(name+' · B1')+' '+checkFloor12()))
    }else if(key==='3'&&o.l==='A'){
     mark('AREX · KTX',tr('B7에서 KTX·서울역 방향으로 올라가세요. B3의 1·4호선 환승통로와 구분하세요.','From B7 go up toward KTX. At B3 keep to KTX past the metro transfer passage.','B7からKTX方面へ。B3では1・4号線の乗換通路と区別してください。','从 B7 朝 KTX 上行，在 B3 区分1、4号线换乘通道。'),{from:'B7'});
-   }else if(key==='gm')list.push(ride12('B2','B1',signOf12('KTX · '+hall)));
+   }else if(key==='gm')list.push(ride12('B2','B1',signOf12('KTX · '+way)));
    else if(key==='asan')mark('2F · '+way,tr('아산역 상행 승강장에서는 5017-725·726, 하행에서는 5017-723·724를 확인하세요.','For Asan’s up platform check 5017-725/726. On the down platform check 5017-723/724.','牙山駅上りは5017-725・726、下りは5017-723・724を確認。','牙山站上行找5017-725、726，下行找5017-723、724。'));
    else if(key==='yeong')mark('3F · '+hall,tr('3층 전철 통로행 승강기 0031-568~570 표지를 찾으세요. B1 통로와 구분하세요.','Look for lifts 0031-568–570 to the 3F passage. Check 3F versus B1.','3階の電鉄通路へ行く0031-568〜570を確認。B1と区別。','找通往3层电铁通道的0031-568至570，注意与 B1 区分。'));
    else if(israil&&['yp','ds','sang','cheong'].includes(key)&&['K','G','B'].includes(o.l)){
@@ -469,7 +484,7 @@ function enhance12(base){
 function nearbyRows12(id=state.id){
  const a=S[id],wc=a.l.flatMap(l=>(V12.wc[id+':'+l]||[]).map(r=>[l,...r])),ad=V12.ad[dKey()];
  const ads=ad?Object.entries(ad).map(([k,num])=>({col:tr('기둥 조명','Pillar lights','柱照明','柱灯箱'),lit:tr('조명 광고','Light boxes','照明広告','灯箱广告'),lcd:tr('디지털 포스터','Digital posters','電子ポスター','电子海报'),tv:tr('멀티비전','Video walls','映像パネル','电视墙'),psd:tr('스크린도어 조명','Door light boxes','ホームドア照明','站台门灯箱')})[k]+' '+num).join(' · '):'';
- return linksUI(id)+opt('corr12','map',tr('통로와 출입구','Passages & entrances','通路と出入口','通道和出入口'))+
+ return stationLevels13(id)+linksUI(id)+opt('corr12','map',tr('통로와 출입구','Passages & entrances','通路と出入口','通道和出入口'))+
  (wc.length?'<h4>'+t('wc')+'</h4>'+wc.map(([l,f,inside,n,where])=>'<p class="wc12">'+badge(l)+' '+esc([f,inside?tr('개찰구 안','Inside gates','改札内','闸内'):tr('개찰구 밖','Outside gates','改札外','闸外'),n&&exitName(n),localDetail(where)].filter(Boolean).join(' · '))+'</p>').join(''):'')+
  (ads?'<h4>'+tr('광고 시설 등록 수량','Registered signs','広告設備登録数','广告设施登记数量')+'</h4><p class="wc12">'+esc(ads)+'</p>':'')
 }

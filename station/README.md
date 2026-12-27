@@ -43,3 +43,11 @@ The public files are a snapshot. Open the source panel in the app, or check each
 
 Static files live exclusively under the station directory. The install manifest and service worker are scoped to this subdirectory. No backend or embedded API keys are required. The cache stores the main app and previously requested maps when supported. Network access is required for the first load and uncached areas. Start from the public HTTPS link, or serve the repository root with a static HTTP server. Test examples are available for [stairs](https://michaelisyoung22.github.io/michi/station/?michi=stairs), [elevator](https://michaelisyoung22.github.io/michi/station/?michi=lift), [escalator](https://michaelisyoung22.github.io/michi/station/?michi=escalator), [turn](https://michaelisyoung22.github.io/michi/station/?michi=turn) and [Exit 6](https://michaelisyoung22.github.io/michi/station/?michi=exit6).
 
+
+## 방면별 층 확인
+
+[김포공항역 공항철도](https://michaelisyoung22.github.io/michi/station/?station=2513&line=A&exit=1&run=1)와 [9호선](https://michaelisyoung22.github.io/michi/station/?station=2513&line=9&exit=1&run=1)에서 ‘문 번호 입력’을 누르고 승강장에 적힌 다음 역을 고르세요. ‘방면으로 층 확인’은 문 번호를 입력하지 않아도 됩니다. 열차 행선지와 다음 역은 다를 수 있습니다. 3D 화면의 ‘예시’는 실내 위치 확인 전 상태입니다.
+
+## 경로 검사
+
+저장소의 station 폴더에서 `node test-routes.cjs`로 주요 환승, 방면별 승강장 층, 여러 언어와 이동 수단 조합을 검사할 수 있습니다. 이 검사는 데이터와 경로 생성 코드의 일관성을 확인합니다. 현장 실사와 각 열차의 운행 상태는 검사 범위에 포함되지 않습니다.

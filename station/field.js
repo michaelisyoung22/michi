@@ -232,6 +232,8 @@ function sources12(){
  external('https://www.data.go.kr/data/15130553/fileData.do','MOLIT · '+t('platform'))+
  external('https://www.data.go.kr/data/15130556/fileData.do','MOLIT · '+t('change'))+
  external('https://www.data.go.kr/data/15151816/fileData.do','Rail · '+doorName())+
+ external('https://www.data.go.kr/data/15041187/fileData.do','KR · '+t('platform'))+
+ external('https://www.data.go.kr/data/15041150/fileData.do','KR · '+hall12()+' / '+walk12())+
  external('https://www.data.go.kr/data/15171070/fileData.do','KORAIL · '+unitName())+
  external('https://www.data.go.kr/data/15165846/fileData.do','Rail · '+t('wc'))+
  external('https://data.seoul.go.kr/dataList/OA-22533/S/1/datasetView.do','Seoul Metro · '+walk12())+

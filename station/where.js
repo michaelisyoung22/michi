@@ -23,7 +23,7 @@ const checkExitSign=()=>tr('‘나가는 곳’과 출구 번호를 함께 확�
 const doorMethod=()=>state.easy?'elevator':state.preference==='escalator'?'escalator':'stair';
 function calcOrigin(){
  const k=dKey(),dir=nextDir(),key=k+':'+dir,record=DOOR[key],start=state.anchorKey===key?state.door:defaultDoor(key,record);
- const floor=FIX.f[k]?.[0]||floor9(state.id,state.from)||'',kind=doorMethod(),o={k,key,dir,record,start,kind,floor:localDetail(floor),index:doorIndex(start),l:state.from,id:state.id};
+ const floor=(state.anchorKey===key&&V12.pfdir[key])||FIX.f[k]?.[0]||floor9(state.id,state.from)||'',kind=doorMethod(),o={k,key,dir,record,start,kind,floor:localDetail(floor),index:doorIndex(start),l:state.from,id:state.id};
  let order=kind==='elevator'?['elevator']:kind==='escalator'?['escalator','stair']:['stair','escalator'];
  const leg=state.tab==='transfer'&&rides()?.[0];
  if(leg&&leg.l!==state.from){
@@ -70,6 +70,7 @@ function calcOrigin(){
  o.hall=o.knownHall?'B1':'';
  if(unit9&&o.other&&!unit9[3]&&a9Name(o.id)!=='석촌'){o.knownHall=true;o.hall=o.other}
  const span=hallSpan13(o);
+ o.hallSign=V12.levels[k]?.[1]||'';
  if(span&&o.kind==='elevator'){
   o.hall=span.to;o.floor=span.from;o.other=span.to;o.knownHall=true;
   o.source13=true
@@ -100,6 +101,9 @@ function crossing(o){
  return {symbol:'arrow-up-to-line',kind:o.kind,title:(o.target||'')+' '+which+' · '+where,body:o.inferred?tr('회현 쪽 계단 후보예요. ‘나가는 곳’ 표시가 있는지 먼저 확인하세요.','Stair candidate on the Hoehyeon side. Check for Exit before going up.','会賢側の階段候補です。出口標識を確認。','会贤方向楼梯候选，请核对出口标记。'):signs,stage:'rise',to:o.hall,target:o.l}
 }
 function platformWalk(o){
+ if(!state.preview&&(state.anchorKey!==o.key||o.index<0)){
+  return {symbol:'locate-fixed',title:tr('승강장 위치 확인','Check your position','ホームの位置を確認','确认站台位置'),body:tr('위의 문 번호 입력을 누르고 승강장에 적힌 다음 역과 문 번호를 맞춰 주세요.','Tap Set door. Match the next station and door number on the platform.','上の「ドアを入力」をタップし、ホームに表示された次の駅とドア番号を選んでください。','点上方的「输入门号」，核对站台上标注的下一站和门号。'),stage:'platform',kind:o.kind,target:o.l}
+ }
  return {symbol:'navigation',title:doorName(o.target)+' · '+devName(o.kind),body:walkText(o),stage:'platform',kind:o.kind,target:o.l}
 }
 function doorSteps(fallback){
@@ -123,7 +127,8 @@ function doorSteps(fallback){
  }
  if(o.index<0||!o.target){
   if(o.l==='GTX'&&a.id===Y)return fallback;
-  if(o.source13&&state.easy)return [ride12(o.floor,o.hall,signOf12(o.hall+' · '+hall12())+' '+checkFloor12()),...fallback.slice(1)];
+  if(o.source13&&state.easy)return [start12(o,hall12()+' · '+o.hall),ride12(o.floor,o.hall,signOf12(o.hall+' · '+hall12())+' '+checkFloor12()),...fallback.slice(1)];
+  if(o.hallSign&&!o.record&&!o.knownHall)return [waypoint12([o.floor,o.hallSign+' · '+hall12()].filter(Boolean).join(' → '),signOf12([o.hallSign,hall12(),state.easy?devName('elevator'):''].filter(Boolean).join(' · '))+' '+checkFloor12(),{symbol:'signpost',stage:'unknown',direction12:o.hallSign+' · '+hall12()}),...fallback.slice(1)];
   return [{symbol:'info',title:lineName(o.l)+' · '+(localDetail(o.floor)||t('platform')),body:!o.record?equipHint12(o)||doorSupport():tr('이 방면의 엘리베이터 인접 문은 미확인입니다. 역무원에게 연결 위치를 확인하세요.','Lift door unconfirmed. Check with staff.','EVの位置は駅員にご確認ください。','电梯门号未确认，请咨询站务员。'),stage:'unknown'},...fallback.slice(1)]
  }
  steps.push(platformWalk(o));
@@ -179,8 +184,9 @@ function drawEditor(){
  show('door',nm(a,true)+' · '+t('from'),`<div class="ded">
  <b>${tr('지금 서 있는 승강장','Your platform','現在のホーム','当前站台')}</b>
  ${options1(a.l,'dline',e.l,v=>badge(v)+' '+esc(lineName(v)))}
- <b>${tr('스크린도어에 표시된 다음 역','Next stop on the screen door','ホームドアに表示の次の駅','屏蔽门上标注的下一站')}</b>
- ${options1(ns,'ddir',e.dir,v=>esc(nm(S[v]))+tr(' 방면',' direction',' 方面',' 方向'))}
+ <b>${tr('승강장 표지에 적힌 다음 역','Next station on the platform sign','ホームの表示にある次の駅','站台标志上的下一站')}</b>
+ ${options1(ns,'ddir',e.dir,v=>esc(nm(S[v]))+tr(' 방면',' direction',' 方面',' 方向')+(V12.pfdir[k+':'+v]?' · '+V12.pfdir[k+':'+v]:''))}
+ ${V12.pfdir[k+':'+e.dir]?bt('dstop13',icon('locate-fixed',16)+tr('방면으로 층 확인','Set floor from next stop','方面で階を確認','按方向确认楼层')+' · '+V12.pfdir[k+':'+e.dir],'verifybar'):''}
  <div class="dhead"><label for="dinput">${name}</label><small>${e.l==='GTX'?'GTX-A · 8 × 3':r?r.cars+tr('량 · 각 1~4번',' cars · 1–4','両・各1～4','节 · 各1–4'):tr('위치 대조용','Reference only','参考','仅供参考')}</small></div>
  <input id="dinput" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="${tr('예시  5-2  또는  52','E.g. 5-2 or 52','例  5-2  /  52','例如 5-2 或 52')}" value="${esc(e.start)}" maxlength="6">
  <div class="doorgrid">${Array.from({length:count12(r,e.l)},(_,i)=>bt('dcar:'+(i+1),tr((i+1)+'호차','Car '+(i+1),(i+1)+'号車',(i+1)+'车厢'),'','',`data-car="${i+1}"`)).join('')}</div>
@@ -205,7 +211,7 @@ function refreshDoor(){
  $('#alignDoor').innerHTML=valid?`<b>${tr('스크린도어를 마주 보고 오른쪽 옆 문은?','Facing the doors, which one is to your right?','ドアに向かって右隣の番号は？','面向屏蔽门，右边的门号是？')}</b><div class="dopts">${[-1,1,0].filter(v=>v===0||(v<0?idx>0:right)).map(v=>bt('dface:'+v,v?doorLabel(idx+v,e.l):tr('모름','Not sure','不明','不确定'),e.faces===v?'picked':'','',`aria-pressed="${e.faces===v}"`)).join('')}</div>`:'';
  const alternative=rec&&!rec[e.kind].length&&e.kind!=='elevator'?(e.kind==='stair'?'escalator':'stair'):'';
  const fallback=alternative&&rec[alternative].length?'<p class="changeMode">'+tr(devName(e.kind)+' 인접 문 자료가 없어 '+devName(alternative)+' 경로를 표시합니다.',devName(e.kind)+' door unknown. Showing '+devName(alternative)+'.',devName(e.kind)+'の位置が未収録のため'+devName(alternative)+'を表示します。',devName(e.kind)+'门号未知，显示'+devName(alternative)+'。')+'</p>':'';
- $('#dsummary').innerHTML=fallback+(valid?'<strong>'+doorName(m)+' · '+(localDetail(FIX.f[k]?.[0])||floor9(state.id,e.l)||nm(S[state.id]))+'</strong>':e.start?no:'')+(rec?opts.join(''):doorSupport());
+ $('#dsummary').innerHTML=fallback+(valid?'<strong>'+doorName(m)+' · '+(V12.pfdir[k+':'+e.dir]||localDetail(FIX.f[k]?.[0])||floor9(state.id,e.l)||nm(S[state.id]))+'</strong>':e.start?no:'')+(rec?opts.join(''):doorSupport());
  $('[data-act="dapply"]').disabled=!valid
 }
 function facilityDetails(){
@@ -248,6 +254,13 @@ function indoorAction(kind,v){
  case 'dcar':case 'dnum':{
   const m=parseDoor(e.start);e.faces=0;
   e.start=(kind==='dcar'?v:m?m.split('-')[0]:1)+'-'+(kind==='dnum'?v:m?m.at(-1):'1');$('#dinput').value=e.start;refreshDoor();break
+ }
+ case 'dstop13':{
+  if(!V12.pfdir[dKey(e.l)+':'+e.dir])break;
+  const again=state.guiding||e.run;
+  closeModal();endGuide();Object.assign(state,{from:e.l,dir:e.dir,door:'',faces:0,observed:null,fieldTarget:null,streetOnly:false,view:'indoor',expanded:false});
+  state.anchorKey=currentKey();doorOffset=0;indoorReset();render(true);
+  if(again)startIndoor();break
  }
  case 'dapply':{
   if(!$('#dinput')||$('[data-act="dapply"]').disabled)break;

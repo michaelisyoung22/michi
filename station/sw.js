@@ -1,4 +1,4 @@
-const VERSION='michi-station-v13a',ROOT=new URL('./',self.location).href;
+const VERSION='michi-station-v13b',ROOT=new URL('./',self.location).href;
 const files=['./','index.html','boot.js','style.css','indoor.css','plus.css','michi.svg','icons.js','app.js','plus.js','inventory.js','passages.js','hubs.js','field.js','connect.css','metro9.js','translations.js','data.js','doors.js','areas.js','anchors.js','times.js','routing.js','maps.js','arrivals.js','journey.js','street.js','where.js','model.js','plans.js','shiba0.webp','shiba2.webp','shiba3.webp','manifest.webmanifest','icon192.png','icon512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(VERSION).then(c=>c.addAll(files.map(url=>new Request(new URL(url,ROOT),{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{

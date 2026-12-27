@@ -19,7 +19,7 @@
 
 ## 열차와 카메라
 
-- [서울교통공사 열차 운행도](https://smss.seoulmetro.co.kr/traininfo/traininfoUserView.do)는 외부 서비스입니다. 앱에 표시되지 않으면 새 창에서 여세요. [서울 열린데이터광장 열차 위치](https://data.seoul.go.kr/dataList/OA-12764/A/1/datasetView.do) API의 인증키는 포함하지 않습니다.
+- [서울교통공사 열차 운행도](https://smss.seoulmetro.co.kr/traininfo/traininfoUserView.do)는 외부 서비스입니다. 앱에 표시되지 않으면 새 창에서 여세요. 서울 열린데이터광장 [열차 위치](https://data.seoul.go.kr/dataList/OA-12601/A/1/datasetView.do) 및 [도착정보](https://data.seoul.go.kr/dataList/OA-12764/A/1/datasetView.do) API의 인증키는 포함하지 않습니다.
 - 전광판의 남은 시간은 카메라, 사진 또는 직접 입력으로 맞춥니다. 사용자가 확인한 시각을 기준으로 화면이 재생됩니다. 지연되거나 열차가 바뀌면 다시 입력해야 합니다. 2025년 9월 시간표 예시는 선택한 방면에만 적용되며 기본으로 꺼져 있습니다.
 - 숫자 인식은 기기에서 실행합니다. 판독값을 현장과 대조한 뒤 적용하세요. 최초 인식 시 추가 파일이 필요합니다. [Tesseract.js 5.1.1](https://github.com/naptha/tesseract.js), [tesseract.js-core 5.1.1](https://github.com/naptha/tesseract.js-core), [영문 인식 자료](https://github.com/naptha/tessdata)와 [Apache 2.0 라이선스](ocr/LICENSE.txt), [브라우저 코드 고지](ocr/tesseract.min.js.LICENSE.txt), [워커 고지](ocr/worker.min.js.LICENSE.txt)를 포함합니다.
 
@@ -28,3 +28,10 @@
 - 653개 역에서 좌표가 있는 출구 3,003개를 지도에 표시합니다. 광명 1~8번, 도농 1~2번, 청산 1~2번은 OpenStreetMap의 철도역 출입구 위치를 반영했습니다. [광명](https://www.openstreetmap.org/node/3406666686), [도농](https://www.openstreetmap.org/node/3406590620), [청산](https://www.openstreetmap.org/node/13065763301)에서 대표 좌표를 확인할 수 있습니다. 청산·야목·인천공항2터미널의 기준점과 인접 도로도 조정했습니다. 지도 데이터는 © OpenStreetMap 기여자, ODbL 1.0입니다.
 - 연천 1~4번은 좌표를 특정할 수 없어 승강기 표지로 안내합니다. 1·2번은 2273-431을 함께 씁니다. 3번은 2273-426, 4번은 2273-425입니다. [인천공항2터미널](https://www.airport.kr/ap_ko/984/subview.do)은 교통센터와 여객터미널 표지로 안내합니다. 역별 표의 facility_choices에는 이 연천역 4건과 137개 역 연결시설 250건이 포함됩니다.
 - 층 정보가 불충분하면 숫자 대신 대합실 표지를 확인하도록 안내합니다. 승강기와 에스컬레이터 관리번호는 같은 위치에 있는 설비를 구분하는 단서입니다. 가동 여부와 계단 없는 전체 동선은 현장 확인이 필요합니다.
+
+## 승강장과 대합실 표지를 구분하는 방법
+
+- 국가철도공단이 2026년 6월 30일 기준으로 공개한 [코레일 승강장](https://www.data.go.kr/data/15041187/fileData.do), [코레일 역 구조](https://www.data.go.kr/data/15041150/fileData.do), [2호선 역 구조](https://www.data.go.kr/data/15092329/fileData.do)와 [2호선](https://www.data.go.kr/data/15041195/fileData.do), [3호선](https://www.data.go.kr/data/15041193/fileData.do), [4호선](https://www.data.go.kr/data/15041194/fileData.do), [공항철도](https://www.data.go.kr/data/15041169/fileData.do) 승강장 자료를 국토교통부 환승 경로와 대조했습니다.
+- 역별 현황표의 added_platform_levels는 이번에 추가한 163개 역의 노선별 승강장 층 179건입니다. direction_specific_levels는 김포공항역의 노선 및 다음 역 코드 조합입니다. 공항철도 마곡나루와 9호선 공항시장 방면은 B3, 공항철도 계양과 9호선 개화 방면은 B4입니다. 방향을 선택할 때만 반영합니다.
+- concourse_levels와 passage_levels는 각각 대합실과 연결통로의 층을 나타냅니다. 표지와 대조하는 데 사용하며, 두 곳을 오가는 승강기가 확인된 경우와 구분합니다. 예를 들어 광명역은 B2 승강장, B1 연결통로, 1F 대합실입니다. 대곡역의 3호선과 경의중앙선·서해선은 GTX-A에서 각 노선으로 갈아타는 국토교통부 이동 경로를 우선했습니다.
+- 층이 일치하지 않아 정확한 번호를 정하기 어려운 경우에는 지상과 지하만 구분하거나 표시를 생략합니다. platform_grade_only의 g는 지상 또는 고가, u는 지하입니다. 청산역의 두 층 표기는 서로 달라 지상과 승강기 표지를 사용합니다. 지상 승강장의 지붕, 선로, 가공선, 조명, 기둥과 역명판은 이해를 돕기 위해 모델링한 예시입니다.

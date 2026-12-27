@@ -225,7 +225,7 @@ function networkPlan(a){
 
 
 function architecture11(o,a){
- const f=FIX.f[o.k]||[],id=parseInt(a.id,10)||1,depth=+f[2],deep=depth>=22,open=/고가|지상|^[1-9]F/.test(f[0]||'');
+ const f=FIX.f[o.k]||[],id=parseInt(a.id,10)||1,depth=+f[2],deep=depth>=22,open=/고가|지상|^[1-9]F/.test(f[0]||'')||V12.levels[o.k]?.[0]==='g';
  const metal=open||o.l==='GTX'||o.l==='A'||o.l==='9'||o.l==='S';
  return {deep,metal,open,id,round:metal||f[1]==='섬',bay:deep?.32:metal?.95:.64,lamps:deep?2.3:metal?3.05:2.7,tile:deep?.41:metal?.75:.52}
 }

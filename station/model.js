@@ -14,8 +14,8 @@ function indoorView(){
  if(id!==lastScene){streetPin=state.preview==='exit6'&&stage==='finish'?'exit':'';lastScene=id;sceneTime=performance.now();doorOffset=0;moveAt=0;indoorReset()}
  const here=o.index>=0&&(state.anchorKey===o.key||state.preview)?doorLabel(o.index+o.sign*doorOffset):'';
  const have=stage==='platform'&&(state.anchorKey===o.key||state.preview)&&o.target&&here&&(o.record||o.field||o.fast12);
- const floor=platform?localDetail(o.floor):stage==='rise'?s.from||o.floor:stage==='finish'?'1F':s?.from||o.hall;
- const title=platform?(state.anchorKey!==o.key?tr('문 번호 입력','Set door','ドアを入力','输入门号')+(here?' · '+here:''):doorName(here)):s?.title||t('hall');
+ const floor=platform?(localDetail(o.floor)||(V12.levels[o.k]?.[0]==='g'?tr('지상','Above ground','地上','地面或高架'):V12.levels[o.k]?.[0]==='u'?tr('지하','Underground','地下','地下'):'')):stage==='rise'?s.from||o.floor:stage==='finish'?'1F':s?.from||o.hall;
+ const title=platform?(!here?tr('문 번호 입력','Set door','ドアを入力','输入门号')+(here?' · '+here:''):doorName(here)):s?.title||t('hall');
  const sub=[floor,platform?(o.l==='GTX'&&nextIds(o.l,o.id).length===1?tr('종착 승강장','Terminus','終点','终点站'):nm(S[o.dir])+(lang===0?' 방면':'')):nm(S[o.id]),platform&&state.anchorKey!==o.key?tr('예시','Sample','例','示例'):''].filter(Boolean).join(' · ');
  const remain=Math.abs(o.end-o.index)-doorOffset;
  let subrow=have?remain?shortWalk(doorIndex(here),o.end):tr('문 앞에서 안쪽 표지를 확인하세요','Check the sign at this door','このドアで標識を確認','请查看门边指示牌'):o.record&&!o.target?tr('선택한 수단과 가까운 문 미확인 · 시설 보기','Facility door unconfirmed · Details','設備の位置は未確認','设施门号未确认'):doorSupport();
@@ -95,7 +95,7 @@ function paintStation(c,w,h,env,now,train){
  const alpha=eye.pan*mirror+(cam?.yaw||0),pitch=eye.tilt+(cam?.pitch??(narrow?.095:.074));
  const cs=Math.cos(alpha),sn=Math.sin(alpha),cp=Math.cos(pitch),sp=Math.sin(pitch);
  const f=(cam?.f||Math.min(w*.982,h*(platform?.87:.91)))*eye.zoom;
- const zcam=platform?(narrow?3.86:3.05):3.65;
+ const zcam=platform?(narrow?4.22:3.4):3.65;
  const ycam=cam?.y??1.69,midX=w*.5,midY=h*(cam?.mid??(platform?.5:.52));
  const xcam=cam?.x||0,camZ=cam?.z??(-zcam+(platform?.2:1.22)*(progress-1));
  const raw=(x,y,z)=>{x-=xcam;z-=camZ;const u=x*cs-z*sn,d=x*sn+z*cs;return [u,(ycam-y)*cp-d*sp,d*cp+(ycam-y)*sp]};
@@ -155,6 +155,10 @@ function paintStation(c,w,h,env,now,train){
  };
  const steel=(x,z,wd)=>material(x,z,wd,['#687985','#c4cdd0','#eef0ed','#a2aeb7','#e6e7e2','#9eabb2']);
  const struct=architecture11(o,a);
+ const canopy=platform&&struct.open;
+ const openRail=platform&&o.k==='1750:1';
+ const sky=vgrad(...(state.night?['#102844','#3b5c7b','#586272']:['#6aa7da','#dcf0ff','#fff9d9']));
+ const truss=state.night?'#354559':'#637885';
  const stone=struct.metal?steel(0,2,6):struct.deep?vgrad('#939da7','#ced3d1','#ebecec','#98a0ab'):vgrad('#c8cac8','#f6f2e9','#e3e1da','#c2bbb0');
  const wall=struct.deep?vgrad('#596775','#ced7db','#ecefeb','#c3ccd2','#6e747c'):struct.metal?vgrad('#919daa','#d8e0e2','#d3dbe2','#adc1cb','#8595a0'):vgrad('#9b9d9f','#eeebe2','#f6f4eb','#b9b7ae','#b5b5af');
  const glass=vgrad('#141e2c','#41556b','#2c465d','#77879a','#203b53');
@@ -199,7 +203,11 @@ function paintStation(c,w,h,env,now,train){
      c.save();c.shadowBlur=12;c.shadowColor='#fffad2';flat(u-.205,u+.205,top-.23,z+.2,z+2.38,lamp);c.restore()
     }
    }
-   front(base,right,0,top,35,wall)
+   if(canopy||openRail){
+    front(base,right,0,top,35,canopy?sky:wall);
+    for(let k=0;k<7;k++){const x=base+1.16*k;front(x,x+.065,0,top,34.98,truss)}
+    front(base,right,0,.89,34.94,'#889aab');
+   }else front(base,right,0,top,35,wall)
   }
   function tiled(x){
    side(x,0,top,-8,38,wall);
@@ -210,7 +218,7 @@ function paintStation(c,w,h,env,now,train){
    }
    side(x,0,.24,-8,35,'#808a8e');
    if(struct.open){
-    for(let j=-1;j<9;j++){const l=j*4.6;side(x,.83,2.47,l+.25,l+4.2,'#50748d');side(x,.89,2.39,l+.29,l+4.15,'#c8e6f7');side(x,.91,1.41,l+.3,l+4.15,'#99b1c6');side(x,.89,2.4,l+2.17,l+2.26,'#67798b')}
+    for(let j=-2;j<9;j++){const l=j*4.55+off%4.55;side(x,.79,2.53,l+.08,l+4.45,'#516e82');side(x,.85,2.47,l+.14,l+4.39,sky);side(x,.87,1.24,l+.15,l+4.4,'#8ca8b0');side(x,.85,2.51,l+2.18,l+2.28,truss)}
    }
    side(x,2.39,2.423,-8,35,accent);
    side(x,.25,.32,-8,35,'#ffffffab')
@@ -225,9 +233,37 @@ function paintStation(c,w,h,env,now,train){
    const z=i*scale+off;
    if(z< -8||z>37)continue;
    const idx=o.index+i*dir,valid=idx>=0&&idx<count12(o.record,o.l)*width12(o.l);
-   cells.push({i,z,door:valid&&o.index>=0&&!mirrored?doorLabel(idx):''})
+   cells.push({i,z,door:here&&valid&&o.index>=0&&!mirrored?doorLabel(idx):''})
   }
-  side(x,0,3.3,-8,39,glass);
+  if(canopy||openRail){
+   // Steel canopy, track bed and catenary rendered on the far side of the platform edge.
+   const far=x-sign*6.85;
+   side(far,-1.8,7.4,-10,44,canopy?sky:wall);
+   for(let j=11;j>=-2;j--){
+    const z=j*4+off%4,h=.76+((j+23)*29+struct.id)%12*.155;
+    if(canopy){
+     side(far,.2,h,z,z+3.88,state.night?'#40556e':j%2?'#acc0cc':'#8faebe');
+     for(let p=.56;p<h-.15;p+=.55)side(far,p,p+.17,z+.4,z+3.63,state.night?'#efd79988':'#f2f6f694')
+    }else {
+     side(far,-.4,4.25,z,z+.4,truss);
+     side(far,3,3.48,z+.59,z+3.53,'#8cabb9')
+    }
+   }
+   side(far,-1.24,.29,-10,43,'#727e87');side(far,.29,.38,-10,43,'#455461');
+   flat(far,x,-1.08,-12,41,'#595d61');
+   for(let k=-12;k<=44;k++){const zz=k*.78+off%.78;flat(x-sign*3.58,x-sign*.9,-1.04,zz,zz+.24,'#929592')}
+   for(const d of [1.48,2.92]){
+    const q=x-sign*d;
+    side(q,-1.09,-.83,-10,40,'#473c3a');flat(q-.062,q+.062,-.82,-10,40,'#c1c5c8')
+   }
+   for(let n=-1;n<=5;n++){
+    const z=n*8+off%8;
+    box(far+sign*.54,-1.05,z,.16,5.2,.21,truss,'#344960');
+    box(x-sign*3.6,3.79,z,5.81,.16,.21,'#566b7e','#344960')
+   }
+   for(let h of [3.43,3.64])side(x-sign*2.25,h,h+.029,-10,45,'#48505f');
+   side(x,-1.2,-.04,-9,37,'#677682')
+  }else side(x,0,3.3,-8,39,glass);
   if(!mirrored){
    const t=train.left,arr=t>0?1-t/12:1,shift=(t>0?Math.pow(1-arr,2)*(Math.max(2,o.index+offset*dir)*scale+42):t< -10?-Math.pow((-10-t)/7,2)*226:0)*dir;
    const gap=!state.reduce?smooth(Math.min(-t*1.6,(t+9.5)*1.5))*.64:0;
@@ -254,7 +290,13 @@ function paintStation(c,w,h,env,now,train){
   cells.sort((a,b)=>Math.abs(b.z-camZ)-Math.abs(a.z-camZ));
   for(const {z,i,door} of cells){
    const depth=3.25,active=door===here&&door;
-   side(x,.08,depth,z-2.28,z+2.28,'#82a1bf29');
+   if(openRail){
+    flat(x,x+sign*.35,.021,z-2.28,z+2.28,'#ead599');
+    flat(x,x+sign*.1,.022,z-2.27,z+2.27,'#fdf2cd');
+    if(door)floatTag(x+.35,.35,z,door,active?blue:yellow,active?white:ink,12);
+    continue
+   }
+   side(x,.08,depth,z-2.28,z+2.28,canopy?'#6691a942':'#82a1bf29');
    for(let j=0;j<2;j++){
     const l=z+1.04+j*.48;
     poly([[x,.3,l-.64],[x,2.55,l],[x,2.55,l+.29],[x,.3,l-.35]],'#e2fcff21')
@@ -314,9 +356,14 @@ function paintStation(c,w,h,env,now,train){
   box(x,2.42,z,width,.76,.144,'#0e1928','#566270','#4d5563','#233247');
   front(x-width*.49,x+width*.49,2.45,3.14,z-.01,'#233142','#7b8795');
   front(x-width*.476,x-width*.46,2.54,3.056,z-.026,accent);
-  txt(arrow,x-width*.34,2.804,z-.033,.47,yellowText?yellow:white,width*.21,830);
-  txt(label,x+width*.099,2.89,z-.035,.283,yellowText?yellow:white,width*.694,820);
-  txt(sub,x+width*.099,2.625,z-.035,.129,'#e5edf1',width*.68,540)
+  if(arrow==='●'){
+   const xp=x-width*.34, code=o.l==='GTX'?'GTX':(/^\d+$/.test(o.l)?o.l:lineName(o.l));
+   const disc=(r,y,color)=>poly(Array.from({length:26},(_,i)=>[xp+r*Math.cos(i*Math.PI/13),2.805+r*Math.sin(i*Math.PI/13),y]),color);
+   disc(.245,z-.028,white);disc(.226,z-.03,accent);
+   txt(code,xp,2.802,z-.036,code.length>2?.155:.277,white,.39,850)
+  }else txt(arrow,x-width*.34,2.804,z-.033,.47,yellowText?yellow:white,width*.21,830);
+  txt(label,x+width*.099,2.903,z-.035,.316,yellowText?yellow:white,width*.694,820);
+  txt(sub,x+width*.099,2.603,z-.035,.174,'#e5edf1',width*.68,540)
  }
  function lift(x,z,caption,code){
   shadow(x,z,2.9,2.5);
@@ -441,7 +488,7 @@ function paintStation(c,w,h,env,now,train){
  if(platform){
   platformSide(base,false);if(island)platformSide(right,true);
   const items=[];
-  if(o.record&&o.index>=0)for(const type of deviceTypes)for(const d of o.record[type]){
+  if(here&&o.record&&o.index>=0)for(const type of deviceTypes)for(const d of o.record[type]){
    const z=(o.sign||1)*(doorIndex(d)-o.index)*scale+off;
    if(z> -3&&z<32)items.push({z,type,d,goal:d===o.target&&type===o.kind})
   }
@@ -474,8 +521,8 @@ function paintStation(c,w,h,env,now,train){
   {
    sign(.05,16.68+(off%scale),nm(a)+'   '+(o.record?.code||(o.l==='GTX'&&GTX12[o.id]?.[0])||''),a.en,'●',false,3.9);
    const topTitle=have?devName(o.kind)+'   '+o.target:s?.direction12||nm(a)+'  '+(o.record?.code||(o.l==='GTX'&&GTX12[o.id]?.[0])||'');
-   const bottomTitle=have?(o.kind==='elevator'?'Elevator':o.kind==='escalator'?'Escalator':o.kind==='transfer'?'Transfer':'Stairs')+'  ·  '+(o.hall||a.en):a.en;
-   sign(.08,narrow?(h<450?4.25:2.78):3.35,topTitle,bottomTitle,have&&env.remain===0?(o.relative>0?'↗':o.relative<0?'↖':'↕'):have?'↑':'●',true,narrow?(h<450?4.48:3.94):3.85)
+   const bottomTitle=have?(o.kind==='elevator'?'Elevator':o.kind==='escalator'?'Escalator':o.kind==='transfer'?'Transfer':'Stairs')+'  ·  '+(o.hall||a.en):s?.direction12?nm(a)+(o.floor?' · '+o.floor:''):here?doorName(here):a.en;
+   sign(.08,narrow?(h<450?3.82:2.78):3.35,topTitle,bottomTitle,have&&env.remain===0?(o.relative>0?'↗':o.relative<0?'↖':'↕'):have?'↑':'●',true,narrow?(h<450?4.48:3.94):3.85)
   }
  }else{
   for(let i=3;i>0;i--){post(-3.12,1.6+i*6.3);post(3.12,1.6+i*6.3)}
