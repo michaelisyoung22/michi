@@ -1,0 +1,87 @@
+#splash{position:fixed;z-index:9999;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fafcff;color:#142847;transition:opacity .22s,visibility .22s;pointer-events:none}
+#splash img{filter:drop-shadow(0 9px 15px #0049c322)}
+#splash b{font:850 32px system-ui;letter-spacing:-1.5px}
+#splash div{background:#dce5f5;border-radius:4px;overflow:hidden;width:128px;height:4px;margin-top:12px}
+#splash i{display:block;height:4px;border-radius:4px;background:#2466f5;animation:depart .86s cubic-bezier(.23,.61,.45,1) both}
+@keyframes depart{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+#splash.out{opacity:0;visibility:hidden}
+.langbtn strong{display:none}
+.fixnow{color:var(--blue);font-weight:720;font-size:14px;display:inline-flex;gap:5px;align-items:center;border-radius:11px;padding:0 11px;min-height:37px;background:var(--light);white-space:nowrap}
+.shortcuts{display:flex;gap:8px;padding:0 var(--in) 10px}
+.shortcuts .fixnow{flex:1}
+.shortcuts .fixnow+button{color:var(--ink);background:var(--gray)}
+.rebase input{color:var(--ink);background:var(--gray);outline-color:var(--blue);border:1px solid var(--line);border-radius:14px;display:block;padding:13px 14px;width:100%;margin:11px 0;font-size:17px;letter-spacing:.03em}
+.rebase label,.rebase h4{font-size:15px;line-height:1.5;display:block;margin:17px 0 7px}
+.rebase .grow,.lease,.guide .steptext>div{min-width:0;overflow-wrap:anywhere}
+.rebase .rowopt{font-size:15px;border-bottom:1px solid var(--line)}
+.rebase .rowopt strong,.lease code{font:650 14px ui-monospace,monospace;color:var(--blue);white-space:nowrap}
+.lease{display:flex;gap:10px;align-items:center;font-size:14px;padding:10px 0}
+.lease code{margin-left:auto}
+.coverage{padding:15px 16px;background:var(--gray);border-radius:17px;margin:16px 0}
+.coverage strong{font-size:16px}
+.guidehead .fixnow{font-size:13px;padding:0 9px;min-height:33px}
+.guidehead .overview{min-width:0;overflow-wrap:anywhere;line-height:1.15}
+.guidehead small{white-space:nowrap}
+.fixnow:focus-visible,.lease:focus-visible,button:focus-visible{outline:3px solid #4484ff;outline-offset:2px}
+#modal{max-height:90vh;max-height:90dvh}
+#modal input{font-size:16px}
+#head .langbtn{min-height:40px}
+#head .langbtn:hover,.fixnow:hover{color:var(--blue2)}
+@media(max-width:1000px){
+ #head .langbtn strong{display:inline;font-size:12px;letter-spacing:0}
+ #head .langbtn span,#head .langbtn svg:last-child{display:none}
+ #head .langbtn{width:auto;gap:4px;min-width:45px}
+ #head .langbtn svg:first-of-type{width:17px}
+}
+@media(max-width:760px){
+ #head{gap:7px}
+ #head .headmenu{gap:2px}
+ #head .headfind{gap:2px;min-width:0}
+ #head .finder{min-width:0;padding:0 8px;gap:6px}
+ .shortcuts{padding:1px var(--in) 8px}
+ .shortcuts .fixnow{font-size:13px;min-height:33px}
+ .guidehead .fixnow{padding:0 7px;gap:4px}
+ .guidehead .iconbtn{flex-shrink:0}
+ #panel .guidehead{gap:5px}
+ #panel .guidehead .overview{font-size:14px}
+ #panel .guidehead small{font-size:13px}
+ #panel .stationhead{padding-bottom:7px}
+ #panel .shortcuts{margin-top:0}
+ #panel .badge{flex-shrink:0}
+ html:not([lang=ko]) #panel .guidehead .fixnow span{font-size:12px}
+ #maptop .segments{max-width:96vw;overflow-x:auto;scrollbar-width:none}
+ #maptop .segments button{flex-shrink:0}
+ .rebase .rowopt small{white-space:normal}
+ .rebase .rowopt{gap:7px}
+ #panel{overscroll-behavior:contain}
+}
+@media(max-width:375px){
+ #head .brand b{display:none}
+ #panel .guidehead .fixnow span{display:none}
+ #panel .guidehead .fixnow{width:34px}
+}
+@media(max-height:490px) and (orientation:landscape) and (max-width:960px){
+ #panel{max-height:47vh!important;overflow:auto!important}
+ body:not(.full) #panel .stepbuttons{position:sticky;bottom:0;background:var(--white)}
+ #map .locbar{top:4px}
+}
+@media(prefers-reduced-motion:reduce){#splash{transition:none}#splash i{animation:none}}
+
+.rebase select{display:block;width:100%;padding:11px 12px;border-radius:12px;margin-top:5px;color:var(--ink);background:var(--gray);border:1px solid var(--line);font-size:16px}
+#levelError{color:#c0463c;font-size:14px}
+@media(max-width:760px){
+ body.inmodel:not(.expanded):not(.travel-mode):not(.guiding){--sheet:282px}
+ .inmodel:not(.expanded):not(.travel-mode) #panel .stationhead small{display:none}
+ #panel .shortcuts{margin-top:2px;padding-bottom:5px}
+ .inmodel:not(.expanded):not(.travel-mode) #panel .tabs{margin-bottom:4px}
+ #panel .shortcuts .fixnow{min-height:32px}
+ #panel .guidehead .fixnow span{font-size:13px}
+ .inmodel #indoor .railtime{max-width:48%;font-size:11px;padding:7px 8px}
+ .inmodel #indoor .railtime #count{font-variant-numeric:tabular-nums}
+}
+@media(max-width:760px) and (max-height:736px){
+ body.inmodel:not(.expanded):not(.travel-mode):not(.guiding){--sheet:259px}
+}
+@media(max-width:760px) and (max-height:620px){
+ body.inmodel:not(.expanded):not(.travel-mode):not(.guiding){--sheet:203px}
+}

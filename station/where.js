@@ -1,0 +1,283 @@
+'use strict';
+// Each door anchor has three independent keys. A reversed service needs its own record.
+const doorIndex=value=>{const m=/^([1-9]|1[0-2])-([1-4])$/.exec(value||'');return m?4*(Number(m[1])-1)+Number(m[2])-1:-1};
+const doorLabel=i=>Math.floor(i/4)+1+'-'+(i%4+1);
+const parseDoor=s=>{let v=(''+s).normalize('NFKC').trim().replace(/\s*[-–.‐ ]\s*/g,'');return /^([1-9]|1[0-2])[1-4]$/.test(v)?v.slice(0,-1)+'-'+v.slice(-1):''};
+const dKey=(l=state.from,st=state.id)=>st+':'+l;
+const nextIds=(l=state.from,st=state.id)=>[...(neighbours[st]?.[l]||[])];
+const nextDir=()=>nextIds().includes(state.dir)?state.dir:nextIds().find(id=>DOOR[dKey()+':'+id])||nextIds()[0]||'';
+const currentKey=()=>dKey()+':'+nextDir();
+const deviceTypes=['elevator','stair','escalator'];
+const devName=k=>k==='elevator'?t('lift'):k==='escalator'?t('escalator'):k==='stair'?tr('계단','Stairs','階段','楼梯'):tr('환승 통로','Transfer','乗換通路','换乘通道');
+const doorName=(n='')=>tr('승강장 문','Door','乗車位置','站台门')+(n?' '+n:'');
+const stepWindow=(i,j)=>{let vals=[i];while(i!==j&&vals.length<49){i+=Math.sign(j-i);vals.push(i)}return vals.map(doorLabel)};
+const shortWalk=(i,j)=>{const w=stepWindow(i,j);return(w.length>5?[...w.slice(0,3),'…',w.at(-1)]:w).join(' → ')};
+const defaultDoor=(k,obj)=>k.startsWith('0311:6:')?'5-2':obj?doorLabel(Math.max(0,Math.floor(obj.cars/2)*4-2)):'';
+const isSeoul=()=>dKey()==='0150:4';
+const seaAlt=()=>isSeoul()&&state.exit==='9-1'&&state.easy&&state.altLift&&state.tab==='exits';
+const unitLabel=u=>lang===0?u+'호기':localDetail(u);
+const streetLift=()=>tr('12·13번 쪽 지상 엘리베이터','Street lift by 12 / 13','12・13番側の地上行きEV','12、13号方向地面电梯');
+const isY6=()=>dKey()==='0311:6';
+const doorSupport=()=>tr('이 방면은 시설별 문 번호 자료가 없어요. 원본 안내도와 현장 표지를 확인하세요.','No facility doors recorded here. Check the plan and signs.','この方面の設備位置は未収録です。案内図と標識をご確認ください。','此方向暂无设施门号。请核对站内图与标志。');
+const checkExitSign=()=>tr('‘나가는 곳’과 출구 번호를 함께 확인하세요.','Follow the Exit sign and check the number.','出口の案内と番号を確認してください。','请核对出口标志和编号。');
+const doorMethod=()=>state.easy?'elevator':state.preference==='escalator'?'escalator':'stair';
+function calcOrigin(){
+ const k=dKey(),dir=nextDir(),key=k+':'+dir,record=DOOR[key],start=state.anchorKey===key?state.door:defaultDoor(key,record);
+ const floor=FIX.f[k]?.[0]||floor9(state.id,state.from)||'',kind=doorMethod(),o={k,key,dir,record,start,kind,floor:localDetail(floor),index:doorIndex(start),l:state.from,id:state.id};
+ let order=kind==='elevator'?['elevator']:kind==='escalator'?['escalator','stair']:['stair','escalator'];
+ const leg=state.tab==='transfer'&&rides()?.[0];
+ if(leg&&leg.l!==state.from){
+  const pair=FIX.c[k+':'+leg.l]?.find(a=>a[0]===dir&&a[2]===leg.ids[1]);
+  if(pair){o.transfer=pair;o.leg=leg;if(!state.easy){o.kind='transfer';o.target=pair[1]}}
+ }
+ if(!o.target&&record){
+  // The Line 4 far-end escalator is signed for transfers, not the exit concourse.
+  if(isSeoul()&&state.tab!=='transfer')order=order.filter(x=>x!=='escalator');
+  for(let k1 of order){
+   let values=record[k1]||[];
+   if(record.source==='metro9'&&k1==='elevator'&&state.tab==='exits')values=values.filter(n=>!NINE[state.id]?.lifts[dir+':'+n]?.[3]);
+   if(!values.length)continue;
+   const byDist=(a,b)=>Math.abs(doorIndex(a)-o.index)-Math.abs(doorIndex(b)-o.index);
+   o.kind=k1;o.target=[...values].sort(byDist)[0];
+   if(k1==='stair'&&isSeoul()&&/^(9-1|10|11|14)$/.test(state.exit)){
+    const side=S[dir]?.n==='회현';
+    // Choose by the side of the platform, then require the exit sign at the landing.
+    o.target=values[side?(state.exit==='9-1'||state.exit==='10'?0:1):values.length-(state.exit==='9-1'||state.exit==='10'?1:2)]||o.target;
+    o.inferred=true;
+   }
+   break
+  }
+ }
+ o.end=doorIndex(o.target);o.sign=o.end>=0&&o.index>=0?Math.sign(o.end-o.index):0;
+ o.facing=state.anchorKey===key?state.faces||0:0;
+ o.relative=o.sign*o.facing;
+ const ev=evList(k);
+ o.lifts=ev.filter(a=>!a[0].includes('외부')&&floor&&a[1].split('-').includes(floor));
+ o.equipment=o.lifts.length===1?o.lifts[0]:null;
+ o.other=o.equipment?.[1].split('-').find(a=>a!==floor&&/^(B\d|\dF)$/.test(a))||'';
+ const unit9=record?.source==='metro9'?NINE[state.id]?.lifts[dir+':'+o.target]:null;
+ if(unit9){
+  const [label,span,code]=unit9;
+  o.equipment=code?[label,span,code]:null;
+  const ends=span.split('-');o.other=ends[0]===floor?ends.at(-1):ends.at(-1)===floor?ends[0]:''
+ }
+ o.knownHall=k==='0311:6'||k==='0311:3'||k==='0150:4'||k==='0150:1';
+ o.hall=o.knownHall?'B1':'';
+ if(unit9&&o.other&&!unit9[3]&&a9Name(o.id)!=='석촌'){o.knownHall=true;o.hall=o.other}
+ o.destination=seaAlt()?streetLift():exitName(state.exit);
+ return o
+}
+function walkText(o){
+ const {index:i,end:j,target}=o;
+ if(i<0||j<0)return doorSupport();
+ if(i===j)return tr('이미 해당 문 앞이에요. 승강장 안쪽의 시설 표지를 찾으세요.','You are at the matching door. Look for the sign toward the inside of the platform.','目的のドアです。ホーム内側の標識を確認。','已在目标门，请查看站台内侧标识。');
+ const adj=doorLabel(i+Math.sign(j-i)),dist=Math.abs(i-j);
+ const side=o.relative===1?tr('오른쪽','right','右','右'):tr('왼쪽','left','左','左');
+ const text=o.relative?tr('문을 보고 '+side+' '+adj+' 쪽으로 '+dist+'개 문 간격 이동. ','Face the doors. Go '+side+' toward '+adj+'. ','ドアに向かって'+side+'の'+adj+'へ。','面朝屏蔽门，向'+side+'侧 '+adj+' 前进。'):tr(adj+' 방향으로 '+dist+'개 문 간격 이동. ', 'Walk '+dist+' door spaces towards '+adj+'. ',adj+' 側へドア '+dist+' 区間。','向 '+adj+' 走 '+dist+' 个门距。');
+ return text+shortWalk(i,j)
+}
+function crossing(o){
+ const unit=o.equipment,ids=unit?unitLabel(unit[0])+' · '+unit[2]:'',to=o.other;
+ const span=[o.floor,to].filter(Boolean).join(' → ');
+ const signs=tr('승강장 안쪽에서 나가는 곳 표지를 확인하세요.','Check the Exit sign on the platform.','ホーム内側の出口標識を確認。','确认站台内侧的出口标记。');
+ if(o.kind==='elevator'){
+  let detail=unit?tr('승강기 번호 '+unit[2]+' 확인. ','Check lift '+unit[2]+'. ','番号 '+unit[2]+' を確認。','核对电梯号 '+unit[2]+'。'):o.lifts.length?tr('행선층을 확인해 주세요. ','Check stops. ','停止階を確認。','核对停靠楼层。')+o.lifts.map(u=>localDetail(u[0])+' '+localDetail(u[1])).join(' / '):t('checkLift');
+  if(to)detail+=' '+(o.knownHall?tr(to+' 대합실에서 내리세요.','Get off at '+to+' concourse.',to+' 改札階で降りてください。','请在 '+to+' 站厅下电梯。'):tr('운행 구간 '+span+' · 내리기 전 출구 연결을 확인하세요.','Serves '+span+'. Check the exit connection.',span+'。出口への接続を確認。',span+'。请确认出口连接。'));
+  return {symbol:'lift',kind:'elevator',title:devName('elevator')+(unit?' '+unitLabel(unit[0]):'')+(to?' · '+span:''),body:detail,unit:ids,to:to,stage:'rise',target:o.l}
+ }
+ const which=devName(o.kind),where=o.knownHall?o.floor+' → B1':t('hall');
+ return {symbol:'arrow-up-to-line',kind:o.kind,title:(o.target||'')+' '+which+' · '+where,body:o.inferred?tr('회현 쪽 계단 후보예요. ‘나가는 곳’ 표시가 있는지 먼저 확인하세요.','Stair candidate on the Hoehyeon side. Check for Exit before going up.','会賢側の階段候補です。出口標識を確認。','会贤方向楼梯候选，请核对出口标记。'):signs,stage:'rise',to:o.hall,target:o.l}
+}
+function platformWalk(o){
+ return {symbol:'navigation',title:doorName(o.target)+' · '+devName(o.kind),body:walkText(o),stage:'platform',kind:o.kind,target:o.l}
+}
+function doorSteps(fallback){
+ if(!onPlatform())return fallback;
+ const o=calcOrigin(),a=S[state.id],n=state.exit,k=o.k,yeon=k==='0311:6'||k==='0311:3',seoul=isSeoul();
+ const steps=[],add=(stage,symbol,title,body,more={})=>steps.push({stage,symbol,title,body,...more});
+ if(state.tab==='transfer'){
+  if(o.transfer&&o.index>=0){
+   if(o.target)steps.push(platformWalk(o));
+   if(o.kind==='elevator'&&o.target)steps.push(crossing(o));
+   const [,,dir,door]=o.transfer;
+   add('junction','arrow-right-left',lineName(o.leg.l)+' · '+nm(S[dir])+' '+tr('방면','bound','方面','方向'),(state.easy?tr('환승 엘리베이터 연결은 현장에서 확인하세요. ','Check lift access. ','乗換EVは現地で確認。','请在现场确认换乘电梯。'):'')+tr('갈아탄 뒤 기준 문 ','Boarding position ','乗換先の乗車位置 ','换乘上车门 ')+door,{leg:0,sign:lineName(o.leg.l)});
+   return steps.concat(fallback.slice(fallback[0]?.symbol==='arrow-right-left'?1:0))
+  }
+  return fallback
+ }
+ if(!n)return fallback;
+ if(state.observed&&state.observed.key===k){
+  const {floor,to,kind,number}=state.observed;
+  return [{stage:'rise',kind,from:floor,to,down:state.observed.down,unit:number||'',symbol:kind==='elevator'?'lift':state.observed.down?'stairs':'arrow-up-to-line',title:floor+' → '+to+' · '+devName(kind),body:tr('직접 확인한 대합실행 표지 기준입니다. 하차 후 출구 번호를 확인하세요.','Using the concourse sign you confirmed. Check your exit number on arrival.','確認したコンコース行きの標識に基づく案内です。到着後に出口番号をご確認ください。','根据您确认的站厅标志引导。到达后请确认出口编号。')},...fallback.filter(q=>q.card||q.symbol==='exit'||q===fallback.at(-1))]
+ }
+ if(o.index<0||!o.target){
+  if(o.l==='GTX'&&a.id===Y)return fallback;
+  return [{symbol:'info',title:lineName(o.l)+' · '+(localDetail(o.floor)||t('platform')),body:!o.record?doorSupport():tr('이 방면의 엘리베이터 인접 문은 미확인입니다. 역무원에게 연결 위치를 확인하세요.','Lift door unconfirmed. Check with staff.','EVの位置は駅員にご確認ください。','电梯门号未确认，请咨询站务员。'),stage:'unknown'},...fallback.slice(1)]
+ }
+ steps.push(platformWalk(o));
+ if(isY6()&&o.kind==='escalator'){
+  add('rise','arrow-up-to-line','B5 → B3 · E/S 1·2',tr('6-1 안쪽에서 B3로 올라가는 에스컬레이터를 타세요.','Take the escalator by 6-1 up to B3.','6-1付近の上りでB3へ。','在6-1附近乘上行扶梯至B3。'),{kind:o.kind,to:'B3',unit:'1800-598 / 599'});
+  add('rise','arrow-up-to-line','B3 → B1 · E/S 6',tr('B3에서 방향을 바꿔 대합실행 상행 6호기를 찾으세요.','At B3 turn to find up escalator 6 to the concourse.','B3で向きを変え、上り6号機へ。','在B3转向，找站厅上行6号扶梯。'),{kind:o.kind,from:'B3',to:'B1',unit:'1800-597'})
+ }else steps.push(crossing(o));
+ if(o.l==='9'&&a.n==='석촌'&&o.kind==='elevator'&&o.other==='B2'){
+  add('rise','lift','B2 → B1 · '+devName('elevator'),tr('B2에서 4호기로 갈아타고 B1 출구 대합실로 이동하세요.','At B2, switch to lift 4 for the B1 exit concourse.','地下2階で4号機に乗り換え、地下1階の出口階へ。','在B2换乘4号电梯，前往B1出口站厅。'),{kind:'elevator',unit:'0129-903',from:'B2',to:'B1'});o.hall='B1'
+ }
+ const h=o.hall?o.hall+' · ':'',ts={target:'hall'};
+ if(yeon){
+  if(isY6())add('junction','signpost','B1 · '+lineName('3')+' / '+tr('나가는 곳','Way out','出口','出口'),tr('고객안전실 옆 연결 통로를 따라 3호선 대합실 쪽으로 가세요. 승강장행 계단은 지나치세요.','Pass the service office toward the Line 3 hall. Skip stairs to trains.','駅務室横から3号線改札へ。ホームへの階段は通過。','从站务室旁前往3号线站厅，经过站台楼梯。'),{...ts,sign:'3호선 대합실',detail:'고객안전실'});
+  const side=['3','4','5'].includes(n);
+  const turn=isY6()?(side?1:-1):0;
+  const look=turn===1?tr('도면상 3호선 대합실을 바라보고 오른쪽, ','Facing the Line 3 hall, look right. ','3号線改札に向かって右、','面朝3号线站厅往右，'):turn===-1?tr('도면상 3호선 대합실을 바라보고 왼쪽, ','Facing the Line 3 hall, look left. ','3号線改札に向かって左、','面朝3号线站厅往左，'):'';
+  add('junction','signpost','B1 · '+(side?'3 · 4 · 5':'1 · 2 · 6 · 7'),look+(side?tr('불광 쪽 3·4·5번 표지를 찾으세요.','Look for 3, 4, 5 on the Bulgwang side.','仏光側の出口3・4・5へ。','寻找佛光方向的3、4、5号出口。'):tr('구파발 쪽 1·2·6·7번 표지를 찾으세요.','Find the exit gates for 1, 2, 6, 7 on the Gupabal side.','旧把撥側の1・2・6・7番出口の改札へ。','前往旧把拨方向1、2、6、7号出口闸机。')),{...ts,turn,sign:side?'3 · 4 · 5':'1 · 2 · 6 · 7',detail:side?'불광':'구파발'})
+ }else if(seoul){
+  const away=seaAlt()||['11','14'].includes(n);
+  add('junction','signpost','B1 · '+(away?'11 · 12 · 13 · 14':'10 / '+lineName('1')),away?tr('숙대입구 쪽에서 11·14번 물품보관함과 엘리베이터 표지를 확인하세요.','On the Sookmyung side look for lockers 11/14 and the lift sign.','淑大入口側で11・14番ロッカーとEVを確認。','在淑大入口一侧确认11、14号寄存柜与电梯标志。'):tr('회현 쪽 10번 출구와 1호선 연결통로 표지를 찾으세요.','Look for Exit 10 and Line 1 on the Hoehyeon side.','会賢側で10番出口と1号線連絡通路へ。','会贤方向找10号出口和1号线连接通道。'),{...ts,sign:away?'11 · 14':'10 / '+lineName('1'),detail:away?'숙대입구':'회현'})
+  if(n==='9-1'&&!seaAlt())add('fork','signpost','9-1 · '+tr('교통섬','Traffic island','交通島','安全岛'),tr('연결통로 갈림길에서 9-1을 확인하세요. 9번은 1호선 대합실 쪽입니다.','Find 9-1 at the junction. Exit 9 is in the Line 1 hall.','分岐で9-1へ。9番は1号線側です。','在岔口找9-1。9号在1号线站厅。'),{...ts,sign:'9-1',detail:'교통섬'});
+  else if(/^[1-9]$/.test(n))add('junction','signpost',lineName('1')+' · '+exitName(n),tr('1호선 대합실의 해당 출구 표지를 먼저 찾으세요.','Find your exit in the Line 1 hall.','1号線の改札階で出口を確認。','在1号线站厅确认出口。'),{...ts,sign:'1호선 1–9'})
+ }
+ add('gate','credit-card',h+t('tap'),tr('선택한 출구로 나가는 개찰구를 만나면 단말기에 카드를 대세요. 이미 통과했다면 다음을 누르세요.','Tap at the exit gates. Skip if already outside.','出口改札でタッチ。通過済みなら次へ。','出站时刷卡，已通过请跳过。'),{card:true,...ts});
+ const loc=a.fac.find(v=>v[0]===o.l&&new RegExp('(^|[^0-9])'+n+'(번|,|·| |$)').test(v[2])&&v[3]!=='내부');
+ let clue=loc?t(loc[1]==='locker'?'locker':'wc')+' · '+localDetail(loc[2])+'\\n':'';
+ if(yeon&&['6','7'].includes(n))clue=tr('B1 화장실과 물품보관함이 있는 6·7번 쪽으로 가세요. ','Find the lockers and toilets by 6 and 7. ','6・7番側のお手洗いとロッカーを探します。','前往6、7号出口的洗手间和寄存柜旁。');
+ add('corridor','signpost',seaAlt()?streetLift():h+exitName(n),seaAlt()?tr('12·13번 쪽 외부 1호기 표지를 찾으세요. 목적지가 바뀝니다.','Locate outer lift 1 by 12/13. Your endpoint changes.','12・13番側の外部1号機へ。目的地が変わります。','找12、13号出口附近的外部1号电梯。终点已更改。'):clue+checkExitSign(),{target:'e:'+n,sign:seaAlt()?'12 · 13':n,detail:yeon&&['6','7'].includes(n)?'물품보관함 / WC':loc?loc[1]==='locker'?'물품보관함':'WC':''});
+ const outside9=o.l==='9'?NINE[state.id]?.street[n]:null;
+ const outer=outside9?.[2]&&outside9[1].split('-').includes('B1')&&outside9[1].split('-').includes('1F')?outside9:seaAlt()?['외부1','B1-1F','0040-482']:yeon&&n==='6'?['2','B1-1F','0102-710']:null;
+ const es=(FIX.s[k]||[]).find(r=>r[1].startsWith(n+'번 출입구')&&r[3]==='상행'&&r[2].endsWith('-1F'));
+ const dest={target:'e:'+n,to:'1F'};
+ if(outer)add('outside','lift','B1 → 1F · '+devName('elevator')+' '+unitLabel(outer[0]),tr('승강기 번호를 대조한 뒤 1F에서 내리세요. ','Match the equipment number and get off at 1F. ','機器番号を確認して1Fで降りてください。','核对设备号后在1F下电梯。')+outer[2],{...dest,kind:'elevator',unit:outer[2]});
+ else if(es&&(!state.easy||!a.lift.includes(n)))add('outside','arrow-up-to-line','E/S '+es[0]+' · '+localDetail(es[2]).replace('-',' → '),(state.easy?tr('출구 직결 엘리베이터 미확인. ','Direct lift unconfirmed. ','直通EV未確認。','直达电梯未确认。'):'')+tr('상행 에스컬레이터 ','Up escalator ','上りエスカレーター ','上行扶梯 ')+es[4],{...dest,kind:'escalator',unit:es[4],from:localDetail(es[2].split('-')[0])});
+ else add('check',state.easy?'lift':'signpost',exitName(n)+' · '+tr('지상 연결','Street access','地上へ','通往地面'),state.easy?(a.lift.includes(n)?t('checkLift'):t('avoid')):checkExitSign(),{target:'e:'+n});
+ add('finish','flag',seaAlt()?streetLift():o.destination,[state.poi?.[lang+1],tr('지상에서 출입구 표지와 주변 건물을 확인하세요.','At street level, check the exit and surroundings.','地上の出口番号と周りの建物を確認。','到地面后核对出口号与周边建筑。')].filter(Boolean).join(' · '),{target:'e:'+n});
+ return steps
+}
+
+
+let editing={},doorOffset=0,moveFrom=0,moveAt=0;
+function doorEditor(run=false){
+ const o=calcOrigin();
+ editing={l:onPlatform()?state.from:S[state.id].l[0],dir:o.dir,start:state.anchorKey===o.key?o.start:'',kind:doorMethod(),faces:o.facing||0,run};
+ drawEditor()
+}
+function drawEditor(){
+ const e=editing,a=S[state.id],ns=nextIds(e.l),k=dKey(e.l);
+ if(!ns.includes(e.dir))e.dir=ns.find(id=>DOOR[k+':'+id])||ns[0]||'';
+ const r=DOOR[k+':'+e.dir];
+ const options1=(choices,act,now,label)=>`<div class="dopts">${choices.map((v)=>bt(act+':'+v,label(v),v===now?'picked':'','',`aria-pressed="${v===now}"`)).join('')}</div>`;
+ const name=tr('승강장 문 번호','Platform door number','乗車位置番号','站台门号');
+ show('door',nm(a,true)+' · '+t('from'),`<div class="ded">
+ <b>${tr('지금 서 있는 승강장','Your platform','現在のホーム','当前站台')}</b>
+ ${options1(a.l,'dline',e.l,v=>badge(v)+' '+esc(lineName(v)))}
+ <b>${tr('스크린도어에 표시된 다음 역','Next stop on the screen door','ホームドアに表示の次の駅','屏蔽门上标注的下一站')}</b>
+ ${options1(ns,'ddir',e.dir,v=>esc(nm(S[v]))+tr(' 방면',' direction',' 方面',' 方向'))}
+ <div class="dhead"><label for="dinput">${name}</label><small>${r?r.cars+tr('량 · 각 1~4번',' cars · 1–4','両・各1～4','节 · 各1–4'):tr('위치 대조용','Reference only','参考','仅供参考')}</small></div>
+ <input id="dinput" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="${tr('예시  5-2  또는  52','E.g. 5-2 or 52','例  5-2  /  52','例如 5-2 或 52')}" value="${esc(e.start)}" maxlength="6">
+ <div class="doorgrid">${Array.from({length:r?.cars||10},(_,i)=>bt('dcar:'+(i+1),tr((i+1)+'호차','Car '+(i+1),(i+1)+'号車',(i+1)+'车厢'),'','',`data-car="${i+1}"`)).join('')}</div>
+ <div class="doorgrid four">${[1,2,3,4].map(i=>bt('dnum:'+i,tr(i+'번 문','Door '+i,i+'番',i+'号门'),'','',`data-num="${i}"`)).join('')}</div>
+ <div id="alignDoor"></div>
+ <b>${tr('이동 수단','Route preference','移動手段','出行偏好')}</b>
+ ${options1(deviceTypes,'dkind',e.kind,v=>devName(v))}
+ <div id="dsummary" aria-live="polite"></div>
+ <div class="dsave">${bt('dapply',e.run?t('go'):tr('이 위치로 보기','Set location','この位置に設定','设置此位置'),'primary')}</div>
+ </div>`);
+ const inp=$('#dinput');inp.oninput=()=>{e.start=inp.value;e.faces=0;refreshDoor()};inp.onkeydown=v=>{if(v.key==='Enter')indoorAction('dapply')};refreshDoor()
+}
+function refreshDoor(){
+ const e=editing,m=parseDoor(e.start),k=dKey(e.l),rec=DOOR[k+':'+e.dir],idx=doorIndex(m),valid=idx>=0&&idx<(rec?.cars||12)*4;
+ document.querySelectorAll('[data-car]').forEach(b=>b.classList.toggle('picked',Number(b.dataset.car)===(e.car||Number(m.split('-')[0]))));
+ document.querySelectorAll('[data-num]').forEach(b=>b.classList.toggle('picked',!!m&&Number(b.dataset.num)===Number(m.at(-1))));
+ const opts=rec?deviceTypes.flatMap(f=>rec[f].length?['<div><b>'+devName(f)+'</b> '+rec[f].join(' · ')+'</div>']:[]):[];
+ const no=tr('문 번호를 확인하세요. 예시 5-2 / 10-4','Check the door number. Try 5-2 or 10-4.','番号を確認。例 5-2 / 10-4','请核对门号。示例 5-2 / 10-4');
+ const right=idx+1<(rec?.cars||12)*4;
+ if(!valid||e.faces===-1&&idx<1||e.faces===1&&!right)e.faces=0;
+ $('#alignDoor').innerHTML=valid?`<b>${tr('스크린도어를 마주 보고 오른쪽 옆 문은?','Facing the doors, which one is to your right?','ドアに向かって右隣の番号は？','面向屏蔽门，右边的门号是？')}</b><div class="dopts">${[-1,1,0].filter(v=>v===0||(v<0?idx>0:right)).map(v=>bt('dface:'+v,v?doorLabel(idx+v):tr('모름','Not sure','不明','不确定'),e.faces===v?'picked':'','',`aria-pressed="${e.faces===v}"`)).join('')}</div>`:'';
+ const alternative=rec&&!rec[e.kind].length&&e.kind!=='elevator'?(e.kind==='stair'?'escalator':'stair'):'';
+ const fallback=alternative&&rec[alternative].length?'<p class="changeMode">'+tr(devName(e.kind)+' 인접 문 자료가 없어 '+devName(alternative)+' 경로를 표시합니다.',devName(e.kind)+' door unknown. Showing '+devName(alternative)+'.',devName(e.kind)+'の位置が未収録のため'+devName(alternative)+'を表示します。',devName(e.kind)+'门号未知，显示'+devName(alternative)+'。')+'</p>':'';
+ $('#dsummary').innerHTML=fallback+(valid?'<strong>'+doorName(m)+' · '+(localDetail(FIX.f[k]?.[0])||floor9(state.id,e.l)||nm(S[state.id]))+'</strong>':e.start?no:'')+(rec?opts.join(''):doorSupport());
+ $('[data-act="dapply"]').disabled=!valid
+}
+function facilityDetails(){
+ const o=calcOrigin(),k=o.k,ev=evList(k),es=FIX.s[k]||[],a=S[state.id];
+ const format=(r)=>`<div class="equiprow"><b>${esc(localDetail(r[0]))}</b><span>${esc(r.slice(1,-1).map(localDetail).join(' · '))}</span><code>${esc(r.at(-1)||"—")}</code></div>`;
+ show('equipment',nm(a,true)+' · '+lineName(state.from),`<p class="explain">${tr('현장 은색 스티커의 승강기 번호와 운행 층을 대조하세요. 운행 여부는 현장에서 확인하세요.','Match the equipment ID and floors on site. Check service locally.','現地で機器番号・停止階・運行状況を確認。','请核对设备号、停靠楼层及运行状态。')}</p>
+ ${o.record?`<h4>${nm(S[o.dir])} · ${doorName()}</h4>${deviceTypes.map(v=>o.record[v].length?`<p>${devName(v)}　${o.record[v].join(' / ')}</p>`:'').join('')}`:doorSupport()}
+ ${ev.length?`<h4>${t('lift')}</h4>`+ev.map(format).join(''):''}
+ ${es.length?`<h4>${t('escalator')}</h4>`+es.map(format).join(''):''}
+ ${a.imgs.length?opt('view:original','map',t('original')):''}${opt('sources','info',t('src'))}`)
+}
+function stationCard(){
+ const o=calcOrigin();
+ return bt('door',`<span class="opticon">${icon('locate-fixed',20)}</span><span class="grow"><b>${tr('승강장 문 번호','Platform door','乗車位置','站台门号')}　${o.start||'–'}</b><small>${[localDetail(o.floor),nm(S[o.dir]),state.anchorKey!==o.key?tr('예시 · 입력하기','Sample · Set','例・入力','示例 · 输入'):tr('직접 입력','Manual','手動','手动')].filter(Boolean).join(' · ')}</small></span>${icon('chevron-down',17)}`,'anchor')+opt('equipment','lift',tr('시설 위치와 승강기 번호','Facilities and lift IDs','設備と機器番号','设施与设备号'))
+}
+function routeWarning(){
+ if(!isSeoul()||state.tab!=='exits'||state.exit!=='9-1'||!state.easy)return '';
+ return `<div class="routealert">${seaAlt()?streetLift():tr('9-1은 지상까지 에스컬레이터로 연결돼요. 엘리베이터 직결은 확인되지 않았어요.','Exit 9-1 has an escalator. Direct lift not verified.','9-1はエスカレーター。直通EVは未確認。','9-1有扶梯，直达电梯未确认。')}${bt('alternative',seaAlt()?exitName('9-1'):streetLift()+' · '+tr('목적지 변경','Change','変更','更改'),'linktext')}</div>`
+}
+function startIndoor(){
+ if(!buildSteps().length)return;
+ state.guiding=true;state.step=0;state.expanded=false;state.full=false;state.view=onPlatform()?'indoor':state.tab==='transfer'?'lineMap':'2d';doorOffset=0;guideStep()
+}
+function askGo(){
+ if(onPlatform()&&(state.tab==='exits'||calcOrigin().transfer)&&state.anchorKey!==currentKey()&&calcOrigin().record){doorEditor(true);return}
+ if(routeWarning()&&!seaAlt()){
+  show('choice',exitName('9-1'),routeWarning()+bt('nostairs',tr('9-1 에스컬레이터로 계속','Continue to 9-1 escalator','9-1エスカレーターへ','继续至9-1扶梯'),'primary'));return
+ }
+ startIndoor()
+}
+function indoorAction(kind,v){
+ const e=editing;
+ switch(kind){
+ case 'door':doorEditor(state.guiding);break;
+ case 'dline':e.faces=0;e.l=v;e.start='';e.car=null;e.dir='';drawEditor();break;
+ case 'ddir':e.dir=v;e.faces=0;drawEditor();break;
+ case 'dface':e.faces=Number(v);refreshDoor();break;
+ case 'dkind':e.kind=v;drawEditor();break;
+ case 'dcar':case 'dnum':{
+  const m=parseDoor(e.start);e.faces=0;
+  e.start=(kind==='dcar'?v:m?m.split('-')[0]:1)+'-'+(kind==='dnum'?v:m?m.at(-1):'1');$('#dinput').value=e.start;refreshDoor();break
+ }
+ case 'dapply':{
+  if(!$('#dinput')||$('[data-act="dapply"]').disabled)break;
+  const drift=doorDrift(e);state.streetOnly=false;state.observed=null;closeModal();endGuide();state.from=e.l;state.dir=e.dir;state.door=parseDoor(e.start);state.anchorKey=currentKey();state.faces=e.faces;state.preference=e.kind;state.easy=e.kind==='elevator';state.altLift=false;putLocal('easy',state.easy);
+  if(state.tab==='fac')state.tab='exits';state.view='indoor';state.expanded=false;doorOffset=0;indoorReset();render(true);
+  if(e.run)askGo();if(drift){notify(drift);speak(drift)}break
+ }
+ case 'equipment':facilityDetails();break;
+ case 'alternative':{const go=currentModal==='choice';closeModal();state.altLift=!state.altLift;render(true);if(go)startIndoor();break}
+ case 'nostairs':closeModal();startIndoor();break;
+ case 'walk':{
+  const o=calcOrigin(),old=doorOffset;
+  doorOffset=Math.min(Math.abs(o.end-o.index),Math.max(0,old+Number(v)));moveFrom=old;moveAt=performance.now();
+  renderMap();if(state.guiding){syncWalk();if(state.voice)speak()}break
+ }
+ case 'rideToggle':toggleRide();break;
+ case 'streetPin':streetPin=v;indoorReset();renderMap();break;
+ case 'rideAgain':restartRide();break;
+ case 'rewind':indoorReset();renderMap();break;
+ case 'arrivals':arrivalDialog();break;
+ case 'trainrun':{
+  const seconds=v==='input'?Number($('#sec').value):9;
+  if(!Number.isFinite(seconds)||seconds<1||seconds>3600){$('#sec')?.focus();break}
+  closeModal();setTrain(seconds,v==='input'?'manual':'sample');renderMap();break
+ }
+ case 'cleartime':closeModal();manualTrain=null;renderMap();break;
+ case 'expandroute':routeOverview();break;
+ case 'stepgoto':closeModal();state.step=Number(v);state.full=false;guideStep();break;
+ case 'reset':case 'plus':case 'minus':
+  if(state.view!=='indoor')return false;
+  if(kind==='reset')indoorReset();else eye.zoom=Math.max(.58,Math.min(2.7,eye.zoom*(kind==='plus'?1.2:1/1.2)));drawSoon();break;
+ default:return false
+ }
+ return true
+}
+function routeOverview(){
+ show('steps',nm(S[state.id],true)+' · '+t('step'),buildSteps().map((x,i)=>bt('stepgoto:'+i,`<b class="opticon">${i+1}</b><span class="grow"><b>${esc(x.title)}</b><small>${esc(x.body)}</small></span>`,'rowopt '+(i===state.step?'nowstep':''))).join('')+(onPlatform()?opt('equipment','lift',tr('시설 번호 대조','Equipment IDs','機器番号','设备号')):''))
+}
+
+
+function syncWalk(){
+ const o=calcOrigin();
+ if(o.index<0||!o.target||state.step!==0||!$('.steptext p'))return;
+ const location=o.index+doorOffset*o.sign;
+ $('.steptext p').textContent=walkText({...o,index:location});
+ const h=$('.steptext h2');if(h)h.textContent=doorName(o.target)+' · '+devName(o.kind);
+}

@@ -1,0 +1,37 @@
+# Michi Station
+
+[웹앱 열기](https://michaelisyoung22.github.io/michi/station/) · [수록 범위 CSV](coverage.csv)
+
+서울·수도권 지하철에서 내린 뒤 이용하는 길찾기 도구입니다. 한국어, 영어, 일본어, 중국어 간체를 지원합니다. 역의 실제 표지와 현장 직원 안내를 우선하세요. 이 자료로 비상 대피, 무단차 접근, 엘리베이터 가동 여부나 열차 도착 시각을 보장할 수 없습니다.
+
+## 사용하는 방법
+
+1. 역이나 관광지를 검색합니다. 위치 권한은 주변 역을 찾을 때만 허용하면 됩니다.
+2. 현재 승강장과 다음 역 방면, 문 번호를 입력합니다. 스크린도어를 바라볼 때 오른쪽 문 번호를 확인하면 좌우 방향을 함께 표시합니다.
+3. 이동 중에는 **위치 보정**을 누릅니다. 다른 문 번호나 확인한 층, 출구를 입력하거나 승강기 스티커 번호를 대조합니다. 기기 번호는 여러 층에 걸쳐 있으므로 반드시 현재 층과 현장 표지를 함께 확인하세요.
+4. 환승 중 방향이 다르면 현재 하차한 역을 다시 지정합니다. 다른 역으로 이동한 경우 기존 목적지를 유지합니다. 자동 실내 추적 기능은 없습니다.
+5. 지구본에서 언어를 선택하고 설정에서 음성을 시험합니다. 음성 지원은 기기와 브라우저의 해당 언어 음성 설치 상태에 따라 다릅니다. 원본 도면과 역무원에게 보여 주는 요청 카드는 한국어 원문을 유지합니다.
+
+## Data coverage
+
+The public files are a snapshot. Open the source panel in the app, or check each station in [coverage.csv](coverage.csv). Counts refer to this build, not to a complete inventory of the Seoul network.
+
+- 655 station entries, 24 line groups, 2,991 numbered exits at 650 stations. At five stations only the station area is shown. Do not infer unrecorded exits.
+- 277 original station drawings at 240 stations. The 3D interior is a procedural, first-person illustration. Structural details and tenant locations are not surveyed. A schematic is not a measured floor plan.
+- 557 station, line and direction combinations across 250 stations have links between platform doors and facilities. Coverage varies by facility, platform and direction. An unlisted connection is unknown. Observed-floor mode is a preview based on the levels entered by the user.
+- 265 stations have at least one connected pair of exits in the local passage data. Connections are approximate and are not proof of accessibility.
+- Outdoor models are based on projected roads and building outlines, with inferred materials and signs. The shop layer contains points of interest, not verified storefront positions or opening hours. Eight exits have no nearby building geometry in the model. The Street View link opens a separate service, subject to its coverage.
+- Train animation uses a timetable snapshot, a user-entered countdown, or a demonstration. There is no live train feed. GPS is not used to guess indoor floors. The app does not send GPS fixes, door numbers or preferences to an application server. External maps, device speech services and the hosting service have their own privacy practices.
+
+## Source acknowledgements
+
+- [서울교통공사 역 안내도](https://data.seoul.go.kr/dataList/OA-11984/S/1/datasetView.do), [승강장 구조](https://data.seoul.go.kr/dataList/OA-13305/F/1/datasetView.do), [승강기](https://data.seoul.go.kr/dataList/OA-12514/S/1/datasetView.do), [9호선 2·3단계 엘리베이터](https://data.seoul.go.kr/dataList/OA-22464/F/1/datasetView.do), [에스컬레이터](https://data.seoul.go.kr/dataList/OA-22486/F/1/datasetView.do), [환승 위치](https://data.seoul.go.kr/dataList/OA-22521/F/1/datasetView.do), [시간표](https://data.seoul.go.kr/dataList/OA-22522/F/1/datasetView.do), [상가 임대 자료](https://data.seoul.go.kr/dataList/OA-12927/S/1/datasetView.do). Tenant records were filtered by the recorded lease period and reduced to line, unit and category. They do not establish current tenancy.
+- [서울시](https://data.seoul.go.kr/), [서울 교통데이터](https://t-data.seoul.go.kr/), [서울시 지하통로](https://data.seoul.go.kr/dataList/OA-21213/S/1/datasetView.do), [Visit Seoul](https://english.visitseoul.net/), [K-Sub](https://www.k-sub.com/ko/), [K지하철](https://kjihacheol.com/fast-exit). Station exit and door references are simplified. Original sources and further links are available inside the app.
+- © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) via [Geofabrik](https://download.geofabrik.de/asia/south-korea.html). OSM-derived street geometry and points of interest in [areas](areas/) are available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Coordinates were transformed and rounded. See areas.js to resolve a station ID to its file.
+- [GlobalBuildingAtlas](https://doi.org/10.5194/essd-17-6647-2025), Zhu et al. (2025), [GBA.LoD1](https://huggingface.co/datasets/zhu-xlab/GBA.LoD1), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The separate supplemental building layer in heights.json is cropped, reprojected, simplified and rounded. This is a free, non-commercial preview. Commercial reuse of this layer is not authorized by that license.
+- [Lucide](LUCIDE-LICENSE.txt), [Pretendard](font-license.txt). No endorsement by the operators or data providers is implied.
+
+## Deployment
+
+Static files live exclusively under the station directory. The install manifest and service worker are scoped to this subdirectory. No backend or embedded API keys are required. The cache stores the main app and previously requested maps when supported. Network access is required for the first load and uncached areas. Start from the public HTTPS link, or serve the repository root with a static HTTP server. Test examples are available for [stairs](https://michaelisyoung22.github.io/michi/station/?michi=stairs), [elevator](https://michaelisyoung22.github.io/michi/station/?michi=lift), [escalator](https://michaelisyoung22.github.io/michi/station/?michi=escalator), [turn](https://michaelisyoung22.github.io/michi/station/?michi=turn) and [Exit 6](https://michaelisyoung22.github.io/michi/station/?michi=exit6).
+
