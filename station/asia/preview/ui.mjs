@@ -1,5 +1,6 @@
-import {matchSign,readPhoto} from './scan.mjs'
+import {matchSign,readPhoto,rotation} from './scan.mjs'
 import {live} from './live.mjs'
+let stopRotation
 let destination=-1,model=false,stopModel
 function canModel(r){
  return destination<0?!!r.steps?.length:r.country==='JP'&&
@@ -89,6 +90,12 @@ function guide(start=0){
  if(station.id==='0150')return seoul(lift).map(e=>[e.floor,t(e.from==='hall'?26:({lift:25,escalator:22,gate:24,platform:21,underground:23})[e.type])])
  return checkpoints(walkingGraph(station),destination,start).map(s=>[station.code||station.operator,s])
 }
+function caution(r){
+ const text=selected(r).limitations||''
+ const specific=['Inside the paid','Walk starts','Walking estimate','Separate rail','JR East mobility','Airport Line only']
+ const i=specific.findIndex(k=>text.startsWith(k))
+ return t(i<0?62:63+i)
+}
 function scanUI(){
  return `<section class="scan"><label class="photo">${t(50)}<input type="file" accept="image/*" capture="environment"></label>
  <label><input id="sign" aria-label="${t(51)}" placeholder="${t(51)}"></label>
@@ -129,6 +136,7 @@ function bindScan(){
  }
 }
 function draw(){
+ stopRotation?.()
  stopModel?.()
  stopModel=null
  if(screen!=='walk')model=false
@@ -176,13 +184,13 @@ function draw(){
  else if(!kr)html+='<p>'+t(18)+'</p>'
  if(r.rail_steps)html+=`<article>${t(7)}<p>${r.rail_steps.map(x=>sign(x,lang)).join(' → ')}</p><a href="${r.rail_source}">${t(16)} ↗</a></article>`
  if(kr)html+=`${lang===4?t(57):''}<a class="primary" href="../?station=${r.id}${selectedExit?'&amp;exit='+selectedExit:''}">${t(15)} ${selectedExit} ↗</a>`
- if(!kr&&selected(r).limitations)html+='<small lang="en">'+selected(r).limitations+'</small>'
+ if(!kr&&list.length)html+='<small>'+caution(r)+'</small>'
  html+=plans
  html+=`<a href="${selected(r).source_url}">${t(16)} ↗</a>`
  }else if(screen==='setup'){
  html+=`<article>${t(60)}<h2>${isSeoul?'X106 · GTX-A · B3':point(0)}</h2>`
  if(isSeoul)html+=`<label>${t(8)}<input id="door" maxlength="3" placeholder="4-2" value="${door}"></label><small>${t(20)}</small>${button('lift',(lift?'✓ ':'')+t(25),'row')}`
- html+=`<p>${t(27)}</p>${button('start',t(9),'primary')}${save}</article>`
+ html+=`<p>${kr?t(27):caution(r)}</p>${button('start',t(9),'primary')}${save}</article>`
  }else if(screen==='walk'){
  const last=step+1===list.length
  html+=`<section class="directions">
@@ -196,7 +204,7 @@ function draw(){
  <div class="controls">${button('lost',t(14))}${save}</div>
  <footer>${button('next',t(last?11:10),'primary')}</footer></section>`
  }else if(screen==='lost'){
- html+=`<h2>${t(33)}</h2><p>${t(34)}</p>${scanUI()}${button('outside',t(40),'row')}${timeline()}${button('setup',t(35),'primary')}`
+ html+=`<h2>${t(33)}</h2><p>${t(34)}</p>${scanUI()}<button id="rotation">${t(69)}</button><output id="angle"></output>${button('outside',t(40),'row')}${timeline()}${button('setup',t(35),'primary')}`
  }else if(screen==='outside'){
  html+=`<article><h2>${t(41)}</h2><a href="${selected(r).source_url}">${t(16)} ↗</a></article>${button('station',t(35),'row')}${button('reset',t(46),'primary')}`
  }else html+='<article>✓ '+t(44)+'<h2>'+point(list.length-1)+'</h2>'+t(13)+button('home',t(12),'primary')+'</article>'
@@ -205,6 +213,7 @@ function draw(){
  main.innerHTML=html
  if($('#live'))live($('#live'),r,lang)
  if($('#sign'))bindScan()
+ if($('#rotation'))stopRotation=rotation($('#rotation'),$('#angle'),t)
  const scene=$('#scene')
  if(scene)import('./walk3d.mjs').then(({walk3d})=>{
   if(scene.isConnected)stopModel=walk3d(scene,{...r,steps:selected(r).steps},step,lang)
@@ -274,3 +283,8 @@ main.onclick=e=>{
 await Promise.all(countries.map(load))
 rows.sort((a,b)=>countries.indexOf(a.country)-countries.indexOf(b.country))
 draw()
+
+addEventListener('hashchange',()=>{
+ const next=location.hash.slice(1)
+ if(['A','B','C'].includes(next)){theme=next;draw()}
+})

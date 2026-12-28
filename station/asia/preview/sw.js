@@ -2,7 +2,7 @@
 // Let old sessions finish before replacing a complete, compatible bundle.
 const root = self.registration.scope
 const prefix = 'michi-preview:' + root + ':'
-const version = prefix + '5'
+const version = prefix + '7'
 const shell = new Set([
   'index.html', 'ui.css', 'ui.mjs', 'engine.mjs', 'words.mjs', 'signs.mjs', 'live.mjs', 'scan.mjs', 'walk3d.mjs',
   'lines.svg', '../icons.js', '../michi.svg', '../shiba0.webp',
@@ -28,6 +28,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url)
   if (request.mode === 'navigate') {
     url.search = ''
+    url.hash = ''
     if (url.href === root) url.pathname += 'index.html'
     if (url.href !== root + 'index.html') return
   }

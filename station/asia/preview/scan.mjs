@@ -23,13 +23,24 @@ function install(){
  })
 }
 export async function readPhoto(file){
- await install()
  const bitmap=await createImageBitmap(file)
+ // Accept plain station/exit codes only. Never follow a URL from a QR.
+ if(window.BarcodeDetector){
+  try{
+   const detector=new BarcodeDetector({formats:['qr_code']})
+   const codes=await detector.detect(bitmap)
+   if(codes.length===1&&/^[a-zA-Z]{1,3}[- ]?\d{1,3}[a-zA-Z]?$/.test(codes[0].rawValue)){
+    bitmap.close()
+    return codes[0].rawValue
+   }
+  }catch{} // Optional API on some mobile browsers.
+ }
  const canvas=document.createElement('canvas')
  const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height))
  canvas.width=bitmap.width*scale;canvas.height=bitmap.height*scale
  canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height)
  bitmap.close()
+ await install()
  const root=new URL('../ocr/',location.href).href
  const worker=await window.Tesseract.createWorker('eng',1,{
   workerPath:root+'worker.min.js',workerBlobURL:false,corePath:root+'tesseract-core-lstm.wasm.js',langPath:root.slice(0,-1)
@@ -39,4 +50,39 @@ export async function readPhoto(file){
   const {data}=await worker.recognize(canvas)
   return data.text.trim().slice(0,100)
  }finally{await worker.terminate()}
+}
+
+// Use only relative changes. Heading cannot be anchored to an unmeasured corridor.
+export function rotation(button,output,t){
+ let first=null,timer,active=false
+ const stop=()=>{
+  active=false
+  clearTimeout(timer)
+  removeEventListener('deviceorientation',update)
+  button.textContent=t(69)
+ }
+ const fail=()=>{stop();output.textContent=t(71)}
+ function update(e){
+  if(!button.isConnected){stop();return}
+  if(!Number.isFinite(e.alpha))return
+  clearTimeout(timer)
+  first??=e.alpha
+  const angle=Math.round((e.alpha-first+540)%360-180)
+  output.textContent=t(70)+' · '+angle+'°'
+  timer=setTimeout(fail,4000)
+ }
+ button.onclick=async()=>{
+  if(active){stop();output.textContent='';return}
+  const Sensor=window.DeviceOrientationEvent
+  if(!Sensor)return fail()
+  active=true
+  button.textContent=t(72)
+  try{
+   if(Sensor.requestPermission&&await Sensor.requestPermission()!=='granted')return fail()
+   if(!active||!button.isConnected)return stop()
+   addEventListener('deviceorientation',update)
+   timer=setTimeout(fail,4000)
+  }catch{fail()}
+ }
+ return stop
 }

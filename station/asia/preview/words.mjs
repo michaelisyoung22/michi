@@ -67,3 +67,16 @@ words.push(...[
 'Check your starting point|출발 위치 확인|出発地点を確認|确认起点|確認起點',
 'No matching checkpoint. Check the map or ask staff.|일치하는 지점이 없습니다. 안내도나 역무원에게 확인하세요.|一致する地点がありません。構内図か駅係員にご確認ください。|没有匹配点，请查看站内图或询问工作人员。|沒有相符地點，請查閱車站平面圖或詢問職員。'
 ].map(s=>s.split('|')))
+words.push(...[
+'Check local signs, fares, gates, hours and lift availability. Partial route only.|일부 구간만 안내합니다. 현장 표지, 요금, 개찰구, 운영 시간과 승강기 상태를 확인하세요.|一部区間のみです。現地の表示・運賃・改札・営業時間・エレベーターの状況をご確認ください。|仅提供部分路线。请确认标志、票价、闸机、开放时间及电梯状态。|僅提供部分路線。請確認標誌、票價、閘機、開放時間及升降機狀態。',
+'Paid area · Only between these two gates|유료 구역 · 두 개찰구 사이 이동 전용|改札内・この2か所の改札間のみ通行可|付费区内，仅限这两个闸口之间通行|付費區內，僅限這兩個閘口之間通行',
+'Start on Level 3 of T2. The route from the MRT platform is unverified.|T2 3층에서 출발합니다. MRT 승강장부터 연결되는 길은 미확인입니다.|T2の3階からです。MRTホームからの経路は未確認です。|从T2三楼出发。尚未核实从地铁站台出发的路线。|從T2三樓出發。尚未核實從地鐵月台出發的路線。',
+'Walking time only · Check signs for turns|도보 시간만 제공 · 갈림길은 현장 표지 확인|徒歩時間のみ・分岐は現地の表示を確認|仅提供步行时间，请按现场指示转弯|僅提供步行時間，請按現場指示轉彎',
+'Separate train · Check fares and service|별도 철도 이용 · 운임과 운행 확인|別路線・運賃と運行状況を確認|另乘列车，请确认票价和运行情况|另乘列車，請確認票價和服務狀況',
+'JR East mobility scooter guidance · Check lifts|JR 동일본 전동스쿠터 안내 기준 · 승강기 상태 확인|JR東日本のハンドル形電動車いす向け案内・エレベーターの状況を確認|参考JR东日本电动代步车指南，请确认电梯状态|參考JR東日本電動代步車指南，請確認升降機狀態',
+'Airport Line only · Check central gate and lift signs|공항선 전용 · 중앙 개찰구와 승강기 표지 확인|空港線のみ・中央改札口とエレベーターの表示を確認|仅限机场线，请确认中央闸口及电梯标志|僅限機場線，請確認中央閘口及升降機標誌',
+'Measure phone rotation|휴대전화 회전 확인|端末の回転を測る|测量手机转角|測量手機轉角',
+'Relative to start · Not a compass|시작 시점 대비 변화 · 나침반 아님|開始時からの相対角度・方位ではありません|相对起始角度，非指南针|相對起始角度，非指南針',
+'No sensor reading. Check signs manually.|센서값 없음 · 현장 표지로 확인하세요.|センサー情報なし。表示を確認してください。|无传感器数据，请手动确认标志。|無感應器資料，請手動確認標誌。',
+'Stop measuring|측정 중지|計測終了|停止测量|停止測量'
+].map(s=>s.split('|')))
