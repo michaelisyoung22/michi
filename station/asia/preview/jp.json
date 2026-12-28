@@ -136,7 +136,11 @@
       "有楽町線",
       "유라쿠초선",
       "副都心線",
-      "후쿠토신선"
+      "후쿠토신선",
+      "有楽町線 ホーム（和光市寄り）",
+      "エレベーター",
+      "南通路西改札",
+      "4番出入口（エソラ）"
     ],
     "source_url": "https://www.tokyometro.jp/station/ikebukuro/index.html",
     "source_provider": "Tokyo Metro",
@@ -147,7 +151,27 @@
     "effective_date": null,
     "confidence_level": "high",
     "verification_status": "official",
-    "limitations": "Station index only. No verified route."
+    "limitations": "Selected checkpoints only. Consult each route source. No live access data.",
+    "routes": [
+      {
+        "steps": [
+          "有楽町線 ホーム（和光市寄り）",
+          "エレベーター",
+          "南通路西改札",
+          "エレベーター",
+          "4番出入口（エソラ）"
+        ],
+        "source_url": "https://www.tokyometro.jp/station/ikebukuro/accessibility/index.html",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Tokyo Metro"
+      }
+    ]
   },
   {
     "city": "Tokyo",
@@ -162,7 +186,11 @@
       "銀座線",
       "긴자선",
       "日比谷線",
-      "히비야선"
+      "히비야선",
+      "銀座線 ホーム（浅草寄り）",
+      "エレベーター",
+      "JR上野駅方面改札",
+      "JR上野駅コンコース"
     ],
     "source_url": "https://www.tokyometro.jp/station/ueno/index.html",
     "source_provider": "Tokyo Metro",
@@ -173,7 +201,27 @@
     "effective_date": null,
     "confidence_level": "high",
     "verification_status": "official",
-    "limitations": "Station index only. No verified route."
+    "limitations": "Selected checkpoints only. Consult each route source. No live access data.",
+    "routes": [
+      {
+        "steps": [
+          "銀座線 ホーム（浅草寄り）",
+          "エレベーター",
+          "JR上野駅方面改札",
+          "エレベーター",
+          "JR上野駅コンコース"
+        ],
+        "source_url": "https://www.tokyometro.jp/station/ueno/accessibility/index.html",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Tokyo Metro"
+      }
+    ]
   },
   {
     "city": "Tokyo",
@@ -186,7 +234,12 @@
     "steps": [],
     "aliases": [
       "銀座線",
-      "긴자선"
+      "긴자선",
+      "1番線ホーム",
+      "エレベーター",
+      "吾妻橋方面改札",
+      "浅草寺・雷門方面改札",
+      "1番出入口"
     ],
     "source_url": "https://www.tokyometro.jp/station/asakusa/index.html",
     "source_provider": "Tokyo Metro",
@@ -197,7 +250,29 @@
     "effective_date": null,
     "confidence_level": "high",
     "verification_status": "official",
-    "limitations": "Station index only. No verified route."
+    "limitations": "Selected checkpoints only. Consult each route source. No live access data.",
+    "routes": [
+      {
+        "steps": [
+          "1番線ホーム",
+          "エレベーター",
+          "吾妻橋方面改札",
+          "エレベーター",
+          "浅草寺・雷門方面改札",
+          "エレベーター",
+          "1番出入口"
+        ],
+        "source_url": "https://www.tokyometro.jp/station/asakusa/accessibility/index.html",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Tokyo Metro"
+      }
+    ]
   },
   {
     "city": "Tokyo",
@@ -214,7 +289,11 @@
       "丸ノ内線",
       "마루노우치선",
       "日比谷線",
-      "히비야선"
+      "히비야선",
+      "銀座線 ホーム（浅草寄り）",
+      "エレベーター",
+      "銀座四丁目交差点改札",
+      "A7番出入口"
     ],
     "source_url": "https://www.tokyometro.jp/station/ginza/index.html",
     "source_provider": "Tokyo Metro",
@@ -225,7 +304,27 @@
     "effective_date": null,
     "confidence_level": "high",
     "verification_status": "official",
-    "limitations": "Station index only. No verified route."
+    "limitations": "Selected checkpoints only. Consult each route source. No live access data.",
+    "routes": [
+      {
+        "steps": [
+          "銀座線 ホーム（浅草寄り）",
+          "エレベーター",
+          "銀座四丁目交差点改札",
+          "エレベーター",
+          "A7番出入口"
+        ],
+        "source_url": "https://www.tokyometro.jp/station/ginza/accessibility/index.html",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Tokyo Metro"
+      }
+    ]
   },
   {
     "city": "Tokyo",
@@ -238,7 +337,11 @@
     "steps": [],
     "aliases": [
       "日比谷線",
-      "히비야선"
+      "히비야선",
+      "日比谷線 ホーム（北千住寄り）",
+      "エレベーター",
+      "JR秋葉原駅方面改札",
+      "3番出入口"
     ],
     "source_url": "https://www.tokyometro.jp/station/akihabara/index.html",
     "source_provider": "Tokyo Metro",
@@ -249,7 +352,27 @@
     "effective_date": null,
     "confidence_level": "high",
     "verification_status": "official",
-    "limitations": "Station index only. No verified route."
+    "limitations": "Selected checkpoints only. Consult each route source. No live access data.",
+    "routes": [
+      {
+        "steps": [
+          "日比谷線 ホーム（北千住寄り）",
+          "エレベーター",
+          "JR秋葉原駅方面改札",
+          "エレベーター",
+          "3番出入口"
+        ],
+        "source_url": "https://www.tokyometro.jp/station/akihabara/accessibility/index.html",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Tokyo Metro"
+      }
+    ]
   },
   {
     "city": "Tokyo",
@@ -267,7 +390,11 @@
       "千代田線",
       "치요다선",
       "半蔵門線",
-      "한조몬선"
+      "한조몬선",
+      "3～6番線ホーム（中央）",
+      "エレベーター",
+      "青山学院・青山通り方面改札",
+      "B3番出入口"
     ],
     "source_url": "https://www.tokyometro.jp/station/omote-sando/index.html",
     "source_provider": "Tokyo Metro",
@@ -278,7 +405,27 @@
     "effective_date": null,
     "confidence_level": "high",
     "verification_status": "official",
-    "limitations": "Station index only. No verified route."
+    "limitations": "Selected checkpoints only. Consult each route source. No live access data.",
+    "routes": [
+      {
+        "steps": [
+          "3～6番線ホーム（中央）",
+          "エレベーター",
+          "青山学院・青山通り方面改札",
+          "エレベーター",
+          "B3番出入口"
+        ],
+        "source_url": "https://www.tokyometro.jp/station/omote-sando/accessibility/index.html",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Tokyo Metro"
+      }
+    ]
   },
   {
     "city": "Tokyo",
@@ -291,7 +438,11 @@
     "steps": [],
     "aliases": [
       "日比谷線",
-      "히비야선"
+      "히비야선",
+      "日比谷線 ホーム（中目黒寄り）",
+      "エレベーター",
+      "西麻布方面改札",
+      "六本木ヒルズ 6:00～24:20"
     ],
     "source_url": "https://www.tokyometro.jp/station/roppongi/index.html",
     "source_provider": "Tokyo Metro",
@@ -302,7 +453,27 @@
     "effective_date": null,
     "confidence_level": "high",
     "verification_status": "official",
-    "limitations": "Station index only. No verified route."
+    "limitations": "Selected checkpoints only. Consult each route source. No live access data.",
+    "routes": [
+      {
+        "steps": [
+          "日比谷線 ホーム（中目黒寄り）",
+          "エレベーター",
+          "西麻布方面改札",
+          "エレベーター",
+          "六本木ヒルズ 6:00～24:20"
+        ],
+        "source_url": "https://www.tokyometro.jp/station/roppongi/accessibility/index.html",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Tokyo Metro"
+      }
+    ]
   },
   {
     "city": "Tokyo",
@@ -316,7 +487,11 @@
     "aliases": [
       "Shinbashi",
       "銀座線",
-      "긴자선"
+      "긴자선",
+      "銀座線 ホーム（浅草寄り）",
+      "エレベーター",
+      "JR新橋駅方面改札",
+      "エレベーター専用口"
     ],
     "source_url": "https://www.tokyometro.jp/station/shimbashi/index.html",
     "source_provider": "Tokyo Metro",
@@ -327,7 +502,27 @@
     "effective_date": null,
     "confidence_level": "high",
     "verification_status": "official",
-    "limitations": "Station index only. No verified route."
+    "limitations": "Selected checkpoints only. Consult each route source. No live access data.",
+    "routes": [
+      {
+        "steps": [
+          "銀座線 ホーム（浅草寄り）",
+          "エレベーター",
+          "JR新橋駅方面改札",
+          "エレベーター",
+          "エレベーター専用口"
+        ],
+        "source_url": "https://www.tokyometro.jp/station/shimbashi/accessibility/index.html",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Tokyo Metro"
+      }
+    ]
   },
   {
     "city": "Tokyo",
@@ -342,7 +537,12 @@
       "Tokyo Skytree",
       "스카이트리",
       "半蔵門線",
-      "한조몬선"
+      "한조몬선",
+      "半蔵門線 ホーム（中央）",
+      "エレベーター",
+      "押上方面改札",
+      "B3番出入口",
+      "A1番出入口"
     ],
     "source_url": "https://www.tokyometro.jp/station/oshiage/index.html",
     "source_provider": "Tokyo Metro",
@@ -353,14 +553,52 @@
     "effective_date": null,
     "confidence_level": "high",
     "verification_status": "official",
-    "limitations": "Station index only. No verified route."
+    "limitations": "Selected checkpoints only. Consult each route source. No live access data.",
+    "routes": [
+      {
+        "steps": [
+          "半蔵門線 ホーム（中央）",
+          "エレベーター",
+          "押上方面改札",
+          "エレベーター",
+          "B3番出入口"
+        ],
+        "source_url": "https://www.tokyometro.jp/station/oshiage/accessibility/index.html",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Tokyo Metro"
+      },
+      {
+        "steps": [
+          "半蔵門線 ホーム（中央）",
+          "エレベーター",
+          "押上方面改札",
+          "エレベーター",
+          "A1番出入口"
+        ],
+        "source_url": "https://www.tokyometro.jp/station/oshiage/accessibility/index.html",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Tokyo Metro"
+      }
+    ]
   },
   {
     "city": "Tokyo",
     "en": "Shinjuku",
     "local": "新宿",
     "ko": "신주쿠",
-    "line": "Yamanote",
+    "line": "Yamanote / Narita Express / Saikyo / Shonan-Shinjuku",
     "code": "",
     "operator": "JR East",
     "steps": [],
@@ -369,7 +607,20 @@
       "야마노테선",
       "新宿駅",
       "신쥬쿠",
-      "Sinjuku"
+      "Sinjuku",
+      "成田エクスプレス 5・6番線",
+      "埼京線・湘南新宿ライン ホーム経由",
+      "南コンコース エレベーター",
+      "山手線ホーム",
+      "Narita Express",
+      "NEX",
+      "나리타 익스프레스",
+      "新南改札 5:45～24:00",
+      "バスタ新宿",
+      "4F 高速バスのりば",
+      "Busta Shinjuku",
+      "바스타 신주쿠",
+      "Shinjuku Expressway Bus Terminal"
     ],
     "source_url": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=866",
     "source_provider": "JR East",
@@ -380,7 +631,42 @@
     "effective_date": null,
     "confidence_level": "high",
     "verification_status": "official",
-    "limitations": "Station index only. No verified route."
+    "limitations": "Selected checkpoints only. Consult each route source. No live access data.",
+    "routes": [
+      {
+        "steps": [
+          "成田エクスプレス 5・6番線",
+          "埼京線・湘南新宿ライン ホーム経由",
+          "南コンコース エレベーター",
+          "山手線ホーム"
+        ],
+        "source_url": "https://www.jreast.co.jp/estation/stations/866.html",
+        "limitations": "JR East mobility scooter transfer guidance. Check elevator status.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "JR East"
+      },
+      {
+        "steps": [
+          "新南改札 5:45～24:00",
+          "バスタ新宿",
+          "4F 高速バスのりば"
+        ],
+        "source_url": "https://shinjuku-busterminal.co.jp/access/",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Shinjuku Expressway Bus Terminal"
+      }
+    ]
   },
   {
     "city": "Tokyo",
@@ -462,7 +748,14 @@
       "Osaka Umeda",
       "오사카 우메다",
       "御堂筋線",
-      "미도스지선"
+      "미도스지선",
+      "スロープ",
+      "阪急三番街方面",
+      "Hankyu Sanbangai",
+      "한큐 삼번가",
+      "スロープ・中北東改札口",
+      "通路",
+      "梅田地下街方面"
     ],
     "source_url": "https://subway.osakametro.co.jp/station_guide/M/m16/index.php",
     "source_provider": "Osaka Metro",
@@ -473,7 +766,45 @@
     "effective_date": null,
     "confidence_level": "high",
     "verification_status": "official",
-    "limitations": "Selected checkpoints only. Check signs, gates, hours and lift status on site."
+    "limitations": "Selected checkpoints only. Consult each route source. No live access data.",
+    "routes": [
+      {
+        "steps": [
+          "1番線ホーム",
+          "エレベーター",
+          "スロープ・北改札口",
+          "スロープ",
+          "阪急三番街方面"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m16/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro"
+      },
+      {
+        "steps": [
+          "1番線ホーム",
+          "エレベーター",
+          "スロープ・中北東改札口",
+          "通路",
+          "梅田地下街方面"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m16/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro"
+      }
+    ]
   },
   {
     "city": "Osaka",
@@ -505,7 +836,12 @@
       "Nanba",
       "Exit 15-B",
       "御堂筋線",
-      "미도스지선"
+      "미도스지선",
+      "Dotonbori",
+      "Doutonbori",
+      "도톤보리",
+      "道頓堀",
+      "道顿堀"
     ],
     "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
     "source_provider": "Osaka Metro",
@@ -516,7 +852,8 @@
     "effective_date": null,
     "confidence_level": "high",
     "verification_status": "official",
-    "limitations": "Selected checkpoints only. Check signs, gates, hours and lift status on site."
+    "limitations": "Selected checkpoints only. Check signs, gates, hours and lift status on site.",
+    "landmark_source": "https://osaka-info.jp/spot/dotonbori/"
   },
   {
     "city": "Osaka",
@@ -756,7 +1093,12 @@
       "大阪駅",
       "おおさか",
       "Ōsaka",
-      "오오사카"
+      "오오사카",
+      "うめきた地下口",
+      "改札内連絡通路",
+      "西口",
+      "Umekita Underground Gate",
+      "West Gate"
     ],
     "source_url": "https://www.westjr.co.jp/global/en/timetable/pdf/station_osaka.pdf",
     "source_provider": "JR West",
@@ -767,7 +1109,25 @@
     "effective_date": "2026-01-14",
     "confidence_level": "high",
     "verification_status": "official",
-    "limitations": "Station index only. No verified route."
+    "limitations": "Selected checkpoints only. Consult each route source. No live access data.",
+    "routes": [
+      {
+        "steps": [
+          "うめきた地下口",
+          "改札内連絡通路",
+          "西口"
+        ],
+        "source_url": "https://www.westjr.co.jp/global/en/timetable/pdf/station_osaka.pdf",
+        "limitations": "Inside the paid area. Passage restricted to these two gates.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": "2026-01-14",
+        "source_type": "official_station_map",
+        "source_provider": "JR West"
+      }
+    ]
   },
   {
     "city": "Kyoto",
@@ -781,7 +1141,22 @@
     "aliases": [
       "きょうと",
       "京都駅",
-      "쿄토"
+      "쿄토",
+      "在来線西口改札を出て右へ",
+      "伊勢丹を左に直進",
+      "エスカレーターで下る",
+      "中央口で右へ",
+      "信号を渡る",
+      "ニデック京都タワー 正面入口",
+      "Kyoto Tower",
+      "교토타워",
+      "京都塔",
+      "京都ポルタ",
+      "東エリア 地下鉄改札口",
+      "ニデック京都タワー前地下道",
+      "ニデック京都タワー 地下入口 11:00～23:00",
+      "Kyoto Porta",
+      "교토 포르타"
     ],
     "source_url": "https://www.westjr.co.jp/global/en/timetable/pdf/station_kyoto.pdf",
     "source_provider": "JR West",
@@ -792,7 +1167,45 @@
     "effective_date": "2025-09-01",
     "confidence_level": "high",
     "verification_status": "official",
-    "limitations": "Station index only. No verified route."
+    "limitations": "Selected checkpoints only. Consult each route source. No live access data.",
+    "routes": [
+      {
+        "steps": [
+          "在来線西口改札を出て右へ",
+          "伊勢丹を左に直進",
+          "エスカレーターで下る",
+          "中央口で右へ",
+          "信号を渡る",
+          "ニデック京都タワー 正面入口"
+        ],
+        "source_url": "https://www.kyoto-tower.jp/access/",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": "2025-09-01",
+        "source_type": "official_access",
+        "source_provider": "Nidec Kyoto Tower"
+      },
+      {
+        "steps": [
+          "京都ポルタ",
+          "東エリア 地下鉄改札口",
+          "ニデック京都タワー前地下道",
+          "ニデック京都タワー 地下入口 11:00～23:00"
+        ],
+        "source_url": "https://www.kyoto-tower.jp/access/",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": "2025-09-01",
+        "source_type": "official_access",
+        "source_provider": "Nidec Kyoto Tower"
+      }
+    ]
   },
   {
     "city": "Osaka",
@@ -828,7 +1241,13 @@
       "空港線",
       "七隈線",
       "はかた",
-      "博多駅"
+      "博多駅",
+      "空港線 ホーム B3F",
+      "エレベーター",
+      "中央改札口 B2F",
+      "JRコンコース 1F",
+      "JR Hakata",
+      "하카타역"
     ],
     "source_url": "https://subway.city.fukuoka.lg.jp/eki/stations/hakata.php",
     "source_provider": "Fukuoka City Subway",
@@ -839,6 +1258,136 @@
     "effective_date": null,
     "confidence_level": "high",
     "verification_status": "official",
-    "limitations": "Station index only. No verified route."
+    "limitations": "Selected checkpoints only. Consult each route source. No live access data.",
+    "routes": [
+      {
+        "steps": [
+          "空港線 ホーム B3F",
+          "エレベーター",
+          "中央改札口 B2F",
+          "エレベーター",
+          "JRコンコース 1F"
+        ],
+        "source_url": "https://subway.city.fukuoka.lg.jp/eki/stations/hakata.php",
+        "limitations": "Airport Line only. Confirm the central gate and elevator signs.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Fukuoka City Subway"
+      }
+    ]
+  },
+  {
+    "city": "Tokyo",
+    "en": "Maihama",
+    "local": "舞浜",
+    "ko": "마이하마",
+    "line": "Keiyo / Musashino",
+    "code": "",
+    "operator": "JR East",
+    "steps": [],
+    "aliases": [
+      "Tokyo Disneyland",
+      "디즈니랜드",
+      "도쿄 디즈니랜드",
+      "Tokyo DisneySea",
+      "디즈니씨",
+      "迪士尼乐园",
+      "迪士尼樂園",
+      "東京ディズニーランド",
+      "Tokyo Disney Resort",
+      "Chiba",
+      "치바",
+      "JR舞浜駅",
+      "徒歩 約5分",
+      "徒歩 約2分",
+      "リゾートゲートウェイ・ステーション",
+      "ディズニーリゾートライン",
+      "東京ディズニーシー・ステーション",
+      "徒歩 約1分",
+      "東京ディズニーシー"
+    ],
+    "source_url": "https://www.tokyodisneyresort.jp/tdl/access/railway_bus.html",
+    "source_provider": "Tokyo Disney Resort",
+    "source_type": "official_access",
+    "license": "No redistribution rights assumed; facts and links only",
+    "retrieved_at": "2026-12-28",
+    "verified_at": "2026-12-28",
+    "effective_date": null,
+    "confidence_level": "high",
+    "verification_status": "official",
+    "limitations": "Tokyo metropolitan search region, in Urayasu, Chiba. Walking estimates and rail overview only.",
+    "routes": [
+      {
+        "steps": [
+          "JR舞浜駅",
+          "徒歩 約5分",
+          "東京ディズニーランド"
+        ],
+        "source_url": "https://www.tokyodisneyresort.jp/tdl/access/railway_bus.html",
+        "limitations": "Walking estimate only. No indoor or street-level turns.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Tokyo Disney Resort"
+      },
+      {
+        "steps": [
+          "JR舞浜駅",
+          "徒歩 約2分",
+          "リゾートゲートウェイ・ステーション",
+          "ディズニーリゾートライン",
+          "東京ディズニーシー・ステーション",
+          "徒歩 約1分",
+          "東京ディズニーシー"
+        ],
+        "source_url": "https://www.tokyodisneyresort.jp/tdl/access/railway_bus.html",
+        "limitations": "Separate rail journey. Check fares and operations.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Tokyo Disney Resort"
+      }
+    ]
+  },
+  {
+    "city": "Osaka",
+    "en": "Universal City",
+    "local": "ユニバーサルシティ",
+    "ko": "유니버설시티",
+    "line": "JR Yumesaki",
+    "code": "",
+    "operator": "JR West",
+    "steps": [],
+    "aliases": [
+      "USJ",
+      "Universal Studios Japan",
+      "유니버설 스튜디오 재팬",
+      "유니버셜 스튜디오",
+      "ユニバーサル・スタジオ・ジャパン",
+      "日本环球影城",
+      "日本環球影城",
+      "ゆめ咲線"
+    ],
+    "source_url": "https://www.westjr.co.jp/global/en/timetable/pdf/ubn_en.pdf",
+    "source_provider": "JR West",
+    "source_type": "official_rail_map",
+    "license": "No redistribution rights assumed; facts and links only",
+    "retrieved_at": "2026-12-28",
+    "verified_at": "2026-12-28",
+    "effective_date": "2026-03-14",
+    "confidence_level": "high",
+    "verification_status": "official",
+    "limitations": "Station search only. USJ is a landmark alias. No park access route verified.",
+    "landmark_source": "https://osaka-info.jp/spot/universal-studios-japan/"
   }
 ]

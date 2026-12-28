@@ -1,0 +1,214 @@
+import { sign } from './signs.mjs'
+
+const clamp = x => Math.max(0, Math.min(1, x))
+const ease = x => clamp(x)**2 * (3-2*clamp(x))
+const lift = s => /エレベーター|リフト/.test(s)
+const gate = s => /改札/.test(s)
+const colors = { M08:'#ec303b', M17:'#ec303b', M16:'#db1532', T20:'#694a32', Y11:'#1763a4', CEN:'#1978b7', AUS:'#945327', CG2:'#097860', 'G01/Z01/F16':'#8a6cc9' }
+
+// Synthetic scene coordinates only. The signs and their order come from the record.
+function scene(ctx, station, i, t) {
+  const label = station.steps[i], code = station.code
+  const osaka = station.city === 'Osaka'
+  const platform = /ホーム|Island Line/.test(label)
+  const airport = code === 'CG2'
+  const outside = /^地上/.test(label) || i === station.steps.length-1 && /出入口/.test(label)
+  const color = colors[code] || '#cc223d'
+  const hall = osaka ? 4.4 : airport ? 5 : 3.5
+  const ceil = osaka && platform ? 5.6 : 3.55
+  const isLift = lift(label), isGate = gate(label)
+  const distance = isLift ? 5-3.25*ease(t/.29)-2.72*ease((t-.39)/.2)-2.9*ease((t-.84)/.16)
+    : isGate ? 5-3.4*ease(t/.48)-4*ease((t-.68)/.32) : 6-6*t
+  const project = (x,y,z) => [320+346*x/z, 188+346*(1.56-y)/z]
+  function poly(fill, ...points) {
+    ctx.fillStyle=fill
+    ctx.beginPath()
+    for (const point of points) ctx.lineTo(...point)
+    ctx.closePath()
+    ctx.fill()
+  }
+  function face(fill,x,y,w,h,z) {
+    if(z<.15)return
+    const [a,b] = project(x,y+h,z)
+    ctx.fillStyle=fill
+    ctx.fillRect(a,b,w*346/z,h*346/z)
+  }
+  function lengthwise(fill,x1,y1,x2,y2,near,far) {
+    if(far<=.15)return
+    near=Math.max(.15,near)
+    poly(fill,project(x1,y1,near),project(x2,y2,near),project(x2,y2,far),project(x1,y1,far))
+  }
+  function gradient(a,b,top,bottom) {
+    const g=ctx.createLinearGradient(0,top,0,bottom)
+    g.addColorStop(0,a);g.addColorStop(1,b)
+    return g
+  }
+  ctx.fillStyle=gradient(outside?'#86cefa':'#8d9daa','#eef7ff',0,190)
+  ctx.fillRect(0,0,640,400)
+  ctx.fillStyle=gradient('#f9fafb',osaka?'#b6b2a9':'#98aebe',188,400)
+  ctx.fillRect(0,188,640,212)
+  for(let x=-hall;x<hall;x+=1)lengthwise('#40576533',x,0,x+.014,0,.2,45)
+  for(let z=distance+31;z>.15;z-=1)lengthwise('#29415a30',-hall,0,hall,0,z,z+.016)
+  if(!outside){
+    lengthwise('#d2dce4',-hall,ceil,hall,ceil,.2,44)
+    for(const side of [-1,1]){
+      const wall=side*hall
+      lengthwise(airport?'#b7ddf1':platform?'#324550':'#dadfdc',wall,0,wall,ceil,.2,44)
+      lengthwise(color,wall,.95,wall,1.08,.2,44)
+      lengthwise('#f9ffff',side*1.25,ceil,side*1.6,ceil,.2,44)
+      lengthwise('#f6c541',side*1.76,0,side*2.07,0,.2,44)
+      for(let z=distance+33;z>.15;z-=3){
+        const x=side*(hall-.88)
+        lengthwise('#809197',wall,0,wall,ceil,z,z+.05)
+        if(platform){
+          lengthwise('#9fbac9',wall,.15,wall,1.98,z,z+2.98)
+          lengthwise('#384957',wall,.54,wall,1.75,z+.2,z+2.74)
+          lengthwise('#627780',wall,.15,wall,1.98,z+1.42,z+1.55)
+          lengthwise(color,wall,.28,wall,.4,z,z+2.98)
+        }
+        if(osaka && platform){
+          for(let k=0;k<9;k++){
+            const rib = (n,depth) => project(side*hall*Math.sin(n*Math.PI/18),ceil-2.3+2.3*Math.cos(n*Math.PI/18),depth)
+            poly('#627582',rib(k,z),rib(k+1,z),rib(k+1,z+.17),rib(k,z+.17))
+          }
+        } else lengthwise('#899ba9',0,ceil,wall,ceil,z,z+.12)
+        lengthwise('#556670',x,0,x,ceil,z,z+.5)
+        face(osaka?'#e3d9c9':'#eef2f2',x-.18,0,.36,ceil,z)
+        face(color,x-.18,1.2,.36,.31,z)
+        face('#304457',x-.18,0,.36,.18,z)
+      }
+    }
+  }
+  const d=distance
+  if(!isLift || d>1.85 || t>.93){
+    const z=Math.max(1.65,d+1.8)
+    lengthwise('#ffffff',-.1,.006,.1,.006,1,z)
+    lengthwise('#1764ff',-.065,.01,.065,.01,1,z)
+    poly('#1764ff',project(-.29,.02,2.95),project(0,.02,3.75),project(.29,.02,2.95))
+  }
+  if(isLift){
+    // Two thresholds hide the transition while the cabin moves.
+    const sideWall=gradient('#566572','#cbd6da',0,400)
+    for(const side of [-1,1]){
+      lengthwise(sideWall,side*1.1,0,side*1.1,2.6,d,d+2.6)
+      lengthwise('#eff5f8',side*1.1,.87,side*1.1,.94,d,d+2.6)
+    }
+    lengthwise('#c8cfce',-1.1,0,1.1,0,d,d+2.6)
+    lengthwise('#f8ffff',-1.1,2.6,1.1,2.6,d,d+2.6)
+    function doors(z,open){
+      face('#3f5062',-1.3,0,.49,2.65,z)
+      face('#3f5062',.81,0,.49,2.65,z)
+      face('#26394b',-1.3,2.25,2.6,.4,z)
+      for(const s of [-1,1]){
+        const x=s>0?.81*open:-.81
+        face(gradient('#cfd7da','#7b909f',0,400),x,0,.81*(1-open),2.25,z)
+        if(open<1)face('#455969',s*.81*open-.006,0,.012,2.25,z)
+      }
+      face('#0c2034',.89,1.07,.16,.39,z)
+      face(t<.22?'#bdd0d9':'#64ffc9',.93,1.26,.08,.08,z)
+      face('#f8fdff',-.36,2.32,.72,.08,z)
+      if(t>.58&&t<.76&&z>.15){
+        const y=1.12+.3*((t-.58)/.18)
+        face('#132e44',-.18,1.07,.36,.55,z)
+        poly('#4ef7bd',project(-.1,y,z),project(0,y+.13,z),project(.1,y,z))
+      }
+      if(z>.15){
+        const [x,y]=project(0,1.8,z)
+        ctx.fillStyle='#113955';ctx.textAlign='center';ctx.font='bold '+(52/z)+'px system-ui'
+        if(open<.03 && t<.56)ctx.fillText('↕',x,y)
+      }
+    }
+    doors(d+2.6,ease((t-.75)/.1))
+    doors(d,ease((t-.28)/.12))
+  }
+  if(isGate){
+    for(const s of [-1,1]){
+      const x=s*.55
+      lengthwise('#344955',x,0,x,1.03,d,d+1.36)
+      lengthwise('#b2c2c7',x,1.03,x+s*.4,1.03,d,d+1.36)
+      face('#8ea2aa',s>0?x:x-.4,0,.4,1.03,d)
+      face('#21394d',s>0?x:x-.4,.61,.4,.42,d)
+      face(t<.59?'#ffd84b':'#54ffb8',x+s*.2-.08,.75,.16,.05,d)
+      const wing=.55*(1-ease((t-.58)/.1))
+      face('#1da3b9',s>0?x-wing:x,.21,wing,.68,d+.33)
+    }
+    const tag=ease((t-.41)/.13)-ease((t-.58)/.1)
+    if(tag>0){
+      ctx.save();ctx.translate(540,470-tag*161);ctx.rotate(-.18)
+      ctx.fillStyle='#165bfb';ctx.beginPath();ctx.roundRect(-59,-34,118,68,10);ctx.fill()
+      ctx.font='bold 20px system-ui';ctx.fillStyle='white';ctx.textAlign='center';ctx.fillText('Michi',0,7)
+      ctx.restore()
+    }
+  }
+  // The fixed overlay keeps typography stable during perspective movement.
+  ctx.fillStyle=outside?'#ffe062':'#0d2339'
+  ctx.beginPath();ctx.roundRect(92,19,456,66,9);ctx.fill()
+  ctx.fillStyle=color;ctx.fillRect(105,30,7,44)
+  ctx.textAlign='center';ctx.fillStyle=outside?'#0d2339':'white'
+  ctx.font='700 24px system-ui,sans-serif'
+  ctx.fillText(label,327,60,408)
+  const fade=Math.max(i>0?1-t*16:0,i<station.steps.length-1?(t-.94)*16.67:0)
+  if(fade>0){ctx.fillStyle='rgba(233,243,255,'+clamp(fade)+')';ctx.fillRect(0,0,640,400)}
+}
+
+export function walk3d(container, station, step=0, lang=0) {
+  if(!station.steps?.length)return
+  const txt=(...a)=>a[lang]||a[0]
+  const warning=txt('Grade C · Illustration only, not live guidance','C등급 · 실제 길 안내가 아닌 예시','C等級 · イメージ映像、実際の案内ではありません','C级 · 示意动画，非实时导航','C級 · 示意動畫，非即時導航')
+  const play=txt('Play','재생','再生','播放','播放'), pause=txt('Pause','정지','一時停止','暂停','暫停')
+  const node=tag=>document.createElement(tag)
+  const canvas=node('canvas'), info=node('small'), text=node('div'), controls=node('div'), button=node('button'), slider=node('input')
+  canvas.width=960;canvas.height=600
+  canvas.style='display:block;width:100%;height:auto;border-radius:14px;margin:8px 0'
+  canvas.setAttribute('aria-hidden','true')
+  const ctx=canvas.getContext('2d',{alpha:false})
+  if(!ctx)return
+  ctx.scale(1.5,1.5)
+  controls.style='display:flex;align-items:center;gap:10px'
+  info.textContent=warning
+  button.type='button'
+  button.style='justify-content:center;background:#e3efff;color:#124291;border-radius:12px;min-width:85px;padding:6px'
+  slider.type='range';slider.min=0;slider.step='.01';slider.max=station.steps.length
+  slider.setAttribute('aria-label',txt('Preview position','재생 위치','再生位置','播放位置','播放位置'))
+  controls.append(button,slider)
+  container.replaceChildren(info,canvas,text,controls)
+  const limit=station.steps.length
+  let pos=Math.max(0,Math.min(step,limit-1)), last=0, frame=0, previous=-1
+  function render(){
+    const i=Math.min(limit-1,Math.floor(pos))
+    const phase=pos-i
+    scene(ctx,station,i,frame ? phase : .065+phase*.87)
+    if(i!==previous){
+      text.textContent=(i+1)+' / '+limit+' · '+sign(station.steps[i],lang)
+      slider.setAttribute('aria-valuetext',text.textContent)
+      previous=i
+    }
+    slider.value=pos
+  }
+  function tick(time){
+    if(!canvas.isConnected){stop();return}
+    const s=station.steps[Math.floor(pos)]
+    const duration=lift(s)?9200:gate(s)?6600:4800
+    if(last)pos=Math.min(limit,pos+Math.min(80,time-last)/duration)
+    last=time
+    render()
+    if(pos>=limit)stop()
+    else frame=requestAnimationFrame(tick)
+  }
+  function stop(){
+    cancelAnimationFrame(frame);frame=0;last=0
+    button.textContent='▶ '+play
+  }
+  function start(){
+    if(pos>=limit)pos=0
+    if(pos===Math.floor(pos))pos+=.065
+    button.textContent='Ⅱ '+pause
+    frame=requestAnimationFrame(tick)
+  }
+  button.onclick=()=>frame?stop():start()
+  slider.oninput=()=>{stop();pos=slider.valueAsNumber;render()}
+  render()
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)stop()
+  else start()
+  return stop
+}

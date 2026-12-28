@@ -1,4 +1,4 @@
-const RELEASE='16b',VERSION='michi-asia-v'+RELEASE,ROOT=new URL('./',self.location).href;
+const RELEASE='17a',VERSION='michi-asia-v'+RELEASE,ROOT=new URL('./',self.location).href;
 const files=['index.html','boot.js','style.css','indoor.css','plus.css','michi.svg','icons.js','app.js','plus.js','inventory.js','passages.js','hubs.js','field.js','connect.css','metro9.js','translations.js','data.js','doors.js','areas.js','anchors.js','times.js','routing.js','maps.js','arrivals.js','journey.js','street.js','where.js','model.js','plans.js','shiba0.webp','shiba2.webp','shiba3.webp','manifest.webmanifest','icon192.png','icon512.png'];
 // Install the shell, scripts, data and styles for one release atomically.
 const key=name=>new URL(name+'?v='+RELEASE,ROOT).href;

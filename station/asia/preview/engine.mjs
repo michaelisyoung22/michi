@@ -13,7 +13,8 @@ const areas={
 }
 export function index(row){
  row.names=[row.en,row.local,row.ko].map(norm)
- row.keys=[...row.names,row.code,row.line,row.city,row.country,row.operator,...row.aliases,
+ if(row.country.toUpperCase()==='JP')row.names.push(norm(row.local+'駅'),norm(row.ko+'역'),norm(row.en+' Station'))
+ row.keys=[...row.names,row.code,row.line,row.city,row.country,row.operator,...row.aliases,...(row.routes||[]).flatMap(p=>p.steps),
   ...(row.steps||[]),...(areas[row.country.toUpperCase()]||[]),...(areas[row.city]||[])].filter(Boolean).map(norm)
  return row
 }
@@ -71,4 +72,36 @@ export function seoul(lift){
  return route([edge('X106','B2','escalator','B3 → B2'),edge('B2','passage','underground','B2'),
  edge('X106','hall','lift','B3 → B2'),edge('hall','B1','lift','B2 → B1'),
  edge('B1','tap','gate','B1'),edge('tap','platform','lift','B1 → B2'),edge('passage','gate','gate','B2'),edge('gate','platform','platform','B2')],'X106','platform',lift?'lift':'escalator')
+}
+
+// Only join shared segments documented for a specific station. Generic lift
+// labels can denote different shafts even within one concourse.
+export function walkingGraph(station){
+ const edges=[],paths=new Map()
+ for(const d of [-1,...(station.routes||[]).keys()]){
+  const plan=station.routes?.[d]||station
+  if(!plan.steps?.length)continue
+  const nodes=plan.steps.map((label,i)=>{
+   const common=station.code==='M16'&&i<=2&&label===station.steps[i]&&
+    plan.steps.slice(0,i).every((s,j)=>s===station.steps[j])
+   return {id:common?'north-'+i:d+'-'+i,label}
+  })
+  paths.set(d,nodes)
+  for(let i=1;i<nodes.length;i++){
+   const {id:to,label}=nodes[i]
+   const from=nodes[i-1].id
+   if(edges.some(e=>e.from===from&&e.to===to))continue
+   edges.push({from,to,label,source:plan.source_url,status:'partial',
+    gate:/改札|gate\b/i.test(label)?true:null,
+    type:/エレベーター|リフト/.test(label)?'lift':'checkpoint',
+    floor:label.match(/\b(?:B?\d+F|L\d+)\b/)?.[0]||null})
+  }
+ }
+ return {paths,edges}
+}
+export function checkpoints(graph,d,start=0){
+ const nodes=graph.paths.get(d)
+ if(!nodes?.[start])return []
+ const path=route(graph.edges,nodes[start].id,nodes.at(-1).id)
+ return path?[nodes[start].label,...path.map(e=>e.label)]:[]
 }

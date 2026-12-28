@@ -1,4 +1,4 @@
-**로컬 검토 전용** · [A/B/C 비교판](preview/) · [개발 상태](PROJECT_STATUS.md) · 공개 배포 보류
+**17a 개발 프리뷰** · [A/B/C 비교판](preview/) · [개발 상태](PROJECT_STATUS.md) · [한국 상세 안내](./?korea=1)
 
 # Michi Station
 

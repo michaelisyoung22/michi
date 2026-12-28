@@ -38,7 +38,7 @@ with sync_playwright() as p:
     with t.expect_popup() as popup:
         t.locator('a.primary').evaluate('el=>{el.target="_blank";el.click()}')
     child=popup.value
-    child.wait_for_function('window.michiBuild==="16b"')
+    child.wait_for_function('window.michiBuild==="17a"')
     assert child.evaluate('state.id==="0150" && state.exit==="4"')
     child.close()
     tap('home')

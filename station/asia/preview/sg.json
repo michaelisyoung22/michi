@@ -38,7 +38,18 @@
       "Tanah Merah EW4",
       "East-West Line → Tuas Link EW33"
     ],
-    "rail_source": "https://www.changiairport.com/en/at-changi/transport-and-directions/leaving-the-airport.html"
+    "rail_source": "https://www.changiairport.com/en/at-changi/transport-and-directions/leaving-the-airport.html",
+    "routes": [
+      {
+        "steps": [
+          "Terminal 3 · Departure Halls",
+          "Crowne Plaza · Link bridge",
+          "Jewel"
+        ],
+        "source_url": "https://www.changiairport.com/en/at-changi/transport-and-directions/transferring-between-terminals-jewel.html",
+        "limitations": "Selected landmarks only. Check signs, gates, fares, operating hours and accessibility on site."
+      }
+    ]
   },
   {
     "city": "Singapore",
@@ -315,7 +326,18 @@
       "싱가포르",
       "新加坡",
       "MRT",
-      "베이프론트"
+      "베이프론트",
+      "CE1",
+      "Marina Bay Sands",
+      "MBS",
+      "마리나 베이 샌즈",
+      "스카이파크",
+      "滨海湾金沙",
+      "濱海灣金沙",
+      "マリーナベイ・サンズ",
+      "가든스 바이 더 베이",
+      "Exit C",
+      "Exit D"
     ],
     "source_url": "https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver251126)_TEL-DTL3e.pdf",
     "source_provider": "LTA",
@@ -326,7 +348,76 @@
     "effective_date": null,
     "confidence_level": "partial",
     "verification_status": "partial",
-    "limitations": "Station identity only. No verified step-free route or live status."
+    "limitations": "Station identity only. No verified step-free route or live status.",
+    "routes": [
+      {
+        "steps": [
+          "Bayfront MRT",
+          "Exit C / D",
+          "Marina Bay Sands Hotel"
+        ],
+        "source_url": "https://www.marinabaysands.com/company-information/directions-to-marina-bay-sands.html",
+        "limitations": "Selected landmarks only. Check signs, gates, fares, operating hours and accessibility on site."
+      },
+      {
+        "steps": [
+          "Bayfront MRT",
+          "Exit C / D",
+          "The Shoppes at Marina Bay Sands"
+        ],
+        "source_url": "https://www.marinabaysands.com/company-information/directions-to-marina-bay-sands.html",
+        "limitations": "Selected landmarks only. Check signs, gates, fares, operating hours and accessibility on site."
+      },
+      {
+        "steps": [
+          "Bayfront MRT",
+          "Exit E",
+          "Sands Expo & Convention Centre"
+        ],
+        "source_url": "https://www.marinabaysands.com/company-information/directions-to-marina-bay-sands.html",
+        "limitations": "Selected landmarks only. Check signs, gates, fares, operating hours and accessibility on site."
+      },
+      {
+        "steps": [
+          "Bayfront MRT",
+          "Exit C / D",
+          "SkyPark Observation Deck"
+        ],
+        "source_url": "https://www.marinabaysands.com/company-information/directions-to-marina-bay-sands.html",
+        "limitations": "Selected landmarks only. Check signs, gates, fares, operating hours and accessibility on site."
+      },
+      {
+        "steps": [
+          "Bayfront MRT",
+          "Exit C / D",
+          "ArtScience Museum"
+        ],
+        "source_url": "https://www.marinabaysands.com/company-information/directions-to-marina-bay-sands.html",
+        "limitations": "Selected landmarks only. Check signs, gates, fares, operating hours and accessibility on site."
+      },
+      {
+        "steps": [
+          "Bayfront MRT",
+          "Exit B",
+          "Underground linkway",
+          "Dragonfly Bridge",
+          "Gardens by the Bay"
+        ],
+        "source_url": "https://www.gardensbythebay.com.sg/en/plan-your-visit/getting-here-and-parking.html",
+        "limitations": "Selected landmarks only. Check signs, gates, fares, operating hours and accessibility on site."
+      },
+      {
+        "steps": [
+          "Bayfront MRT",
+          "Exit B",
+          "Underground linkway",
+          "Meadow Bridge",
+          "Gardens by the Bay"
+        ],
+        "source_url": "https://www.gardensbythebay.com.sg/en/plan-your-visit/getting-here-and-parking.html",
+        "limitations": "Selected landmarks only. Check signs, gates, fares, operating hours and accessibility on site."
+      }
+    ]
   },
   {
     "city": "Singapore",
@@ -420,7 +511,12 @@
       "싱가포르",
       "新加坡",
       "MRT",
-      "하버프론트"
+      "하버프론트",
+      "센토사",
+      "비보시티",
+      "圣淘沙",
+      "聖淘沙",
+      "セントーサ"
     ],
     "source_url": "https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver251126)_TEL-DTL3e.pdf",
     "source_provider": "LTA",
@@ -431,7 +527,37 @@
     "effective_date": null,
     "confidence_level": "partial",
     "verification_status": "partial",
-    "limitations": "Station identity only. No verified step-free route or live status."
+    "limitations": "Station identity only. No verified step-free route or live status.",
+    "routes": [
+      {
+        "steps": [
+          "HarbourFront MRT",
+          "VivoCity · Lobby L · Level 3",
+          "Sentosa Express"
+        ],
+        "source_url": "https://www.sentosa.com.sg/en/getting-to-sentosa/",
+        "limitations": "Selected landmarks only. Check signs, gates, fares, operating hours and accessibility on site."
+      },
+      {
+        "steps": [
+          "HarbourFront MRT",
+          "Exit B",
+          "HarbourFront Tower 2",
+          "Singapore Cable Car"
+        ],
+        "source_url": "https://www.sentosa.com.sg/en/getting-to-sentosa/",
+        "limitations": "Selected landmarks only. Check signs, gates, fares, operating hours and accessibility on site."
+      },
+      {
+        "steps": [
+          "HarbourFront MRT",
+          "VivoCity · Lobby F · Level 1",
+          "Sentosa Boardwalk"
+        ],
+        "source_url": "https://www.sentosa.com.sg/en/getting-to-sentosa/",
+        "limitations": "Selected landmarks only. Check signs, gates, fares, operating hours and accessibility on site."
+      }
+    ]
   },
   {
     "city": "Singapore",
@@ -508,7 +634,18 @@
     "effective_date": null,
     "confidence_level": "partial",
     "verification_status": "partial",
-    "limitations": "Station identity only. No verified step-free route or live status."
+    "limitations": "Station identity only. No verified step-free route or live status.",
+    "routes": [
+      {
+        "steps": [
+          "Gardens by the Bay MRT",
+          "Exit 1",
+          "Gardens by the Bay"
+        ],
+        "source_url": "https://www.gardensbythebay.com.sg/en/plan-your-visit/getting-here-and-parking.html",
+        "limitations": "Selected landmarks only. Check signs, gates, fares, operating hours and accessibility on site."
+      }
+    ]
   },
   {
     "city": "Singapore",

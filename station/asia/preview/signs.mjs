@@ -60,3 +60,60 @@ signs.set('East-West Line → Tuas Link EW33', ['East-West Line → Tuas Link EW
 export function sign(raw, lang) {
   return signs.get(raw)?.[lang] ?? raw
 }
+
+// Additional operator and destination routes
+for (const row of `成田エクスプレス 5・6番線|Narita Express · Platforms 5 and 6|나리타 익스프레스 5·6번 승강장|成田特快 5、6 号站台|成田特快 5、6 號月台
+埼京線・湘南新宿ライン ホーム経由|Via the Saikyo and Shonan-Shinjuku platforms|사이쿄선·쇼난신주쿠선 승강장 경유|经埼京线、湘南新宿线站台|經埼京線、湘南新宿線月台
+南コンコース エレベーター|South concourse elevator|남쪽 대합실 엘리베이터|南站厅电梯|南大堂升降機
+山手線ホーム|Yamanote Line platform|야마노테선 승강장|山手线站台|山手線月台
+新南改札 5:45～24:00|New South gate 05:45–24:00|신남 개찰구 05:45~24:00|新南检票口 05:45–24:00|新南閘口 05:45–24:00
+バスタ新宿|Shinjuku Expressway Bus Terminal|바스타 신주쿠|新宿高速巴士总站|新宿高速巴士總站
+4F 高速バスのりば|4F · Express bus departures|4층 고속버스 타는 곳|4 楼高速巴士乘车处|4 樓高速巴士乘車處
+うめきた地下口|Umekita Underground gate|우메키타 지하 개찰구|梅北地下检票口|梅北地下閘口
+改札内連絡通路|Connecting walkway inside the gates|개찰구 안 연결 통로|闸内连接通道|閘內連接通道
+西口|West gate|서쪽 개찰구|西检票口|西閘口
+在来線西口改札を出て右へ|Exit the local lines’ West gate and turn right|일반 철도 서쪽 개찰구에서 나와 오른쪽으로|出普通铁路西检票口后右转|出普通鐵路西閘口後右轉
+伊勢丹を左に直進|Go straight with Isetan on your left|이세탄을 왼쪽에 두고 직진|沿左侧伊势丹直行|沿左側伊勢丹直行
+エスカレーターで下る|Take the escalator down|에스컬레이터로 내려가기|乘扶梯下楼|乘扶手電梯下樓
+中央口で右へ|Turn right at the Central exit|중앙 출구에서 오른쪽으로|在中央出口右转|在中央出口右轉
+信号を渡る|Cross at the traffic lights|신호등에서 길 건너기|在红绿灯处过马路|在交通燈處過馬路
+ニデック京都タワー 正面入口|Nidec Kyoto Tower · Main entrance|니덱 교토타워 정문|京都塔正门|京都塔正門
+京都ポルタ|Kyoto Porta|교토 포르타|京都 Porta 地下街|京都 Porta 地下街
+東エリア 地下鉄改札口|East area · Subway gates|동쪽 구역 지하철 개찰구|东区地铁检票口|東區地鐵閘口
+ニデック京都タワー前地下道|Underpass by Nidec Kyoto Tower|니덱 교토타워 앞 지하도|京都塔前地下通道|京都塔前地下通道
+ニデック京都タワー 地下入口 11:00～23:00|Nidec Kyoto Tower · Underground entrance 11:00–23:00|니덱 교토타워 지하 입구 11:00~23:00|京都塔地下入口 11:00–23:00|京都塔地下入口 11:00–23:00
+空港線 ホーム B3F|B3F · Airport Line platform|지하 3층 공항선 승강장|B3F 机场线站台|B3F 機場線月台
+中央改札口 B2F|B2F · Central gate|지하 2층 중앙 개찰구|B2F 中央检票口|B2F 中央閘口
+JRコンコース 1F|1F · JR concourse|1층 JR 대합실|1 楼 JR 站厅|1 樓 JR 大堂
+JR舞浜駅|JR Maihama Station|JR 마이하마역|JR 舞滨站|JR 舞濱站
+東京ディズニーランド|Tokyo Disneyland|도쿄 디즈니랜드|东京迪士尼乐园|東京迪士尼樂園
+リゾートゲートウェイ・ステーション|Resort Gateway Station|리조트 게이트웨이역|度假区总站|度假區總站
+ディズニーリゾートライン|Disney Resort Line|디즈니 리조트 라인|迪士尼度假区线|迪士尼度假區線
+東京ディズニーシー・ステーション|Tokyo DisneySea Station|도쿄 디즈니씨역|东京迪士尼海洋站|東京迪士尼海洋站
+東京ディズニーシー|Tokyo DisneySea|도쿄 디즈니씨|东京迪士尼海洋|東京迪士尼海洋
+阪急三番街方面|Toward Hankyu Sanbangai|한큐 삼번가 방면|往阪急三番街|往阪急三番街
+スロープ・中北東改札口|Ramp · Central North East gate|경사로 · 중앙 북동 개찰구|坡道 · 中北东检票口|斜道 · 中北東閘口
+通路|Passage|통로|通道|通道
+梅田地下街方面|Toward Umeda underground mall|우메다 지하상가 방면|往梅田地下街|往梅田地下街
+有楽町線 ホーム（和光市寄り）|Yurakucho Line · Wakoshi end of platform|유라쿠초선 승강장 와코시 쪽|有乐町线站台靠和光市一端|有樂町線月台靠和光市一端
+南通路西改札|South passage · West gate|남쪽 통로 서쪽 개찰구|南通道西检票口|南通道西閘口
+4番出入口（エソラ）|Exit 4 · Esola|4번 출구 · 에솔라|4 号出口 · Esola|4 號出口 · Esola
+銀座線 ホーム（浅草寄り）|Ginza Line · Asakusa end of platform|긴자선 승강장 아사쿠사 쪽|银座线站台靠浅草一端|銀座線月台靠淺草一端
+JR上野駅方面改札|Gate for JR Ueno Station|JR 우에노역 방면 개찰구|往 JR 上野站检票口|往 JR 上野站閘口
+JR上野駅コンコース|JR Ueno concourse|JR 우에노역 대합실|JR 上野站站厅|JR 上野站大堂
+吾妻橋方面改札|Gate for Azuma Bridge|아즈마바시 방면 개찰구|往吾妻桥检票口|往吾妻橋閘口
+浅草寺・雷門方面改札|Gate for Senso-ji and Kaminarimon|센소지·가미나리몬 방면 개찰구|往浅草寺、雷门检票口|往淺草寺、雷門閘口
+銀座四丁目交差点改札|Ginza 4-chome crossing gate|긴자 4초메 교차로 개찰구|银座四丁目路口检票口|銀座四丁目路口閘口
+日比谷線 ホーム（北千住寄り）|Hibiya Line · Kita-senju end of platform|히비야선 승강장 기타센주 쪽|日比谷线站台靠北千住一端|日比谷線月台靠北千住一端
+JR秋葉原駅方面改札|Gate for JR Akihabara Station|JR 아키하바라역 방면 개찰구|往 JR 秋叶原站检票口|往 JR 秋葉原站閘口
+3～6番線ホーム（中央）|Platforms 3–6 · Middle|3~6번 승강장 중앙|3 至 6 号站台中部|3 至 6 號月台中央
+青山学院・青山通り方面改札|Gate for Aoyama Gakuin and Aoyama-dori|아오야마학원·아오야마도리 방면 개찰구|往青山学院、青山通检票口|往青山學院、青山通閘口
+日比谷線 ホーム（中目黒寄り）|Hibiya Line · Naka-meguro end of platform|히비야선 승강장 나카메구로 쪽|日比谷线站台靠中目黑一端|日比谷線月台靠中目黑一端
+西麻布方面改札|Gate for Nishi-Azabu|니시아자부 방면 개찰구|往西麻布检票口|往西麻布閘口
+六本木ヒルズ 6:00～24:20|Roppongi Hills 06:00–00:20 next day|롯폰기 힐스 06:00~다음 날 00:20|六本木新城 06:00 至次日 00:20|六本木新城 06:00 至翌日 00:20
+JR新橋駅方面改札|Gate for JR Shimbashi Station|JR 신바시역 방면 개찰구|往 JR 新桥站检票口|往 JR 新橋站閘口
+エレベーター専用口|Elevator-only exit|엘리베이터 전용 출구|电梯专用出口|升降機專用出口
+半蔵門線 ホーム（中央）|Hanzomon Line · Middle of platform|한조몬선 승강장 중앙|半藏门线站台中部|半藏門線月台中央
+押上方面改札|Gate for Oshiage|오시아게 방면 개찰구|往押上检票口|往押上閘口`.split('\n')) jp(...row.split('|'))
+for (const id of ['1','3','A7','B3','A1']) jp(id+'番出入口','Exit '+id,id+'번 출구',id+' 号出口',id+' 號出口')
+for (const n of [1,2,5]) jp('徒歩 約'+n+'分','Walk about '+n+' min','도보 약 '+n+'분','步行约 '+n+' 分钟','步行約 '+n+' 分鐘')

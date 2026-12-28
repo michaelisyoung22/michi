@@ -4,7 +4,7 @@ with sync_playwright() as p:
  b=p.chromium.launch(executable_path='/usr/bin/chromium')
  page=b.new_page(viewport={'width':390,'height':844})
  page.set_default_timeout(10000)
- page.goto(sys.argv[1])
+ page.goto(sys.argv[1]+'?korea=1')
  page.wait_for_function('navigator.serviceWorker.controller !== null')
  print(page.evaluate('caches.keys()'),flush=True)
  page.context.set_offline(True)

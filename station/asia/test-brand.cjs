@@ -4,7 +4,8 @@ const vm = require('node:vm');
 const read = file => fs.readFileSync(__dirname + '/' + file, 'utf8');
 const manifest = JSON.parse(read('manifest.webmanifest'));
 assert.equal(manifest.short_name, 'Michi');
-for (const key of ['scope', 'start_url', 'id']) assert.equal(manifest[key], './');
+assert.equal(manifest.start_url, './preview/');
+for (const key of ['scope', 'id']) assert.equal(manifest[key], './');
 for (const icon of manifest.icons) assert.ok(read(icon.src).length);
 
 const handlers = {};

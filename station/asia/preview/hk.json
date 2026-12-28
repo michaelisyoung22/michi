@@ -54,6 +54,13 @@
       "L4": [
         "4 · Kennedy Town"
       ]
+    },
+    "destinations": {
+      "CHW": "Chai Wan 柴灣",
+      "ADM": "Admiralty 金鐘",
+      "CEN": "Central 中環",
+      "KET": "Kennedy Town 堅尼地城",
+      "TSW": "Tsuen Wan 荃灣"
     }
   },
   {
@@ -79,7 +86,33 @@
     "effective_date": null,
     "confidence_level": "partial",
     "verification_status": "partial",
-    "limitations": "Station identity only. No verified step-free route or live status."
+    "limitations": "Station identity only. No verified step-free route or live status.",
+    "routes": [
+      {
+        "steps": [
+          "L4 · Tung Chung Line 東涌綫",
+          "L3 · Tung Chung Line Concourse",
+          "To Central Station 往中環站"
+        ],
+        "source_url": "https://www.mtr.com.hk/archive/en/services/layouts/hok.pdf",
+        "limitations": "Selected landmarks only. Check signs, gates, fares, operating hours and accessibility on site."
+      },
+      {
+        "steps": [
+          "G · In-town Check-in",
+          "L2 · Airport Express 1 · Airport / AsiaWorld-Expo"
+        ],
+        "source_url": "https://www.mtr.com.hk/archive/en/services/layouts/hok.pdf",
+        "limitations": "Selected landmarks only. Check signs, gates, fares, operating hours and accessibility on site."
+      }
+    ],
+    "destinations": {
+      "AWE": "AsiaWorld-Expo 博覽館",
+      "AIR": "Airport 機場",
+      "HOK": "Hong Kong 香港",
+      "TUC": "Tung Chung 東涌",
+      "SUN": "Sunny Bay 欣澳"
+    }
   },
   {
     "city": "Hong Kong",
@@ -106,7 +139,41 @@
     "effective_date": null,
     "confidence_level": "partial",
     "verification_status": "partial",
-    "limitations": "Station identity only. No verified step-free route or live status."
+    "limitations": "Station identity only. No verified step-free route or live status.",
+    "routes": [
+      {
+        "steps": [
+          "L2 · Island Line 3 · Chai Wan 柴灣",
+          "L2 · Tsuen Wan Line 4 · Central 中環"
+        ],
+        "source_url": "https://www.mtr.com.hk/archive/en/services/layouts/adm.pdf",
+        "limitations": "Selected landmarks only. Check signs, gates, fares, operating hours and accessibility on site."
+      },
+      {
+        "steps": [
+          "L3 · Tsuen Wan Line 1 · Tsuen Wan 荃灣",
+          "L3 · Island Line 2 · Kennedy Town 堅尼地城"
+        ],
+        "source_url": "https://www.mtr.com.hk/archive/en/services/layouts/adm.pdf",
+        "limitations": "Selected landmarks only. Check signs, gates, fares, operating hours and accessibility on site."
+      }
+    ],
+    "destinations": {
+      "LOW": "Lo Wu 羅湖",
+      "SHS": "Sheung Shui 上水",
+      "TAP": "Tai Po Market 大埔墟",
+      "FOT": "Fo Tan 火炭",
+      "SHT": "Sha Tin 沙田",
+      "MKK": "Mong Kok East 旺角東",
+      "HUH": "Hung Hom 紅磡",
+      "ADM": "Admiralty 金鐘",
+      "LMC": "Lok Ma Chau 落馬洲",
+      "CHW": "Chai Wan 柴灣",
+      "CEN": "Central 中環",
+      "KET": "Kennedy Town 堅尼地城",
+      "TSW": "Tsuen Wan 荃灣",
+      "SOH": "South Horizons 海怡半島"
+    }
   },
   {
     "city": "Hong Kong",
@@ -130,7 +197,24 @@
     "effective_date": null,
     "confidence_level": "partial",
     "verification_status": "partial",
-    "limitations": "Station identity only. No verified step-free route or live status."
+    "limitations": "Station identity only. No verified step-free route or live status.",
+    "routes": [
+      {
+        "steps": [
+          "Tsim Sha Tsui 尖沙咀 · Tsuen Wan Line",
+          "Tsim Sha Tsui · Unpaid area",
+          "East Tsim Sha Tsui · Unpaid area",
+          "East Tsim Sha Tsui 尖東 · Tuen Ma Line"
+        ],
+        "source_url": "https://www.mtr.com.hk/archive/en/services/layouts/tst.pdf",
+        "limitations": "Selected landmarks only. Check signs, gates, fares, operating hours and accessibility on site."
+      }
+    ],
+    "destinations": {
+      "TSW": "Tsuen Wan 荃灣",
+      "ADM": "Admiralty 金鐘",
+      "CEN": "Central 中環"
+    }
   },
   {
     "city": "Hong Kong",
@@ -154,7 +238,24 @@
     "effective_date": null,
     "confidence_level": "partial",
     "verification_status": "partial",
-    "limitations": "Station identity only. No verified step-free route or live status."
+    "limitations": "Station identity only. No verified step-free route or live status.",
+    "routes": [
+      {
+        "steps": [
+          "East Tsim Sha Tsui 尖東 · Tuen Ma Line",
+          "East Tsim Sha Tsui · Unpaid area",
+          "Tsim Sha Tsui · Unpaid area",
+          "Tsim Sha Tsui 尖沙咀 · Tsuen Wan Line"
+        ],
+        "source_url": "https://www.mtr.com.hk/archive/en/services/layouts/tst.pdf",
+        "limitations": "Selected landmarks only. Check signs, gates, fares, operating hours and accessibility on site."
+      }
+    ],
+    "destinations": {
+      "WKS": "Wu Kai Sha 烏溪沙",
+      "HUH": "Hung Hom 紅磡",
+      "TUM": "Tuen Mun 屯門"
+    }
   },
   {
     "city": "Hong Kong",
@@ -178,7 +279,12 @@
     "effective_date": null,
     "confidence_level": "partial",
     "verification_status": "partial",
-    "limitations": "Station identity only. No verified step-free route or live status."
+    "limitations": "Station identity only. No verified step-free route or live status.",
+    "destinations": {
+      "TSW": "Tsuen Wan 荃灣",
+      "ADM": "Admiralty 金鐘",
+      "CEN": "Central 中環"
+    }
   },
   {
     "city": "Hong Kong",
@@ -203,7 +309,14 @@
     "effective_date": null,
     "confidence_level": "partial",
     "verification_status": "partial",
-    "limitations": "Station identity only. No verified step-free route or live status."
+    "limitations": "Station identity only. No verified step-free route or live status.",
+    "destinations": {
+      "TIK": "Tiu Keng Leng 調景嶺",
+      "WHA": "Whampoa 黃埔",
+      "TSW": "Tsuen Wan 荃灣",
+      "ADM": "Admiralty 金鐘",
+      "CEN": "Central 中環"
+    }
   },
   {
     "city": "Hong Kong",
@@ -227,7 +340,18 @@
     "effective_date": null,
     "confidence_level": "partial",
     "verification_status": "partial",
-    "limitations": "Station identity only. No verified step-free route or live status."
+    "limitations": "Station identity only. No verified step-free route or live status.",
+    "destinations": {
+      "LOW": "Lo Wu 羅湖",
+      "SHS": "Sheung Shui 上水",
+      "TAP": "Tai Po Market 大埔墟",
+      "FOT": "Fo Tan 火炭",
+      "SHT": "Sha Tin 沙田",
+      "MKK": "Mong Kok East 旺角東",
+      "HUH": "Hung Hom 紅磡",
+      "ADM": "Admiralty 金鐘",
+      "LMC": "Lok Ma Chau 落馬洲"
+    }
   },
   {
     "city": "Hong Kong",
@@ -252,7 +376,14 @@
     "effective_date": null,
     "confidence_level": "partial",
     "verification_status": "partial",
-    "limitations": "Station identity only. No verified step-free route or live status."
+    "limitations": "Station identity only. No verified step-free route or live status.",
+    "destinations": {
+      "TIK": "Tiu Keng Leng 調景嶺",
+      "WHA": "Whampoa 黃埔",
+      "TSW": "Tsuen Wan 荃灣",
+      "ADM": "Admiralty 金鐘",
+      "CEN": "Central 中環"
+    }
   },
   {
     "city": "Hong Kong",
@@ -277,7 +408,14 @@
     "effective_date": null,
     "confidence_level": "partial",
     "verification_status": "partial",
-    "limitations": "Station identity only. No verified step-free route or live status."
+    "limitations": "Station identity only. No verified step-free route or live status.",
+    "destinations": {
+      "TIK": "Tiu Keng Leng 調景嶺",
+      "WHA": "Whampoa 黃埔",
+      "TSW": "Tsuen Wan 荃灣",
+      "ADM": "Admiralty 金鐘",
+      "CEN": "Central 中環"
+    }
   },
   {
     "city": "Hong Kong",
@@ -301,7 +439,13 @@
     "effective_date": null,
     "confidence_level": "partial",
     "verification_status": "partial",
-    "limitations": "Station identity only. No verified step-free route or live status."
+    "limitations": "Station identity only. No verified step-free route or live status.",
+    "destinations": {
+      "CHW": "Chai Wan 柴灣",
+      "ADM": "Admiralty 金鐘",
+      "CEN": "Central 中環",
+      "KET": "Kennedy Town 堅尼地城"
+    }
   },
   {
     "city": "Hong Kong",
@@ -325,7 +469,13 @@
     "effective_date": null,
     "confidence_level": "partial",
     "verification_status": "partial",
-    "limitations": "Station identity only. No verified step-free route or live status."
+    "limitations": "Station identity only. No verified step-free route or live status.",
+    "destinations": {
+      "CHW": "Chai Wan 柴灣",
+      "ADM": "Admiralty 金鐘",
+      "CEN": "Central 中環",
+      "KET": "Kennedy Town 堅尼地城"
+    }
   },
   {
     "city": "Hong Kong",
@@ -350,7 +500,14 @@
     "effective_date": null,
     "confidence_level": "partial",
     "verification_status": "partial",
-    "limitations": "Station identity only. No verified step-free route or live status."
+    "limitations": "Station identity only. No verified step-free route or live status.",
+    "destinations": {
+      "AWE": "AsiaWorld-Expo 博覽館",
+      "AIR": "Airport 機場",
+      "HOK": "Hong Kong 香港",
+      "TUC": "Tung Chung 東涌",
+      "SUN": "Sunny Bay 欣澳"
+    }
   },
   {
     "city": "Hong Kong",
@@ -383,7 +540,32 @@
       "Austin 柯士甸 · Tuen Ma Line",
       "Exit C",
       "High Speed Rail 高速鐵路 · Hong Kong West Kowloon 香港西九龍站"
-    ]
+    ],
+    "routes": [
+      {
+        "steps": [
+          "Austin 柯士甸 · Tuen Ma Line",
+          "Exit B4",
+          "High Speed Rail 高速鐵路 · Hong Kong West Kowloon 香港西九龍站"
+        ],
+        "source_url": "https://www.mtr.com.hk/archive/en/services/layouts/aus.pdf",
+        "limitations": "Selected landmarks only. Check signs, gates, fares, operating hours and accessibility on site."
+      },
+      {
+        "steps": [
+          "Austin 柯士甸 · Tuen Ma Line",
+          "Exit D4",
+          "High Speed Rail 高速鐵路 · Hong Kong West Kowloon 香港西九龍站"
+        ],
+        "source_url": "https://www.mtr.com.hk/archive/en/services/layouts/aus.pdf",
+        "limitations": "Selected landmarks only. Check signs, gates, fares, operating hours and accessibility on site."
+      }
+    ],
+    "destinations": {
+      "WKS": "Wu Kai Sha 烏溪沙",
+      "HUH": "Hung Hom 紅磡",
+      "TUM": "Tuen Mun 屯門"
+    }
   },
   {
     "city": "Hong Kong",
@@ -410,7 +592,30 @@
     "effective_date": null,
     "confidence_level": "partial",
     "verification_status": "partial",
-    "limitations": "Station identity only. No verified step-free route or live status."
+    "limitations": "Station identity only. No verified step-free route or live status.",
+    "routes": [
+      {
+        "steps": [
+          "Terminal 1 · L5",
+          "Airport Express 2 · To city 往市區"
+        ],
+        "source_url": "https://www.mtr.com.hk/archive/en/services/layouts/air.pdf",
+        "limitations": "Selected landmarks only. Check signs, gates, fares, operating hours and accessibility on site."
+      },
+      {
+        "steps": [
+          "Terminal 2 · L5",
+          "Airport Express 4 · To city 往市區"
+        ],
+        "source_url": "https://www.mtr.com.hk/archive/en/services/layouts/air.pdf",
+        "limitations": "Selected landmarks only. Check signs, gates, fares, operating hours and accessibility on site."
+      }
+    ],
+    "destinations": {
+      "AWE": "AsiaWorld-Expo 博覽館",
+      "AIR": "Airport 機場",
+      "HOK": "Hong Kong 香港"
+    }
   },
   {
     "city": "Hong Kong",
@@ -424,7 +629,9 @@
       "DRL",
       "TCL",
       "홍콩",
-      "香港"
+      "香港",
+      "홍콩 디즈니랜드",
+      "香港迪士尼"
     ],
     "source_url": "https://opendata.mtr.com.hk/data/mtr_lines_and_stations.csv",
     "source_provider": "MTR",
@@ -435,7 +642,23 @@
     "effective_date": null,
     "confidence_level": "partial",
     "verification_status": "partial",
-    "limitations": "Station identity only. No verified step-free route or live status."
+    "limitations": "Station identity only. No verified step-free route or live status.",
+    "routes": [
+      {
+        "steps": [
+          "Tung Chung Line 1 · Tung Chung 東涌",
+          "Disneyland Resort Line 3 · Disneyland Resort 迪士尼"
+        ],
+        "source_url": "https://www.mtr.com.hk/archive/en/services/layouts/sun.pdf",
+        "limitations": "Selected landmarks only. Check signs, gates, fares, operating hours and accessibility on site."
+      }
+    ],
+    "destinations": {
+      "SUN": "Sunny Bay 欣澳",
+      "DIS": "Disneyland Resort 迪士尼",
+      "TUC": "Tung Chung 東涌",
+      "HOK": "Hong Kong 香港"
+    }
   },
   {
     "city": "Hong Kong",
@@ -459,7 +682,11 @@
     "effective_date": null,
     "confidence_level": "partial",
     "verification_status": "partial",
-    "limitations": "Station identity only. No verified step-free route or live status."
+    "limitations": "Station identity only. No verified step-free route or live status.",
+    "destinations": {
+      "SUN": "Sunny Bay 欣澳",
+      "DIS": "Disneyland Resort 迪士尼"
+    }
   },
   {
     "city": "Hong Kong",
@@ -483,7 +710,12 @@
     "effective_date": null,
     "confidence_level": "partial",
     "verification_status": "partial",
-    "limitations": "Station identity only. No verified step-free route or live status."
+    "limitations": "Station identity only. No verified step-free route or live status.",
+    "destinations": {
+      "TUC": "Tung Chung 東涌",
+      "SUN": "Sunny Bay 欣澳",
+      "HOK": "Hong Kong 香港"
+    }
   },
   {
     "city": "Hong Kong",
@@ -507,7 +739,11 @@
     "effective_date": null,
     "confidence_level": "partial",
     "verification_status": "partial",
-    "limitations": "Station identity only. No verified step-free route or live status."
+    "limitations": "Station identity only. No verified step-free route or live status.",
+    "destinations": {
+      "ADM": "Admiralty 金鐘",
+      "SOH": "South Horizons 海怡半島"
+    }
   },
   {
     "city": "Hong Kong",

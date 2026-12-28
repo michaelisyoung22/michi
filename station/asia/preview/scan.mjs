@@ -1,0 +1,42 @@
+// Photo contents never leave this device. Do not use a text match to auto-advance.
+const clean=s=>s.normalize('NFKC').toUpperCase().replace(/[\s·]/g,'')
+export function matchSign(value, labels){
+ const q=clean(value)
+ if(!q)return []
+ return labels.flatMap((items,i)=>items.some(item=>{
+  const normalized=clean(item)
+  if(!q.match(/\d/))return q.length>=2&&normalized.includes(q)
+  // Do not confuse A1 with A11 or B12a with B12.
+  const token=q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
+  return new RegExp('(^|[^A-Z0-9-])'+token+'($|[^A-Z0-9-])').test(item.normalize('NFKC').toUpperCase())
+ })?[i]:[])
+}
+let engine
+function install(){
+ if(window.Tesseract)return Promise.resolve()
+ return engine??=new Promise((resolve,reject)=>{
+  const tag=document.createElement('script')
+  tag.src='../ocr/tesseract.min.js'
+  tag.onload=resolve
+  tag.onerror=()=>{engine=null;reject(Error('OCR'))}
+  document.head.append(tag)
+ })
+}
+export async function readPhoto(file){
+ await install()
+ const bitmap=await createImageBitmap(file)
+ const canvas=document.createElement('canvas')
+ const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height))
+ canvas.width=bitmap.width*scale;canvas.height=bitmap.height*scale
+ canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height)
+ bitmap.close()
+ const root=new URL('../ocr/',location.href).href
+ const worker=await window.Tesseract.createWorker('eng',1,{
+  workerPath:root+'worker.min.js',workerBlobURL:false,corePath:root+'tesseract-core-lstm.wasm.js',langPath:root.slice(0,-1)
+ })
+ try{
+  await worker.setParameters({tessedit_pageseg_mode:'6'})
+  const {data}=await worker.recognize(canvas)
+  return data.text.trim().slice(0,100)
+ }finally{await worker.terminate()}
+}

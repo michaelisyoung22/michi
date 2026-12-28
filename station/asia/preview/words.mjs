@@ -51,3 +51,19 @@ words.push(...[
 'Search again|다시 검색|再検索|重新搜索|重新搜尋'
 ].map(s=>s.split('|')))
 words.push('Choose an exit|출구 선택|出口を選択|选择出口|選擇出口'.split('|'))
+words.push(...[
+'Development preview|개발 중|開発版|开发预览|開發預覽',
+'Scan a sign|표지판 읽기|案内表示を読み取る|识别标志|辨識標誌',
+'Take a photo · processed on this device|사진 촬영 · 이 기기에서 처리|撮影・端末内で処理|拍照 · 本机处理|拍照 · 本機處理',
+'Enter a sign or code|표지 문구 또는 코드 입력|表示または駅番号|输入标志或编号|輸入標誌或編號',
+'Check the sign before choosing a match.|현장 표지와 대조한 뒤 선택하세요.|現地の表示と照合して選択してください。|核对现场标志后选择。|核對現場標誌後選擇。',
+'Reading Latin letters and numbers…|영문과 숫자 인식 중…|英数字の読み取り中…|正在识别英文和数字…|正在辨識英文與數字…',
+'Could not read. Enter manually.|인식하지 못했습니다. 직접 입력하세요.|読み取れません。手入力してください。|无法识别，请手动输入。|無法辨識，請手動輸入。',
+'Destination|목적지|目的地|目的地|目的地',
+'Korea · full guide|한국 상세 안내|韓国の詳細案内|韩国详细指南|韓國詳細指南',
+'Full guide in Simplified Chinese|상세 안내는 간체로 제공|詳細案内は簡体字です|详细指南使用简体中文|詳細指南使用簡體中文',
+'Show 3D preview|3D 미리보기|3Dで見る|查看3D预览|查看3D預覽',
+'Close 3D|3D 닫기|3Dを閉じる|关闭3D|關閉3D',
+'Check your starting point|출발 위치 확인|出発地点を確認|确认起点|確認起點',
+'No matching checkpoint. Check the map or ask staff.|일치하는 지점이 없습니다. 안내도나 역무원에게 확인하세요.|一致する地点がありません。構内図か駅係員にご確認ください。|没有匹配点，请查看站内图或询问工作人员。|沒有相符地點，請查閱車站平面圖或詢問職員。'
+].map(s=>s.split('|')))

@@ -1,5 +1,19 @@
+import {matchSign,readPhoto} from './scan.mjs'
+import {live} from './live.mjs'
+let destination=-1,model=false,stopModel
+function canModel(r){
+ return destination<0?!!r.steps?.length:r.country==='JP'&&
+ ['Hakata','Shinjuku','Umeda','Osaka','Kyoto'].includes(r.en)&&
+ !selected(r).steps.some(x=>x.includes('徒歩'))
+}
+function selected(r){
+ return r.routes?.[destination]||r
+}
+function setKoreanLocale(){
+ try{localStorage.setItem('michi-asia-language',JSON.stringify(['en','ko','ja','zh','zh'][lang]))}catch{}
+}
 import {sign} from './signs.mjs'
-import {index,search,seoul,route,exitNumber} from './engine.mjs'
+import {index,search,seoul,walkingGraph,checkpoints,exitNumber} from './engine.mjs'
 import {languages,words} from './words.mjs'
 const main=document.querySelector('main'),$=q=>main.querySelector(q)
 function read(key){
@@ -10,7 +24,7 @@ let lang=Number(language)||0,screen=language?'home':'language',previous='home'
 const savedKey='michiAsia.routes.v1'
 let saved=[]
 try{saved=JSON.parse(read(savedKey)||'[]').filter(x=>typeof x==='string')}catch{}
-const key=(r,lift)=>[r.country,r.city,r.operator,r.id||r.code,r.en,lift?'lift':'default'].join('|')
+const key=(r,lift,d=destination)=>[r.country,r.city,r.operator,r.id||r.code,r.en,lift?'lift':d<0?'default':r.routes[d].steps.join('>')].join('|')
 const describe=raw=>{
  const label=sign(raw,lang)
  return label===raw?raw:label+'<small class="original">'+raw+'</small>'
@@ -24,11 +38,11 @@ function changeSaved(){
 function library(){
  const choices=[]
  for(const r of rows){
-  for(const byLift of r.id==='0150'?[false,true]:[false]){
-   if(!saved.includes(key(r,byLift)))continue
-   const end=r.id==='0150'?t(byLift?25:22):sign(r.steps.at(-1),lang)
-   choices.push(button('saved'+rows.indexOf(r)+(byLift?'L':'D'),
-    `<span>${name(r)}<small>${r.code||'X106'} · ${end}</small></span> ›`,'row'))
+  for(const d of [-1,...(r.routes||[]).keys()])for(const byLift of r.id==='0150'?[false,true]:[false]){
+   if(!saved.includes(key(r,byLift,d)))continue
+   const end=r.id==='0150'?t(byLift?25:22):sign((r.routes?.[d]||r).steps.at(-1),lang)
+   choices.push(button('saved'+rows.indexOf(r)+':'+d+(byLift?'L':'D'),
+    `<span>${name(r)}<small>${r.code||r.operator||(r.id==='0150'?'X106':'')} · ${end}</small></span> ›`,'row'))
   }
  }
  return '<h1>'+t(38)+'</h1>'+(choices.join('')||t(45))
@@ -71,23 +85,63 @@ function results(){
  }
  more()
 }
-function guide(){
+function guide(start=0){
  if(station.id==='0150')return seoul(lift).map(e=>[e.floor,t(e.from==='hall'?26:({lift:25,escalator:22,gate:24,platform:21,underground:23})[e.type])])
- const signs=station.steps||[]
- if(!signs.length)return []
- const edges=signs.slice(1).map((label,i)=>({from:i,to:i+1,label,source:station.source_url,status:'partial'}))
- const path=route(edges,0,signs.length-1)
- return path?[signs[0],...path.map(e=>e.label)].map(s=>[station.code,s]):[]
+ return checkpoints(walkingGraph(station),destination,start).map(s=>[station.code||station.operator,s])
+}
+function scanUI(){
+ return `<section class="scan"><label class="photo">${t(50)}<input type="file" accept="image/*" capture="environment"></label>
+ <label><input id="sign" aria-label="${t(51)}" placeholder="${t(51)}"></label>
+ <small role="status">${t(52)}</small><div id="matches"></div></section>`
+}
+function bindScan(){
+ const field=$('#sign'),file=$('.photo input'),status=$('.scan small')
+ field.oninput=()=>{
+  if(screen==='scan'){
+   q=field.value.trim();city='';near=null
+   status.textContent=t(52)
+   results()
+   return
+  }
+  const entries=guide()
+  const matches=matchSign(field.value,entries.map(([floor,raw])=>[station.id?floor:'',raw,sign(raw,lang)]))
+  const isStation=[station.local,station.en,station.code,station.ko].filter(Boolean).some(x=>field.value.trim().toUpperCase()===x.toUpperCase())
+  if(isStation){
+   status.textContent=name(station)+' · '+t(52)
+   $('#matches').textContent=t(33)
+   return
+  }
+  status.textContent=matches.length||!field.value?t(52):t(61)
+  $('#matches').innerHTML=matches.map(i=>button('point'+i,(i+1)+' · '+describe(entries[i][1]),'row')).join('')
+ }
+ file.onchange=async()=>{
+  if(!file.files.length)return
+  file.disabled=true;field.disabled=true
+  status.textContent=t(53)
+  try{
+   const value=await readPhoto(file.files[0])
+   if(!field.isConnected)return
+   field.value=value
+   if(value)field.oninput()
+   else status.textContent=t(54)
+  }catch{status.textContent=t(54)}
+  finally{file.value='';file.disabled=false;field.disabled=false}
+ }
 }
 function draw(){
+ stopModel?.()
+ stopModel=null
+ if(screen!=='walk')model=false
+
  document.body.dataset.theme=theme
  document.documentElement.lang=['en','ko','ja','zh-Hans','zh-Hant'][lang]
  const home=screen==='home',r=station
  let html=`<nav>${['A','B','C'].map((a,i)=>button(a,a+' <span>'+['Minimal','Urban','Signature'][i]+'</span>',theme===a?'on':'')).join('')}</nav>
- <header>${!home?`<button class="back" data-act="back" aria-label="${t(28)}">‹</button>`:''}${button('home',logo,'brand')}<button data-act="language" aria-label="${t(31)}">${icon('globe')}${['EN','KO','JA','简','繁'][lang]}</button></header>`
- if(home||screen==='language'){
+ <header>${!home?`<button class="back" data-act="back" aria-label="${t(28)}">‹</button>`:''}${button('home',logo,'brand')}<small class=beta>${t(48)}</small><button data-act="language" aria-label="${t(31)}">${icon('globe')}${['EN','KO','JA','简','繁'][lang]}</button></header>`
+ if(screen==='scan')html+='<h1>'+t(49)+'</h1>'+scanUI()+'<div id="results"></div>'
+ else if(home||screen==='language'){
  html+=`<section class="hero"><div class="art"></div><div class="copy"><strong>ASIA &nbsp; / &nbsp; TRANSIT</strong><h1>${t(home?0:31)}</h1></div>${theme==='C'?'<img src="../shiba0.webp" alt="">':''}</section>`
- if(home)html+=`<section class="panel"><div class="tools">${button('cities',(city||t(2))+' ⌄')}${button('gps',t(3))}</div><label>${icon('search')}<input type="search" aria-label="${t(1)}" placeholder="${t(1)}"></label>${failed.length?button('retry',failed.join(', ')+' '+t(32)):''}<div id="results" aria-live="polite"></div>${saved.length?button("library","★ "+t(38),"savedLink"):""}</section>`
+ if(home)html+=`<section class="panel"><div class="tools">${button('cities',(city||t(2))+' ⌄')}${button('gps',t(3))}</div><label>${icon('search')}<input type="search" aria-label="${t(1)}" placeholder="${t(1)}"></label>${failed.length?button('retry',failed.join(', ')+' '+t(32)):''}<div id="results" aria-live="polite"></div><div class="tools secondary">${button("scan",t(49))}<a class="korea" href="../?korea=1">${t(56)} ↗</a></div>${saved.length?button("library","★ "+t(38),"savedLink"):""}</section>`
  else html+='<section class="panel">'+languages.map((s,i)=>button('lang'+i,s+' <span>→</span>','row')).join('')+'</section>'
  }else if(screen==='library')html+=library()
  else if(screen==='cities'){
@@ -98,27 +152,42 @@ function draw(){
  const point=i=>describe(list[i][1])
  const timeline=()=>'<ol>'+list.map(([floor],i)=>
   `<li class="${step===i?'active':''}">${button('point'+i,`<span><small>${i+1} / ${list.length} · ${floor}</small>${point(i)}</span>` )}</li>`).join('')+'</ol>'
- if(['walk','lost','outside'].includes(screen))html+=`<div class="location"><b>${name(r)} · ${r.code||'X106'}</b><small>${t(13)}</small></div>`
+ if(['walk','lost','outside'].includes(screen))html+=`<div class="location"><b>${name(r)} · ${r.code||r.operator||(r.id==='0150'?'X106':'')}</b><small>${t(13)}</small></div>`
  else html+=`<small>${r.country} / ${r.city} · ${r.operator||''} ${r.code||''}</small><h1>${name(r)}</h1><p>${name(r)===r.local?r.en:r.local} · ${r.line}</p>`
  if(screen==='station'){
+ if(r.country==='HK')html+='<div id="live"></div>'
+ if(r.routes?.length&&((r.steps?.length?1:0)+r.routes.length)>1){
+ const choices=[...(r.steps?.length?[-1]:[]),...r.routes.keys()]
+ html+=`<details class="dest" ${choices.length<4?'open':''}><summary>${t(55)} · ${sign(selected(r).steps.at(-1),lang)}</summary>${choices.map(d=>{
+ const path=(r.routes[d]||r).steps
+ const last=path.at(-1)
+ const duplicate=choices.some(k=>k!==d&&(r.routes[k]||r).steps.at(-1)===last)
+ const via=duplicate?path.find((x,i)=>choices.some(k=>k!==d&&(r.routes[k]||r).steps.at(-1)===last&&(r.routes[k]||r).steps[i]!==x)) :null
+ return button('dest'+d,(d===destination?'✓ ':'')+sign(last,lang)+(via?'<small>'+sign(via,lang)+'</small>':''),d===destination?'row selected':'row')
+ }).join('')}</details>`
+ }
+
  if(kr){
  const exits=r.aliases.filter(x=>/^Exit [0-9-]+$/.test(x)).map(x=>x.slice(5))
  if(exits.length)html+=`<details class="exits" ${selectedExit?'open':''}><summary>${t(47)} · ${exits.length}</summary><div>${exits.map(n=>button('exit'+n,n,selectedExit===n?'on':'')).join('')}</div></details>`
  }
  const plans=r.maps?.length?r.maps.map(([line,file])=>`<a class="map" href="../maps/${file}"><img src="../maps/${file}" alt="${t(6)} ${line}">${t(6)} · ${line} ↗</a>`).join(''):''
- if(list.length)html+=`<article><b>${isSeoul?t(7)+' · GTX-A → '+t(21):r.steps?.length?t(29):t(7)}</b><p>${list.map(x=>sign(x[1],lang)).join(' → ')}</p>${button('setup',t(30),'primary')}</article>`
+ if(list.length)html+=`<article><b>${isSeoul?t(7)+' · GTX-A → '+t(21):t(29)}</b><p>${list.map(x=>sign(x[1],lang)).join(' → ')}</p>${button('setup',t(30),'primary')}${canModel(r)?button('model',t(58),'model'):''}</article>`
  else if(!kr)html+='<p>'+t(18)+'</p>'
  if(r.rail_steps)html+=`<article>${t(7)}<p>${r.rail_steps.map(x=>sign(x,lang)).join(' → ')}</p><a href="${r.rail_source}">${t(16)} ↗</a></article>`
- if(kr)html+=`<a class="primary" href="../?station=${r.id}${selectedExit?'&amp;exit='+selectedExit:''}">${t(15)} ${selectedExit} ↗</a>`
+ if(kr)html+=`${lang===4?t(57):''}<a class="primary" href="../?station=${r.id}${selectedExit?'&amp;exit='+selectedExit:''}">${t(15)} ${selectedExit} ↗</a>`
+ if(!kr&&selected(r).limitations)html+='<small lang="en">'+selected(r).limitations+'</small>'
  html+=plans
- html+=`<a href="${r.source_url}">${t(16)} ↗</a>`
+ html+=`<a href="${selected(r).source_url}">${t(16)} ↗</a>`
  }else if(screen==='setup'){
- html+=`<article>${t(13)}<h2>${isSeoul?'X106 · GTX-A · B3':point(0)}</h2>`
+ html+=`<article>${t(60)}<h2>${isSeoul?'X106 · GTX-A · B3':point(0)}</h2>`
  if(isSeoul)html+=`<label>${t(8)}<input id="door" maxlength="3" placeholder="4-2" value="${door}"></label><small>${t(20)}</small>${button('lift',(lift?'✓ ':'')+t(25),'row')}`
  html+=`<p>${t(27)}</p>${button('start',t(9),'primary')}${save}</article>`
  }else if(screen==='walk'){
  const last=step+1===list.length
  html+=`<section class="directions">
+ ${canModel(r)?button('model',t(model?59:58),'model'):''}
+ ${model?'<div id="scene"></div>':''}
  <progress max="${list.length}" value="${step+1}" aria-label="${t(42)}"></progress>
  <article aria-live="polite"><strong>${step+1} / ${list.length} · ${list[step][0]}</strong>
  <h2>${point(step)}</h2>${door?'<small>'+t(8)+' · '+door+'</small>':''}</article>
@@ -127,22 +196,33 @@ function draw(){
  <div class="controls">${button('lost',t(14))}${save}</div>
  <footer>${button('next',t(last?11:10),'primary')}</footer></section>`
  }else if(screen==='lost'){
- html+=`<h2>${t(33)}</h2><p>${t(34)}</p>${button('outside',t(40),'row')}${timeline()}${button('setup',t(35),'primary')}`
+ html+=`<h2>${t(33)}</h2><p>${t(34)}</p>${scanUI()}${button('outside',t(40),'row')}${timeline()}${button('setup',t(35),'primary')}`
  }else if(screen==='outside'){
- html+=`<article><h2>${t(41)}</h2><a href="${r.source_url}">${t(16)} ↗</a></article>${button('station',t(35),'row')}${button('reset',t(46),'primary')}`
+ html+=`<article><h2>${t(41)}</h2><a href="${selected(r).source_url}">${t(16)} ↗</a></article>${button('station',t(35),'row')}${button('reset',t(46),'primary')}`
  }else html+='<article>✓ '+t(44)+'<h2>'+point(list.length-1)+'</h2>'+t(13)+button('home',t(12),'primary')+'</article>'
  }
+ main.classList.toggle('typing',home&&!!q)
  main.innerHTML=html
+ if($('#live'))live($('#live'),r,lang)
+ if($('#sign'))bindScan()
+ const scene=$('#scene')
+ if(scene)import('./walk3d.mjs').then(({walk3d})=>{
+  if(scene.isConnected)stopModel=walk3d(scene,{...r,steps:selected(r).steps},step,lang)
+ }).catch(()=>{scene.textContent=t(32)})
+
  if(home){
  const input=$('input')
  input.value=q
  input.oninput=()=>{q=input.value;near=null;results()}
+ input.addEventListener('focus',()=>main.classList.add('typing'))
+ input.addEventListener('blur',()=>{if(!input.value)main.classList.remove('typing')})
  results()
  }
  if($('#door'))$('#door').oninput=e=>{e.target.setCustomValidity('');door=e.target.value.replace(/[^0-9-]/g,'');e.target.value=door}
  window.scrollTo(0,0)
 }
 main.onclick=e=>{
+ if(e.target.closest('a[href^="../?"]'))setKoreanLocale()
  const a=e.target.closest('[data-act]')?.dataset.act
  if(!a)return
  if(a==='retry')return location.reload()
@@ -151,7 +231,15 @@ main.onclick=e=>{
  else if(a.startsWith('lang')){lang=+a.slice(4);try{localStorage.michiPreviewLang=lang}catch{};screen=previous}
  else if(a==='back')screen=screen==='language'?previous:({outside:'lost',lost:'walk',walk:'setup',setup:'station',done:'station'})[screen]||'home'
  else if(a==='all'||a.startsWith('city')){city=a.slice(4);q='';near=null;screen='home'}
+ else if(a==='model'){
+  if(screen==='station'){step=0;screen='walk'}
+  model=!model
+ }
+ else if(a.startsWith('dest'))destination=+a.slice(4)
  else if(a.startsWith('row')){station=rows[+a.slice(3)]
+ destination=station.steps?.length||!station.routes?.length?-1:0
+ const match=station.routes?.findIndex(p=>p.steps.at(-1).toLowerCase()===q.trim().toLowerCase())
+ if(match>=0)destination=match
  const requested=exitNumber(q)
  selectedExit=station.aliases.includes('Exit '+requested)?requested:''
  door='';lift=false;screen='station'}
@@ -163,9 +251,9 @@ main.onclick=e=>{
  link.textContent=t(15)+' '+selectedExit+' ↗'
  return
  }
- else if(a.startsWith('point')){step=+a.slice(5);screen='walk'}
+ else if(a.startsWith('point')){const i=+a.slice(5);if(guide(i).length){step=i;screen='walk'}}
  else if(a==='save')changeSaved()
- else if(a.startsWith('saved')){selectedExit='';station=rows[+a.slice(5,-1)];lift=a.endsWith('L');door='';screen='setup'}
+ else if(a.startsWith('saved')){selectedExit='';const [id,d]=a.slice(5,-1).split(':');station=rows[+id];destination=+d;lift=a.endsWith('L');door='';screen='setup'}
  else if(a==='reset'){city='';q='';near=null;screen='home'}
  else if(a==='lift')lift=!lift
  else if(a==='start'){if(door&&!/^[1-8]-[1-3]$/.test(door)){ $('#door').setCustomValidity('1-1 … 8-3');$('#door').reportValidity();return }step=0;screen='walk'}

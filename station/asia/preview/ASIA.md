@@ -7,13 +7,28 @@
 [MTR 역 목록](https://opendata.mtr.com.hk/data/mtr_lines_and_stations.csv)의 영문·번체·노선·역 코드를 19곳에 적용했다. 같은 역의 방향별 레코드는 역 코드로 묶었다. 서구룡 고속철은 Austin 안내도 표기로만 추가해 총 20곳이다. 별도 역 코드가 확인되지 않아 비워 두었다.
 
 - [Central](https://www.mtr.com.hk/archive/en/services/layouts/cen.pdf) L2의 Island Line 3번 승강장과 Hong Kong 연결 표지를 대조했다. 연결역 안의 공항철도 개찰구까지 안내하지 않는다. D1·D2와 J1·J2·J3는 서로 다른 출구다.
-- [Austin](https://www.mtr.com.hk/archive/en/services/layouts/aus.pdf) C, B4, D4에 서구룡 고속철 연결 표기가 있다. C를 예시로 사용했다. 출입국 심사 및 열차 탑승 안내는 포함하지 않는다.
-- [정부 도착 API](https://rt.data.gov.hk/v1/transport/mtr/getSchedule.php?line=TWL&sta=CEN)에 GET을 보내 TWL-CEN의 예측 시각·승강장·유효 플래그를 확인했다. 홍콩 시간 기준 curr_time과 sys_time 차이가 6초였다. 운영 전 호출 조건과 브라우저 교차 출처 허용 여부를 확인하고 지연·결측·유효기간 초과 시 표시를 중지한다.
+- [Austin](https://www.mtr.com.hk/archive/en/services/layouts/aus.pdf) C, B4, D4에 서구룡 고속철 연결 표기가 있다. 세 가지 출구별 표지 예시를 구분했다. 출입국 심사 및 열차 탑승 안내는 포함하지 않는다.
+- [정부 도착 API](https://rt.data.gov.hk/v1/transport/mtr/getSchedule.php?line=TWL&sta=CEN)에서 GET 및 교차 출처 허용을 확인했다. 아래 검증 기록 참조.
 
 ## 싱가포르
 
-[LTA 철도망과 운영사](https://www.lta.gov.sg/content/ltagov/en/getting_around/public_transport/rail_network.html)의 SM-26-02-EN 및 SM-26-02-CH를 대조해 20곳의 코드와 현지 표기를 정리했다. 노선별 운영사는 NS·EW·CG·CC·TE가 SMRT, NE·DT가 SBS Transit이다. 구판 Bayfront와 Marina Bay 코드와 혼용하지 않는다.
+[LTA 철도망과 운영사](https://www.lta.gov.sg/content/ltagov/en/getting_around/public_transport/rail_network.html)의 SM-26-02-EN 및 SM-26-02-CH를 대조해 20곳의 코드와 현지 표기를 정리했다. 노선별 운영사는 NS·EW·CG·CC·TE가 SMRT, NE·DT가 SBS Transit이다. Bayfront의 과거 CE1은 검색용 별칭으로만 둔다.
 
 - [창이공항 터미널 이동](https://www.changiairport.com/en/at-changi/transport-and-directions/transferring-between-terminals-jewel.html)의 T2 3층 연결교에서 Jewel까지가 보행 예시다. CG2 승강장부터 T2까지는 별도 검증이 필요하다.
 - [도심 방향](https://www.changiairport.com/en/at-changi/transport-and-directions/leaving-the-airport.html)은 Tanah Merah에서 Tuas Link 방면으로 환승한다. rail_steps는 철도 이동이므로 도보 그래프에 넣지 않는다.
 - [LTA DataMall](https://datamall.lta.gov.sg/content/datamall/en/dynamic-data.html)에 GTFS Realtime Train Trip Updates 및 Train Service Alerts가 있다. 공개 ZIP의 JSON은 2026-07-31 예시다. 만료되는 서명 링크와 인증키는 저장소에 넣지 않는다. 실제 피드 연결 전에는 실시간 표시를 사용하지 않는다.
+
+## 추가 표지 경로 검증
+
+각 routes 항목의 source_url에서 직접 대조했다. 실제 통행 여부를 판단할 수 없어 위치 표지의 순서만 제공한다. 공식 자료의 원본 재배포 권한은 포함하지 않는다.
+
+- 홍콩 7곳에 11개 경로를 추가했다. Admiralty는 L2와 L3의 같은 층 환승을 분리했다. Hong Kong의 Central 연결과 공항철도 승강장은 별도 경로다. Airport는 터미널별 L5 시내 방면을 구분했다. Sunny Bay는 1번에서 3번으로 이동하는 경우다. Tsim Sha Tsui와 East Tsim Sha Tsui는 개찰구 밖 이동을 구분하고 별도 운임이나 환승 혜택은 보장하지 않는다. Austin은 B4와 D4를 추가했다.
+- 싱가포르 4곳에 12개 경로를 추가했다. [Marina Bay Sands](https://www.marinabaysands.com/company-information/directions-to-marina-bay-sands.html)의 C·D와 E 출구별 목적지, [Gardens by the Bay](https://www.gardensbythebay.com.sg/en/plan-your-visit/getting-here-and-parking.html)의 Bayfront B 출구 연결교 두 곳 및 TE22 1번 출구, [Sentosa](https://www.sentosa.com.sg/en/getting-to-sentosa/)의 VivoCity 층별 로비와 케이블카 표지를 확인했다. Changi T3 출발층에서 Jewel로 가는 연결교도 추가했다.
+
+## MTR 조회 검증
+
+[DATA.GOV.HK 제공 정보](https://data.gov.hk/en-data/dataset/mtr-data2-nexttrain-data) 및 MTR 데이터 사전 v1.7 기준이다. 홍콩 19역에서 사용자가 요청하면 해당 노선과 역 코드만 정부 API에 보낸다. 인증 정보와 참조 URL은 제외한다. 브라우저가 통신에 필요한 IP 주소는 서버에 전달한다. 동일 역·노선의 조회 간격은 페이지 내 10초다. 자동 조회와 응답 저장은 하지 않는다.
+
+시각은 HKT다. 도착 또는 출발 예측이며 실측 열차 위치를 뜻하지 않는다. status와 시각을 검사한다. valid 및 ttnt는 공식 명세상 판단 근거가 아니다. 60초 지난 응답, 10초 넘게 미래인 서버 시각, 이미 지난 열차는 제외한다. 지연 상태는 별도 표기한다. 터널 등 통신 장애 시 8초 후 정보 없음으로 전환한다.
+
+2026-12-28 로컬 Chromium 320×568에서 Central의 Tsuen Wan Line 한국어 버튼을 눌러 실제 4개 예측과 승강장이 표시되는 것을 확인했다. 나머지 조합은 일괄 호출하지 않았다. node live-test.mjs로 결측, 만료, 잘못된 시각, 순서, 지연과 목적지 검색을 검사한다.

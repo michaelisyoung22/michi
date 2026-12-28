@@ -2,9 +2,9 @@
 // Let old sessions finish before replacing a complete, compatible bundle.
 const root = self.registration.scope
 const prefix = 'michi-preview:' + root + ':'
-const version = prefix + '3'
+const version = prefix + '5'
 const shell = new Set([
-  'index.html', 'ui.css', 'ui.mjs', 'engine.mjs', 'words.mjs', 'signs.mjs',
+  'index.html', 'ui.css', 'ui.mjs', 'engine.mjs', 'words.mjs', 'signs.mjs', 'live.mjs', 'scan.mjs', 'walk3d.mjs',
   'lines.svg', '../icons.js', '../michi.svg', '../shiba0.webp',
   'kr.json', 'jp.json', 'hk.json', 'sg.json'
 ].map(file => new URL(file, root).href))
