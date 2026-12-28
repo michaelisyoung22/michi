@@ -38,3 +38,28 @@ dialog.liveModal12{max-width:min(960px,100vw);width:100%;max-height:97dvh}
 }
 .connector12{padding:10px 13px;background:var(--light);font-size:15px;line-height:1.4;font-weight:700;border-radius:14px}
 .connector12 small{display:block;font-weight:500;font-size:13px;color:var(--sub);margin-top:2px}
+
+/* Localized labels can grow without hiding destinations or floors. */
+html:is(:lang(en),:lang(ja),:lang(zh)) :is(.rowopt,.steptext,.fields,.connect12,.locbar,.goalthumb,.guidehead,.railtime,.segments) {letter-spacing:normal;line-height:1.32}
+html:is(:lang(ja),:lang(zh)) :is(.steptext p,.steptext h2,.rowopt .grow,.field .val strong,.hint,.choice,#launch li){word-break:normal;line-break:strict;line-height:1.5}
+html:lang(en) :is(.steptext p,.rowopt .grow,.hint,#launch li){word-break:normal;overflow-wrap:anywhere;line-height:1.4}
+html:not(:lang(ko)) .steptext>div{min-width:0}
+html:not(:lang(ko)) .steptext h2{font-weight:750;word-break:normal;text-wrap:balance}
+html:not(:lang(ko)) .steptext p{text-wrap:pretty;color:var(--ink)}
+html:not(:lang(ko)) :is(.connect12 button span,.goalthumb span,.rlabel b,.rlabel span,#indoorUI .locbar .railtime span){white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
+html:not(:lang(ko)) .inmodel:not(.expanded) #panel .fields .field .val strong{display:block;white-space:normal;word-break:normal;overflow-wrap:anywhere;overflow:visible;line-height:1.25}
+html:not(:lang(ko)) #panel .field .val em{white-space:nowrap;display:inline-block}
+html:not(:lang(ko)) #indoorUI .locnow small{white-space:normal;overflow-wrap:anywhere;line-height:1.19;display:block}
+html:not(:lang(ko)) #indoor.atDoor{--platformbar:clamp(62px,8vh,76px)}
+html:not(:lang(ko)) #indoorUI .locbar .locnow{height:auto}
+html:not(:lang(ko)) #indoorUI .locbar .railtime{max-width:37%;line-height:1.2}
+html:not(:lang(ko)) .connect12 button{min-height:36px;height:auto}
+@media(max-width:400px){
+html:not(:lang(ko)) #indoorUI .locbar .locnow i,html:not(:lang(ko)) #indoorUI .locbar .railtime svg{display:none}
+html:not(:lang(ko)) #indoorUI .locbar{padding:0 10px 4px}
+html:not(:lang(ko)) .finder{gap:4px;padding-inline:6px}
+html:not(:lang(ko)) #panel .fields .field .val{font-size:13px;gap:4px}
+html:not(:lang(ko)) .steptext h2{font-size:17px}
+html:not(:lang(ko)) .steptext p{font-size:14px}
+html:not(:lang(ko)) #launch input{font-size:16px}
+}

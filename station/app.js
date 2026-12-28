@@ -34,7 +34,7 @@ function chooseRow(start,value,detail='',ico='',act=''){
 }
 function formRows(){
  const a=S[state.id],src=state.from,T=state.tab==='transfer',dest=S[state.dest],y=a.id===Y;
- const titleFrom=onPlatform()?(lang===0&&/^\d$/.test(src)?'호선 '+t('platform'):srcText(a,src)):srcText(a,src);
+ const titleFrom=onPlatform()&&lang===1&&/^[1-9]$/.test(src)?lineName(src):onPlatform()?(lang===0&&/^\d$/.test(src)?'호선 '+t('platform'):srcText(a,src)):srcText(a,src);
  const target12=building(),targetRail=T&&state.goalHub&&allLinks(state.dest).find(x=>x[0]===state.goalHub[1]);
  const titleTo=target12?esc(place12(target12)):seaAlt()?streetLift():T?esc(nm(dest,true)):state.exit?exitName(state.exit):t('pickExit');
  const toinfo=target12?lane12(target12):targetRail?place12(targetRail):T?state.destinationPOI?.[lang+1]:state.poi?.[lang+1];

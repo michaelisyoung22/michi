@@ -3,8 +3,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff"><title>Michi · Seoul Subway Guide</title>
 <meta name="description" content="Find exits, elevators and transfers in Seoul subway stations.">
-<link rel="icon" href="michi.svg"><link rel="stylesheet" href="style.css?v=15a">
-<link rel="stylesheet" href="indoor.css?v=15a"><link rel="stylesheet" href="plus.css?v=15a"><link rel="stylesheet" href="connect.css?v=15a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="touch.png">
+<link rel="icon" href="michi.svg"><link rel="stylesheet" href="style.css?v=16a">
+<link rel="stylesheet" href="indoor.css?v=16a"><link rel="stylesheet" href="plus.css?v=16a"><link rel="stylesheet" href="connect.css?v=16a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="touch.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script>
 // An older worker may still control this page. Preserve the URL and avoid resetting active guidance.
@@ -14,11 +14,11 @@ if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
   window.addEventListener('keydown',()=>{interacted=true},{once:true});
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
     const empty=!document.querySelector('#panel > *');
-    if(empty||(!interacted && window.michiBuild!=='15a'))location.reload();
+    if(empty||(!interacted && window.michiBuild!=='16a'))location.reload();
   },{once:true});
 }
 </script>
-<script src="boot.js?v=15a"></script><script>
+<script src="boot.js?v=16a"></script><script>
 let installEvent;
 window.addEventListener('beforeinstallprompt',e=>{if(new URLSearchParams(location.search).has('install')){e.preventDefault();installEvent=e;window.refreshInstall?.()}});
 </script>
@@ -72,11 +72,11 @@ body.launch #head,body.launch main{display:none!important}
 </main>
 <dialog id="modal" aria-labelledby="modalTitle"></dialog>
 <div id="toast" role="status" aria-live="polite" hidden></div>
-<script src="icons.js?v=15a"></script><script src="data.js?v=15a"></script><script src="translations.js?v=15a"></script><script src="routing.js?v=15a"></script><script src="maps.js?v=15a"></script><script src="anchors.js?v=15a"></script><script src="times.js?v=15a"></script><script src="doors.js?v=15a"></script><script src="plans.js?v=15a"></script><script src="metro9.js?v=15a"></script><script src="where.js?v=15a"></script><script src="arrivals.js?v=15a"></script><script src="journey.js?v=15a"></script><script src="areas.js?v=15a"></script><script src="street.js?v=15a"></script><script src="model.js?v=15a"></script><script src="plus.js?v=15a"></script><script src="inventory.js?v=15a"></script>
+<script src="icons.js?v=16a"></script><script src="data.js?v=16a"></script><script src="translations.js?v=16a"></script><script src="routing.js?v=16a"></script><script src="maps.js?v=16a"></script><script src="anchors.js?v=16a"></script><script src="times.js?v=16a"></script><script src="doors.js?v=16a"></script><script src="plans.js?v=16a"></script><script src="metro9.js?v=16a"></script><script src="where.js?v=16a"></script><script src="arrivals.js?v=16a"></script><script src="journey.js?v=16a"></script><script src="areas.js?v=16a"></script><script src="street.js?v=16a"></script><script src="model.js?v=16a"></script><script src="plus.js?v=16a"></script><script src="inventory.js?v=16a"></script>
 <script>
 if(typeof V12!=='undefined'){
   if(!V12.levels)V12.levels={};
   if(!V12.pfdir)V12.pfdir={};
 }
-</script><script src="passages.js?v=15a"></script><script src="hubs.js?v=15a"></script><script src="field.js?v=15a"></script><script src="app.js?v=15a"></script>
+</script><script src="passages.js?v=16a"></script><script src="hubs.js?v=16a"></script><script src="field.js?v=16a"></script><script src="app.js?v=16a"></script>
 </body></html>

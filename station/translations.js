@@ -3,7 +3,7 @@ const getLocal=(k,f)=>{try{return JSON.parse(localStorage.getItem('michi-station
 let lang=locales.indexOf(getLocal('language','en')); if(lang<0)lang=1;
 const tr=(...w)=>w[lang]??w[1]??w[0];
 const dict=Object.fromEntries(`
-search|역 이름, 관광지 검색|Search stations|駅名・観光地を検索|搜索车站或景点
+search|역 이름, 관광지 검색|Search stations|駅・観光地検索|车站或景点
 loc|내 위치|Locate me|現在地|我的位置
 gps|가까운 역 찾기|Find nearby stations|最寄り駅を探す|查找附近车站
 gpsnote|지하에서는 오차가 커요. 층과 승강장은 직접 선택해 주세요.|GPS can drift underground. Choose your floor and platform manually.|地下では誤差が出ます。階とホームを選択してください。|地下定位有偏差，请手动选择楼层和站台。
@@ -17,22 +17,22 @@ nosave|역 이름 옆의 별을 눌러 저장하세요.|Tap the star next to a s
 settings|설정|Settings|設定|设置
 night|다크 모드|Dark mode|ダークモード|深色模式
 motion|모션 줄이기|Reduce motion|動きを減らす|减少动态效果
-voice|음성 안내|Voice prompts|音声案内|语音提示
+voice|음성 안내|Voice guide|音声案内|语音提示
 silent|기기에서 이 언어의 음성을 사용할 수 없어요.|Your device could not play this voice.|端末で音声を再生できません。|设备无法播放该语音。
-go|안내 시작|Start navigation|案内を開始|开始引导
+go|안내 시작|Start route|案内を開始|开始引导
 exits|출구 찾기|Exits|出口|找出口
-transfer|환승·탑승|Trains|乗換・乗車|换乘乘车
+transfer|환승·탑승|Trains|乗り換え|换乘
 fac|편의시설|Facilities|駅設備|设施
 from|출발|From|出発|出发
 to|도착|To|到着|到达
 start|출발 위치 선택|Where are you?|現在の場所|选择起点
-end|목적지 선택|Choose a destination|目的地を選択|选择目的地
+end|목적지 선택|Destination|目的地を選択|选择目的地
 pickExit|출구 선택|Choose an exit|出口を選択|选择出口
 platform|승강장|platform|ホーム|站台
 hall|대합실|Concourse|改札階|站厅
 lift|엘리베이터|Elevator|エレベーター|电梯
 escalator|에스컬레이터|Escalator|エスカレーター|扶梯
-priority|엘리베이터 우선|Prefer elevators|エレベーター優先|电梯优先
+priority|엘리베이터 우선|Elevators first|エレベーター優先|电梯优先
 hint|짐이 많다면 6번 출구 쪽 엘리베이터를 이용하세요.|With luggage, look for the elevator near Exit 6.|大きな荷物があれば6番出口付近のエレベーターへ。|携带行李时可使用6号出口附近的电梯。
 avoid|목적지 근처에 엘리베이터가 확인되지 않아요.|An elevator near this exit is unconfirmed.|この出口付近のエレベーターは未確認です。|尚未确认此出口附近有电梯。
 nearLift|엘리베이터 인근 출구|Exits near elevators|エレベーター付近の出口|靠近电梯的出口

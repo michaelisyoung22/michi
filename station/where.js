@@ -102,7 +102,7 @@ function crossing(o){
 }
 function platformWalk(o){
  if(!state.preview&&(state.anchorKey!==o.key||o.index<0)){
-  return {symbol:'locate-fixed',title:tr('승강장 위치 확인','Check your position','ホームの位置を確認','确认站台位置'),body:tr('위의 문 번호 입력을 누르고 승강장에 적힌 다음 역과 문 번호를 맞춰 주세요.','Tap Enter door. Match the next station and door number on the platform.','上の「ドアを入力」をタップし、ホームに表示された次の駅とドア番号を選んでください。','点上方的「输入门号」，核对站台上标注的下一站和门号。'),stage:'platform',kind:o.kind,target:o.l}
+  return {symbol:'locate-fixed',title:tr('승강장 위치 확인','Check your position','ホームの位置を確認','确认站台位置'),body:tr('위의 문 번호 입력을 누르고 승강장에 적힌 다음 역과 문 번호를 맞춰 주세요.','Tap Door number. Match the next station and door number on the platform.','上の「ドア番号」をタップし、ホームに表示された次の駅とドア番号を選んでください。','点上方的「输入门号」，核对站台上标注的下一站和门号。'),stage:'platform',kind:o.kind,target:o.l}
  }
  return {symbol:'navigation',title:doorName(o.target)+' · '+devName(o.kind),body:walkText(o),stage:'platform',kind:o.kind,target:o.l}
 }
@@ -184,7 +184,7 @@ function drawEditor(){
  show('door',nm(a,true)+' · '+t('from'),`<div class="ded">
  <b>${tr('지금 서 있는 승강장','Your platform','現在のホーム','当前站台')}</b>
  ${options1(a.l,'dline',e.l,v=>badge(v)+' '+esc(lineName(v)))}
- <b>${tr('승강장 표지에 적힌 다음 역','Next station on the platform sign','ホームの表示にある次の駅','站台标志上的下一站')}</b>
+ <b>${tr('승강장 표지에 적힌 다음 역','Next stop on the sign','ホームの表示にある次の駅','站台标志上的下一站')}</b>
  ${options1(ns,'ddir',e.dir,v=>esc(nm(S[v]))+tr(' 방면',' direction',' 方面',' 方向')+(V12.pfdir[k+':'+v]?' · '+V12.pfdir[k+':'+v]:''))}
  ${V12.pfdir[k+':'+e.dir]?bt('dstop13',icon('locate-fixed',16)+tr('방면으로 층 확인','Set floor from next stop','方面で階を確認','按方向确认楼层')+' · '+V12.pfdir[k+':'+e.dir],'verifybar'):''}
  <div class="dhead"><label for="dinput">${name}</label><small>${e.l==='GTX'?'GTX-A · 8 × 3':r?r.cars+tr('량 · 각 1~4번',' cars · 1–4','両・各1～4','节 · 各1–4'):tr('위치 대조용','Reference only','参考','仅供参考')}</small></div>
@@ -192,7 +192,7 @@ function drawEditor(){
  <div class="doorgrid">${Array.from({length:count12(r,e.l)},(_,i)=>bt('dcar:'+(i+1),tr((i+1)+'호차','Car '+(i+1),(i+1)+'号車',(i+1)+'车厢'),'','',`data-car="${i+1}"`)).join('')}</div>
  <div class="doorgrid four">${(e.l==='GTX'?[1,2,3]:[1,2,3,4]).map(i=>bt('dnum:'+i,tr(i+'번 문','Door '+i,i+'番',i+'号门'),'','',`data-num="${i}"`)).join('')}</div>
  ${bt('scan12:door',icon('scan-line',16)+scanName12('door'),'verifybar')}<div id="alignDoor"></div>
- <b>${tr('이동 수단','Route preference','移動手段','出行偏好')}</b>
+ <b>${tr('이동 수단','Travel by','移動手段','出行偏好')}</b>
  ${options1(deviceTypes,'dkind',e.kind,v=>devName(v))}
  <details class="field12"><summary>${tr('표지에서 확인한 시설 옆 문 번호','Door by a facility you can see','標識で確認した設備横の番号','现场确认的设施旁门号')}</summary><label>${devName(e.kind)}<input id="adjacent12" inputmode="numeric" maxlength="6" placeholder="6-1" value="${esc(e.near||'')}"></label><small>${tr('현장에서 직접 확인한 경우만 입력하세요.','Only enter a door you have verified.','確認できた場合のみ入力。','请仅输入已确认的门号。')}</small></details>
  <div id="dsummary"  aria-live="polite"></div>
@@ -208,7 +208,7 @@ function refreshDoor(){
  const no=e.l==='GTX'?'GTX-A · 1-1 ~ 8-3':tr('문 번호를 확인하세요. 예시 5-2 / 10-4','Check the door number. Try 5-2 or 10-4.','番号を確認。例 5-2 / 10-4','请核对门号。示例 5-2 / 10-4');
  const right=idx+1<count12(rec,e.l)*width12(e.l);
  if(!valid||e.faces===-1&&idx<1||e.faces===1&&!right)e.faces=0;
- $('#alignDoor').innerHTML=valid?`<b>${tr('스크린도어를 마주 보고 오른쪽 옆 문은?','Facing the doors, which one is to your right?','ドアに向かって右隣の番号は？','面向屏蔽门，右边的门号是？')}</b><div class="dopts">${[-1,1,0].filter(v=>v===0||(v<0?idx>0:right)).map(v=>bt('dface:'+v,v?doorLabel(idx+v,e.l):tr('모름','Not sure','不明','不确定'),e.faces===v?'picked':'','',`aria-pressed="${e.faces===v}"`)).join('')}</div>`:'';
+ $('#alignDoor').innerHTML=valid?`<b>${tr('스크린도어를 마주 보고 오른쪽 옆 문은?','Facing the doors, what’s on your right?','ドアに向かって右隣の番号は？','面向屏蔽门，右边的门号是？')}</b><div class="dopts">${[-1,1,0].filter(v=>v===0||(v<0?idx>0:right)).map(v=>bt('dface:'+v,v?doorLabel(idx+v,e.l):tr('모름','Not sure','不明','不确定'),e.faces===v?'picked':'','',`aria-pressed="${e.faces===v}"`)).join('')}</div>`:'';
  const alternative=rec&&!rec[e.kind].length&&e.kind!=='elevator'?(e.kind==='stair'?'escalator':'stair'):'';
  const fallback=alternative&&rec[alternative].length?'<p class="changeMode">'+tr(devName(e.kind)+' 인접 문 자료가 없어 '+devName(alternative)+' 경로를 표시합니다.',devName(e.kind)+' door unknown. Showing '+devName(alternative)+'.',devName(e.kind)+'の位置が未収録のため'+devName(alternative)+'を表示します。',devName(e.kind)+'门号未知，显示'+devName(alternative)+'。')+'</p>':'';
  $('#dsummary').innerHTML=fallback+(valid?'<strong>'+doorName(m)+' · '+(V12.pfdir[k+':'+e.dir]||localDetail(FIX.f[k]?.[0])||floor9(state.id,e.l)||nm(S[state.id]))+'</strong>':e.start?no:'')+(rec?opts.join(''):doorSupport());
