@@ -1,3 +1,4 @@
+import {reserve} from "./quota.mjs"
 // Fetch-compatible worker. Bind privately to a trusted backend. Never bundle in the PWA.
 const ttl=60_000
 const unavailable=()=>({status:'unavailable'})
@@ -65,7 +66,7 @@ async function readFeed(response){
   }
  }finally{reader.releaseLock()}
 }
-export async function handle(request,env={},send=fetch,clock=Date.now){
+export async function handle(request,env={},send=fetch,clock=Date.now,guard=null){
  const fail=(code=503)=>reply(unavailable(),code)
  if(request.method!=='GET')return fail(405)
  // Service binding only. Reject browser origins and require explicit activation.
@@ -88,6 +89,7 @@ export async function handle(request,env={},send=fetch,clock=Date.now){
   if(env.SEOUL_HTTPS_VERIFIED!=='true'||!env.SEOUL_API_KEY||!/^[a-z0-9]+$/i.test(env.SEOUL_API_KEY))return fail()
   target='https://swopenapi.seoul.go.kr/api/subway/'+env.SEOUL_API_KEY+'/json/realtimeStationArrival/0/5/'+encodeURIComponent(station)
  }
+ if(guard){try{if(!await guard(env,sg,clock()))return fail(429)}catch{return fail(503)}}
  const controller=new AbortController()
  const timer=setTimeout(()=>controller.abort(),6000)
  try{
@@ -100,4 +102,4 @@ export async function handle(request,env={},send=fetch,clock=Date.now){
  }catch{return fail(502)}
  finally{clearTimeout(timer)}
 }
-export default {fetch:(request,env)=>handle(request,env)}
+export default {fetch:(request,env)=>handle(request,env,fetch,Date.now,reserve)}
