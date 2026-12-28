@@ -1,4 +1,7 @@
 'use strict';
+if(!V12.levels)V12.levels={};
+if(!V12.pfdir)V12.pfdir={};
+if(typeof window!=='undefined')window.michiBuild='13c';
 // A ticket check, transfer gate and exit gate are distinct decisions.
 // Verified changes of level are explicit. In particular B1 is NOT a universal hall.
 const GTX12={

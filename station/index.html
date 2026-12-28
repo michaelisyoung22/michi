@@ -3,10 +3,22 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff"><title>Michi · 서울 지하철 길찾기</title>
 <meta name="description" content="서울 수도권 역의 출구와 엘리베이터, 환승 경로와 탑승 방향을 확인하세요.">
-<link rel="icon" href="michi.svg"><link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="indoor.css"><link rel="stylesheet" href="plus.css"><link rel="stylesheet" href="connect.css"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="touch.png">
+<link rel="icon" href="michi.svg"><link rel="stylesheet" href="style.css?v=13c">
+<link rel="stylesheet" href="indoor.css?v=13c"><link rel="stylesheet" href="plus.css?v=13c"><link rel="stylesheet" href="connect.css?v=13c"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="touch.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<script src="boot.js"></script></head><body>
+<script>
+// An older worker may still control this page. Preserve the URL and avoid resetting active guidance.
+if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+  let interacted=false;
+  window.addEventListener('pointerdown',()=>{interacted=true},{once:true});
+  window.addEventListener('keydown',()=>{interacted=true},{once:true});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    const empty=!document.querySelector('#panel > *');
+    if(empty||(!interacted && window.michiBuild!=='13c'))location.reload();
+  },{once:true});
+}
+</script>
+<script src="boot.js?v=13c"></script></head><body>
 <div id="splash" role="status" aria-label="Michi"><img src="michi.svg" width="72" height="72" alt=""><b>Michi</b><div><i></i></div></div>
 <header id="head"></header>
 <main>
@@ -19,5 +31,11 @@
 </main>
 <dialog id="modal" aria-labelledby="modalTitle"></dialog>
 <div id="toast" role="status" aria-live="polite" hidden></div>
-<script src="icons.js"></script><script src="data.js"></script><script src="translations.js"></script><script src="routing.js"></script><script src="maps.js"></script><script src="anchors.js"></script><script src="times.js"></script><script src="doors.js"></script><script src="plans.js"></script><script src="metro9.js"></script><script src="where.js"></script><script src="arrivals.js"></script><script src="journey.js"></script><script src="areas.js"></script><script src="street.js"></script><script src="model.js"></script><script src="plus.js"></script><script src="inventory.js"></script><script src="passages.js"></script><script src="hubs.js"></script><script src="field.js"></script><script src="app.js"></script>
+<script src="icons.js?v=13c"></script><script src="data.js?v=13c"></script><script src="translations.js?v=13c"></script><script src="routing.js?v=13c"></script><script src="maps.js?v=13c"></script><script src="anchors.js?v=13c"></script><script src="times.js?v=13c"></script><script src="doors.js?v=13c"></script><script src="plans.js?v=13c"></script><script src="metro9.js?v=13c"></script><script src="where.js?v=13c"></script><script src="arrivals.js?v=13c"></script><script src="journey.js?v=13c"></script><script src="areas.js?v=13c"></script><script src="street.js?v=13c"></script><script src="model.js?v=13c"></script><script src="plus.js?v=13c"></script><script src="inventory.js?v=13c"></script>
+<script>
+if(typeof V12!=='undefined'){
+  if(!V12.levels)V12.levels={};
+  if(!V12.pfdir)V12.pfdir={};
+}
+</script><script src="passages.js?v=13c"></script><script src="hubs.js?v=13c"></script><script src="field.js?v=13c"></script><script src="app.js?v=13c"></script>
 </body></html>
