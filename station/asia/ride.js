@@ -11,7 +11,6 @@
  KR:['ko','여기로 가려면 어느 쪽으로 가야 하나요?','계단을 피하고 싶어요. 이용 가능한 엘리베이터까지 안내해 주시겠어요?','역','목적지'],
  JP:['ja','ここへ行くには、どちらに進めばいいですか？','階段を使わずに行きたいです。利用できるエレベーターまで案内していただけますか？','駅','行き先'],
  HK:['zh-Hant','請問去這裡應該怎樣走？','我想避開樓梯。可以帶我到能使用的升降機嗎？','車站','目的地'],
- SG:['en','Could you show me the way here?','I’d like to avoid stairs. Could you show me the way to a working lift?','Station','Destination']
  }
  const escape=s=>String(s??'').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
  let lock=null,want=false,pending=false,buzz=false,failed=false

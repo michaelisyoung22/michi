@@ -1,8 +1,9 @@
+import {timetable} from './haruka.mjs'
 // A graph vertex is a stop on a specific service. Same-city text alone never
 // joins different operators. A rail interchange does not imply step-free access.
 const clean=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[\s·.\-']/g,'')
 const codes=r=>(r.code||'').split(/\s*[·/]\s*/).filter(Boolean)
-const imports={JP:()=>import('./jp-lines.mjs'),HK:()=>import('./hk-lines.mjs'),SG:()=>import('./sg-lines.mjs')}
+const imports={JP:()=>import('./jp-lines.mjs'),HK:()=>import('./hk-lines.mjs')}
 function matches(r,s,line){
  if(r.city!==line.city)return false
  if(r.country==='JP'){
@@ -78,6 +79,7 @@ export async function attachRail(host,r,rows,lang,speak){
  const link=el('summary',title)
  const box=el('details',null,'railPicker')
  box.append(link);host.append(box)
+ timetable(host,r,lang,speak)
  box.ontoggle=async()=>{
   if(!box.open||box.children.length>1)return
   const form=el('form'),input=el('input'),choices=el('div'),info=el('div')
@@ -115,6 +117,13 @@ export async function attachRail(host,r,rows,lang,speak){
     const focus=el('strong',lang===1?'다음 역 '+label(next)+' 방면':check+'  '+label(next))
     const end=el('b',arrival+' · '+label(last),'railEnd')
     panel.append(heading,focus)
+    if(line.kind){
+     const note=line.kind==='through'
+      ?tr('Through trains only. Otherwise change at Nishikujo.','직통 열차만 가능합니다. 그 외에는 니시쿠조에서 환승하세요.','直通列車のみ。それ以外は西九条で乗り換え。','仅限直通列车，其他列车请在西九条换乘。','僅限直通列車，其他列車請在西九條轉乘。')
+      :tr('Match the exact service on the board. Other trains may skip your stop.','전광판에서 위 열차 종류를 확인하세요. 다른 열차는 정차역이 다를 수 있습니다.','表示と同じ種別にご乗車ください。種別により停車駅が異なります。','请核对列车种类，其他列车停靠站可能不同。','請核對列車種類，其他列車停靠站可能不同。')
+     panel.append(el('p',note))
+     text.push(note)
+    }
     if(name(next.station)!==next.local)panel.append(el('span',next.local))
     const detail=el('details')
     detail.append(el('summary',(stops.length-1)+tr(' stops','개 역','駅','站','站')),el('p',stops.map(v=>name(v.station)).join(' → ')))

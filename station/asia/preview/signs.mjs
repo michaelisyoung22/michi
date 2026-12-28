@@ -53,7 +53,6 @@ signs.set('High Speed Rail 高速鐵路 · Hong Kong West Kowloon 香港西九�
 signs.set('Terminal 2 · Level 3', ['Terminal 2 · Level 3', '제2터미널 3층', '第2ターミナル 3階', '2 号航站楼 3 层', '2 號航廈 3 樓'])
 signs.set('Link bridge', ['Link bridge', '연결 보행교', '連絡橋', '连接天桥', '連接天橋'])
 signs.set('Jewel', ['Jewel', '주얼 창이', 'ジュエル', '星耀樟宜', '星耀樟宜'])
-signs.set('Changi Airport CG2', ['Changi Airport CG2', '창이공항 CG2', 'チャンギ空港 CG2', '樟宜机场 CG2', '樟宜機場 CG2'])
 signs.set('Tanah Merah EW4', ['Tanah Merah EW4', '타나메라 EW4', 'タナ・メラ EW4', '丹那美拉 EW4', '丹那美拉 EW4'])
 signs.set('East-West Line → Tuas Link EW33', ['East-West Line → Tuas Link EW33', '동서선 → 투아스 링크 EW33 방면', '東西線 → トゥアス・リンク EW33 方面', '东西线 → 往大士连路 EW33', '東西線 → 往大士連路 EW33'])
 
@@ -287,34 +286,9 @@ To Central Station 往中環站|센트럴역 방면|中環駅方面|往中环站
 Tsim Sha Tsui · Unpaid area|침사추이 · 개찰구 밖|尖沙咀 · 改札外|尖沙咀 · 非付费区|尖沙咀 · 非付費區
 Tsim Sha Tsui 尖沙咀 · Tsuen Wan Line|침사추이 · 췬완선|尖沙咀 · 荃湾線|尖沙咀 · 荃湾线|尖沙咀 · 荃灣綫
 Tung Chung Line 1 · Tung Chung 東涌|퉁충선 1번 · 퉁충 방면|東涌線 1番 · 東涌方面|东涌线 1号 · 往东涌|東涌綫 1號 · 往東涌
-Terminal 3 · Departure Halls|3터미널 · 출발층|第3ターミナル · 出発ロビー|3号航站楼 · 出发大厅|3號航廈 · 出發大堂
-Underground linkway|지하 연결 통로|地下連絡通路|地下通道|地下通道
-VivoCity · Lobby F · Level 1|비보시티 · F 로비 · 1층|ビボシティ · ロビーF · 1階|怡丰城 · F大堂 · 1层|怡豐城 · F大堂 · 1樓
-VivoCity · Lobby L · Level 3|비보시티 · L 로비 · 3층|ビボシティ · ロビーL · 3階|怡丰城 · L大堂 · 3层|怡豐城 · L大堂 · 3樓
-Crowne Plaza · Link bridge|크라운 플라자 · 연결 다리|クラウンプラザ · 連絡橋|皇冠假日酒店 · 连桥|皇冠假日酒店 · 連橋
-Sentosa Boardwalk|센토사 보행로|セントーサ・ボードウォーク|圣淘沙步行道|聖淘沙步行道
-Sentosa Express|센토사 익스프레스|セントーサ・エクスプレス|圣淘沙捷运|聖淘沙捷運
-Singapore Cable Car|싱가포르 케이블카|シンガポール・ケーブルカー|新加坡缆车|新加坡纜車
-SkyPark Observation Deck|스카이파크 전망대|スカイパーク展望台|空中花园观景台|空中花園觀景台
 `.trim().split('\n')){
  const fields=row.split('|')
  signs.set(fields[0],fields)
 }
 for(const s of ['B4','D4','1','B','C / D','E'])signs.set('Exit '+s,['Exit '+s,s+' 출구',s+' 出口',s+' 出口',s+' 出口'])
 for(const i of [1,2])signs.set('Terminal '+i+' · L5',['Terminal '+i+' · L5',i+'터미널 · L5','第'+i+'ターミナル · L5',i+'号客运大楼 · L5',i+'號客運大樓 · L5'])
-for(const row of `
-ArtScience Museum|아트사이언스 뮤지엄|アートサイエンス・ミュージアム|艺术科学博物馆|藝術科學博物館
-Bayfront MRT|베이프런트 MRT역|ベイフロント駅|海湾舫地铁站|海灣舫地鐵站
-Dragonfly Bridge|드래곤플라이 브리지|ドラゴンフライ橋|蜻蜓桥|蜻蜓橋
-Gardens by the Bay|가든스 바이 더 베이|ガーデンズ・バイ・ザ・ベイ|滨海湾花园|濱海灣花園
-Gardens by the Bay MRT|가든스 바이 더 베이 MRT역|ガーデンズ・バイ・ザ・ベイ駅|滨海湾花园地铁站|濱海灣花園地鐵站
-HarbourFront MRT|하버프런트 MRT역|ハーバーフロント駅|港湾地铁站|港灣地鐵站
-HarbourFront Tower 2|하버프런트 타워 2|ハーバーフロントタワー2|港湾大厦2座|港灣大廈2座
-Marina Bay Sands Hotel|마리나 베이 샌즈 호텔|マリーナベイ・サンズホテル|滨海湾金沙酒店|濱海灣金沙酒店
-Meadow Bridge|메도 브리지|メドウ橋|草地桥|草地橋
-Sands Expo & Convention Centre|샌즈 엑스포 컨벤션 센터|サンズ・エキスポ＆コンベンションセンター|金沙会展中心|金沙會展中心
-The Shoppes at Marina Bay Sands|마리나 베이 샌즈 쇼핑몰|ザ・ショップス アット マリーナベイ・サンズ|滨海湾金沙购物商城|濱海灣金沙購物商城
-`.trim().split('\n')){
- const fields=row.split('|')
- signs.set(fields[0],fields)
-}

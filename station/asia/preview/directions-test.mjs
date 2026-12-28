@@ -1,7 +1,7 @@
 import {network} from './directions.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-for(const c of ['jp','hk','sg']){
+for(const c of ['jp','hk']){
  const {lines}=await import('./'+c+'-lines.mjs')
  const records=JSON.parse(readFileSync(new URL(c+'.json',import.meta.url))).map(x=>({...x,country:c.toUpperCase()}))
  let pairs=0,count=0
@@ -25,8 +25,37 @@ for(const c of ['jp','hk','sg']){
   }
   if(r.code==='M17')assert.equal(g.legs(g.search('신주쿠역')[0])[0].stops[1].code,'M16')
   if(r.code==='CEN')assert.equal(g.legs(g.search('TST')[0])[0].stops[1].code,'ADM')
-  if(r.code==='CG2')assert.deepEqual(g.legs(g.search('City Hall')[0]).map(l=>l.stops[1].code),['CG1','EW5'])
  }
  console.log(c,count,pairs)
  assert.equal(count,records.length-(c==='hk'?1:0))
 }
+const {lines}=await import('./jp-lines.mjs')
+const jp=JSON.parse(readFileSync(new URL('jp.json',import.meta.url)))
+for(const [origin,operator,to,kind,next] of [
+ ['Tokyo','JR East','Maihama','rapid','Hatchobori'],
+ ['Tokyo','JR East','Shiomi',undefined,'Hatchobori'],
+ ['Osaka','JR West','Universal City','through','Fukushima'],
+ ['Kyoto','JR West','Uji','rapid','Tofukuji'],
+ ['Kyoto','JR West','Inari',undefined,'Tofukuji'],
+ ['Haneda Airport Terminal 3','Keikyu','Shinagawa','kaitoku','Shinagawa'],
+ ['Shibuya','Tokyo Metro','Ikebukuro','express','Meiji-jingumae']
+]){
+ const r=jp.find(v=>v.en===origin&&v.operator===operator)
+ const g=network(lines,{...r,country:'JP'})
+ const legs=g.legs(g.search(to)[0])
+ assert.equal(legs.length,1)
+ assert.equal(legs[0].line.kind,kind,to)
+ assert.equal(legs[0].stops[1].en,next)
+}
+import {stops} from './haruka.mjs'
+for(let n=1;n<=60;n++){
+ const a=stops(n)
+ assert.equal(a[0],n%2?7:0)
+ assert.equal(a.at(-1),n%2?0:7)
+ assert.deepEqual(a.filter(i=>[3,4,5].includes(i)),n%2?[5,4,3]:[3,4,5])
+}
+assert.deepEqual(stops(12),[0,1,2,3,4,5,7])
+assert.deepEqual(stops(14),[0,3,4,5,7])
+assert.deepEqual(stops(38),[0,3,4,5,6,7])
+assert.deepEqual(stops(43),[7,5,4,3,2,1,0])
+assert.deepEqual(stops(61),[])

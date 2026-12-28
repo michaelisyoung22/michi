@@ -2,11 +2,11 @@
 // Let old sessions finish before replacing a complete, compatible bundle.
 const root = self.registration.scope
 const prefix = 'michi-preview:' + root + ':'
-const version = prefix + '16'
+const version = prefix + '17'
 const shell = new Set([
   'index.html','ride.js','ride.css','welcome.js','welcome.css','looks.css', 'ui.css', 'ui.mjs', 'engine.mjs', 'words.mjs', 'signs.mjs', 'live.mjs', 'scan.mjs', 'walk3d.mjs','fare.mjs','assist.mjs','steps.mjs','PEDOMETER-LICENSE.txt',
-  'lines.svg','directions.mjs','jp-lines.mjs','hk-lines.mjs','sg-lines.mjs', '../icons.js', '../michi.svg', '../shiba0.webp',
-  'kr.json', 'jp.json', 'hk.json', 'sg.json'
+  'haruka.mjs','lines.svg','directions.mjs','jp-lines.mjs','hk-lines.mjs', '../icons.js', '../michi.svg', '../shiba0.webp',
+  'kr.json', 'jp.json', 'hk.json'
 ].map(file => new URL(file, root).href))
 const maps = new URL('../maps/', root).href
 

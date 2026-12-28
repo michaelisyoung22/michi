@@ -122,12 +122,6 @@ export function official(s){
   }
   break
  }
- case 'SG':
-  add('LTA · MRT/LRT','https://mytransport.sg/trainstatus')
-  if(code==='CG2')add('Changi Airport',s.rail_source)
-  if(op.includes('SMRT'))add('SMRT','https://www.smrt.com.sg/public-transport/train-information/train-service-updates/')
-  if(op.includes('SBS Transit'))add('SBS Transit','https://www.sbstransit.com.sg/Service/TrainService')
-  break
  case 'KR': {
   const groups=s.line.split(' · ')
   if(groups.some(line=>/^[1-8]$/.test(line)))add('Seoul Metro · 1–8','https://smss.seoulmetro.co.kr/traininfo/traininfoUserView.do')
@@ -140,11 +134,11 @@ export function official(s){
  return links
 }
 const titles=[
- ['Official travel information','Scheduled · Singapore time','First train','Mon–Sat','Sun & holidays','Last connection','Daily'],
- ['공식 교통 정보','시간표 · 싱가포르 현지 시각','첫차','월~토','일·공휴일','막차 환승','매일'],
- ['公式交通情報','時刻表 · シンガポール時間','始発','月〜土','日・祝','最終接続','毎日'],
- ['官方交通信息','时刻表 · 新加坡时间','首班车','周一至周六','周日及公共假期','末班换乘','每日'],
- ['官方交通資訊','時間表 · 新加坡時間','首班車','星期一至六','星期日及公眾假期','尾班轉乘','每日']
+ ['Official travel information'],
+ ['공식 교통 정보'],
+ ['公式交通情報'],
+ ['官方交通信息'],
+ ['官方交通資訊'],
 ]
 function service(container,s,lang){
  const words=titles[lang]||titles[0]
@@ -155,17 +149,6 @@ function service(container,s,lang){
  summary.style.cssText='cursor:pointer;padding:12px 0;min-height:44px'
  summary.textContent=words[0]+' ↗'
  box.append(summary)
- if(s.country.toUpperCase()==='SG'&&s.code==='CG2'){
-  const p=document.createElement('p')
-  p.style.whiteSpace='pre-line'
-  p.textContent=[
-   words[1],'CG2 → Tanah Merah EW4',words[2],
-   words[3]+' 05:31',words[4]+' 05:59',
-   words[5]+' · '+words[6],
-   'Tuas Link 23:18','Pasir Ris 00:06'
-  ].join('\n')
-  box.append(p)
- }
  for(const [label,url] of links){
   const a=document.createElement('a')
   a.href=url

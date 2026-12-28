@@ -6,7 +6,7 @@ with open(root.parent/'STATION_COVERAGE.csv','w',encoding='utf-8-sig') as out:
  writer=csv.writer(out,lineterminator="\n")
  header='국가,도시,운영사,역 이름,역 코드,노선,출구 데이터,승강장 정보,층별 정보,엘리베이터 정보,계단 정보,에스컬레이터 정보,승강장 문 번호,환승 경로,지하 연결 시설,실내 보행 그래프,3D 모델 수준,지상 환경 모델 수준,실시간 열차 지원,접근성 검증 상태,다국어 지원 상태,근거 출처,마지막 검증일,미해결 문제,검증 상태'.split(',')
  writer.writerow(header)
- for c in ['kr','jp','hk','sg']:
+ for c in ['kr','jp','hk']:
   for r in json.load(open(root/(c+'.json'))):
    k=c=='kr'
    x=records.get(r.get('id'),{})

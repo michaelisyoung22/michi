@@ -13,7 +13,7 @@ with sync_playwright() as p:
     page.wait_for_function('navigator.serviceWorker.controller?.scriptURL === new URL("sw.js",location.href).href')
     assert page.evaluate('(async()=> (await navigator.serviceWorker.ready).scope)()') == url
     assert not page.evaluate('navigator.serviceWorker.getRegistration("../").then(Boolean)')
-    assert page.evaluate("Promise.all(['directions','jp-lines','sg-lines','hk-lines'].map(n=>caches.match(n+'.mjs'))).then(a=>a.every(Boolean))")
+    assert page.evaluate("Promise.all(['directions','jp-lines','hk-lines'].map(n=>caches.match(n+'.mjs'))).then(a=>a.every(Boolean))")
     assert all(key.startswith('michi-preview:' + url + ':') for key in page.evaluate('caches.keys()'))
     assert page.evaluate('caches.match("signs.mjs").then(Boolean)')
     page.locator('[data-act=lang0]').click()
@@ -29,7 +29,7 @@ with sync_playwright() as p:
     open_seoul()
     page.context.set_offline(True)
     assert page.reload().from_service_worker
-    for query in ['M08', 'CG2', 'Central']:
+    for query in ['M08', 'Central']:
         page.locator('input[type=search]').fill(query)
         page.locator('#results .row').first.wait_for()
     open_seoul()
@@ -38,5 +38,5 @@ with sync_playwright() as p:
     page.locator('[data-act=start]').click()
     page.locator('[data-act=next]').wait_for()
     assert not errors, errors
-    print('Offline preview, isolated scope, 4 searches, 2 station plans and route start passed.')
+    print('Offline preview, isolated scope, 3 searches, 2 station plans and route start passed.')
     browser.close()

@@ -12,7 +12,7 @@ with sync_playwright() as p:
       document.body.innerHTML='<main></main>'
       window.host=document.querySelector('main')
       window.show=(await import('./walk3d.mjs')).walk3d
-      window.routes=(await Promise.all(['jp','hk','sg'].map(c=>fetch(c+'.json').then(r=>r.json())))).flat().filter(r=>r.steps?.length)
+      window.routes=(await Promise.all(['jp','hk'].map(c=>fetch(c+'.json').then(r=>r.json())))).flat().filter(r=>r.steps?.length)
       window.seek=n=>{
         const s=host.querySelector('input')
         s.value=n;s.dispatchEvent(new Event('input'))

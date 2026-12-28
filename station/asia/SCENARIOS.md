@@ -1,6 +1,5 @@
 # 17a 경로별 검사 범위
 
-각 경로는 preview의 국가 JSON에 steps, routes, source_url, limitations로 기록한다. 배열의 처음과 마지막이 안내 가능한 출발·도착 지점이다. 중간 항목은 확인할 표지와 시설 순서다. 명시되지 않은 방향·층·통로·개찰·접근성 및 대체 경로는 미확인이다. 최신 공사·폐쇄·운행은 현장 표지로 확인한다. 공식 도면 참조는 [일본](preview/JP.md)과 [홍콩 및 싱가포르](preview/ASIA.md)에 있다.
 
 |요청 구간|이번 구현|남은 확인|
 |---|---|---|
@@ -21,7 +20,3 @@
 |Tsim Sha Tsui ↔ East Tsim Sha Tsui|비운임 구역 경유 양방향|운임 및 환승 시간 조건|
 |Kowloon → West Kowloon|Austin에서 B4·C·D4 표지로 가는 별도 경로|Kowloon 출발 미확인|
 |Admiralty와 Sunny Bay|동일 층 환승 두 방향, 디즈니 방면 3번|다른 승강장·시설 연결|
-|Changi와 Tanah Merah|CG2에서 EW4, Tuas Link 방면 환승 개요. T2·T3에서 Jewel|역 내부 탑승 위치|
-|Bayfront|C·D 호텔과 쇼핑몰, E 컨벤션, B 지하도와 정원 연결교 2곳|출구별 엘리베이터|
-|HarbourFront|VivoCity L 로비 3층 Sentosa Express, F 로비 보행로|개찰구 이후 갈림길|
-|Dhoby Ghaut와 Orchard|검색|환승과 쇼핑몰 연결 미확인|

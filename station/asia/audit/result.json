@@ -1,6 +1,6 @@
 {
-  "engine": "0de66d3d219c6845697704c5dc50ca13145de3e17d1ba30e8e9aa8914d63ecf3",
-  "signs": "41649e43dda2ef04c0cff532c7946db8b9265483cc34f27f2f94f2f1dad00ed7",
+  "engine": "9eb28f9e1041b45232a43f983259c40f0831aeb34f816fbc730784b22d516ff2",
+  "signs": "17c7d847e5b99165d062ce7810c1a6b01c802d57cadab73f8aef577eb8654f18",
   "countries": {
     "JP": {
       "sha256": "00b51a304f7495ca5078099d91db10046d37174a7a991389343d09534fea75d7",
@@ -54,23 +54,6 @@
       "review": [],
       "original": [],
       "hours": []
-    },
-    "SG": {
-      "sha256": "8a3740a6619854d4695063b30cf7269949a8bc95387f3a5cd760d6462d836924",
-      "rows": 20,
-      "guidedRows": 4,
-      "names": 4,
-      "routes": 13,
-      "edges": 31,
-      "nodes": 44,
-      "starts": 44,
-      "pairs": 726,
-      "rejections": 52,
-      "simulations": 471,
-      "safetyWords": 0,
-      "review": [],
-      "original": [],
-      "hours": []
     }
   },
   "sourceHosts": [
@@ -78,16 +61,12 @@
     "subway.city.fukuoka.lg.jp",
     "subway.osakametro.co.jp",
     "tokyo-haneda.com",
-    "www.changiairport.com",
-    "www.gardensbythebay.com.sg",
     "www.hankyu-kankobus.co.jp",
     "www.jreast.co.jp",
     "www.kintetsu.co.jp",
     "www.kyoto-tower.jp",
-    "www.marinabaysands.com",
     "www.mtr.com.hk",
     "www.narita-airport.jp",
-    "www.sentosa.com.sg",
     "www.tokyodisneyresort.jp",
     "www.tokyometro.jp",
     "www.westjr.co.jp"

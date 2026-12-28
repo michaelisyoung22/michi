@@ -19,7 +19,7 @@ for(const p of tokyo.routes.slice(1,5)){
 }
 const totals={}
 let routes=0
-for(const c of ['jp','hk','sg'])for(const r of data(c)){
+for(const c of ['jp','hk'])for(const r of data(c)){
   for(const p of [r,...r.routes||[]])if(p.steps?.length){
     routes++
     p.steps.forEach((_,i)=>{
@@ -31,3 +31,13 @@ for(const c of ['jp','hk','sg'])for(const r of data(c)){
   }
 }
 console.log({routes,totals})
+const adm=data('hk').find(r=>r.code==='ADM')
+for(const [i,p] of adm.routes.entries()){
+ const r={...adm,...p}
+ assert.deepEqual(segment(r,0).deck,i===0?{level:'L2',platforms:['3','4']}:{level:'L3',platforms:['1','2']})
+ assert.equal(segment({...r,steps:[p.steps[0],p.steps[0]]},0).deck,null)
+}
+const kyoto=data('jp').find(r=>r.en==='Kyoto'&&r.operator==='Kintetsu')
+assert.equal(segment({...kyoto,...kyoto.routes[1]},2).west,true)
+assert.equal(segment({...kyoto,...kyoto.routes[2]},2).west,false)
+assert.equal(segment({...kyoto,...kyoto.routes[1]},2).vertical,1)

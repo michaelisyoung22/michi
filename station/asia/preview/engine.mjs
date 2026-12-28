@@ -8,7 +8,7 @@ function typo(a,b){
 }
 const areas={
  KR:['South Korea','Korea','한국','대한민국','韓国','韩国','韓國','수도권'],
- JP:['Japan','일본','日本'],HK:['Hong Kong','홍콩','香港'],SG:['Singapore','싱가포르','新加坡'],
+ JP:['Japan','일본','日本'],HK:['Hong Kong','홍콩','香港'],
  Tokyo:['도쿄','東京','东京'],Osaka:['오사카','大阪'],Kyoto:['교토','京都'],Fukuoka:['후쿠오카','福岡','福冈']
 }
 export function index(row){

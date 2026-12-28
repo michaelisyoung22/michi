@@ -503,3 +503,20 @@ corridor('Kyoto','JR West','Nara · Local','#98652b',west,`
 |Kohata|木幡|고하타
 |Obaku|黄檗|오바쿠
 |Uji|宇治|우지`)
+
+// Named stopping patterns only. No timetable or train-specific prediction.
+function pattern(base,name,indices,kind,source){
+ const parent=lines.find(l=>l.name===base&&l.stops.length>Math.max(...indices))
+ lines.push({...parent,name,source:source||parent.source,kind,stops:indices.map(i=>parent.stops[i])})
+}
+pattern('Keiyo · Local','Keiyo · Rapid 快速',[0,1,4,6],'rapid')
+pattern('Nara · Local','Miyakoji Rapid みやこ路快速',[0,1,5,8],'rapid')
+pattern('Fukutoshin','Fukutoshin · Express 急行',[0,5,8,12,14,15],'express')
+// Only trains explicitly signed for the Yumesaki branch run through.
+const loop=lines.find(l=>l.name==='Osaka Loop')
+const branch=lines.find(l=>l.name==='JR Yumesaki')
+lines.push({...branch,name:'Osaka Loop ↔ JR Yumesaki 直通',kind:'through',stops:[...loop.stops,...branch.stops.slice(1)]})
+const airport=lines.find(l=>l.operator==='Keikyu')
+lines.push({...airport,name:'Airport Kaitoku エアポート快特',kind:'kaitoku',stops:[
+ '|Shinagawa|品川|시나가와',...airport.stops.slice(-2)
+]})

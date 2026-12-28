@@ -12,7 +12,7 @@ assert.equal(hash('dijkstra.js'),pin,'참조 라이브러리 변경 확인 필�
 const {default:dijkstra}=await import('./dijkstra.js')
 const sourceFields=['source_url','source_provider','source_type','license','retrieved_at','verified_at','effective_date','confidence_level','verification_status','limitations']
 const hasText=x=>typeof x==='string' && !!x.trim()
-const records=['jp','hk','sg'].map(name=>{
+const records=['jp','hk'].map(name=>{
  const path='../preview/'+name+'.json'
  return [name.toUpperCase(),JSON.parse(readFileSync(here(path))),hash(path)]
 })

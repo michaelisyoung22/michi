@@ -3,7 +3,7 @@ import sys
 url=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:3000/asia/preview/'
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path='/usr/bin/chromium')
- for q,card in [('서울역','Tmoney'),('M08','Suica'),('TST','Octopus'),('CG2','EZ-Link')]:
+ for q,card in [('서울역','Tmoney'),('M08','Suica'),('TST','Octopus')]:
   t=b.new_page(viewport={'width':360,'height':800},has_touch=True)
   t.set_default_timeout(9000)
   t.goto(url)

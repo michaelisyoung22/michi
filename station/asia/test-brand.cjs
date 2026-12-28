@@ -41,6 +41,8 @@ assert.deepEqual(view('?station=0150'),['route','render']);
 console.log('Brand, launch, install, deep link, version and service worker boundaries OK');
 // Independent PWA scopes must ship the same accessible entry and theme options.
 for (const file of ['ride.css','ride.js','welcome.js','welcome.css','looks.css','compact.css']) {
-  assert.equal(read(file),read('../'+file),file+' differs from Korea');
+  const original=read('../'+file);
+  const expected=file==='ride.js'?original.replace(/^ SG:\[.*\n/m,''):original;
+  assert.equal(read(file),expected,file+' differs from Korea');
   if(file!=='compact.css') assert.equal(read(file),read('preview/'+file),file+' differs from global preview');
 }

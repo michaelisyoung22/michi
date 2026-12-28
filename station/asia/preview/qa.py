@@ -36,7 +36,7 @@ with sync_playwright() as p:
     check()
     tap('home')
   print(w,flush=True)
- for key in ['M08','M16','M20','Central','CG2']:
+ for key in ['M08','M16','M20','Central']:
   t.locator('input').fill(key)
   t.locator('.row').first.evaluate('(el)=>el.click()')
   tap('setup')

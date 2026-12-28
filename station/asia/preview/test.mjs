@@ -1,15 +1,15 @@
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {index,search,route,seoul} from './engine.mjs'
-const rows=['kr','jp','hk','sg'].flatMap(country=>JSON.parse(readFileSync(new URL(country+'.json',import.meta.url))).map(r=>index({...r,country})))
-assert.ok(rows.length>=724)
+const rows=['kr','jp','hk'].flatMap(country=>JSON.parse(readFileSync(new URL(country+'.json',import.meta.url))).map(r=>index({...r,country})))
+assert.ok(rows.length===711)
 for(const r of rows){
  for(const k of 'source_url source_provider source_type license retrieved_at verified_at effective_date confidence_level verification_status limitations'.split(' '))assert.ok(k in r,k)
  assert.ok(!JSON.stringify(r).includes('<'))
  assert.match(r.source_url,/^(https:\/\/|\.\.\/SOURCES.md)/)
  for(const k of [r.ko,r.en,r.local])assert.ok(search(rows,k,r.city).includes(r),k)
 }
-for(const key of ['서울역','연신내','고속터미널','홍대입구','명동','강남','김포공항','인천공항','新宿','Shinjku','M16','난바','Kyoto','Hakata','Central','Hong Kong','Admiralty','Tsim Sha Tsui','CG2','Dhoby Ghaut','Orchard','Bayfront'])assert.ok(search(rows,key).length,key)
+for(const key of ['서울역','연신내','고속터미널','홍대입구','명동','강남','김포공항','인천공항','新宿','Shinjku','M16','난바','Kyoto','Hakata','Central','Hong Kong','Admiralty','Tsim Sha Tsui'])assert.ok(search(rows,key).length,key)
 assert.equal(search(rows,'Osaka')[0].en,'Osaka')
 assert.equal(search(rows,'M08','Osaka').length,0)
 const a=seoul(false),b=seoul(true)
@@ -42,7 +42,7 @@ for(const q of ['서울역 9-1번 출구','Seoul Station Exit 9-1','首尔站 9-
 assert.ok(!search(rows,'서울역 91번 출구').length)
 import {walkingGraph,checkpoints} from './engine.mjs'
 import {matchSign} from './scan.mjs'
-const terms=['서울역','Seoul Station','新宿駅','Shinjuku','신주쿠역','M08','Osaka Station','Umeda','우메다','京都駅','Hakata','Tsim Sha Tsui','尖沙咀','침사추이','Changi Airport','Marina Bay Sands','Universal Studios Japan','Tokyo Disneyland','Dotonbori']
+const terms=['서울역','Seoul Station','新宿駅','Shinjuku','신주쿠역','M08','Osaka Station','Umeda','우메다','京都駅','Hakata','Tsim Sha Tsui','尖沙咀','침사추이','Universal Studios Japan','Tokyo Disneyland','Dotonbori']
 for(const term of terms)assert.ok(search(rows,term).length,term)
 for(const r of rows){
  const graph=walkingGraph(r)
@@ -57,7 +57,7 @@ graph.edges[0].closed=true
 assert.deepEqual(checkpoints(graph,-1),[])
 assert.deepEqual(checkpoints(graph,0),[])
 assert.deepEqual(matchSign('A1',[['Exit A11'],['Exit A1']]),[1])
-console.log('19 queries, all path suffixes and closed branches OK')
+console.log('17 queries, all path suffixes and closed branches OK')
 
 import {purpose} from './assist.mjs'
 const m16=rows.find(r=>r.code==='M16')

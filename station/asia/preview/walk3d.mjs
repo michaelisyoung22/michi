@@ -17,11 +17,22 @@ export function segment(station,i){
   const moving=/エスカレーター/.test(s)&&!!vertical
   const gate=/改札|乗車券を確認して入場|のりかえ口/.test(s)&&!/改札(?:口)?(?:前|外|内連絡|への)|方面改札口前|エレベーター/.test(s)
   const crossing=/横断歩道を渡る|信号を渡る|交差点を渡る/.test(s)
-  const bridge=/連絡橋|link bridge|Dragonfly Bridge|Meadow Bridge/i.test(s)
+  const bridge=/連絡橋/i.test(s)
   const platform=/番線|ホーム|番のりば|Line [1-9] · |Airport Express [1-9] · /.test(s)&&!/側へ|経由/.test(s)
-  const outdoor=crossing||/^地上|^駅を出て|^徒歩 |^Sentosa Boardwalk/.test(s)
-  const kind=lift?'lift':moving?'escalator':gate?'gate':crossing?'crossing':outdoor?'street':bridge?'bridge':platform?'platform':/スロープ/.test(s)?'ramp':/ターミナル|Terminal |Jewel|Arrival|Departure|ロビー/.test(s)?'terminal':'hall'
-  return {kind,vertical,from,to,turn,through:gate&&/改札(?:口)?を出|乗車券を確認して入場|乗換改札口/.test(s)}
+  const outdoor=crossing||/^地上|^駅を出て|^徒歩 /.test(s)
+  const kind=lift?'lift':moving?'escalator':gate?'gate':crossing?'crossing':outdoor?'street':bridge?'bridge':platform?'platform':/スロープ/.test(s)?'ramp':/ターミナル|Terminal |ロビー/.test(s)?'terminal':'hall'
+  // Kintetsu Kyoto BF-02, page 2. Match the exact landmark chain
+  // before rendering its stair bank and the upper concourse.
+  const west=station.operator==='Kintetsu'&&station.en==='Kyoto'&&
+    station.steps.join('|')==='近鉄ホーム前方の改札口を出る|左へ約30 m|階段右のエレベーターで1階分上がる|約50 m直進|右手のJR在来線西改札口'
+  // MTR ADM layout pairs platforms by level. Ordering is the itinerary's,
+  // never an inferred left or right relative to the traveller.
+  const pair=station.operator==='MTR'&&station.code==='ADM'&&station.steps.length===2&&
+    station.steps.map(v=>v.match(/^(L[23]) · (?:Island|Tsuen Wan) Line ([1-4]) · /))
+  const deck=pair&&pair[0]&&pair[1]&&pair[0][1]===pair[1][1]&&
+    ['L234','L312'].includes(pair[0][1]+pair[0][2]+pair[1][2])?
+    {level:pair[0][1],platforms:pair.map(m=>m[2])}:null
+  return {kind,vertical,from,to,turn,west,deck,through:gate&&/改札(?:口)?を出|乗車券を確認して入場|乗換改札口/.test(s)}
 }
 // Kintetsu Kyoto BF-01 gives only the axis and approximate walk length.
 // Camera ranges include standoff for the signs. No fare transaction is simulated.
@@ -39,7 +50,8 @@ function scene(ctx, station, i, t, clue, part) {
   const bridge=part.kind==='bridge'
   const color = clue.lines[0]?.color || '#61768b'
   const hall = bridge?2.45:platform?3.75:airport?5.25:part.kind==='hall'?4.6:3.35
-  const ceil = bridge?3.08:osaka && platform?5.6:airport?5.4:3.55
+  const upper=part.west&&i>=3
+  const ceil = upper?5:bridge?3.08:osaka && platform?5.6:airport?5.4:3.55
   const isLift=part.kind==='lift',isGate=part.kind==='gate',escalator=part.kind==='escalator'
   const axis=kyotoLink(station)
   // The virtual camera stops at gates unless the record specifies passage.
@@ -133,7 +145,7 @@ function scene(ctx, station, i, t, clue, part) {
         }else{
           for(let k=1;k<=5;k++)lengthwise('#36465740',wall,k*.55,wall,k*.55+.012,z,z+3.2)
         }
-        if(osaka && platform){
+        if(osaka && platform||upper){
           for(let k=0;k<9;k++){
             const rib = (n,depth) => project(side*hall*Math.sin(n*Math.PI/18),ceil-2.3+2.3*Math.cos(n*Math.PI/18),depth)
             if(z>.17)poly('#627582',rib(k,z),rib(k+1,z),rib(k+1,z+.17),rib(k,z+.17))
@@ -167,7 +179,7 @@ function scene(ctx, station, i, t, clue, part) {
     const number=platform&&(label.match(/(\d+(?:[～･・]\d+)*)番(?:線|のりば)/)?.[1]||
       label.match(/(?:Line|Airport Express) (\d+) · /)?.[1])
     const title=[station.local,station.en].filter((v,n,a)=>v&&a.indexOf(v)===n).join('  ')
-    const marker=number||station.floors?.[i]||''
+    const marker=number||clue.floor||''
     for(const x of [-1.39,1.39])face('#354754',x,2.91,.044,ceil-2.91,z)
     face('#1b2531',-1.87,2.12,3.74,.81,z)
     face('#607686',-1.87,2.91,3.74,.035,z)
@@ -182,15 +194,38 @@ function scene(ctx, station, i, t, clue, part) {
     ctx.textAlign='center';ctx.fillStyle='#fff'
     ctx.font='bold '+(107/z)+'px system-ui'
     ctx.fillText(title,...project(marker ? .31 : 0,2.46,z),(marker?967:1190)/z)
+    if(part.deck){
+      // Paired line indices read as two rows, not a directional arrow.
+      face('#0c2339',-1.87,1.23,3.74,.9,z)
+      for(const [k,n] of part.deck.platforms.entries()){
+        const y=1.72-.42*k
+        face(n==='2'||n==='3'?'#0075c2':'#e2231a',-1.77,y,.46,.37,z)
+        ctx.font='bold '+(96/z)+'px system-ui'
+        ctx.fillStyle='#fff'
+        ctx.fillText(n,...project(-1.54,y+.09,z))
+        ctx.fillStyle=i===k?'#ffdf71':'#fff'
+        ctx.fillText(part.deck.level+' · '+station.steps[k].split(' · ').at(-1),...project(.22,y+.09,z),995/z)
+      }
+    }
   }
   if(axis){
-    // A wayfinding marker, not a reproduction of the station facade.
-    face('#164676',-2.8,1.67,5.6,.84,d)
-    face('#ebf5ff',-2.8,1.64,5.6,.03,d)
-    for(const x of [-1.7,1.7])face('#d0dbe4',x-.15,0,.30,1.64,d)
-    const [x,y]=project(0,1.95,d)
-    ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold '+(125/d)+'px system-ui'
-    ctx.fillText(station.steps[2],x,y,1650/d)
+    // Kyoto BF-01 p.2: tiled approach, pale lintel and warm pillars.
+    for(let k=0;k<14;k++){
+      const z=d-.5-k*.88
+      if(z<=.12)break
+      for(let j=-4;j<5;j++)lengthwise(k%2===0&&j%2===0?'#52454c':'#e0dcd7',j*.89-.44,0,j*.89+.44,0,z,z+.87)
+    }
+    for(let j=0;j<5;j++)lengthwise('#efc94c',-.79+j*.051,.012,-.75+j*.051,.012,.2,d)
+    face('#f3fcff',-2.7,1.75,5.4,.76,d)
+    face('#374854',-2.7,1.72,5.4,.03,d)
+    for(const x of [-1.83,1.83]){
+      face(gradient('#ebd4b2','#a5836d',0,330),x-.22,0,.44,ceil,d)
+      face('#453d3c',x-.22,0,.44,.15,d)
+    }
+    ctx.fillStyle='#182f3f';ctx.textAlign='center';ctx.font='bold '+(99/d)+'px system-ui'
+    ctx.fillText('新幹線のりば（中央口）',...project(0,2.13,d),1030/d)
+    ctx.font='bold '+(54/d)+'px system-ui'
+    ctx.fillText('Shinkansen Tracks (Central Entrance)',...project(0,1.89,d),1030/d)
   }
   if(!isLift || d>1.85 || t>.93){
     // Blue app overlay shows checkpoint order. No surveyed floor markings.
@@ -212,6 +247,25 @@ function scene(ctx, station, i, t, clue, part) {
     }
   }
   if(isLift){
+    if(part.west&&d>.18){
+      // The lift is on the right of the stair bank. Counts and geometry
+      // are illustrative, and the approach stays on the lift axis.
+      for(let j=15;j>=0;j--){
+        const z=d+j*.29,y=j*.154
+        lengthwise('#77808a',-4.18,y+.154,-1.35,y+.154,z,z+.29)
+        face('#25313e',-4.18,y,2.83,.154,z)
+        face('#adb5b8',-4.18,y+.137,2.83,.017,z)
+      }
+      for(const x of [-4.18,-1.36]){
+        poly('#aab7bc',project(x,.8,d),project(x,3.26,d+4.64),project(x,3.31,d+4.64),project(x,.85,d))
+        for(let j=0;j<16;j+=5)face('#808e96',x,j*.154,.037,.84,d+j*.29)
+      }
+      for(const x of [.91,-3.12]){
+        face('#b6a28b',x,0,.41,ceil,d-.51)
+        face('#26303b',x,0,.41,.19,d-.51)
+      }
+      for(let j=0;j<5;j++)lengthwise('#ebbc37',.59+j*.052,.014,.63+j*.052,.014,.2,d)
+    }
     // Two thresholds hide the transition while the cabin moves.
     const sideWall=gradient('#566572','#cbd6da',0,400)
     for(const side of [-1,1]){
@@ -242,14 +296,14 @@ function scene(ctx, station, i, t, clue, part) {
         const from=levels[i-1],to=levels[i]||levels[i+1]
         const numeric=f=>/^B?\d+F$/.test(f)?parseInt(f.replace('B','-')):NaN
         const delta=numeric(to)-numeric(from)
-        const direction=Math.sign(delta)||0
+        const direction=Math.sign(delta)||part.vertical
         const y=1.25+direction*.24*((t-.67)/.18)
         face('#132e44',-.18,1.07,.36,.55,z)
         if(direction){
           poly('#4ef7bd',project(-.1,y,z),project(0,y+.13*direction,z),project(.1,y,z))
           const [cx,cy]=project(0,1.51,z)
           ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold 26px system-ui'
-          ctx.fillText(t<.68?from:to,cx,cy)
+          if(Number.isFinite(delta))ctx.fillText(t<.68?from:to,cx,cy)
         }else face('#4ef7bd',-.1,1.31,.2,.025,z)
       }
       if(z>.15){
@@ -344,7 +398,7 @@ function scene(ctx, station, i, t, clue, part) {
 }
 
 export function walk3d(container, station, step=0, lang=0) {
-  if(!station.steps?.length)return
+  if(!station.steps?.length||station.country&&!['JP','HK'].includes(station.country))return
   const txt=(...a)=>a[lang]||a[0]
   const warning=txt('C · Synthetic scene and blue path','C등급 · 합성 공간과 파란 선은 예시입니다','C等級 · 空間と青い線はイメージ','C级 · 场景与蓝线均为示意','C級 · 場景與藍線均為示意')
   const play=txt('Play','재생','再生','播放','播放'), pause=txt('Pause','정지','一時停止','暂停','暫停')

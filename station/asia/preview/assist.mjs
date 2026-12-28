@@ -1,5 +1,4 @@
 const jp={M:'#e60012',Z:'#8f76d6',G:'#e88400',F:'#986047',Y:'#ab8c31',H:'#87979e',C:'#009944'}
-const sg={CG:'#009645',EW:'#009645',NS:'#d42e12',NE:'#9900aa',DT:'#005ec4',CC:'#c56900',TE:'#9d5b25'}
 export function rings(r){
  if(r.country==='KR'&&/^[1-9]$/.test(r.line)){
   const color=['','#0052a4','#00a84d','#ef7c1c','#00a5de','#996cac','#cd7c2f','#747f00','#e6186c','#bdb092'][r.line]
@@ -8,7 +7,7 @@ export function rings(r){
  if(!r.code)return ''
  return r.code.split(/\s*[·/]\s*/).map(code=>{
   const prefix=code.match(/^[A-Z]+/)?.[0]
-  const color=r.country==='HK'?({'Tsuen Wan':'#e2231a','Tuen Ma':'#9a3b26','East Rail':'#5eb6e4','Island':'#0075c2','Airport Express':'#00888a','Disneyland Resort':'#e777cb','Tung Chung':'#f39800','South Island':'#b5bd00'})[r.line]:r.country==='SG'?sg[prefix]:r.country==='JP'?r.city==='Tokyo'?jp[prefix]:({M:'#e5171f',T:'#522886',Y:'#0078aa'})[prefix]:null
+  const color=r.country==='HK'?({'Tsuen Wan':'#e2231a','Tuen Ma':'#9a3b26','East Rail':'#5eb6e4','Island':'#0075c2','Airport Express':'#00888a','Disneyland Resort':'#e777cb','Tung Chung':'#f39800','South Island':'#b5bd00'})[r.line]:r.country==='JP'?r.city==='Tokyo'?jp[prefix]:({M:'#e5171f',T:'#522886',Y:'#0078aa'})[prefix]:null
   return '<span class="ring" style="border-color:'+(color||'#62728b')+'">'+code+'</span>'
  }).join(' ')
 }
@@ -70,9 +69,6 @@ function lineHints(r,raw){
  if(/ホーム|番線/.test(raw)&&['Osaka Metro','Tokyo Metro'].includes(r.operator)){
   const single=lineMap.find(([,name])=>name===r.line)
   if(single)return [{name:single[1],color:single[2]}]
- }
- if(r.city==='Singapore'&&raw.endsWith(' MRT')){
-  return r.code.split(' · ').map(name=>({name,color:sg[name.slice(0,2)]})).filter(x=>x.color)
  }
  return []
 }

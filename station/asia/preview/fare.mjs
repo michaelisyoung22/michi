@@ -38,9 +38,6 @@ export function fareCard(c,region,variant=0){
   fill(grad('#fff5e1','#fff'));wave(65,'#ff8023',52)
   text('T',-136,0,72,'#e8470c',900);text('money',-89,-2,42,'#282339',800)
   text('KOREA',-135,78,17,'#37180a')
- }else{
-  fill(grad('#004886','#00b9cb'));wave(59,'#ffd13e',14);wave(81,'#f4584c',20)
-  text('ez-link',-139,-9,54,'white',800);text('SINGAPORE',-134,27,16,'white')
  }
  c.restore()
 }

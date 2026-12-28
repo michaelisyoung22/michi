@@ -26,6 +26,7 @@ let lang=Number(language)||0,screen=language?'home':'language',previous='home'
 const savedKey='michiAsia.routes.v1'
 let saved=[]
 try{saved=JSON.parse(read(savedKey)||'[]').filter(x=>typeof x==='string')}catch{}
+if(saved.some(x=>x.startsWith('SG|'))){saved=saved.filter(x=>!x.startsWith('SG|'));try{localStorage.setItem(savedKey,JSON.stringify(saved))}catch{}}
 const key=(r,lift,d=destination)=>[r.country,r.city,r.operator,r.id||r.code,r.en,lift?'lift':d<0?'default':r.routes[d].steps.join('>')].join('|')
 const describe=raw=>{
  const label=sign(raw,lang)
@@ -55,7 +56,7 @@ const t=n=>words[n][lang],name=r=>lang===1?r.ko:lang===0?r.en:r.local
 const icon=k=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">'+ICONS[k]+'</svg>'
 const button=(a,s,c='')=>`<button class="${c}" data-act="${a}">${s}</button>`
 const logo='<img src="../michi.svg" alt="" width="34">Michi'
-const countries=['KR','JP','HK','SG'],rows=[],failed=[]
+const countries=['KR','JP','HK'],rows=[],failed=[]
 async function load(country){
  try{
  const res=await fetch(country.toLowerCase()+'.json')
@@ -203,7 +204,7 @@ function showChoices(intent){
  const note=['Transfer available. The walking route is not mapped yet. Ask staff before leaving the gates.','환승할 수 있어요. 세부 동선은 확인 중입니다. 개찰구를 나가기 전에 직원에게 문의하세요.','乗り換え可能です。経路は確認中です。改札を出る前に駅係員にご相談ください。','可以换乘。步行路线待确认，出闸前请咨询工作人员。','可以轉乘。步行路線待確認，出閘前請向職員查詢。'][lang]
  const empty=['We haven’t mapped this route yet. Check the station map or ask staff.','세부 경로를 확인 중이에요. 역 안내도나 직원에게 확인하세요.','経路は確認中です。構内図や駅係員にご確認ください。','路线待核实。请查看车站地图或咨询工作人员。','路線待核實。請查閱車站地圖或向職員查詢。'][lang]
  const results=$('#intent')
- const staffFor=target=>rideTools(lang,r.country,r.country==='SG'?r.en:r.local,target,false,intent==='lifts')
+ const staffFor=target=>rideTools(lang,r.country,r.local,target,false,intent==='lifts')
  results.innerHTML=(matches.length?(intent==='lifts'?'<p>'+t(84)+'</p>':'')+matches.join(''):'')+
   (links.length?'<p>'+note+'</p>'+links.map(link=>'<section class="operatorHelp"><strong>'+sign(link.local,lang)+'</strong><small lang="ja">'+link.local+'</small>'+staffFor(link.local)+'</section>').join('')+'<a href="'+links[0].source_url+'">'+t(16)+' ↗</a>':
   matches.length?'':'<p>'+(intent==='lifts'?t(78)+' · ':'')+empty+'</p>'+staffFor(''))
@@ -237,7 +238,9 @@ function draw(){
  const sequenceOnly=!kr&&!canModel(r)&&list.length>0
  const modelButton=()=>canModel(r)||sequenceOnly?button('model',model?t(59):sequenceOnly?['3D sign sequence','3D 표지 순서','3Dで目印の順序を見る','3D 路标顺序','3D 路標次序'][lang]:t(58),'model'):''
  const target=kr?(isSeoul?'1호선':selectedExit?selectedExit+'번 출구':''):selected(r).steps?.at(-1)||''
- const staff=()=>rideTools(lang,r.country,r.country==='SG'?r.en:r.local,target,screen==='walk',false)
+ const blockedLabel=['Path blocked or lift out of service','통로가 막혔거나 승강기가 멈췄어요','通行止め・エレベーター休止','通道封闭或电梯停运','通道封閉或升降機停用'][lang]
+ const safety=['Stop in a safe place. No accessible detour verified. Ask staff before continuing.','안전한 곳에서 멈추세요. 이용 가능한 우회로가 확인되지 않았습니다. 아래 카드를 역무원에게 보여 주세요.','安全な場所で立ち止まってください。バリアフリーの迂回路は未確認です。駅員にカードを見せてください。','请在安全处停下。尚未确认无障碍绕行路线，请向站务员出示下方卡片。','請在安全處停下。尚未確認無障礙繞行路線，請向職員出示下方卡片。'][lang]
+ const staff=()=>rideTools(lang,r.country,r.local,target,screen==='walk',screen==='blocked')
  const boundary=selected(r).transfer_to
  const finish=boundary?['Transfer signs','환승 표지 확인','乗り換え表示を確認','确认换乘标志','確認轉乘指示'][lang]:t(44)
  const clue=i=>cue(r,selected(r),i,lang)
@@ -275,13 +278,13 @@ function draw(){
  if(kr)html+=`<a class="primary" href="../?station=${r.id}${selectedExit?'&amp;exit='+selectedExit:''}">${t(15)} ${selectedExit} ↗</a>`
  if(!kr&&list.length)html+='<small>'+caution(r)+'</small>'
  html+='</div>'
- html+=`<div id="live" ></div><details class="demo"><summary>${t(79)} · ${({JP:'Suica',HK:'Octopus',KR:'Tmoney',SG:'EZ-Link'})[r.country]}</summary><canvas width="640" height="400"></canvas><button>${t(80)}</button></details>`
+ html+=`<div id="live" ></div><details class="demo"><summary>${t(79)} · ${({JP:'Suica',HK:'Octopus',KR:'Tmoney'})[r.country]}</summary><canvas width="640" height="400"></canvas><button>${t(80)}</button></details>`
  html+=plans
  html+=`<a href="${selected(r).source_url}">${t(16)} ↗</a>`
  }else if(screen==='setup'){
  html+=`<article>${(boundary||selected(r).destination_operator)?'<b>'+sign(selected(r).steps.at(-1),lang)+'</b><br>':''}${t(60)}${badge(0)}<h2>${isSeoul?'X106 · GTX-A · B3':point(0)}</h2>`
  if(isSeoul)html+=`<label>${t(8)}<input id="door" maxlength="3" placeholder="4-2" value="${door}"></label><small>${t(20)}</small>${button('lift',(lift?'✓ ':'')+t(25),'row')}`
- html+=`<p>${kr?t(27):caution(r)}</p>${selected(r).destination_operator?staff():''}${button('start',t(9),'primary')}${save}</article>`
+ html+=`<p>${kr?t(27):caution(r)}</p>${!kr||selected(r).destination_operator?staff():''}${button('start',t(9),'primary')}${save}</article>`
  }else if(screen==='walk'){
  const last=step+1===list.length
  html+=`<section class="directions">
@@ -291,10 +294,13 @@ function draw(){
  <progress max="${list.length}" value="${step+1}" aria-label="${t(42)}"></progress>
  <article aria-live="polite"><span class="cue-count">${position(step)}</span>${badge(step)}
  <h2>${point(step)}</h2>${door?'<small>'+t(8)+' · '+door+'</small>':''}</article>
+ ${button('blocked',blockedLabel,'row')}
  ${last?'':'<section class="upcoming"><small>'+[t(43),kr?list[step+1][0]:clue(step+1).floor].filter(Boolean).join(' · ')+'</small>'+badge(step+1)+point(step+1)+'</section>'}
  <details><summary>${t(42)}</summary>${timeline()}</details>
  ${staff()}<div class="controls">${button('lost',t(14))}${save}</div>
  <footer>${button('next',last&&boundary?finish:t(last?11:10),'primary')}</footer></section>`
+ }else if(screen==='blocked'){
+ html+='<article><h2 tabindex="-1" id="halt" role="alert">'+safety+'</h2>'+staff()+button('station',t(35),'row')+'<a href="'+selected(r).source_url+'">'+t(16)+' ↗</a></article>'
  }else if(screen==='lost'){
  html+=`<h2>${t(33)}</h2><p>${t(34)}</p>${staff()}${scanUI()}<button id="rotation">${t(69)}</button><output id="angle"></output><div id="count"></div>${button('outside',t(40),'row')}${timeline()}${button('setup',t(35),'primary')}`
  }else if(screen==='outside'){
@@ -304,6 +310,11 @@ function draw(){
  main.classList.toggle('typing',home&&!!q)
  main.dataset.screen=screen
  main.innerHTML=html
+ if(screen==='blocked'){
+  window.speechSynthesis?.cancel()
+  $('#halt').focus()
+  if(voice)speak($('#halt').textContent,lang,()=>{})
+ }
  const look=document.documentElement.dataset.look
  if(look){
   for(const a of main.querySelectorAll('a[href^="../?"]')){
@@ -354,7 +365,7 @@ main.onclick=e=>{
  if(a.length===1){theme=a;history.replaceState(null,'','#'+a)}
  else if(a==='language'){if(screen!=='language')previous=screen;screen=a}
  else if(a.startsWith('lang')){lang=+a.slice(4);try{localStorage.michiPreviewLang=lang}catch{};screen=previous}
- else if(a==='back')screen=screen==='language'?previous:({outside:'lost',lost:'walk',walk:'setup',setup:'station',done:'station'})[screen]||'home'
+ else if(a==='back')screen=screen==='language'?previous:({blocked:'station',outside:'lost',lost:'walk',walk:'setup',setup:'station',done:'station'})[screen]||'home'
  else if(a==='all'||a.startsWith('city')){city=a.slice(4);q='';near=null;screen='home'}
  else if(a==='model'){
   if(screen==='station'){step=0;screen='walk'}

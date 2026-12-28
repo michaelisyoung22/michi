@@ -30,7 +30,7 @@ with sync_playwright() as pw:
  host.style.width='288px'
  document.body.append(host)
  let routes=0,steps=0,sequences=0
- for(const country of ['jp','hk','sg']){
+ for(const country of ['jp','hk']){
   for(const r of await (await fetch(country+'.json')).json()){
    for(const p of [r,...r.routes||[]].filter(x=>x.steps?.length)){
     routes++

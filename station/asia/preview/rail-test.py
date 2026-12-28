@@ -2,7 +2,7 @@ from playwright.sync_api import sync_playwright
 import sys
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path='/usr/bin/chromium')
- for lang,key,q,next_code in [(1,'M17','신주쿠역','M16'),(0,'CG2','City Hall','CG1'),(2,'M16','なんば','M17'),(3,'Central','TST','ADM'),(4,'M17','M08','M16')]:
+ for lang,key,q,next_code in [(1,'M17','신주쿠역','M16'),(0,'M17','M08','M16'),(2,'M16','なんば','M17'),(3,'Central','TST','ADM'),(4,'M17','M08','M16')]:
   t=b.new_page(viewport={'width':320 if lang!=1 else 390,'height':844},service_workers='block',color_scheme='dark' if lang%2==0 else 'light')
   t.set_default_timeout(12000)
   errors=[]

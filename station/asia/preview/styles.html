@@ -4,7 +4,7 @@
 </style>
 <main><small>MICHI　 /　 DESIGN REVIEW</small><h1>지역별 안내 디자인</h1>
 <section><figure><b>일본 · Suica</b><canvas></canvas></figure><figure><b>홍콩 · Octopus</b><canvas></canvas></figure></section>
-<h2>01　한국 · 싱가포르 카드</h2>
+<h2>01　한국 카드</h2>
 <section><button><b>A　현지 카드</b><canvas></canvas></button><button><b>B　Michi 공통 카드</b><canvas></canvas></button></section>
 <h2>02　출구 안내판</h2><section><button><b>A　현지 표지 우선</b><div class="sign"><em>↑ 出口 B12a</em>출구</div></button><button><b>B　선택 언어 우선</b><div class="sign blue">↑ 출구 B12a <span>出口</span></div></button></section>
 <h2>03　노선 · 역 번호</h2><section><button><b>A　원형 노선색</b><span class="disk">M08</span>　新宿</button><button><b>B　색상 배지</b><span class="pill">M08</span>　新宿</button></section>
@@ -12,12 +12,11 @@
 <script type="module">
 import {fareCard} from './fare.mjs'
 document.querySelectorAll('canvas').forEach((el,i)=>{
- const pair=i>=2;el.width=700;el.height=pair?225:410
+ const pair=false;el.width=700;el.height=pair?225:410
  const c=el.getContext('2d')
  c.scale(pair?1:2,pair?1:2)
  c.translate(pair?176:175,pair?112:102)
  fareCard(c,['JP','HK','KR','KR'][i],i===3?1:0)
- if(pair){c.translate(348,0);fareCard(c,'SG',i===3?1:0)}
 })
 document.querySelectorAll('button').forEach(b=>b.onclick=()=>{for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b)})
 </script></html>

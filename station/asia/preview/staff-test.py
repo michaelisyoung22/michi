@@ -9,7 +9,7 @@ with sync_playwright() as pw:
  t.goto(url)
  def tap(a):t.locator('[data-act="'+a+'"]').first.click()
  tap('lang1')
- for query,lang,term in [('CEN','zh-Hant','升降機'),('CG2','en','lift')]:
+ for query,lang,term in [('CEN','zh-Hant','升降機')]:
   t.locator('input[type=search]').fill(query)
   t.locator('#results .row').first.click()
   tap('setup');tap('start')
@@ -20,9 +20,13 @@ with sync_playwright() as pw:
   card.locator('footer button').last.click()
   assert card.locator('section').get_attribute('lang')==lang
   assert term in card.locator('p').inner_text()
-  if query=='CG2':assert 'Changi Airport' in card.inner_text()
   assert card.evaluate('el=>el.scrollWidth<=el.clientWidth')
   card.screenshot(path='/tmp/'+query+'card.png')
+  t.keyboard.press('Escape')
+  tap('blocked')
+  assert t.locator('#halt').is_visible() and not t.locator('[data-act=next]').count()
+  t.locator('[data-ride=staff]').click()
+  assert term in card.locator('p').inner_text()
   t.keyboard.press('Escape')
   tap('home')
   print(query,'OK',flush=True)

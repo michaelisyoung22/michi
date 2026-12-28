@@ -9,7 +9,7 @@ with sync_playwright() as pw:
  t.goto(sys.argv[1] if len(sys.argv)>1 else 'http://localhost:3450/station/asia/preview/')
  t.evaluate("""async()=>{
  const {walk3d,segment}=await import('./walk3d.mjs')
- window.rows=(await Promise.all(['jp','hk','sg'].map(c=>fetch(c+'.json').then(r=>r.json())))).flat()
+ window.rows=(await Promise.all(['jp','hk'].map(c=>fetch(c+'.json').then(r=>r.json())))).flat()
  document.body.innerHTML='<main></main>'
  window.host=document.querySelector('main')
  window.show=(name,operator,index,pos)=>{
@@ -30,8 +30,8 @@ with sync_playwright() as pw:
   ('Tokyo','Tokyo Metro',2,.25,'platform'),('Tokyo','Tokyo Metro',2,1.2,'lift'),
   ('Tokyo','Tokyo Metro',2,1.68,'lift'),('Tokyo','Tokyo Metro',2,2.37,'gate'),
   ('Tokyo','Tokyo Metro',2,6.45,'hall'),('Tokyo','Tokyo Metro',2,8.3,'platform'),
-  ('Changi Airport','SMRT',-1,1.25,'bridge'),('Kyoto','JR West',0,2.4,'escalator'),
-  ('Tsuruhashi','Kintetsu',1,8.45,'crossing')]):
+  ('Admiralty','MTR',0,1.25,'platform'),('Kyoto','JR West',0,2.4,'escalator'),
+  ('Tsuruhashi','Kintetsu',1,8.45,'crossing'),('Kyoto','Kintetsu',1,2.02,'lift'),('Kyoto','Kintetsu',0,2.05,'hall')]):
   assert t.evaluate('args=>show(...args)',[name,op,plan,pos])==kind,(name,pos)
   data=t.locator('canvas').evaluate("el=>el.toDataURL('image/png').split(',')[1]")
   import base64
