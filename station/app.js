@@ -519,12 +519,31 @@ function routeExample(){
  state.step=idx;
  if(key==='exit6')state.preview='exit6'
 }
+function language15(install=false,previous='',back=false){
+ const host=document.createElement('div');
+ host.id='launch';document.body.classList.add('launch');document.body.append(host);
+ document.documentElement.lang=locales[lang];
+ document.documentElement.classList.toggle('night',state.night);
+ const title=tr('언어 선택','Choose your language','言語を選択','选择语言');
+ document.title=title+' · Michi';
+ host.innerHTML='<article class="welcome"><div class="word"><img src="michi.svg" width="48" alt="">Michi</div><h1>'+title+'</h1><p>'+tr('지구본을 눌러 언제든 변경할 수 있어요.','Tap the globe to switch anytime.','地球アイコンからいつでも変更できます。','随时可点按地球图标切换语言。')+'</p>'+[1,0,2,3].map(i=>'<button class="choice" lang="'+locales[i]+'" id="pick'+i+'"><span>'+['KO','EN','JA','ZH'][i]+'</span>'+langNames[i]+icon(i===lang?'check':'chevron-right',21)+'</button>').join('')+'</article>';
+ const finish=i=>{
+  if(i>=0){lang=i;putLocal('language',locales[i])}
+  host.remove();launch14(install);
+  if(!install&&previous){const q=$('#query14');q.value=previous;q.oninput()}
+ };
+ host.querySelectorAll('.choice').forEach(b=>b.onclick=()=>finish(Number(b.id.slice(4))));
+ if(back)host.onkeydown=e=>{if(e.key==='Escape')finish(-1)};
+}
 function launch14(install){
  document.body.classList.add('launch');
  document.documentElement.lang=locales[lang];document.documentElement.classList.toggle('night',state.night);
  const root=document.createElement('div');root.id='launch';document.body.append(root);
  root.innerHTML='<article><div class="word"><img alt="" src="michi.svg" width="49">Michi</div><div id="entry"></div></article>';
  const box=$('#entry'),article=root.firstChild;
+ const change=document.createElement('button');change.id='change15';change.innerHTML=icon('globe',18)+langNames[lang]+icon('chevron-down',15);
+ change.onclick=()=>{const val=$('#query14')?.value||'';root.remove();language15(install,val,true)};
+ article.insertBefore(change,box);
  if(!install){
   document.title='Michi · '+t('search');
   box.innerHTML='<label>'+icon('search',24)+'<input type="search" enterkeyhint="search" autocomplete="off" id="query14" aria-label="'+esc(t('search'))+'" placeholder="'+esc(t('search'))+'"></label><div hidden id="filters"></div><div id="results" aria-live="polite"></div>';
@@ -554,4 +573,5 @@ const p14=new URLSearchParams(location.search);
 if(p14.has('install'))launch14(true);
 else if(S[p14.get('gtx')||p14.get('station')]||/^(lift|stairs|escalator|turn|right|street|exit6|outside)$/.test(p14.get('michi'))){routeExample();render(true);
 if(p14.get('live')==='1'&&/^[1-8]$/.test(state.from))requestLive12()}
-else launch14(false);
+else if(locales.includes(getLocal('language','')))launch14(false);
+else language15();

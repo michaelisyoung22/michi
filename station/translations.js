@@ -1,9 +1,9 @@
 const locales=['ko','en','ja','zh'],langNames=['한국어','English','日本語','简体中文'];
 const getLocal=(k,f)=>{try{return JSON.parse(localStorage.getItem('michi-station-'+k))??f}catch{return f}},putLocal=(k,v)=>{try{localStorage.setItem('michi-station-'+k,JSON.stringify(v))}catch{}};
-let lang=locales.indexOf(getLocal('language',(navigator.language||'ko').slice(0,2))); if(lang<0)lang=1;
+let lang=locales.indexOf(getLocal('language','en')); if(lang<0)lang=1;
 const tr=(...w)=>w[lang]??w[1]??w[0];
 const dict=Object.fromEntries(`
-search|역 이름, 관광지 검색|Search stations or landmarks|駅名・観光地を検索|搜索车站或景点
+search|역 이름, 관광지 검색|Search stations|駅名・観光地を検索|搜索车站或景点
 loc|내 위치|Locate me|現在地|我的位置
 gps|가까운 역 찾기|Find nearby stations|最寄り駅を探す|查找附近车站
 gpsnote|지하에서는 오차가 커요. 층과 승강장은 직접 선택해 주세요.|GPS can drift underground. Choose your floor and platform manually.|地下では誤差が出ます。階とホームを選択してください。|地下定位有偏差，请手动选择楼层和站台。
@@ -19,7 +19,7 @@ night|다크 모드|Dark mode|ダークモード|深色模式
 motion|모션 줄이기|Reduce motion|動きを減らす|减少动态效果
 voice|음성 안내|Voice prompts|音声案内|语音提示
 silent|기기에서 이 언어의 음성을 사용할 수 없어요.|Your device could not play this voice.|端末で音声を再生できません。|设备无法播放该语音。
-go|안내 시작|Start guide|案内を開始|开始引导
+go|안내 시작|Start navigation|案内を開始|开始引导
 exits|출구 찾기|Exits|出口|找出口
 transfer|환승·탑승|Trains|乗換・乗車|换乘乘车
 fac|편의시설|Facilities|駅設備|设施

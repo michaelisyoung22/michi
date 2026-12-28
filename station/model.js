@@ -4,7 +4,7 @@
 const eye={zoom:1,pan:0,tilt:0};
 let sceneTime=0,animId=0,frameTime=0,space=null,lastScene='',outsize=0;
 function indoorReset(){Object.assign(eye,{zoom:1,pan:0,tilt:0})}
-const indoorName=()=>tr('실내 3D','Inside 3D','構内3D','站内3D');
+const indoorName=()=>tr('실내 3D','3D view','構内3D','站内3D');
 const hintApprox=()=>tr('구조 재현 · 실측 아님','Illustration · not surveyed','模式図・実測外','示意 · 非实测');
 function indoorView(){
  const steps=buildSteps(),s=state.guiding?steps[state.step]:null,o=mapOrigin12(calcOrigin(),s);
@@ -15,14 +15,14 @@ function indoorView(){
  const here=o.index>=0&&(state.anchorKey===o.key||state.preview)?doorLabel(o.index+o.sign*doorOffset):'';
  const have=stage==='platform'&&(state.anchorKey===o.key||state.preview)&&o.target&&here&&(o.record||o.field||o.fast12);
  const floor=platform?(localDetail(o.floor)||(V12.levels[o.k]?.[0]==='g'?tr('지상','Above ground','地上','地面或高架'):V12.levels[o.k]?.[0]==='u'?tr('지하','Underground','地下','地下'):'')):stage==='rise'?s.from||o.floor:stage==='finish'?'1F':s?.from||o.hall;
- const title=platform?(!here?tr('문 번호 입력','Set door','ドアを入力','输入门号')+(here?' · '+here:''):doorName(here)):s?.title||t('hall');
+ const title=platform?(!here?tr('문 번호 입력','Enter door','ドアを入力','输入门号')+(here?' · '+here:''):doorName(here)):s?.title||t('hall');
  const sub=[floor,platform?(o.l==='GTX'&&nextIds(o.l,o.id).length===1?tr('종착 승강장','Terminus','終点','终点站'):nm(S[o.dir])+(lang===0?' 방면':'')):nm(S[o.id]),platform&&state.anchorKey!==o.key?tr('예시','Sample','例','示例'):''].filter(Boolean).join(' · ');
  const remain=Math.abs(o.end-o.index)-doorOffset;
  let subrow=have?remain?shortWalk(doorIndex(here),o.end):tr('문 앞에서 안쪽 표지를 확인하세요','Check the sign at this door','このドアで標識を確認','请查看门边指示牌'):o.record&&!o.target?tr('선택한 수단과 가까운 문 미확인 · 시설 보기','Facility door unconfirmed · Details','設備の位置は未確認','设施门号未确认'):doorSupport();
  const info=have?`<div class="trackbar">
  ${bt('walk:-1',icon('chevron-left',18),'kwalk',t('prev'),!doorOffset?'disabled':'')}
  ${bt('equipment',`<b>${o.relative&&remain?(o.relative===-1?'← ':'→ '):''}${esc(devName(o.kind))} · ${o.target}</b><span>${subrow}</span>`,'goalthumb')}
- ${remain?bt('walk:1',tr('한 문 이동','Move 1','1つ進む','前进一门'),'move'):bt(state.guiding?'next':'go',state.guiding?t('next'):t('go'),'move')}</div>`:'';
+ ${remain?bt('walk:1',tr('한 문 이동','Next door','1つ進む','前进一门'),'move'):bt(state.guiding?'next':'go',state.guiding?t('next'):t('go'),'move')}</div>`:'';
  const angle=s?.passage?.turn||0;
  const turn=s?.turn||(Math.abs(angle)>37&&Math.abs(angle)<154?Math.sign(angle):0);
  space={o,platform,stage,here,have,s,steps,floor,remain,turn};

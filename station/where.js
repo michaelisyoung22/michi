@@ -102,7 +102,7 @@ function crossing(o){
 }
 function platformWalk(o){
  if(!state.preview&&(state.anchorKey!==o.key||o.index<0)){
-  return {symbol:'locate-fixed',title:tr('승강장 위치 확인','Check your position','ホームの位置を確認','确认站台位置'),body:tr('위의 문 번호 입력을 누르고 승강장에 적힌 다음 역과 문 번호를 맞춰 주세요.','Tap Set door. Match the next station and door number on the platform.','上の「ドアを入力」をタップし、ホームに表示された次の駅とドア番号を選んでください。','点上方的「输入门号」，核对站台上标注的下一站和门号。'),stage:'platform',kind:o.kind,target:o.l}
+  return {symbol:'locate-fixed',title:tr('승강장 위치 확인','Check your position','ホームの位置を確認','确认站台位置'),body:tr('위의 문 번호 입력을 누르고 승강장에 적힌 다음 역과 문 번호를 맞춰 주세요.','Tap Enter door. Match the next station and door number on the platform.','上の「ドアを入力」をタップし、ホームに表示された次の駅とドア番号を選んでください。','点上方的「输入门号」，核对站台上标注的下一站和门号。'),stage:'platform',kind:o.kind,target:o.l}
  }
  return {symbol:'navigation',title:doorName(o.target)+' · '+devName(o.kind),body:walkText(o),stage:'platform',kind:o.kind,target:o.l}
 }
