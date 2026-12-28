@@ -49,12 +49,20 @@ function arrivalURL(key,station){
  return 'https://swopenapi.seoul.go.kr/api/subway/'+key+'/json/realtimeStationArrival/0/5/'+encodeURIComponent(station)
 }
 // Operator check only. Never access bindings or emit a response body or exception.
-export async function probeSample(send=fetch,clock=Date.now){
+export async function sampleStatus(send=fetch,clock=Date.now){
  try{
   const res=await send(arrivalURL('sample','서울'),{headers:{Accept:'application/json'},redirect:'error',cache:'no-store',signal:AbortSignal.timeout(6000)})
-  if(!res.ok||res.redirected||Number(res.headers.get('age')||0)>0)return false
-  return arrivals(await readFeed(res),'서울',clock()).status==='live_estimates'
- }catch{return false}
+  if(!res.ok)return 'HTTP '+res.status
+  if(res.redirected||Number(res.headers.get('age')||0)>0)return '캐시 또는 리디렉션'
+  let raw
+  try{raw=await readFeed(res)}catch{return '응답 형식 또는 크기 오류'}
+  if(raw?.errorMessage?.code==='INFO-100')return '공개 샘플 인증 거부'
+  if(!Array.isArray(raw?.realtimeArrivalList))return '도착 목록 없음'
+  return arrivals(raw,'서울',clock()).status==='live_estimates'?'ok':'유효한 최신 열차 없음'
+ }catch{return '연결 실패 또는 시간 초과'}
+}
+export async function probeSample(send,clock){
+ return (await sampleStatus(send,clock))==='ok'
 }
 export async function handle(request,env={},send=fetch,clock=Date.now,guard=null){
  const fail=(code=503)=>reply(unavailable(),code)

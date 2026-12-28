@@ -130,3 +130,13 @@
 - [JR](https://www.kintetsu.co.jp/station/station_info/pdf/Osaka-Namba_BF_04.pdf) 승강기 뒤로 돌아 매표소 오른쪽으로 진입한다. 무빙워크 구간의 우회로는 미확인이다.
 
 나라 방면과 한신 방면을 별개 경로로 유지한다. 역방향이나 다른 운영사 승강장까지 연장하지 않는다. 사진 원본은 재배포하지 않는다. photo_pages는 각 단계의 근거가 있는 PDF 페이지 번호이며 독립적인 실측 또는 운영 상태 확인을 의미하지 않는다.
+
+## 일본 운행 데이터와 재사용 조건 (2026-12-28 확인)
+[ODPT](https://www.odpt.org/)는 개발자 등록이 무료다. 도쿄메트로 [열차 위치](https://ckan.odpt.org/dataset/train-tokyometro), [열차 시각표](https://ckan.odpt.org/dataset/r_train_timetable-tokyometro), [역 정보](https://ckan.odpt.org/dataset/r_station-tokyometro)는 카탈로그상 기본 라이선스다. 다른 데이터의 이용 허가는 별도로 확인한다.
+
+- [기본 라이선스](https://developer.odpt.org/terms/data_basic_license.html)는 규정과 가이드 준수를 조건으로 영리 이용을 허용한다. 원본·복사본·원본 대부분을 복원 가능한 파생물의 제3자 재사용 가능한 형태 배포를 제한한다. 공개 Git에 ODPT 원자료와 키를 넣지 않는다.
+- [개발 지침](https://developer.odpt.org/terms/data_basic_use_guideline.html) 2~3절에 따라 동적 정보는 dc:date 표시, odpt:frequency 갱신, dct:valid 만료 즉시 제외가 필요하다. 정적 정보는 취득 일시를 표시하고 정기 갱신한다. 특별 조건이 없으면 변경 통지 후 1주 내 갱신한다. 출처, 정확성·완전성 비보증, 개발자 문의처를 고지한다.
+- [센터 규정](https://developer.odpt.org/terms/center_use_rules.html) 및 제공자별 조건 확인 후 인증 정보는 서버에만 둔다. 이번에는 자료 목록과 약관만 확인했다. 인증 API 호출이나 상업 배포 승인을 받은 상태가 아니다.
+
+### 정차표 대조
+[도자이선](https://www.tokyometro.jp/station/line_tozai/index.html) 快速은 T01~T14 전역, T18, T23이다. [후쿠토신선](https://www.tokyometro.jp/station/line_fukutoshin/index.html) 急行은 F01, F06, F09, F13, F15, F16이다. 각 운영사 공개 HTML의 정차 사실만 반영했다. 통근 열차, 임시 정차, 실제 운행 시각은 검증 범위에서 제외한다.

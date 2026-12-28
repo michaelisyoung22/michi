@@ -1,5 +1,5 @@
 import {strict as assert} from 'node:assert'
-import {handle,probeSample,arrivals} from './transit.mjs'
+import {handle,sampleStatus,probeSample,arrivals} from './transit.mjs'
 const now=Date.parse('2026-12-28T09:00:30+09:00')
 const date=new Date(now).toUTCString()
 const arrival={statnNm:'서울',trainLineNm:'인천행',subwayId:'1001',recptnDt:'2026-12-28 09:00:00',barvlDt:'90',arvlCd:'99'}
@@ -61,3 +61,9 @@ for(const [guard,status] of [[async()=>false,429],[async()=>{throw Error(token)}
 assert.equal(before,calls)
 assert.equal((await check(kr,full,()=>Response.json({realtimeArrivalList:[{...arrival,trainLineNm:full.SEOUL_API_KEY}]}))).status,503)
 console.log('HTTPS sample, quota guard and secret redaction passed')
+
+assert.equal(await sampleStatus(async()=>new Response(null,{status:503})),'HTTP 503')
+assert.equal(await sampleStatus(async()=>Response.json({errorMessage:{code:'INFO-100'}})),'공개 샘플 인증 거부')
+assert.equal(await sampleStatus(async()=>Response.json(raw),()=>now+90000),'유효한 최신 열차 없음')
+assert.equal(await sampleStatus(async()=>{throw Error(token)}),'연결 실패 또는 시간 초과')
+console.log('Public sample diagnostics passed')

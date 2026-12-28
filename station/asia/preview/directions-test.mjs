@@ -59,3 +59,13 @@ assert.deepEqual(stops(14),[0,3,4,5,7])
 assert.deepEqual(stops(38),[0,3,4,5,6,7])
 assert.deepEqual(stops(43),[7,5,4,3,2,1,0])
 assert.deepEqual(stops(61),[])
+for(const [from,to,kind,next] of [
+ ['T14','T23','rapid','T18'],['T23','T01','rapid','T18'],
+ ['T14','T16',undefined,'T15'],['F06','F13','express','F09'],
+ ['F06','F07',undefined,'F07']
+]){
+ const g=network(lines,{city:'Tokyo',country:'JP',operator:'Tokyo Metro',code:from})
+ const [leg]=g.legs(g.search(to)[0])
+ assert.equal(leg.line.kind,kind)
+ assert.equal(leg.stops[1].code,next)
+}

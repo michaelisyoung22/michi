@@ -35,6 +35,32 @@ export function estimates(json,key,now=Date.now()) {
  return {items,until:Math.min(...dates)+expiry,updated:entry.curr_time.slice(11),delay:json.isdelay==='Y'}
 }
 
+// Special arrangements in API v1.7 use cur_time (one r). A generic
+// status=0 is also possible, including errors without a timestamp.
+const specialURL='https://www.mtr.com.hk/alert/alert_title_wap.html'
+export function arrangement(json,now=Date.now()){
+ if(json?.status!==0||json.url!==specialURL)return null
+ const stamp=json.cur_time??json.curr_time
+ const at=hkt(stamp)
+ if(!(at>now-expiry&&at<=now+10000))return null
+ return {updated:stamp.slice(11),until:at+expiry}
+}
+function externalLink(url,label){
+ const a=document.createElement('a')
+ a.href=url
+ a.target='_blank'
+ a.rel='noopener noreferrer'
+ a.textContent=label+' ↗'
+ a.style.cssText='display:block;padding:12px 0;min-height:44px;line-height:1.45;overflow-wrap:anywhere'
+ return a
+}
+export function remaining(time,now,lang){
+ const minutes=Math.ceil((time-now)/60000)
+ if(!(minutes>0))return ''
+ if(minutes===1)return ['≤ 1 min','1분 이내','1分以内','1分钟内','1分鐘內'][lang]
+ return ['~'+minutes+' min','약 '+minutes+'분','約'+minutes+'分','约'+minutes+'分钟','約'+minutes+'分鐘'][lang]
+}
+
 export function live(container,station,lang) {
  if (!container)return
  if (station.country && station.country.toUpperCase()!=='HK')return service(container,station,lang)
@@ -65,13 +91,24 @@ export function live(container,station,lang) {
     const response=await fetch('https://rt.data.gov.hk/v1/transport/mtr/getSchedule.php?line='+line+'&sta='+station.code,
       {cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:ctrl.signal})
     if (!response.ok) throw Error('MTR')
-    const result=estimates(await response.json(),key)
+    const json=await response.json()
+    const result=estimates(json,key)
+    const notice=arrangement(json)
     const resume=()=>{clearTimeout(timer);show()}
     detach=()=>document.removeEventListener('visibilitychange',resume)
     const show=()=>{
      document.removeEventListener('visibilitychange',resume)
      if (!output.isConnected) return
      const now=Date.now()
+     if(notice&&now<notice.until){
+      output.textContent='MTR · '+notice.updated+' HKT'
+      output.append(externalLink(specialURL,[
+       'Special service arrangements · Check MTR notices','운행 변경 안내 · MTR 공지 확인','運行変更のお知らせ · MTRで確認','特别行车安排 · 查看港铁公告','特別車務安排 · 查看港鐵公告'
+      ][lang]))
+      document.addEventListener('visibilitychange',resume)
+      timer=setTimeout(show,notice.until-now)
+      return
+     }
      const active=result?.items.filter(r=>r.time>now)
      if (!active?.length || now>=result.until) {output.textContent=t[2];return}
      output.textContent='MTR · '+t[3]+' · '+t[8]+' '+result.updated+' HKT'+(result.delay?' · '+t[5]:'')
@@ -80,11 +117,12 @@ export function live(container,station,lang) {
       const type=row.type==='D'?t[7]:row.type==='A'?t[6]:''
       const dest=station.destinations?.[row.dest]
       const via=row.viaRacecourse?['via Racecourse','경마장 경유','競馬場経由','经马场','經馬場'][lang]:''
-      p.textContent=[row.clock,type,'→',dest||row.dest,via,'·',t[4],row.platform].filter(Boolean).join(' ')
+      p.textContent=[row.clock,type,'('+remaining(row.time,now,lang)+')','→',dest||row.dest,via,'·',t[4],row.platform].filter(Boolean).join(' ')
       output.append(p)
      }
      document.addEventListener('visibilitychange',resume)
-     timer=setTimeout(show,Math.min(active[0].time,result.until)-now)
+     // Recompute relative times locally. No background requests.
+     timer=setTimeout(show,Math.min(result.until-now,...active.map(r=>(r.time-now-1)%60000+1)))
     }
     show()
    } catch {output.textContent=t[2]}
@@ -93,6 +131,14 @@ export function live(container,station,lang) {
   const wait=(last.get(key)||0)+10000-Date.now()
   if (wait>0) {button.disabled=true;setTimeout(()=>{button.disabled=false},wait)}
  }
+ const credit=document.createElement('small')
+ credit.style.cssText='display:block;font-size:14px;line-height:1.5;overflow-wrap:anywhere'
+ credit.textContent=['Arrival estimates','열차 예측 정보','列車予測情報','列车预测信息','列車預測資訊'][lang]+
+  ' © MTR Corporation Limited · HKSAR Government / DATA.GOV.HK'
+ credit.append(externalLink('https://data.gov.hk/en-data/dataset/mtr-data2-nexttrain-data',
+  ['Source · MTR','출처 · MTR','出典 · MTR','来源 · 港铁','來源 · 港鐵'][lang]))
+ container.append(externalLink('https://www.mtr.com.hk/en/customer/services/service_hours_search.php',
+  ['MTR · First and last trains','MTR · 첫차와 막차 조회','MTR · 始発・終電','港铁 · 首班和尾班车','港鐵 · 首班及尾班車'][lang]),credit)
 }
 
 // External links are opened only by the passenger. Nothing is fetched on render.

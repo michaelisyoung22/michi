@@ -32,3 +32,10 @@ Node.js 22 이상에서 `node transit-test.mjs`를 실행한다. 테스트는 �
 ## 서버 요청 예산
 
 기본 진입점은 D1 바인딩 TRANSIT_DB를 사용한다. 같은 인증키를 쓰는 모든 인스턴스가 하나의 DB를 공유해야 한다. quota.sql로 테이블을 만든다. 서울은 한국 시간 자정 기준 기본 950회, SEOUL_DAILY_LIMIT 상한 1000회다. 별도 앱에서 같은 키를 사용하면 그만큼 낮춘다. 별도 분당 제한은 게이트웨이에서 설정한다. 요청 전 원자적으로 차감하며 실패한 요청도 포함한다. 예산 초과 또는 설정 누락 시 조회하지 않는다. DB에는 기관, 날짜, 횟수만 기록한다. node quota-test.mjs로 SQLite에서 날짜 변경과 상한을 확인한다. 실제 D1 바인딩은 아직 배포하지 않았다.
+
+## 공식 주소와 변경 공지 점검
+
+- [Open API 안내](https://data.seoul.go.kr/together/guide/useGuide.do)에 따르면 실시간 지하철 API는 하루 최대 1,000건이고 [실시간 지하철 전용 인증키](https://data.seoul.go.kr/together/mypage/actkeyMetroReq_ss.do)를 별도로 신청한다.
+- [공지사항](https://data.seoul.go.kr/together/notice/boardList.do?searchKey=A&searchValue=지하철)과 [데이터 소식](https://data.seoul.go.kr/together/notice/datasetNoticeList.do?searchKey=A&searchValue=지하철)의 지하철 검색 첫 페이지를 확인했다. 2026-07-03 정상 운영 안내와 2026-12-22 DB 서버 교체 작업 종료 안내가 게시되어 있었다. 이 공지와 OA-12764 명세에서 별도 HTTPS 도착 피드 주소는 확인하지 못했다. 포털의 HTTPS 접속 성공은 도착 피드 지원 여부를 입증하지 않는다.
+- 서울역 공개 예시의 XML 및 JSON 경로를 HTTPS로 확인했다. 둘 다 중계 서버에서 HTTP 503이 반환됐다. 운영 키 없이 점검했으며 별도 중계 업체 또는 HTTP 주소로 전송하지 않았다.
+- `node check-https.mjs`는 연결 실패, HTTP 상태, 캐시, 형식 오류, 샘플 인증 거부, 유효한 열차 없음 등을 구분해 표시한다. 실제 키나 응답문을 출력하지 않는다. 성공하기 전까지 실시간 기능은 켜지 않는다.

@@ -511,7 +511,6 @@ function pattern(base,name,indices,kind,source){
 }
 pattern('Keiyo · Local','Keiyo · Rapid 快速',[0,1,4,6],'rapid')
 pattern('Nara · Local','Miyakoji Rapid みやこ路快速',[0,1,5,8],'rapid')
-pattern('Fukutoshin','Fukutoshin · Express 急行',[0,5,8,12,14,15],'express')
 // Only trains explicitly signed for the Yumesaki branch run through.
 const loop=lines.find(l=>l.name==='Osaka Loop')
 const branch=lines.find(l=>l.name==='JR Yumesaki')
@@ -520,3 +519,13 @@ const airport=lines.find(l=>l.operator==='Keikyu')
 lines.push({...airport,name:'Airport Kaitoku エアポート快特',kind:'kaitoku',stops:[
  '|Shinagawa|品川|시나가와',...airport.stops.slice(-2)
 ]})
+// Tokyo Metro's 急行 / 快速 columns. Commuter-only variants are distinct.
+// Explicit codes avoid changing the stopping pattern when station rows change.
+function metroPattern(base,name,kind,codes){
+ const parent=lines.find(l=>l.name===base&&l.city==='Tokyo')
+ const stops=codes.split(' ').map(c=>parent.stops.find(s=>s.startsWith(c+'|')))
+ if(stops.includes(undefined))throw Error('Missing stop in '+name)
+ lines.push({...parent,name,kind,stops,source:'https://www.tokyometro.jp/station/line_'+base.toLowerCase()+'/index.html'})
+}
+metroPattern('Fukutoshin','Fukutoshin · Express 急行','express','F01 F06 F09 F13 F15 F16')
+metroPattern('Tozai','Tozai · Rapid 快速','rapid','T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 T11 T12 T13 T14 T18 T23')

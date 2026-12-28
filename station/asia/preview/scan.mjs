@@ -22,7 +22,8 @@ function install(){
   document.head.append(tag)
  })
 }
-export async function readPhoto(file){
+export async function readPhoto(file,script='eng'){
+ if(!['eng','kor','jpn','chi_tra','chi_sim'].includes(script))throw Error('Unknown script')
  const bitmap=await createImageBitmap(file)
  // Accept plain station/exit codes only. Never follow a URL from a QR.
  if(window.BarcodeDetector){
@@ -42,13 +43,21 @@ export async function readPhoto(file){
  bitmap.close()
  await install()
  const root=new URL('../ocr/',location.href).href
- const worker=await window.Tesseract.createWorker('eng',1,{
-  workerPath:root+'worker.min.js',workerBlobURL:false,corePath:root+'tesseract-core-lstm.wasm.js',langPath:root.slice(0,-1)
+ const worker=await window.Tesseract.createWorker(script,1,{
+  workerPath:new URL('ocr-worker.js',location.href).href,workerBlobURL:false,corePath:root+'tesseract-core-lstm.wasm.js',langPath:root.slice(0,-1)
  })
  try{
-  await worker.setParameters({tessedit_pageseg_mode:'6'})
-  const {data}=await worker.recognize(canvas)
-  return data.text.trim().slice(0,100)
+  // Retry short East Asian signs as a single word. Segmentation can
+  // change the recognized characters. Never auto-advance on a score.
+  const read=async mode=>{
+   await worker.setParameters({tessedit_pageseg_mode:mode})
+   const {data}=await worker.recognize(canvas)
+   return {value:data.text.trim().slice(0,100),score:data.confidence}
+  }
+  const first=await read('6')
+  if(script==='eng'||first.score>=90||first.value.length>12||first.value.includes('\n'))return first.value
+  const other=await read('8')
+  return other.value&&other.score>first.score?other.value:first.value
  }finally{await worker.terminate()}
 }
 

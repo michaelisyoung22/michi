@@ -78,3 +78,29 @@ for(const metro of metros){
 assert.equal(liftURL({...metros[0],operator:'JR East'}),null)
 assert.equal(liftURL({...metros[0],source_url:'https://example.org/station/tokyo/index.html'}),null)
 console.log('Tokyo Metro elevator checks',metros.length)
+import {remaining,arrangement} from './live.mjs'
+const alert={status:0,cur_time:stamp.curr_time,url:'https://www.mtr.com.hk/alert/alert_title_wap.html'}
+assert.equal(arrangement(alert,now).until,now+54000)
+for(const change of [{status:1},{url:'https://www.mtr.com.hk.invalid/alert/alert_title_wap.html'},{cur_time:undefined},{cur_time:'invalid'}]){
+ assert.equal(arrangement({...alert,...change},now),null)
+}
+assert.equal(arrangement(alert,now+54000),null)
+assert.equal(arrangement(alert,now-20000),null)
+assert.equal(remaining(now,now,1),'')
+assert.equal(remaining(now+60000,now,1),'1분 이내')
+assert.equal(remaining(now+60001,now,1),'약 2분')
+const create=document.createElement
+document.createElement=tag=>Object.assign(create(tag),{setAttribute(){}})
+let combinations=0
+for(const station of rows.filter(s=>s.code))for(let lang=0;lang<5;lang++){
+ const host=document.createElement('div')
+ live(host,station,lang)
+ const buttons=host.children.filter(c=>c.tag==='button')
+ assert.equal(buttons.length,station.line.split(' · ').length)
+ assert.match(host.children.at(-1).textContent,/MTR Corporation Limited .*HKSAR Government .*DATA.GOV.HK/)
+ assert.match(host.children.at(-2).href,/service_hours_search\.php$/)
+ assert.ok(remaining(now+30000,now,lang))
+ combinations++
+}
+assert.equal(combinations,95)
+console.log('HK controls, attribution, countdown and alert safety checks passed',combinations)

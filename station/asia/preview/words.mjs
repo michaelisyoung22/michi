@@ -57,7 +57,7 @@ words.push(...[
 'Take a photo · processed on this device|사진 촬영 · 이 기기에서 처리|撮影・端末内で処理|拍照 · 本机处理|拍照 · 本機處理',
 'Enter a sign or code|표지 문구 또는 코드 입력|表示または駅番号|输入标志或编号|輸入標誌或編號',
 'Check the sign before choosing a match.|현장 표지와 대조한 뒤 선택하세요.|現地の表示と照合して選択してください。|核对现场标志后选择。|核對現場標誌後選擇。',
-'Reading Latin letters and numbers…|영문과 숫자 인식 중…|英数字の読み取り中…|正在识别英文和数字…|正在辨識英文與數字…',
+'Reading the sign on this device…|기기에서 표지판을 읽고 있어요…|端末で標識を読み取り中…|正在本机识别标志…|正在本機辨識標誌…',
 'Could not read. Enter manually.|인식하지 못했습니다. 직접 입력하세요.|読み取れません。手入力してください。|无法识别，请手动输入。|無法辨識，請手動輸入。',
 'Destination|목적지|目的地|目的地|目的地',
 'Korea · full guide|한국 상세 안내|韓国の詳細案内|韩国详细指南|韓國詳細指南',

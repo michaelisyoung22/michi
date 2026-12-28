@@ -1,3 +1,5 @@
+import {district,mountArea} from './district.mjs'
+let releaseArea
 import {attachRail} from './directions.mjs'
 import {rings,speak,purpose,cue,cueBadge,hasScene} from './assist.mjs'
 import {demo} from './fare.mjs'
@@ -116,7 +118,10 @@ function caution(r){
  return t(i<0?62:63+i)
 }
 function scanUI(){
- return `<section class="scan"><label class="photo">${t(50)}<input type="file" accept="image/*" capture="environment"></label>
+ const local=screen==='lost'?({JP:'jpn',HK:'chi_tra',KR:'kor'})[station?.country]:'eng'
+ const label=['Sign language','표지판 언어','標識の言語','标志语言','標誌語言'][lang]
+ const options=Object.entries({eng:'ABC · M08',kor:'한국어',jpn:'日本語',chi_tra:'繁體中文',chi_sim:'简体中文'}).map(([key,name])=>`<option value="${key}" ${key===local?'selected':''}>${name}</option>`).join('')
+ return `<section class="scan"><label class="signLanguage">${label}<select id="signLanguage">${options}</select></label><label class="photo">${t(50)}<input type="file" accept="image/*" capture="environment"></label>
  <label><input id="sign" aria-label="${t(51)}" placeholder="${t(51)}"></label>
  <small role="status">${t(52)}</small><div id="matches"></div></section>`
 }
@@ -149,7 +154,11 @@ function bindScan(){
   file.disabled=true;field.disabled=true
   status.textContent=t(53)
   try{
-   const value=await readPhoto(file.files[0])
+   const script=$('#signLanguage')
+   script.disabled=true
+   let value
+   try{ value=await readPhoto(file.files[0],script.value) }
+   finally{ script.disabled=false }
    if(!field.isConnected)return
    field.value=value
    if(value)field.oninput()
@@ -216,6 +225,7 @@ function draw(){
  window.speechSynthesis?.cancel()
  stopRotation?.()
  stopModel?.()
+ releaseArea?.();releaseArea=null
  stopModel=null
  if(screen!=='walk')model=false
 
@@ -253,6 +263,7 @@ function draw(){
  else html+=`<small>${r.country} / ${r.city} · ${r.operator||''}</small><h1>${rings(r)} ${name(r)}</h1><p>${name(r)===r.local?r.en:r.local} · ${r.line}</p>`
  if(screen==='station'){
  if(!kr)html+='<div id="railDirections"></div>'
+ html+=district(r,lang)
  if(kr)html+=`<a class="fast" href="../?station=${r.id}&amp;quick=1">${t(73)} · ${t(81)} / ${t(82)} / ${t(77)}</a>`
  else if(list.length||r.transfers?.length)html+=`<div class="intents">${button('transfer',t(81))}${button('out',t(82))}${button('lifts',t(77))}</div><div role="status" id="intent"></div>`
  html+='<div id="unfiltered">'
@@ -314,6 +325,7 @@ function draw(){
  main.classList.toggle('typing',home&&!!q)
  main.dataset.screen=screen
  main.innerHTML=html
+ if($("#district"))releaseArea=mountArea($("#district"),lang)
  if(screen==='blocked'){
   window.speechSynthesis?.cancel()
   $('#halt').focus()

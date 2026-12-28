@@ -1,0 +1,102 @@
+url	http	observation
+https://www.openstreetmap.org/copyright	200	Copyright and License | OpenStreetMap
+https://openlevelup.net/	200	OpenLevelUp!
+https://www.vworld.kr/	503	HTTP Error 503: Service Unavailable
+https://www.mlit.go.jp/plateau/	200	PLATEAU [プラトー] | 国土交通省が主導する、日本全国の3D都市モデルの整備・オープンデータ化プロジェクト
+https://www.geospatial.jp/	403	HTTP Error 403: Forbidden
+https://portal.csdi.gov.hk/	200	Common Spatial Data Infrastructure (CSDI) Portal
+https://www.indoorgml.net/	200	IndoorGML OGC
+https://wheelmap.org/	403	HTTP Error 403: Forbidden
+https://wiki.openstreetmap.org/wiki/Key:wheelchair	200	Key:wheelchair - OpenStreetMap Wiki
+https://data.seoul.go.kr/	200	서울 열린데이터광장
+https://www.data.go.kr/	200	공공데이터포털
+https://www.mlit.go.jp/	200	国土交通省
+https://www.odpt.org/	200	公共交通オープンデータ協議会 | オープンデータで新しい公共交通サービスを
+https://developer.odpt.org/	200	開発者サイト
+https://www.transit.land/	403	HTTP Error 403: Forbidden
+https://developers.cloudflare.com/workers/platform/pricing/	200	Pricing · Cloudflare Workers docs
+https://developers.cloudflare.com/d1/platform/pricing/	200	Pricing · Cloudflare D1 docs
+https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits	200	GitHub Pages limits - GitHub Docs
+https://docs.github.com/en/actions/	200	GitHub Actions documentation - GitHub Docs
+https://www.blender.org/about/license/	403	HTTP Error 403: Forbidden
+https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia	403	HTTP Error 403: Forbidden
+https://www.mapillary.com/	200	Mapillary
+https://kartaview.org/	200	KartaView
+https://developers.google.com/youtube/terms/api-services-terms-of-service	200	YouTube API Services Terms of Service &nbsp;|&nbsp; Google for Developers
+https://developers.cloudflare.com/workers/configuration/secrets/	200	Secrets · Cloudflare Workers docs
+https://www.mtr.com.hk/en/customer/services/	0	The read operation timed out
+https://data.gov.hk/en/terms-and-conditions	200	Terms and Conditions | DATA.GOV.HK
+https://www.plateauview.mlit.go.jp/	0	<urlopen error Tunnel connection failed: 403
+https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API	200	IndexedDB API - Web APIs | MDN
+https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API	200	Service Worker API - Web APIs | MDN
+https://api.github.com/repos/colmap/colmap	200	별도 LICENSE 또는 COPYING 확인
+https://api.github.com/repos/nerfstudio-project/nerfstudio	200	Apache-2.0
+https://api.github.com/repos/isl-org/Open3D	200	별도 LICENSE 또는 COPYING 확인
+https://api.github.com/repos/alicevision/Meshroom	200	별도 LICENSE 또는 COPYING 확인
+https://api.github.com/repos/naptha/tesseract.js	200	Apache-2.0
+https://api.github.com/repos/PaddlePaddle/PaddleOCR	200	Apache-2.0
+https://api.github.com/repos/opencv/opencv	200	Apache-2.0
+https://api.github.com/repos/microsoft/onnxruntime	200	MIT
+https://api.github.com/repos/google-ai-edge/mediapipe	200	Apache-2.0
+https://api.github.com/repos/opentripplanner/OpenTripPlanner	200	별도 LICENSE 또는 COPYING 확인
+https://api.github.com/repos/motis-project/motis	200	MIT
+https://api.github.com/repos/MobilityData/gtfs-validator	200	Apache-2.0
+https://api.github.com/repos/graphhopper/graphhopper	200	Apache-2.0
+https://api.github.com/repos/valhalla/valhalla	200	별도 LICENSE 또는 COPYING 확인
+https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/LICENSE	200	11358
+https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/jpn.traineddata	200	2471260
+https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/chi_tra.traineddata	200	2366642
+https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/kor.traineddata	200	1677415
+https://www.vworld.kr/dev/v4dv_apiguide2_s001.do	503	HTTP Error 503: Service Unavailable
+https://www.geospatial.jp/ckan/dataset	403	HTTP Error 403: Forbidden
+https://github.com/sozialhelden/wheelmap-web	404	HTTP Error 404: Not Found
+https://github.com/interline-io/transitland-lib	200	GitHub - interline-io/transitland-lib: Library and tool for reading, writing, and pro
+https://github.com/blender/blender/blob/main/COPYING	200	blender/COPYING at main · blender/blender · GitHub
+https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use	403	HTTP Error 403: Forbidden
+https://www.mlit.go.jp/plateau/site-policy/	200	Site Policy | サイトポリシー | PLATEAU [プラトー]
+https://www.ogc.org/standard/indoorgml/	200	IndoorGML Standard – Indoor Spatial and Navigation Data Model
+https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/chi_sim.traineddata	200	2469156
+https://api.github.com/repos/tesseract-ocr/tessdata_fast/commits/main	200	4358
+https://api.github.com/repos/sozialhelden/wheelmap	404	HTTP Error 404: Not Found
+https://plateauview.mlit.go.jp/	200	PLATEAU VIEW 5.0
+https://opendata.mtr.com.hk/data/mtr_lines_and_stations.csv	200	14161
+https://www.openstreetmap.org/	200	OpenStreetMap
+https://data.gov.hk/en-data/dataset/mtr-data2-nexttrain-data	200	Real-time MTR train information | DATA.GOV.HK
+https://raw.githubusercontent.com/blender/blender/main/COPYING	200	302
+https://raw.githubusercontent.com/colmap/colmap/main/LICENSE	200	1968
+https://raw.githubusercontent.com/nerfstudio-project/nerfstudio/main/LICENSE	200	11349
+https://raw.githubusercontent.com/isl-org/Open3D/main/LICENSE	200	1139
+https://raw.githubusercontent.com/alicevision/Meshroom/develop/LICENSE	404	HTTP Error 404: Not Found
+https://raw.githubusercontent.com/naptha/tesseract.js/master/LICENSE	404	HTTP Error 404: Not Found
+https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/main/LICENSE	200	11376
+https://raw.githubusercontent.com/opencv/opencv/5.x/LICENSE	200	11358
+https://raw.githubusercontent.com/microsoft/onnxruntime/main/LICENSE	200	1073
+https://raw.githubusercontent.com/google-ai-edge/mediapipe/master/LICENSE	200	12331
+https://raw.githubusercontent.com/opentripplanner/OpenTripPlanner/dev-2.x/LICENSE	200	2195
+https://raw.githubusercontent.com/motis-project/motis/master/LICENSE	200	1070
+https://raw.githubusercontent.com/MobilityData/gtfs-validator/master/LICENSE	200	11327
+https://raw.githubusercontent.com/graphhopper/graphhopper/master/LICENSE	404	HTTP Error 404: Not Found
+https://raw.githubusercontent.com/valhalla/valhalla/master/LICENSE	404	HTTP Error 404: Not Found
+https://api.github.com/repos/alicevision/Meshroom/license	200	https://github.com/alicevision/Meshroom/blob/develop/COPYING.md
+https://api.github.com/repos/naptha/tesseract.js/license	200	https://github.com/naptha/tesseract.js/blob/master/LICENSE.md
+https://api.github.com/repos/graphhopper/graphhopper/license	200	https://github.com/graphhopper/graphhopper/blob/master/LICENSE.txt
+https://api.github.com/repos/valhalla/valhalla/license	200	https://github.com/valhalla/valhalla/blob/master/LICENSE.md
+https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/kor.traineddata	200	1677415
+https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/jpn.traineddata	200	2471260
+https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/chi_tra.traineddata	200	2366642
+https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/chi_sim.traineddata	200	2469156
+https://api.plateauview.mlit.go.jp/datacatalog/plateau-datasets	200	9677622
+https://api.plateauview.mlit.go.jp/datacatalog/plateau-datasets?year=2024	200	9677622
+https://www.mlit.go.jp/plateau/open-data/	200	Open Data | 3D都市モデルオープンデータ | PLATEAU [プラトー]
+https://www.mlit.go.jp/plateau/use-case/	200	Use Case | 3D都市モデルを活用したソリューション開発の事例紹介 | PLATEAU [プラトー]
+https://www.vworld.kr/dtna/dtna_fileDataList_s001.do	503	HTTP Error 503: Service Unavailable
+https://www.data.go.kr/data/15130556/fileData.do	200	국토교통부_철도역 환승 이동경로 정보_20260811 | 공공데이터포털
+https://data.seoul.go.kr/dataList/OA-15994/S/1/datasetView.do	200	서울 열린데이터광장
+https://www.w3.org/TR/WCAG22/	200	Web Content Accessibility Guidelines (WCAG) 2.2
+https://www.geofabrik.de/	200	GEOFABRIK // Home
+https://download.geofabrik.de/asia/japan.html	200	Download OpenStreetMap for Japan | Geofabrik Download Server
+https://transitfeeds.com/	403	HTTP Error 403: Forbidden
+https://www.transit.land/documentation/	403	HTTP Error 403: Forbidden
+https://gtfs.org/documentation/schedule/reference/	403	HTTP Error 403: Forbidden
+https://developers.cloudflare.com/pages/platform/limits/	200	Limits · Cloudflare Pages docs
+https://raw.githubusercontent.com/valhalla/valhalla/master/COPYING	200	MIT

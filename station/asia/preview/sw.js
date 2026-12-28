@@ -2,12 +2,13 @@
 // Let old sessions finish before replacing a complete, compatible bundle.
 const root = self.registration.scope
 const prefix = 'michi-preview:' + root + ':'
-const version = prefix + '18'
+const version = prefix + '19'
 const shell = new Set([
   'index.html','ride.js','ride.css','welcome.js','welcome.css','looks.css', 'ui.css', 'ui.mjs', 'engine.mjs', 'words.mjs', 'signs.mjs', 'live.mjs', 'scan.mjs', 'walk3d.mjs','fare.mjs','assist.mjs','steps.mjs','PEDOMETER-LICENSE.txt',
-  'haruka.mjs','lines.svg','directions.mjs','jp-lines.mjs','hk-lines.mjs', '../icons.js', '../michi.svg', '../shiba0.webp',
+  'ocr-worker.js','district.mjs','haruka.mjs','lines.svg','directions.mjs','jp-lines.mjs','hk-lines.mjs', '../icons.js', '../michi.svg', '../shiba0.webp',
   'kr.json', 'jp.json', 'hk.json'
 ].map(file => new URL(file, root).href))
+const ocrFiles=new Set(['tesseract.min.js','worker.min.js','tesseract-core-lstm.wasm.js',...['eng','jpn','chi_tra','chi_sim','kor'].map(l=>l+'.traineddata.gz')].map(f=>new URL('../ocr/'+f,root).href))
 const maps = new URL('../maps/', root).href
 
 self.addEventListener('install', event => event.waitUntil((async () => {
@@ -36,14 +37,15 @@ self.addEventListener('fetch', event => {
   // navigation to the original app, arbitrary paths, or external links.
   const map = request.destination === 'image' && url.href.startsWith(maps) &&
     /^[\w-]+\.webp$/.test(url.href.slice(maps.length))
-  if (!shell.has(url.href) && !map) return
+  const optional=ocrFiles.has(url.href)||['13101','13104','13113','13116'].some(code=>url.href===root+'geometry/'+code+'.bin')
+  if (!shell.has(url.href) && !map && !optional) return
   event.respondWith((async () => {
     const cache = await caches.open(version)
     const saved = await cache.match(url.href)
     if (saved) return saved
     const result = await fetch(request)
-    if (map && result.status === 200 && !result.redirected &&
-        result.headers.get('Content-Type')?.startsWith('image/webp')) {
+    if ((map||optional) && result.status === 200 && !result.redirected &&
+        (map ? result.headers.get('Content-Type')?.startsWith('image/webp') : !result.headers.get('Content-Type')?.includes('text/html'))) {
       await cache.put(url.href, result.clone()).catch(() => {})
     }
     return result
