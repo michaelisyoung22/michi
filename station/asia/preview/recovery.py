@@ -19,7 +19,7 @@ with sync_playwright() as p:
     tap('save')
     tap('start')
     tap('lost')
-    t.locator('#rotation').tap()
+    t.locator('#rotation').evaluate('b=>b.click()')
     t.evaluate('''for (const alpha of [355, 15]) window.dispatchEvent(new DeviceOrientationEvent('deviceorientation',{alpha}))''')
     assert '20°' in t.locator('#angle').inner_text()
     t.evaluate("location.hash='A'")
@@ -43,7 +43,7 @@ with sync_playwright() as p:
     with t.expect_popup() as popup:
         t.locator('a.primary').evaluate('el=>{el.target="_blank";el.click()}')
     child=popup.value
-    child.wait_for_function('window.michiBuild==="17a"')
+    child.wait_for_function('window.michiBuild==="17b"')
     assert child.evaluate('state.id==="0150" && state.exit==="4"')
     child.close()
     tap('home')

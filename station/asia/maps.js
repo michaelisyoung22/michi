@@ -230,7 +230,7 @@ function geographic(a){
  if(a.pois?.length){
    const matches=a.pois.filter(p=>p[0]===state.exit),selected=matches.find(p=>p===state.poi)||matches[0];
    if(selected){
-    const text=selected[lang+1],w=Math.min(620,Math.max(240,text.length*20+92));
+    const text=poiLabel(selected),w=Math.min(620,Math.max(240,text.length*20+92));
     g+=grp(503,65,rect(-w/2,-26,w,52,20,'white',shadow)+svgIcon('landmark',-w/2+29,0,27,blue)+txt(20,0,text,22,ink,720,'middle',text.length>24?'textLength="495" lengthAdjust="spacingAndGlyphs"':''),actionMap('herepoi:'+a.pois.indexOf(selected),text))
    }
   }

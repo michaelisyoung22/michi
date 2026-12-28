@@ -75,6 +75,7 @@ export function rotation(button,output,t){
   if(active){stop();output.textContent='';return}
   const Sensor=window.DeviceOrientationEvent
   if(!Sensor)return fail()
+  first=null
   active=true
   button.textContent=t(72)
   try{

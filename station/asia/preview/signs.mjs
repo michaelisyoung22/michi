@@ -117,3 +117,47 @@ JR新橋駅方面改札|Gate for JR Shimbashi Station|JR 신바시역 방면 개
 押上方面改札|Gate for Oshiage|오시아게 방면 개찰구|往押上检票口|往押上閘口`.split('\n')) jp(...row.split('|'))
 for (const id of ['1','3','A7','B3','A1']) jp(id+'番出入口','Exit '+id,id+'번 출구',id+' 号出口',id+' 號出口')
 for (const n of [1,2,5]) jp('徒歩 約'+n+'分','Walk about '+n+' min','도보 약 '+n+'분','步行约 '+n+' 分钟','步行約 '+n+' 分鐘')
+
+// JR transfer gates and airport terminal routes
+for (const row of `山手線 15番線 1F|1F · Yamanote Line, platform 15|1층 야마노테선 15번 승강장|1 楼山手线 15 号站台|1 樓山手線 15 號月台
+N エレベーターで B1F へ|Take elevator N down to B1F|N 엘리베이터로 지하 1층까지 내려가기|乘 N 电梯下至 B1F|乘 N 升降機往 B1F
+東改札 B1F|B1F · East gate|지하 1층 동쪽 개찰구|B1F 东检票口|B1F 東閘口
+西改札 B1F|B1F · West gate|지하 1층 서쪽 개찰구|B1F 西检票口|B1F 西閘口
+東改札外 B1F|B1F · Outside the East gate|지하 1층 동쪽 개찰구 밖|B1F 东检票口外|B1F 東閘口外
+東西自由通路|East–West public passage|동서 자유 통로|东西自由通道|東西自由通道
+西改札前 B1F|B1F · In front of the West gate|지하 1층 서쪽 개찰구 앞|B1F 西检票口前|B1F 西閘口前
+御堂筋口 1F|1F · Midosuji gate|1층 미도스지 개찰구|1 楼御堂筋检票口|1 樓御堂筋閘口
+御堂筋北口|Midosuji North exit|미도스지 북쪽 출구|御堂筋北出口|御堂筋北出口
+御堂筋南口|Midosuji South exit|미도스지 남쪽 출구|御堂筋南出口|御堂筋南出口
+阪急大阪梅田駅方面|Toward Hankyu Osaka-Umeda Station|한큐 오사카우메다역 방면|往阪急大阪梅田站|往阪急大阪梅田站
+地下鉄御堂筋線方面|Toward the Midosuji subway line|지하철 미도스지선 방면|往地铁御堂筋线|往地鐵御堂筋線
+在来線コンコース 3F|3F · Conventional JR lines concourse|3층 JR 일반 열차 대합실|3 楼普通铁路站厅|3 樓普通鐵路大堂
+新幹線乗換改札口 3F|3F · Shinkansen transfer gate|3층 신칸센 환승 개찰구|3 楼新干线换乘检票口|3 樓新幹線轉乘閘口
+新幹線コンコース 3F|3F · Shinkansen concourse|3층 신칸센 대합실|3 楼新干线站厅|3 樓新幹線大堂
+エレベーターで 4F へ|Take the elevator up to 4F|엘리베이터로 4층까지 올라가기|乘电梯上至 4 楼|乘升降機往 4 樓
+新幹線 20番線 4F|4F · Shinkansen platform 20|4층 신칸센 20번 승강장|4 楼新干线 20 号站台|4 樓新幹線 20 號月台
+新幹線中央口を出て右へ|Exit the Shinkansen Central gate and turn right|신칸센 중앙 개찰구를 나와 오른쪽으로|出新干线中央检票口后右转|出新幹線中央閘口後右轉
+南北自由通路 エスカレーターで上へ|Take the North–South passage escalator up|남북 자유 통로 에스컬레이터로 올라가기|乘南北自由通道扶梯上楼|乘南北自由通道扶手電梯上樓
+第1ターミナル 連絡橋|Terminal 1 · Connecting bridge|제1터미널 연결 다리|1 号航站楼连接桥|1 號航廈連接橋
+関西空港駅|Kansai Airport Station|간사이공항역|关西机场站|關西機場站
+青色のJR改札口|Blue JR ticket gate|파란색 JR 개찰구|蓝色 JR 检票口|藍色 JR 閘口
+JRホーム|JR platform|JR 승강장|JR 站台|JR 月台
+第3ターミナル 到着ロビー 2F|Terminal 3 · Arrivals, 2F|제3터미널 2층 도착 로비|3 号航站楼 2 楼到达大厅|3 號航廈 2 樓抵達大堂
+京急線|Keikyu Line|게이큐선|京急线|京急線
+都心・横浜方面改札口 2F|2F · Gate for central Tokyo and Yokohama|2층 도쿄 도심·요코하마 방면 개찰구|2 楼往东京市区、横滨检票口|2 樓往東京市區、橫濱閘口
+改札を出て右奥へ|Exit the gate and head to the far right|개찰구에서 나와 오른쪽 안쪽으로|出闸后往右前方走|出閘後往右前方走
+左のエスカレーターで 4F へ|Take the left escalator up to 4F|왼쪽 에스컬레이터로 4층까지 올라가기|乘左侧扶梯上至 4 楼|乘左側扶手電梯上至 4 樓
+右のエスカレーターで 4F へ|Take the right escalator up to 4F|오른쪽 에스컬레이터로 4층까지 올라가기|乘右侧扶梯上至 4 楼|乘右側扶手電梯上至 4 樓
+案内表示に沿って直進|Follow the signs straight ahead|안내 표지를 따라 직진|按指示牌直行|按指示牌直行
+T1 南ウイング 国際線出発ロビー|T1 South Wing · International departures|T1 남쪽 윙 국제선 출발 로비|T1 南翼国际出发大厅|T1 南翼國際出發大堂
+T1 北ウイング 国際線出発ロビー|T1 North Wing · International departures|T1 북쪽 윙 국제선 출발 로비|T1 北翼国际出发大厅|T1 北翼國際出發大堂
+改札を出て左へ|Turn left after the gate|개찰구에서 나와 왼쪽으로|出闸后左转|出閘後左轉
+右側の T1 国内線出発ロビー|T1 domestic departures on the right|오른쪽 T1 국내선 출발 로비|右侧 T1 国内出发大厅|右側 T1 國內出發大堂
+改札を出て T2 方面へ|Exit the gate and head toward T2|개찰구에서 나와 T2 방면으로|出闸后往 T2 方向走|出閘後往 T2 方向走
+自動ドア手前 右のエスカレーターで 3F へ|Before the automatic doors, take the right escalator up to 3F|자동문 앞 오른쪽 에스컬레이터로 3층까지 올라가기|在自动门前乘右侧扶梯上至 3 楼|在自動門前乘右側扶手電梯上至 3 樓
+T2 国際線チェックインカウンター|T2 · International check-in|T2 국제선 체크인 카운터|T2 国际值机柜台|T2 國際航班報到櫃檯
+自動ドア手前 左のエスカレーターで 1F へ|Before the automatic doors, take the left escalator up to 1F|자동문 앞 왼쪽 에스컬레이터로 1층까지 올라가기|在自动门前乘左侧扶梯上至 1 楼|在自動門前乘左側扶手電梯上至 1 樓
+青い通路を直進|Go straight along the blue walkway|파란색 통로를 따라 직진|沿蓝色通道直行|沿藍色通道直行
+連絡通路を進む|Follow the connecting passage|연결 통로로 이동|沿连接通道前行|沿連接通道前行
+T3 出発ロビー|T3 · Departures|T3 출발 로비|T3 出发大厅|T3 出發大堂`.split('\n')) jp(...row.split('|'))
+for (const n of [1,2]) jp('エスカレーターで '+n+'F へ','Take the escalator up to '+n+'F','에스컬레이터로 '+n+'층까지 올라가기','乘扶梯上至 '+n+' 楼','乘扶手電梯上至 '+n+' 樓')

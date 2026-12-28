@@ -77,7 +77,7 @@ function basicSteps(){
    const change=i>0||onPlatform()&&src!==r.l;
    if(change)add('arrow-right-left',nm(S[r.from])+' · '+lineName(r.l)+' '+t('change'),(r.from===Y?floorOf(r.l)+' · ':'')+(state.easy?t('checkLift'):seek),r.from===Y?r.l:null,{leg:i});
    add('train-front',t('nextstop')+' · '+nm(S[r.ids[1]]),lineName(r.l)+' → '+nm(S[r.to])+' · '+r.count+t('stops')+'\n'+(branchCheck(r)||t('short')),r.from===Y?r.l:null,{leg:i});
-   add('flag',nm(S[r.to],true)+' · '+t('alight'),i===legs.length-1?(state.destinationPOI?exitName(state.destinationPOI[0])+' · '+state.destinationPOI[lang+1]:t('arrive')):lineName(legs[i+1].l)+' '+t('change'),r.to===Y? r.l:null,{leg:i})
+   add('flag',nm(S[r.to],true)+' · '+t('alight'),i===legs.length-1?(state.destinationPOI?exitName(state.destinationPOI[0])+' · '+poiLabel(state.destinationPOI):t('arrive')):lineName(legs[i+1].l)+' '+t('change'),r.to===Y? r.l:null,{leg:i})
   });return items
  }
  if(!n)return items;
@@ -93,7 +93,7 @@ function basicSteps(){
  }
  const lift=a.lift.includes(n);
  const near=Object.values(a.nearLift||{}).find(v=>v[0]===n);
- add('exit',tr(exitName(n)+' 방면','Follow Exit '+n+' signs',exitName(n)+'方面',exitName(n)+'方向'),[exitName(n),state.poi?.[lang+1]].filter(Boolean).join(' · ')+' — '+seek,'e:'+n);
+ add('exit',tr(exitName(n)+' 방면','Follow Exit '+n+' signs',exitName(n)+'方面',exitName(n)+'方向'),[exitName(n),poiLabel(state.poi)].filter(Boolean).join(' · ')+' — '+seek,'e:'+n);
  add(lift&&state.easy?'lift':'flag',exitName(n)+(lift&&state.easy?' · '+t('lift'):''),state.easy?(lift?t('checkLift'):near?t('lift')+' · '+t('away')+' ≈ '+near[1]+' m. '+t('checkLift'):t('avoid')):t('notice'),'e:'+n);
  return items
 }

@@ -34,3 +34,29 @@ for(const bad of [{time:stamp.curr_time},{plat:'?'},{dest:'<x>'},{time:'not a ti
  assert.equal(estimates({...payload,data},key,now),null)
 }
 console.log('MTR timestamp, invalid feed, sorting, destinations and landmark searches passed')
+import {official} from './live.mjs'
+for(const country of ['JP','SG','KR']){
+ const records=JSON.parse(readFileSync(new URL(country.toLowerCase()+'.json',import.meta.url)))
+ for(const station of records){
+  const links=official({...station,country})
+  assert.ok(links.length)
+  for(const [label,url] of links){
+   assert.ok(label)
+   assert.equal(new URL(url).protocol,'https:')
+   if(label==='Tokyo Metro')assert.match(url,/\/station\/[^/]+\/timetable\/index.html$/)
+  }
+ }
+}
+console.log('Official service link structures checked')
+import {live} from './live.mjs'
+globalThis.document={createElement:tag=>({tag,style:{},children:[],append(...children){this.children.push(...children)}})}
+for(let lang=0;lang<5;lang++){
+ const host=document.createElement('div')
+ live(host,rows.find(r=>r.code==='CG2'),lang)
+ const details=host.children[0]
+ assert.equal(details.tag,'details')
+ const schedule=details.children.find(e=>e.tag==='p').textContent
+ for(const value of ['05:31','05:59','23:18','00:06'])assert.ok(schedule.includes(value))
+ assert.ok(details.children.some(e=>e.href?.startsWith('https://www.changiairport.com/')))
+}
+console.log('CG2 schedule rendered in five languages')

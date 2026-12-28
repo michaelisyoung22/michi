@@ -27,7 +27,7 @@ assert.ok(start >= 0);
 function view(search, saved) {
   const calls = [];
   vm.runInNewContext(app.slice(start), {
-    URLSearchParams, location:{search}, S:{'0150':{}}, locales:['en','ko','ja','zh'],
+    URLSearchParams, location:{search}, S:{'0150':{}}, locales:['en','ko','ja','zh','zh-Hant'],
     getLocal:()=>saved, language15:()=>calls.push('languages'),
     launch14:install=>calls.push(install ? 'install':'home'),
     routeExample:()=>calls.push('route'), render:()=>calls.push('render')
@@ -35,7 +35,7 @@ function view(search, saved) {
   return calls;
 }
 assert.deepEqual(view(''),['languages']);
-for(const lang of ['en','ko','ja','zh']) assert.deepEqual(view('',lang),['home']);
+for(const lang of ['en','ko','ja','zh','zh-Hant']) assert.deepEqual(view('',lang),['home']);
 assert.deepEqual(view('?install=1'),['install']);
 assert.deepEqual(view('?station=0150'),['route','render']);
 console.log('Brand, launch, install, deep link, version and service worker boundaries OK');

@@ -96,3 +96,13 @@ li button{width:100%}
 .dest .row{flex-wrap:wrap}
 .dest .row small{width:100%}
 @media(max-height:470px){.typing nav,.typing .tools:not(.secondary){display:none}.typing header{margin:0}}
+.intents{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.intents button,.fast{display:flex;min-height:52px;background:var(--blue);color:white;border-radius:14px;justify-content:center;align-items:center;text-align:center;padding:10px;text-decoration:none}
+.intents button:last-child{grid-column:1/-1}
+.ring{display:inline-grid;vertical-align:middle;margin:2px 5px 2px 0;place-items:center;border:4px solid;border-radius:50%;background:white;color:#11223a;min-width:50px;aspect-ratio:1;font:750 1rem system-ui;letter-spacing:0}
+#results .row{flex-wrap:wrap}
+#results .row>span:first-child{flex:1 1 135px}
+.demo canvas{width:100%;display:block}
+.demo button{width:100%;justify-content:center}
+.original{font-size:1.08rem;font-weight:600}
+@media(prefers-color-scheme:dark){.intents button,.fast{background:#134fbc;color:white}}

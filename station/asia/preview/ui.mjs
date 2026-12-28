@@ -1,8 +1,13 @@
+import {rings,speak,purpose} from './assist.mjs'
+import {demo} from './fare.mjs'
+import {pedometer} from './steps.mjs'
+let stopCounting,voice=false
 import {matchSign,readPhoto,rotation} from './scan.mjs'
 import {live} from './live.mjs'
 let stopRotation
 let destination=-1,model=false,stopModel
 function canModel(r){
+ if(['TST','ETS'].includes(r.code)&&selected(r).steps?.length)return true
  return destination<0?!!r.steps?.length:r.country==='JP'&&
  ['Hakata','Shinjuku','Umeda','Osaka','Kyoto'].includes(r.en)&&
  !selected(r).steps.some(x=>x.includes('徒歩'))
@@ -11,7 +16,7 @@ function selected(r){
  return r.routes?.[destination]||r
 }
 function setKoreanLocale(){
- try{localStorage.setItem('michi-asia-language',JSON.stringify(['en','ko','ja','zh','zh'][lang]))}catch{}
+ try{localStorage.setItem('michi-asia-language',JSON.stringify(['en','ko','ja','zh','zh-Hant'][lang]))}catch{}
 }
 import {sign} from './signs.mjs'
 import {index,search,seoul,walkingGraph,checkpoints,exitNumber} from './engine.mjs'
@@ -28,7 +33,7 @@ try{saved=JSON.parse(read(savedKey)||'[]').filter(x=>typeof x==='string')}catch{
 const key=(r,lift,d=destination)=>[r.country,r.city,r.operator,r.id||r.code,r.en,lift?'lift':d<0?'default':r.routes[d].steps.join('>')].join('|')
 const describe=raw=>{
  const label=sign(raw,lang)
- return label===raw?raw:label+'<small class="original">'+raw+'</small>'
+ return label===raw?raw:raw+'<small class="original">'+label+'</small>'
 }
 function changeSaved(){
  const id=key(station,lift)
@@ -43,7 +48,7 @@ function library(){
    if(!saved.includes(key(r,byLift,d)))continue
    const end=r.id==='0150'?t(byLift?25:22):sign((r.routes?.[d]||r).steps.at(-1),lang)
    choices.push(button('saved'+rows.indexOf(r)+':'+d+(byLift?'L':'D'),
-    `<span>${name(r)}<small>${r.code||r.operator||(r.id==='0150'?'X106':'')} · ${end}</small></span> ›`,'row'))
+    `<span>${name(r)}<small>${r.code||r.operator||(r.id==='0150'?'X106':'')} · ${end}</small></span> ${rings(r)} ›`,'row'))
   }
  }
  return '<h1>'+t(38)+'</h1>'+(choices.join('')||t(45))
@@ -74,7 +79,7 @@ function results(){
  for(const r of found.slice(i,i+25)){
  const label=name(r)
  out.insertAdjacentHTML('beforeend',button('row'+rows.indexOf(r),
- `<span><b>${label}</b> ${label===r.local?r.en:r.local}<small>${[r.country,r.city,r.operator,r.line,r.code].filter(Boolean).join(' · ')}</small></span> ›`,'row'))
+ `<span><b>${label}</b> ${label===r.local?r.en:r.local}<small>${[r.country,r.city,r.operator,r.line].filter(Boolean).join(' · ')}</small></span> ${rings(r)} ›`,'row'))
  }
  i+=25
  if(i<found.length){
@@ -88,7 +93,7 @@ function results(){
 }
 function guide(start=0){
  if(station.id==='0150')return seoul(lift).map(e=>[e.floor,t(e.from==='hall'?26:({lift:25,escalator:22,gate:24,platform:21,underground:23})[e.type])])
- return checkpoints(walkingGraph(station),destination,start).map(s=>[station.code||station.operator,s])
+ return checkpoints(walkingGraph(station),destination,start).map((s,i)=>[selected(station).floors?.[i+start]||station.code||station.operator,s])
 }
 function caution(r){
  const text=selected(r).limitations||''
@@ -135,7 +140,28 @@ function bindScan(){
   finally{file.value='';file.disabled=false;field.disabled=false}
  }
 }
+function sayStep(){
+ const [place,raw]=guide()[step]||[]
+ if(!raw)return
+ speak(place+' · '+sign(raw,lang),lang,()=>{if($('#voiceStatus'))$('#voiceStatus').textContent=t(76)})
+}
+function showChoices(intent){
+ const r=station
+ const choices=[...(r.steps?.length?[-1]:[]),...(r.routes||[]).keys()]
+ const matches=[]
+ for(const d of choices){
+  const path=r.routes?.[d]||r
+  const elevator=path.steps.findIndex(x=>/エレベーター|リフト|\blift\b|elevator/i.test(x))
+  if(intent==='lifts'?elevator===-1:purpose(path)!==intent)continue
+  const info=intent==='lifts'?path.steps.slice(0,elevator+1):[path.steps[0],path.steps.at(-1)]
+  matches.push(button('plan'+d,info.map(x=>sign(x,lang)).join(' → '),'row'))
+ }
+ $('#intent').innerHTML=matches.length?(intent==='lifts'?'<p>'+t(84)+'</p>':'')+matches.join(''):t(intent==='lifts'?78:83)
+}
 function draw(){
+ stopCounting?.()
+ stopCounting=null
+ window.speechSynthesis?.cancel()
  stopRotation?.()
  stopModel?.()
  stopModel=null
@@ -161,9 +187,10 @@ function draw(){
  const timeline=()=>'<ol>'+list.map(([floor],i)=>
   `<li class="${step===i?'active':''}">${button('point'+i,`<span><small>${i+1} / ${list.length} · ${floor}</small>${point(i)}</span>` )}</li>`).join('')+'</ol>'
  if(['walk','lost','outside'].includes(screen))html+=`<div class="location"><b>${name(r)} · ${r.code||r.operator||(r.id==='0150'?'X106':'')}</b><small>${t(13)}</small></div>`
- else html+=`<small>${r.country} / ${r.city} · ${r.operator||''} ${r.code||''}</small><h1>${name(r)}</h1><p>${name(r)===r.local?r.en:r.local} · ${r.line}</p>`
+ else html+=`<small>${r.country} / ${r.city} · ${r.operator||''}</small><h1>${rings(r)} ${name(r)}</h1><p>${name(r)===r.local?r.en:r.local} · ${r.line}</p>`
  if(screen==='station'){
- if(r.country==='HK')html+='<div id="live"></div>'
+ if(kr)html+=`<a class="fast" href="../?station=${r.id}&amp;quick=1">${t(73)} · ${t(81)} / ${t(82)} / ${t(77)}</a>`
+ else if(list.length)html+=`<div class="intents">${button('transfer',t(81))}${button('out',t(82))}${button('lifts',t(77))}</div><div role="status" id="intent"></div>`
  if(r.routes?.length&&((r.steps?.length?1:0)+r.routes.length)>1){
  const choices=[...(r.steps?.length?[-1]:[]),...r.routes.keys()]
  html+=`<details class="dest" ${choices.length<4?'open':''}><summary>${t(55)} · ${sign(selected(r).steps.at(-1),lang)}</summary>${choices.map(d=>{
@@ -183,8 +210,9 @@ function draw(){
  if(list.length)html+=`<article><b>${isSeoul?t(7)+' · GTX-A → '+t(21):t(29)}</b><p>${list.map(x=>sign(x[1],lang)).join(' → ')}</p>${button('setup',t(30),'primary')}${canModel(r)?button('model',t(58),'model'):''}</article>`
  else if(!kr)html+='<p>'+t(18)+'</p>'
  if(r.rail_steps)html+=`<article>${t(7)}<p>${r.rail_steps.map(x=>sign(x,lang)).join(' → ')}</p><a href="${r.rail_source}">${t(16)} ↗</a></article>`
- if(kr)html+=`${lang===4?t(57):''}<a class="primary" href="../?station=${r.id}${selectedExit?'&amp;exit='+selectedExit:''}">${t(15)} ${selectedExit} ↗</a>`
+ if(kr)html+=`<a class="primary" href="../?station=${r.id}${selectedExit?'&amp;exit='+selectedExit:''}">${t(15)} ${selectedExit} ↗</a>`
  if(!kr&&list.length)html+='<small>'+caution(r)+'</small>'
+ html+=`<div id="live"></div><details class="demo"><summary>${t(79)} · ${({JP:'Suica',HK:'Octopus',KR:'Tmoney',SG:'EZ-Link'})[r.country]}</summary><canvas width="640" height="400"></canvas><button>${t(80)}</button></details>`
  html+=plans
  html+=`<a href="${selected(r).source_url}">${t(16)} ↗</a>`
  }else if(screen==='setup'){
@@ -196,6 +224,7 @@ function draw(){
  html+=`<section class="directions">
  ${canModel(r)?button('model',t(model?59:58),'model'):''}
  ${model?'<div id="scene"></div>':''}
+ <div class="controls"><button data-act="speak" aria-pressed="${voice}">${t(74)} ${voice?'●':'○'}</button>${button('repeat',t(75))}</div><small id="voiceStatus" role="status"></small>
  <progress max="${list.length}" value="${step+1}" aria-label="${t(42)}"></progress>
  <article aria-live="polite"><strong>${step+1} / ${list.length} · ${list[step][0]}</strong>
  <h2>${point(step)}</h2>${door?'<small>'+t(8)+' · '+door+'</small>':''}</article>
@@ -204,13 +233,15 @@ function draw(){
  <div class="controls">${button('lost',t(14))}${save}</div>
  <footer>${button('next',t(last?11:10),'primary')}</footer></section>`
  }else if(screen==='lost'){
- html+=`<h2>${t(33)}</h2><p>${t(34)}</p>${scanUI()}<button id="rotation">${t(69)}</button><output id="angle"></output>${button('outside',t(40),'row')}${timeline()}${button('setup',t(35),'primary')}`
+ html+=`<h2>${t(33)}</h2><p>${t(34)}</p>${scanUI()}<button id="rotation">${t(69)}</button><output id="angle"></output><div id="count"></div>${button('outside',t(40),'row')}${timeline()}${button('setup',t(35),'primary')}`
  }else if(screen==='outside'){
  html+=`<article><h2>${t(41)}</h2><a href="${selected(r).source_url}">${t(16)} ↗</a></article>${button('station',t(35),'row')}${button('reset',t(46),'primary')}`
  }else html+='<article>✓ '+t(44)+'<h2>'+point(list.length-1)+'</h2>'+t(13)+button('home',t(12),'primary')+'</article>'
  }
  main.classList.toggle('typing',home&&!!q)
  main.innerHTML=html
+ if($('#count'))stopCounting=pedometer($('#count'),lang)
+ if($('.demo canvas'))demo($('.demo canvas'),r.country)
  if($('#live'))live($('#live'),r,lang)
  if($('#sign'))bindScan()
  if($('#rotation'))stopRotation=rotation($('#rotation'),$('#angle'),t)
@@ -228,12 +259,23 @@ function draw(){
  results()
  }
  if($('#door'))$('#door').oninput=e=>{e.target.setCustomValidity('');door=e.target.value.replace(/[^0-9-]/g,'');e.target.value=door}
+ if(screen==='walk'&&voice)sayStep()
  window.scrollTo(0,0)
 }
 main.onclick=e=>{
  if(e.target.closest('a[href^="../?"]'))setKoreanLocale()
  const a=e.target.closest('[data-act]')?.dataset.act
  if(!a)return
+ if(['transfer','out','lifts'].includes(a)){showChoices(a);return}
+ if(a==='repeat'){sayStep();return}
+ if(a==='speak'){
+  voice=!voice
+  e.target.setAttribute('aria-pressed',voice)
+  e.target.textContent=t(74)+(voice?' ●':' ○')
+  if(voice)sayStep()
+  else window.speechSynthesis?.cancel()
+  return
+ }
  if(a==='retry')return location.reload()
  if(a.length===1){theme=a;history.replaceState(null,'','#'+a)}
  else if(a==='language'){if(screen!=='language')previous=screen;screen=a}
@@ -244,6 +286,7 @@ main.onclick=e=>{
   if(screen==='station'){step=0;screen='walk'}
   model=!model
  }
+ else if(a.startsWith('plan')){destination=+a.slice(4);screen='setup'}
  else if(a.startsWith('dest'))destination=+a.slice(4)
  else if(a.startsWith('row')){station=rows[+a.slice(3)]
  destination=station.steps?.length||!station.routes?.length?-1:0

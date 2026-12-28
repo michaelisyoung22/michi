@@ -80,3 +80,17 @@ words.push(...[
 'No sensor reading. Check signs manually.|센서값 없음 · 현장 표지로 확인하세요.|センサー情報なし。表示を確認してください。|无传感器数据，请手动确认标志。|無感應器資料，請手動確認標誌。',
 'Stop measuring|측정 중지|計測終了|停止测量|停止測量'
 ].map(s=>s.split('|')))
+words.push(...[
+'Quick guide|간편 안내|かんたん案内|简明指引|簡明指引',
+'Voice guidance|음성 안내|音声案内|语音导航|語音導航',
+'Repeat|다시 듣기|もう一度|重播|重播',
+'Voice unavailable|음성 지원 안 됨|音声を利用できません|语音不可用|語音無法使用',
+'Find a lift|엘리베이터 찾기|エレベーターを探す|找电梯|尋找升降機',
+'Lift link not verified|승강기 연결 미확인|エレベーター経路未確認|电梯路线未确认|升降機路線未確認',
+'Card tap example|교통카드 태그 예시|タッチ例|拍卡示范|拍卡示範',
+'Play|재생|再生|播放|播放',
+'Transfer|갈아타기|乗り換え|换乘|轉乘',
+'Exit station|밖으로 나가기|出口へ|出站|出站',
+'No matching route verified|확인된 경로가 없습니다|確認済みの経路がありません|尚无已核实路线|尚無已核實路線',
+'Check lift signs from the starting point. Service unverified.|출발점부터 승강기 표지를 확인하세요. 운행 여부는 미확인입니다.|出発地点からのエレベーター表示を確認。運行状況は未確認です。|请从起点核对电梯标志。运行状态未确认。|請從起點核對升降機標誌。服務狀況未確認。'
+].map(s=>s.split('|')))

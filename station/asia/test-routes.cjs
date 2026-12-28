@@ -15,7 +15,7 @@ function buildCase(id,from,dest,easy,to){
  return r
 }
 function levels(r){return r.filter(x=>x.stage==='rise').map(x=>x.from+'-'+x.to).join('|')}
-for(lang=0;lang<4;lang++){
+for(lang=0;lang<locales.length;lang++){
  let a=buildCase('0150','GTX','0151',false);assert.equal(levels(a),'B3-B2');assert(!a.some(s=>s.to==='B1'));
  a=buildCase('0150','GTX','0151',true);assert.equal(levels(a),'B3-B2|B2-B1|B1-B2')
  a=buildCase('0150','1','0311',false,'GTX');assert.equal(levels(a),'B2-B3');
@@ -52,7 +52,7 @@ for (const key of ['1953:SH','1953:K','1953:3','0150:GTX','0311:GTX','1917:1']) 
 let runs13=0;
 for (const a of all) {
   Object.assign(state,{id:a.id,from:a.l[0],dir:'',anchorKey:'',door:'',tab:'exits',hub:'',exit:exitsOf(a)[0]||'',observed:null});
-  for(lang=0;lang<4;lang++){
+  for(lang=0;lang<locales.length;lang++){
     const label=stationLevels13(a.id);
     if(lang)assert(!/[가-힣]/.test(label),label);
     for(const l of a.l)for(const dir of nextIds(l,a.id)){

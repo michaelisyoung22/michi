@@ -85,3 +85,30 @@
 @media(max-width:760px) and (max-height:620px){
  body.inmodel:not(.expanded):not(.travel-mode):not(.guiding){--sheet:203px}
 }
+/* Text-first guidance */
+.qbox,.quickGuide{display:grid;gap:12px;align-content:start;color:var(--ink);font-size:1rem;line-height:1.48}
+.qactions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qtools{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.qtools button,.qbox button,.quickGuide button,#panel .quickOpen{display:flex;gap:8px;justify-content:center;align-items:center;min-height:48px;height:auto;white-space:normal;padding:10px;border-radius:14px;font-size:1rem;font-weight:700;line-height:1.4;background:var(--gray);color:var(--ink)}
+.qbox .qaction,.quickGuide .qaction,#panel .quickOpen{background:#104fc9;color:white}
+.qactions .qaction{min-height:78px;flex-direction:column}
+.qbox .qdoor,.qbox [aria-pressed=true]{background:var(--light);border:2px solid var(--blue)}
+.qbox h3,.quickGuide h2,.quickGuide p,.qbox p{margin:0}
+.qbox small,.quickGuide small{font-size:.94rem}
+.quickGuide{padding:14px 18px 24px;overflow:auto;max-height:100%}
+.quickGuide h2{font-size:1.65rem;margin:12px 0}
+.quickGuide p,.qbox p{font-size:1.12rem;white-space:pre-line}
+.qsign{display:block;border-left:9px solid;padding:8px 12px;font-size:1.18rem;background:var(--gray)}
+body.simpleGuide #panel{inset:0;margin:auto;width:min(100%,620px);height:100%;max-height:100%;border-radius:0;z-index:9;display:block;padding-bottom:var(--safe)}
+body.simpleGuide #map,body.simpleGuide #tools{visibility:hidden}
+.quickGuide>.qactions{position:sticky;bottom:0;background:var(--white)}
+#panel .quickOpen{min-height:44px}
+.qtools button:focus-visible,.qbox button:focus-visible,.quickGuide button:focus-visible{outline:3px solid #eb9c14;outline-offset:2px}
+
+body.simpleGuide:not(.full) #panel{inset:0!important;height:100%!important;max-height:100%!important;display:block!important;width:min(100%,620px)!important;overflow:auto!important;margin:auto!important;border-radius:0!important}
+body.simpleGuide .quickGuide{min-height:100%;grid-template-rows:auto 1fr auto auto;gap:18px;overflow:visible;max-height:none}
+.quickGuide .qlevels{margin-top:16px;font-size:1.45rem;font-weight:800}
+.quickGuide .qactions{position:static}
+.quickGuide .qtools button{flex:1 1 auto}
+.quickGuide section{padding-top:8px}
+@media(max-height:550px){body.simpleGuide .quickGuide{gap:6px}}

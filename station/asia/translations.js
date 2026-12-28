@@ -1,7 +1,25 @@
-const locales=['ko','en','ja','zh'],langNames=['한국어','English','日本語','简体中文'];
+const locales=['ko','en','ja','zh','zh-Hant'],langNames=['한국어','English','日本語','简体中文','繁體中文'];
 const getLocal=(k,f)=>{try{return JSON.parse(localStorage.getItem('michi-asia-'+k))??f}catch{return f}},putLocal=(k,v)=>{try{localStorage.setItem('michi-asia-'+k,JSON.stringify(v))}catch{}};
 let lang=locales.indexOf(getLocal('language','en')); if(lang<0)lang=1;
-const tr=(...w)=>w[lang]??w[1]??w[0];
+// Local fallback for the four-language data snapshot and dynamic messages.
+// Character pairs for this corpus generated using ICU 76. See ICU-LICENSE.txt.
+const hantChars=new Map('万萬 与與 专專 业業 东東 两兩 个個 丰豐 为為 丽麗 义義 乌烏 乐樂 乡鄉 书書 于於 云雲 亚亞 产產 仅僅 从從 仓倉 优優 会會 传傳 体體 侧側 储儲 儿兒 关關 兴興 养養 内內 写寫 农農 况況 凉涼 减減 凤鳳 凭憑 击擊 创創 别別 劝勸 办辦 务務 动動 区區 华華 协協 单單 卫衛 厅廳 历歷 厢廂 参參 双雙 发發 变變 叠疊 号號 后後 听聽 启啓 员員 团團 园園 围圍 国國 图圖 圣聖 场場 墙牆 声聲 处處 备備 头頭 奥奧 妆妝 学學 宝寶 实實 宫宮 对對 寻尋 导導 寿壽 将將 尔爾 层層 岘峴 岛島 岭嶺 带帶 帮幫 并並 广廣 库庫 应應 庙廟 开開 异異 张張 弥彌 弯彎 当當 录錄 忧憂 态態 总總 扫掃 报報 拨撥 择擇 换換 据據 携攜 摄攝 数數 斋齋 断斷 无無 旧舊 时時 显顯 暂暫 术術 机機 权權 杠槓 条條 来來 杨楊 构構 柜櫃 标標 栋棟 树樹 桥橋 梦夢 检檢 楼樓 横橫 残殘 汉漢 泽澤 测測 济濟 涟漣 渔漁 温溫 滩灘 灯燈 灵靈 点點 热熱 状狀 独獨 环環 现現 瓮甕 电電 画畫 盘盤 着著 码碼 确確 碍礙 礼禮 离離 称稱 稳穩 笃篤 筑築 签簽 简簡 红紅 约約 纸紙 线線 组組 细細 终終 经經 结結 给給 继繼 续續 综綜 绿綠 缆纜 编編 缩縮 缯繒 网網 罗羅 联聯 艺藝 节節 芦蘆 苏蘇 范範 药藥 莱萊 营營 蓝藍 薮藪 虑慮 蚕蠶 装裝 观觀 规規 视視 览覽 计計 认認 议議 记記 许許 论論 设設 识識 试試 诚誠 询詢 该該 详詳 语語 误誤 请請 读讀 贞貞 贤賢 货貨 购購 贴貼 费費 赁賃 资資 赛賽 车車 轨軌 转轉 轮輪 轻輕 载載 辅輔 输輸 辖轄 边邊 达達 过過 运運 这這 进進 远遠 连連 选選 遥遙 邻鄰 钟鐘 钮鈕 钵鉢 铁鐵 铜銅 铺鋪 链鏈 镇鎮 长長 门門 闭閉 问問 间間 闸閘 阁閣 阳陽 际際 随隨 韩韓 页頁 顺順 须須 预預 频頻 饮飲 饼餅 馆館 马馬 驶駛 驹駒 驿驛 骊驪 鱼魚 鸥鷗 鹊鵲 鹤鶴 鹭鷺 鹰鷹 龙龍 龟龜'.split(' ').map(pair=>[...pair]));
+const hantTerms={
+ '站台':'月台','換乘':'轉乘','站廳':'大廳','衛生間':'洗手間',
+ '閘機':'閘門','車廂門':'車門','信息':'資訊','數據':'資料','標志':'標誌','屏蔽門':'月台門',
+ '軟件':'軟體','實時':'即時','視頻':'影片','攝像頭':'相機','點擊':'點選','電子屏':'電子看板',
+ '全屏':'全螢幕','屏幕':'螢幕','扶梯':'電扶梯','設置':'設定','搜索':'搜尋','鏈接':'連結',
+ '打印':'列印','加載':'載入','網絡':'網路','啓':'啟','運行':'運作','儲物櫃':'置物櫃'
+};
+const hantPattern=new RegExp(Object.keys(hantTerms).join('|'),'g');
+function toHant(value){
+ if(Array.isArray(value))return value.map(toHant);
+ if(typeof value!=='string')return value;
+ return value.replace(/[一-龥]/g,c=>hantChars.get(c)||c).replace(hantPattern,s=>hantTerms[s])
+}
+const tr=(...w)=>w[lang]??(lang===4?toHant(w[3]):undefined)??w[1]??w[0];
+// POI column 5 holds a URL, never a translated name.
+const poiLabel=p=>p?tr(p[1],p[2],p[3],p[4]):'';
 const dict=Object.fromEntries(`
 search|역 이름, 관광지 검색|Search stations|駅・観光地を検索|搜索车站或景点
 loc|내 위치|Locate me|現在地|我的位置
@@ -105,6 +123,12 @@ show|지도에서 보기|Locate on map|地図で見る|地图上查看
 more|펼치기|Expand|開く|展开
 less|접기|Collapse|閉じる|收起
 `.trim().split('\n').map(line=>{const [k,...r]=line.split('|');return [k,r]}));
+for(const row of Object.values(dict))row[4]=toHant(row[3]);
+for(const [key,text] of Object.entries({
+ gps:'尋找附近車站',gpsnote:'地下定位可能不準，請手動選擇樓層和月台。',go:'開始導航',checkLift:'請在現場確認電梯位置及運作狀態。',
+ voice:'語音提示',gate:'閘門',change:'轉乘',original:'站內平面圖',mapmore:'開啟站內圖',tap:'感應交通卡',taphelp:'請將卡片靠近出站閘門的讀卡區。',
+ simple:'樓層示意圖，未按比例繪製',notice:'請以現場指示為準。',step:'逐步指引',lineMap:'路線圖',reset:'重設地圖',search:'搜尋車站或景點'
+}))dict[key][4]=text;
 const t=k=>dict[k]?.[lang]??k;
 const esc=s=>String(s??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
 const icon=(s,size=20,fill=false)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[s]||ICONS.info}</svg>`;

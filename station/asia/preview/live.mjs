@@ -36,7 +36,9 @@ export function estimates(json,key,now=Date.now()) {
 }
 
 export function live(container,station,lang) {
- if (!container || station.operator!=='MTR' || !/^[A-Z]{3}$/.test(station.code)) return
+ if (!container)return
+ if (station.country && station.country.toUpperCase()!=='HK')return service(container,station,lang)
+ if (station.operator!=='MTR' || !/^[A-Z]{3}$/.test(station.code)) return
  const t=copy[lang]||copy[0]
  const names=station.line.split(' · ')
  for (const [i,line] of station.aliases.filter(s=>lines.has(s)).entries()) {
@@ -89,4 +91,73 @@ export function live(container,station,lang) {
   const wait=(last.get(key)||0)+10000-Date.now()
   if (wait>0) {button.disabled=true;setTimeout(()=>{button.disabled=false},wait)}
  }
+}
+
+// External links are opened only by the passenger. Nothing is fetched on render.
+export function official(s){
+ const links=[]
+ const add=(label,url)=>links.push([label,url])
+ const {operator:op,source_url:url,code}=s
+ switch(s.country.toUpperCase()){
+ case 'JP': {
+  const id=url.match(/StationCd=(\d+)/)?.[1]
+  const west={Kyoto:'0610116',Osaka:'0610130','Shin-Osaka':'0610155'}[s.en]
+  if(op==='Tokyo Metro')add(op,url.replace(/(?:accessibility\/)?index\.html$/,'timetable/index.html'))
+  else if(op==='JR East'&&id)add(op,'https://timetables.jreast.co.jp/timetable/list'+id.padStart(4,'0')+'.html')
+  else if(op==='JR West')add(op,west?'https://eki.jr-odekake.net/top?id='+west:'https://www.jr-odekake.net/railroad/')
+  else add(op,url)
+  break
+ }
+ case 'SG':
+  if(code==='CG2')add('Changi Airport',s.rail_source)
+  if(op.includes('SMRT'))add('SMRT','https://www.smrt.com.sg/public-transport/train-information/train-service-updates/')
+  if(op.includes('SBS Transit'))add('SBS Transit','https://www.sbstransit.com.sg/Service/TrainService')
+  break
+ case 'KR': {
+  const groups=s.line.split(' · ')
+  if(groups.some(line=>/^[1-8]$/.test(line)))add('Seoul Metro · 1–8','https://smss.seoulmetro.co.kr/traininfo/traininfoUserView.do')
+  if(groups.includes('A'))add('AREX','https://www.arex.or.kr/')
+  if(groups.some(line=>['1','3','4','B','K','G','KK','S'].includes(line)))add('KORAIL','https://www.letskorail.com/')
+  if(!links.length)add('Seoul Metro · Cyber Station','https://www.seoulmetro.co.kr/kr/cyberStation.do')
+  break
+ }
+ }
+ return links
+}
+const titles=[
+ ['Official travel information','Scheduled · Singapore time','First train','Mon–Sat','Sun & holidays','Last connection','Daily'],
+ ['공식 교통 정보','시간표 · 싱가포르 현지 시각','첫차','월~토','일·공휴일','막차 환승','매일'],
+ ['公式交通情報','時刻表 · シンガポール時間','始発','月〜土','日・祝','最終接続','毎日'],
+ ['官方交通信息','时刻表 · 新加坡时间','首班车','周一至周六','周日及公共假期','末班换乘','每日'],
+ ['官方交通資訊','時間表 · 新加坡時間','首班車','星期一至六','星期日及公眾假期','尾班轉乘','每日']
+]
+function service(container,s,lang){
+ const words=titles[lang]||titles[0]
+ const links=official(s)
+ if(!links.length)return
+ const box=document.createElement('details')
+ const summary=document.createElement('summary')
+ summary.style.cssText='cursor:pointer;padding:12px 0;min-height:44px'
+ summary.textContent=words[0]+' ↗'
+ box.append(summary)
+ if(s.country.toUpperCase()==='SG'&&s.code==='CG2'){
+  const p=document.createElement('p')
+  p.style.whiteSpace='pre-line'
+  p.textContent=[
+   words[1],'CG2 → Tanah Merah EW4',words[2],
+   words[3]+' 05:31',words[4]+' 05:59',
+   words[5]+' · '+words[6],
+   'Tuas Link 23:18','Pasir Ris 00:06'
+  ].join('\n')
+  box.append(p)
+ }
+ for(const [label,url] of links){
+  const a=document.createElement('a')
+  a.href=url
+  a.target='_blank'
+  a.rel='noopener noreferrer'
+  a.textContent=label+' ↗'
+  box.append(a)
+ }
+ container.append(box)
 }

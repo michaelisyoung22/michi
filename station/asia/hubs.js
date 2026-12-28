@@ -1,7 +1,7 @@
 'use strict';
 if(!V12.levels)V12.levels={};
 if(!V12.pfdir)V12.pfdir={};
-if(typeof window!=='undefined')window.michiBuild='17a';
+if(typeof window!=='undefined')window.michiBuild='17b';
 // A ticket check, transfer gate and exit gate are distinct decisions.
 // Verified changes of level are explicit. In particular B1 is NOT a universal hall.
 const GTX12={
@@ -481,7 +481,7 @@ function enhance12(base){
  steps.push(waypoint12(name,signOf12(name),{stage:'corridor',symbol:'exit',target:'e:'+n}));
  const lift=a.lift.includes(n);
  steps.push(waypoint12(name+' · '+tr('지상 연결','Street level','地上へ','前往地面'),state.easy?(lift?t('checkLift'):t('avoid')):checkExitSign(),{stage:'check',target:'e:'+n,symbol:state.easy?'lift':'signpost'}));
- steps.push(waypoint12(name,[state.poi?.[lang+1],matchLocal()].filter(Boolean).join(' · '),{stage:'finish',symbol:'flag',target:'e:'+n}));
+ steps.push(waypoint12(name,[poiLabel(state.poi),matchLocal()].filter(Boolean).join(' · '),{stage:'finish',symbol:'flag',target:'e:'+n}));
  return steps
 }
 function nearbyRows12(id=state.id){

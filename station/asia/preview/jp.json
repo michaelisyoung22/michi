@@ -169,7 +169,8 @@
         "license": "No redistribution rights assumed; facts and links only",
         "effective_date": null,
         "source_type": "official_access",
-        "source_provider": "Tokyo Metro"
+        "source_provider": "Tokyo Metro",
+        "confidence_level": "high"
       }
     ]
   },
@@ -219,7 +220,8 @@
         "license": "No redistribution rights assumed; facts and links only",
         "effective_date": null,
         "source_type": "official_access",
-        "source_provider": "Tokyo Metro"
+        "source_provider": "Tokyo Metro",
+        "confidence_level": "high"
       }
     ]
   },
@@ -270,7 +272,8 @@
         "license": "No redistribution rights assumed; facts and links only",
         "effective_date": null,
         "source_type": "official_access",
-        "source_provider": "Tokyo Metro"
+        "source_provider": "Tokyo Metro",
+        "confidence_level": "high"
       }
     ]
   },
@@ -322,7 +325,8 @@
         "license": "No redistribution rights assumed; facts and links only",
         "effective_date": null,
         "source_type": "official_access",
-        "source_provider": "Tokyo Metro"
+        "source_provider": "Tokyo Metro",
+        "confidence_level": "high"
       }
     ]
   },
@@ -370,7 +374,8 @@
         "license": "No redistribution rights assumed; facts and links only",
         "effective_date": null,
         "source_type": "official_access",
-        "source_provider": "Tokyo Metro"
+        "source_provider": "Tokyo Metro",
+        "confidence_level": "high"
       }
     ]
   },
@@ -423,7 +428,8 @@
         "license": "No redistribution rights assumed; facts and links only",
         "effective_date": null,
         "source_type": "official_access",
-        "source_provider": "Tokyo Metro"
+        "source_provider": "Tokyo Metro",
+        "confidence_level": "high"
       }
     ]
   },
@@ -471,7 +477,8 @@
         "license": "No redistribution rights assumed; facts and links only",
         "effective_date": null,
         "source_type": "official_access",
-        "source_provider": "Tokyo Metro"
+        "source_provider": "Tokyo Metro",
+        "confidence_level": "high"
       }
     ]
   },
@@ -520,7 +527,8 @@
         "license": "No redistribution rights assumed; facts and links only",
         "effective_date": null,
         "source_type": "official_access",
-        "source_provider": "Tokyo Metro"
+        "source_provider": "Tokyo Metro",
+        "confidence_level": "high"
       }
     ]
   },
@@ -571,7 +579,8 @@
         "license": "No redistribution rights assumed; facts and links only",
         "effective_date": null,
         "source_type": "official_access",
-        "source_provider": "Tokyo Metro"
+        "source_provider": "Tokyo Metro",
+        "confidence_level": "high"
       },
       {
         "steps": [
@@ -589,7 +598,8 @@
         "license": "No redistribution rights assumed; facts and links only",
         "effective_date": null,
         "source_type": "official_access",
-        "source_provider": "Tokyo Metro"
+        "source_provider": "Tokyo Metro",
+        "confidence_level": "high"
       }
     ]
   },
@@ -620,7 +630,13 @@
       "4F 高速バスのりば",
       "Busta Shinjuku",
       "바스타 신주쿠",
-      "Shinjuku Expressway Bus Terminal"
+      "Shinjuku Expressway Bus Terminal",
+      "East Gate",
+      "동쪽 개찰구",
+      "West Gate",
+      "서쪽 개찰구",
+      "East-West passage",
+      "동서 자유통로"
     ],
     "source_url": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=866",
     "source_provider": "JR East",
@@ -631,7 +647,7 @@
     "effective_date": null,
     "confidence_level": "high",
     "verification_status": "official",
-    "limitations": "Selected checkpoints only. Consult each route source. No live access data.",
+    "limitations": "Selected checkpoints only. Check the route-specific source and facility status.",
     "routes": [
       {
         "steps": [
@@ -648,7 +664,8 @@
         "license": "No redistribution rights assumed; facts and links only",
         "effective_date": null,
         "source_type": "official_access",
-        "source_provider": "JR East"
+        "source_provider": "JR East",
+        "confidence_level": "high"
       },
       {
         "steps": [
@@ -664,7 +681,77 @@
         "license": "No redistribution rights assumed; facts and links only",
         "effective_date": null,
         "source_type": "official_access",
-        "source_provider": "Shinjuku Expressway Bus Terminal"
+        "source_provider": "Shinjuku Expressway Bus Terminal",
+        "confidence_level": "high"
+      },
+      {
+        "source_provider": "JR East",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "license": "No redistribution rights assumed; facts and links only",
+        "source_type": "official_station_map",
+        "source_url": "https://www.jreast.co.jp/estation/stations/866.html",
+        "steps": [
+          "山手線 15番線 1F",
+          "N エレベーターで B1F へ",
+          "東改札 B1F"
+        ],
+        "floors": [
+          "1F",
+          "B1F",
+          "B1F"
+        ],
+        "limitations": "Map dated August 2026. Construction may change access. The route ends at the JR gate.",
+        "source_map_month": "2026-08"
+      },
+      {
+        "source_provider": "JR East",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "license": "No redistribution rights assumed; facts and links only",
+        "source_type": "official_station_map",
+        "source_url": "https://www.jreast.co.jp/estation/stations/866.html",
+        "steps": [
+          "山手線 15番線 1F",
+          "N エレベーターで B1F へ",
+          "西改札 B1F"
+        ],
+        "floors": [
+          "1F",
+          "B1F",
+          "B1F"
+        ],
+        "limitations": "Map dated August 2026. Construction may change access. The route ends at the JR gate.",
+        "source_map_month": "2026-08"
+      },
+      {
+        "source_provider": "JR East",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "license": "No redistribution rights assumed; facts and links only",
+        "source_type": "official_station_map",
+        "source_url": "https://www.jreast.co.jp/estation/stations/866.html",
+        "steps": [
+          "東改札外 B1F",
+          "東西自由通路",
+          "西改札前 B1F"
+        ],
+        "floors": [
+          "B1F",
+          "B1F",
+          "B1F"
+        ],
+        "limitations": "Outside the paid area. Does not enter the West gate.",
+        "source_map_month": "2026-08"
       }
     ]
   },
@@ -784,7 +871,8 @@
         "license": "No redistribution rights assumed; facts and links only",
         "effective_date": null,
         "source_type": "official_access",
-        "source_provider": "Osaka Metro"
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high"
       },
       {
         "steps": [
@@ -802,7 +890,8 @@
         "license": "No redistribution rights assumed; facts and links only",
         "effective_date": null,
         "source_type": "official_access",
-        "source_provider": "Osaka Metro"
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high"
       }
     ]
   },
@@ -1098,7 +1187,11 @@
       "改札内連絡通路",
       "西口",
       "Umekita Underground Gate",
-      "West Gate"
+      "West Gate",
+      "Hankyu Osaka-Umeda",
+      "한큐 오사카우메다",
+      "Osaka Metro",
+      "미도스지선"
     ],
     "source_url": "https://www.westjr.co.jp/global/en/timetable/pdf/station_osaka.pdf",
     "source_provider": "JR West",
@@ -1109,7 +1202,7 @@
     "effective_date": "2026-01-14",
     "confidence_level": "high",
     "verification_status": "official",
-    "limitations": "Selected checkpoints only. Consult each route source. No live access data.",
+    "limitations": "Selected checkpoints only. Check the route-specific source and facility status.",
     "routes": [
       {
         "steps": [
@@ -1125,7 +1218,52 @@
         "license": "No redistribution rights assumed; facts and links only",
         "effective_date": "2026-01-14",
         "source_type": "official_station_map",
-        "source_provider": "JR West"
+        "source_provider": "JR West",
+        "confidence_level": "high"
+      },
+      {
+        "source_provider": "JR West",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": "2026-01-14",
+        "confidence_level": "high",
+        "verification_status": "official",
+        "license": "No redistribution rights assumed; facts and links only",
+        "source_type": "official_station_map",
+        "source_url": "https://www.westjr.co.jp/global/en/timetable/pdf/station_osaka.pdf",
+        "steps": [
+          "御堂筋口 1F",
+          "御堂筋北口",
+          "阪急大阪梅田駅方面"
+        ],
+        "floors": [
+          "1F",
+          "1F",
+          null
+        ],
+        "limitations": "Leave JR. Ends at the direction sign, not the Hankyu gate. Separate fare may apply."
+      },
+      {
+        "source_provider": "JR West",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": "2026-01-14",
+        "confidence_level": "high",
+        "verification_status": "official",
+        "license": "No redistribution rights assumed; facts and links only",
+        "source_type": "official_station_map",
+        "source_url": "https://www.westjr.co.jp/global/en/timetable/pdf/station_osaka.pdf",
+        "steps": [
+          "御堂筋口 1F",
+          "御堂筋南口",
+          "地下鉄御堂筋線方面"
+        ],
+        "floors": [
+          "1F",
+          "1F",
+          null
+        ],
+        "limitations": "Leave JR. Ends at the direction sign, not the metro gate. Separate fare may apply."
       }
     ]
   },
@@ -1156,7 +1294,9 @@
       "ニデック京都タワー前地下道",
       "ニデック京都タワー 地下入口 11:00～23:00",
       "Kyoto Porta",
-      "교토 포르타"
+      "교토 포르타",
+      "Shinkansen",
+      "신칸센"
     ],
     "source_url": "https://www.westjr.co.jp/global/en/timetable/pdf/station_kyoto.pdf",
     "source_provider": "JR West",
@@ -1167,7 +1307,7 @@
     "effective_date": "2025-09-01",
     "confidence_level": "high",
     "verification_status": "official",
-    "limitations": "Selected checkpoints only. Consult each route source. No live access data.",
+    "limitations": "Selected checkpoints only. Check the route-specific source and facility status.",
     "routes": [
       {
         "steps": [
@@ -1184,9 +1324,10 @@
         "verified_at": "2026-12-28",
         "retrieved_at": "2026-12-28",
         "license": "No redistribution rights assumed; facts and links only",
-        "effective_date": "2025-09-01",
+        "effective_date": null,
         "source_type": "official_access",
-        "source_provider": "Nidec Kyoto Tower"
+        "source_provider": "Nidec Kyoto Tower",
+        "confidence_level": "high"
       },
       {
         "steps": [
@@ -1201,9 +1342,40 @@
         "verified_at": "2026-12-28",
         "retrieved_at": "2026-12-28",
         "license": "No redistribution rights assumed; facts and links only",
-        "effective_date": "2025-09-01",
+        "effective_date": null,
         "source_type": "official_access",
-        "source_provider": "Nidec Kyoto Tower"
+        "source_provider": "Nidec Kyoto Tower",
+        "confidence_level": "high"
+      },
+      {
+        "source_provider": "Nidec Kyoto Tower",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "license": "No redistribution rights assumed; facts and links only",
+        "source_type": "official_access",
+        "source_url": "https://www.kyoto-tower.jp/access/",
+        "steps": [
+          "新幹線中央口を出て右へ",
+          "南北自由通路 エスカレーターで上へ",
+          "伊勢丹を左に直進",
+          "エスカレーターで下る",
+          "中央口で右へ",
+          "信号を渡る",
+          "ニデック京都タワー 正面入口"
+        ],
+        "floors": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "limitations": "Escalators and street crossing. Starts outside the Shinkansen central gate."
       }
     ]
   },
@@ -1212,11 +1384,16 @@
     "en": "Shin-Osaka",
     "local": "新大阪",
     "ko": "신오사카",
-    "line": "",
+    "line": "Shinkansen / JR Kyoto",
     "code": "",
     "operator": "JR West",
     "steps": [],
-    "aliases": [],
+    "aliases": [
+      "신칸센",
+      "Shinkansen",
+      "JR transfer",
+      "JR 환승"
+    ],
     "source_url": "https://www.westjr.co.jp/global/en/timetable/pdf/station_shin-osaka.pdf",
     "source_provider": "JR West",
     "source_type": "official_station_map",
@@ -1226,7 +1403,57 @@
     "effective_date": "2026-12-15",
     "confidence_level": "high",
     "verification_status": "official",
-    "limitations": "Station index only. No verified route."
+    "limitations": "Selected checkpoints only. Check the route-specific source and facility status.",
+    "routes": [
+      {
+        "source_provider": "JR West",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": "2026-12-15",
+        "confidence_level": "high",
+        "verification_status": "official",
+        "license": "No redistribution rights assumed; facts and links only",
+        "source_type": "official_station_map",
+        "source_url": "https://www.westjr.co.jp/global/en/timetable/pdf/station_shin-osaka.pdf",
+        "steps": [
+          "在来線コンコース 3F",
+          "新幹線乗換改札口 3F",
+          "新幹線コンコース 3F",
+          "エレベーターで 4F へ",
+          "新幹線 20番線 4F"
+        ],
+        "floors": [
+          "3F",
+          "3F",
+          "3F",
+          "4F",
+          "4F"
+        ],
+        "limitations": "Only if the departure board specifies track 20. Shinkansen ticket required."
+      },
+      {
+        "source_provider": "JR West",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": "2026-12-15",
+        "confidence_level": "high",
+        "verification_status": "official",
+        "license": "No redistribution rights assumed; facts and links only",
+        "source_type": "official_station_map",
+        "source_url": "https://www.westjr.co.jp/global/en/timetable/pdf/station_shin-osaka.pdf",
+        "steps": [
+          "新幹線コンコース 3F",
+          "新幹線乗換改札口 3F",
+          "在来線コンコース 3F"
+        ],
+        "floors": [
+          "3F",
+          "3F",
+          "3F"
+        ],
+        "limitations": "Selected checkpoints only. Check fares, closures and lift status on site."
+      }
+    ]
   },
   {
     "city": "Fukuoka",
@@ -1276,7 +1503,15 @@
         "license": "No redistribution rights assumed; facts and links only",
         "effective_date": null,
         "source_type": "official_access",
-        "source_provider": "Fukuoka City Subway"
+        "source_provider": "Fukuoka City Subway",
+        "confidence_level": "high",
+        "floors": [
+          "B3F",
+          null,
+          "B2F",
+          null,
+          "1F"
+        ]
       }
     ]
   },
@@ -1335,7 +1570,8 @@
         "license": "No redistribution rights assumed; facts and links only",
         "effective_date": null,
         "source_type": "official_access",
-        "source_provider": "Tokyo Disney Resort"
+        "source_provider": "Tokyo Disney Resort",
+        "confidence_level": "high"
       },
       {
         "steps": [
@@ -1355,7 +1591,8 @@
         "license": "No redistribution rights assumed; facts and links only",
         "effective_date": null,
         "source_type": "official_access",
-        "source_provider": "Tokyo Disney Resort"
+        "source_provider": "Tokyo Disney Resort",
+        "confidence_level": "high"
       }
     ]
   },
@@ -1389,5 +1626,315 @@
     "verification_status": "official",
     "limitations": "Station search only. USJ is a landmark alias. No park access route verified.",
     "landmark_source": "https://osaka-info.jp/spot/universal-studios-japan/"
+  },
+  {
+    "city": "Osaka",
+    "en": "Kansai Airport",
+    "local": "関西空港",
+    "ko": "간사이공항",
+    "line": "Kansai Airport Line",
+    "code": "",
+    "operator": "JR West",
+    "steps": [],
+    "aliases": [
+      "KIX",
+      "Haruka",
+      "간사이국제공항",
+      "하루카",
+      "関西国際空港",
+      "関空",
+      "Kansai International Airport",
+      "JR Kansai Airport"
+    ],
+    "source_url": "https://www.westjr.co.jp/global/en/travel/shopping/access/train.html",
+    "source_provider": "JR West",
+    "source_type": "official_access",
+    "license": "No redistribution rights assumed; facts and links only",
+    "retrieved_at": "2026-12-28",
+    "verified_at": "2026-12-28",
+    "effective_date": null,
+    "confidence_level": "high",
+    "verification_status": "official",
+    "limitations": "Selected checkpoints only. Check the route-specific source and facility status.",
+    "routes": [
+      {
+        "source_provider": "JR West",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "license": "No redistribution rights assumed; facts and links only",
+        "source_type": "official_access",
+        "source_url": "https://www.westjr.co.jp/global/en/travel/shopping/access/train.html",
+        "steps": [
+          "第1ターミナル 連絡橋",
+          "関西空港駅",
+          "青色のJR改札口",
+          "JRホーム"
+        ],
+        "floors": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "limitations": "Start at the Terminal 1 bridge. Check tickets and track on departure boards. Nankai uses the red signs.",
+        "station_source": "https://www.westjr.co.jp/global/en/timetable/pdf/station_kansai-airport.pdf"
+      }
+    ]
+  },
+  {
+    "city": "Tokyo",
+    "en": "Haneda Airport Terminal 3",
+    "local": "羽田空港第3ターミナル",
+    "ko": "하네다공항 제3터미널",
+    "line": "Keikyu Airport Line",
+    "code": "",
+    "operator": "Keikyu",
+    "steps": [],
+    "aliases": [
+      "HND",
+      "하네다공항",
+      "게이큐",
+      "羽田空港",
+      "Haneda T3",
+      "Yokohama",
+      "요코하마"
+    ],
+    "source_url": "https://tokyo-haneda.com/access/train/index.html",
+    "source_provider": "Haneda Airport",
+    "source_type": "official_access",
+    "license": "No redistribution rights assumed; facts and links only",
+    "retrieved_at": "2026-12-28",
+    "verified_at": "2026-12-28",
+    "effective_date": null,
+    "confidence_level": "high",
+    "verification_status": "official",
+    "limitations": "Selected checkpoints only. Check the route-specific source and facility status.",
+    "routes": [
+      {
+        "source_provider": "Haneda Airport",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "license": "No redistribution rights assumed; facts and links only",
+        "source_type": "official_access",
+        "source_url": "https://tokyo-haneda.com/access/train/index.html",
+        "steps": [
+          "第3ターミナル 到着ロビー 2F",
+          "京急線",
+          "都心・横浜方面改札口 2F"
+        ],
+        "floors": [
+          "2F",
+          "2F",
+          "2F"
+        ],
+        "limitations": "For central Tokyo and Yokohama only. Use the Keikyu B2F gate for terminals 1 and 2."
+      }
+    ]
+  },
+  {
+    "city": "Tokyo",
+    "en": "Narita Airport Terminal 1",
+    "local": "成田空港",
+    "ko": "나리타공항 제1터미널",
+    "line": "Narita Express / JR Narita Line",
+    "code": "",
+    "operator": "JR East",
+    "steps": [],
+    "aliases": [
+      "NRT",
+      "Narita T1",
+      "나리타 공항",
+      "成田エクスプレス",
+      "나리타 익스프레스",
+      "Chiba",
+      "International departures",
+      "국제선 출발",
+      "Domestic departures",
+      "국내선 출발"
+    ],
+    "source_url": "https://www.narita-airport.jp/ja/access/train/railway-route-1/",
+    "source_provider": "Narita International Airport",
+    "source_type": "official_access",
+    "license": "No redistribution rights assumed; facts and links only",
+    "retrieved_at": "2026-12-28",
+    "verified_at": "2026-12-28",
+    "effective_date": null,
+    "confidence_level": "high",
+    "verification_status": "official",
+    "limitations": "Selected checkpoints only. Check the route-specific source and facility status.",
+    "routes": [
+      {
+        "source_provider": "Narita International Airport",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "license": "No redistribution rights assumed; facts and links only",
+        "source_type": "official_access",
+        "source_url": "https://www.narita-airport.jp/ja/access/train/railway-route-1/",
+        "steps": [
+          "改札を出て右奥へ",
+          "エスカレーターで 1F へ",
+          "左のエスカレーターで 4F へ",
+          "案内表示に沿って直進",
+          "T1 南ウイング 国際線出発ロビー"
+        ],
+        "floors": [
+          "B1F",
+          "1F",
+          "4F",
+          "4F",
+          "4F"
+        ],
+        "limitations": "Selected checkpoints only. Check fares, closures and lift status on site.",
+        "station_source": "https://www.narita-airport.jp/ja/access/train/"
+      },
+      {
+        "source_provider": "Narita International Airport",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "license": "No redistribution rights assumed; facts and links only",
+        "source_type": "official_access",
+        "source_url": "https://www.narita-airport.jp/ja/access/train/railway-route-1/",
+        "steps": [
+          "改札を出て右奥へ",
+          "エスカレーターで 1F へ",
+          "右のエスカレーターで 4F へ",
+          "案内表示に沿って直進",
+          "T1 北ウイング 国際線出発ロビー"
+        ],
+        "floors": [
+          "B1F",
+          "1F",
+          "4F",
+          "4F",
+          "4F"
+        ],
+        "limitations": "Selected checkpoints only. Check fares, closures and lift status on site.",
+        "station_source": "https://www.narita-airport.jp/ja/access/train/"
+      },
+      {
+        "source_provider": "Narita International Airport",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "license": "No redistribution rights assumed; facts and links only",
+        "source_type": "official_access",
+        "source_url": "https://www.narita-airport.jp/ja/access/train/railway-route-1/",
+        "steps": [
+          "改札を出て左へ",
+          "案内表示に沿って直進",
+          "エスカレーターで 1F へ",
+          "右側の T1 国内線出発ロビー"
+        ],
+        "floors": [
+          "B1F",
+          "B1F",
+          "1F",
+          "1F"
+        ],
+        "limitations": "Selected checkpoints only. Check fares, closures and lift status on site.",
+        "station_source": "https://www.narita-airport.jp/ja/access/train/"
+      }
+    ]
+  },
+  {
+    "city": "Tokyo",
+    "en": "Narita Airport Terminal 2·3",
+    "local": "空港第2ビル",
+    "ko": "나리타공항 제2·3터미널",
+    "line": "Narita Express / JR Narita Line",
+    "code": "",
+    "operator": "JR East",
+    "steps": [],
+    "aliases": [
+      "NRT",
+      "Narita T2",
+      "Narita T3",
+      "나리타공항",
+      "成田空港",
+      "나리타 익스프레스",
+      "Chiba",
+      "International departures",
+      "국제선 출발",
+      "Terminal 3",
+      "3터미널"
+    ],
+    "source_url": "https://www.narita-airport.jp/ja/access/train/railway-route-2/",
+    "source_provider": "Narita International Airport",
+    "source_type": "official_access",
+    "license": "No redistribution rights assumed; facts and links only",
+    "retrieved_at": "2026-12-28",
+    "verified_at": "2026-12-28",
+    "effective_date": null,
+    "confidence_level": "high",
+    "verification_status": "official",
+    "limitations": "Selected checkpoints only. Check the route-specific source and facility status.",
+    "routes": [
+      {
+        "source_provider": "Narita International Airport",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "license": "No redistribution rights assumed; facts and links only",
+        "source_type": "official_access",
+        "source_url": "https://www.narita-airport.jp/ja/access/train/railway-route-2/",
+        "steps": [
+          "改札を出て T2 方面へ",
+          "自動ドア手前 右のエスカレーターで 3F へ",
+          "T2 国際線チェックインカウンター"
+        ],
+        "floors": [
+          "B1F",
+          "3F",
+          "3F"
+        ],
+        "limitations": "Selected checkpoints only. Check fares, closures and lift status on site.",
+        "station_source": "https://www.narita-airport.jp/ja/access/train/"
+      },
+      {
+        "source_provider": "Narita International Airport",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "license": "No redistribution rights assumed; facts and links only",
+        "source_type": "official_access",
+        "source_url": "https://www.narita-airport.jp/ja/access/train/railway-route-3/",
+        "steps": [
+          "改札を出て T2 方面へ",
+          "自動ドア手前 左のエスカレーターで 1F へ",
+          "青い通路を直進",
+          "エスカレーターで 2F へ",
+          "連絡通路を進む",
+          "T3 出発ロビー"
+        ],
+        "floors": [
+          "B1F",
+          "1F",
+          "1F",
+          "2F",
+          "2F",
+          "2F"
+        ],
+        "limitations": "Walking route only, not the shuttle bus.",
+        "station_source": "https://www.narita-airport.jp/ja/access/train/"
+      }
+    ]
   }
 ]

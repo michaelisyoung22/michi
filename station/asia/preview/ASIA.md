@@ -32,3 +32,12 @@
 시각은 HKT다. 도착 또는 출발 예측이며 실측 열차 위치를 뜻하지 않는다. status와 시각을 검사한다. valid 및 ttnt는 공식 명세상 판단 근거가 아니다. 60초 지난 응답, 10초 넘게 미래인 서버 시각, 이미 지난 열차는 제외한다. 지연 상태는 별도 표기한다. 터널 등 통신 장애 시 8초 후 정보 없음으로 전환한다.
 
 2026-12-28 로컬 Chromium 320×568에서 Central의 Tsuen Wan Line 한국어 버튼을 눌러 실제 4개 예측과 승강장이 표시되는 것을 확인했다. 나머지 조합은 일괄 호출하지 않았다. node live-test.mjs로 결측, 만료, 잘못된 시각, 순서, 지연과 목적지 검색을 검사한다.
+
+## 한국·일본·싱가포르 운행 정보
+
+2026-12-28 UTC에 공식 조회 경로를 검토했다. 홍콩 이외의 역은 사용자가 펼쳐야 공식 교통 정보 링크가 표시된다. 실시간 도착 예측이나 현재 열차 위치를 자체 생성하지 않는다.
+
+- 한국은 [서울교통공사 운행도](https://smss.seoulmetro.co.kr/traininfo/traininfoUserView.do)를 확인했다. 공식 웹 화면으로 연결하며 내부 통신은 이용하지 않는다. AREX, 코레일, Cyber Station은 일반 조회용이다. 모든 민자 노선의 역별 시간표가 보장되지는 않는다. 기존 times.js의 385역 예시에는 적용일을 확인하지 못해 현재 운행표로 채택하지 않았다.
+- 일본은 [도쿄메트로 신주쿠](https://www.tokyometro.jp/station/shinjuku/timetable/index.html), [JR 동일본 신주쿠](https://timetables.jreast.co.jp/timetable/list0866.html)의 역별 시간표 주소 형식을 확인했다. [JR 서일본](https://www.jr-odekake.net/railroad/)의 교토·오사카·신오사카 역 ID를 대조했다. 오사카메트로 우메다와 후쿠오카시 하카타는 역 페이지의 時刻表를 이용한다. 그 밖의 공항·관광지 등은 철도 이용 안내가 포함된 공식 페이지를 연결한다. 모든 링크의 HTTP 응답을 검증하지는 않았다.
+- 싱가포르는 [SMRT](https://www.smrt.com.sg/public-transport/train-information/train-service-updates/)와 [SBS Transit](https://www.sbstransit.com.sg/Service/TrainService)의 안내 페이지를 확인했다. 창이공항 공식 자료에 명시된 Tanah Merah행 첫차 및 환승 방향별 막차 연결 시각은 현지 시각 기준 스냅샷이다. 휴일과 임시 운행 변경은 공식 안내를 우선한다.
+- 한국·일본·싱가포르에 대해 인증키 없이 재사용 가능한 브라우저용 실시간 도착 API를 확인하지 못했다. API 부재를 의미하지 않는다. node live-test.mjs의 링크 검사는 문자열 형식과 HTTPS 여부만 검사한다.

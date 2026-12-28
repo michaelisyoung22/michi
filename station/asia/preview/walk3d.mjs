@@ -1,9 +1,10 @@
+import {tapCard} from './fare.mjs'
 import { sign } from './signs.mjs'
 
 const clamp = x => Math.max(0, Math.min(1, x))
 const ease = x => clamp(x)**2 * (3-2*clamp(x))
 const lift = s => /エレベーター|リフト/.test(s)
-const gate = s => /改札/.test(s)
+const gate = s => /改札|Unpaid area/.test(s)&&!/改札前|方面改札口前/.test(s)
 const colors = { M08:'#ec303b', M17:'#ec303b', M16:'#db1532', T20:'#694a32', Y11:'#1763a4', CEN:'#1978b7', AUS:'#945327', CG2:'#097860', 'G01/Z01/F16':'#8a6cc9' }
 
 // Synthetic scene coordinates only. The signs and their order come from the record.
@@ -81,10 +82,21 @@ function scene(ctx, station, i, t) {
   }
   const d=distance
   if(!isLift || d>1.85 || t>.93){
-    const z=Math.max(1.65,d+1.8)
-    lengthwise('#ffffff',-.1,.006,.1,.006,1,z)
-    lengthwise('#1764ff',-.065,.01,.065,.01,1,z)
-    poly('#1764ff',project(-.29,.02,2.95),project(0,.02,3.75),project(.29,.02,2.95))
+    // The Korean journey.js ground ribbon, attached to world space.
+    const end=isGate||isLift?Math.max(1.65,d+.3):25
+    const pt=(q,u=0)=>project(u,.032,q)
+    lengthwise('#0068fd3d',-.4,.023,.4,.023,1,end)
+    lengthwise('#136afa',-.27,.026,.27,.026,1,end)
+    for(let q=distance+28.2;q>2.4;q-=1.41){
+      if(q+.326<end)poly('#fff',pt(q,-.214),pt(q+.326),pt(q,.214),pt(q-.135,.214),pt(q+.155),pt(q-.135,-.214))
+    }
+    if(end>3.4){
+      const g=.529,z=3.22
+      for(const [r,col] of [[1.4,'#005aff26'],[1,'#fff'],[.88,'#076dff']]){
+        poly(col,...Array.from({length:44},(_,i)=>pt(z+Math.sin(i*.1428)*g*r,Math.cos(i*.1428)*g*r)))
+      }
+      poly('#fff',pt(z-g*.45,-g*.506),pt(z+g*.69),pt(z-g*.45,g*.506),pt(z-g*.222))
+    }
   }
   if(isLift){
     // Two thresholds hide the transition while the cabin moves.
@@ -132,13 +144,7 @@ function scene(ctx, station, i, t) {
       const wing=.55*(1-ease((t-.58)/.1))
       face('#1da3b9',s>0?x-wing:x,.21,wing,.68,d+.33)
     }
-    const tag=ease((t-.41)/.13)-ease((t-.58)/.1)
-    if(tag>0){
-      ctx.save();ctx.translate(540,470-tag*161);ctx.rotate(-.18)
-      ctx.fillStyle='#165bfb';ctx.beginPath();ctx.roundRect(-59,-34,118,68,10);ctx.fill()
-      ctx.font='bold 20px system-ui';ctx.fillStyle='white';ctx.textAlign='center';ctx.fillText('Michi',0,7)
-      ctx.restore()
-    }
+    tapCard(ctx,station.country||(station.city==='Hong Kong'?'HK':'JP'),t)
   }
   // The fixed overlay keeps typography stable during perspective movement.
   ctx.fillStyle=outside?'#ffe062':'#0d2339'

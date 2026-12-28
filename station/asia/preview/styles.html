@@ -1,0 +1,23 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Michi · 지역별 디자인</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.45 system-ui;color:#13233d;background:#f3f6fb;margin:0;padding:18px}main{max-width:750px;margin:auto}h1{font-size:24px;margin:4px 0 10px}h2{font-size:17px;margin:15px 0 6px}small{font-weight:bold;color:#1954cc}section{display:grid;grid-template-columns:1fr 1fr;gap:10px}button,figure{background:white;border:2px solid transparent;border-radius:15px;padding:10px;margin:0;font:inherit;min-width:0;color:inherit}button{cursor:pointer}button[aria-pressed=true]{border-color:#1260ec}canvas{width:100%;display:block}b{display:block;font-size:15px;margin-bottom:7px}.sign{background:#112039;border-radius:6px;color:white;padding:10px;font-weight:700;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}.sign em{color:#ffd83d;font-style:normal}.blue{background:#1550cd;color:white}.disk{display:inline-grid;place-items:center;border:4px solid #e52e45;border-radius:100%;width:52px;height:52px}.pill{display:inline-block;padding:8px 14px;border-radius:10px;background:#e52e45;color:white}p{font-size:14px}
+</style>
+<main><small>MICHI　 /　 DESIGN REVIEW</small><h1>지역별 안내 디자인</h1>
+<section><figure><b>일본 · Suica</b><canvas></canvas></figure><figure><b>홍콩 · Octopus</b><canvas></canvas></figure></section>
+<h2>01　한국 · 싱가포르 카드</h2>
+<section><button><b>A　현지 카드</b><canvas></canvas></button><button><b>B　Michi 공통 카드</b><canvas></canvas></button></section>
+<h2>02　출구 안내판</h2><section><button><b>A　현지 표지 우선</b><div class="sign"><em>↑ 出口 B12a</em>출구</div></button><button><b>B　선택 언어 우선</b><div class="sign blue">↑ 출구 B12a <span>出口</span></div></button></section>
+<h2>03　노선 · 역 번호</h2><section><button><b>A　원형 노선색</b><span class="disk">M08</span>　新宿</button><button><b>B　색상 배지</b><span class="pill">M08</span>　新宿</button></section>
+<p>버튼을 눌러 조합을 비교하세요. 이 화면의 선택은 미리보기에만 적용됩니다. 카드는 안내용 일러스트입니다.</p></main>
+<script type="module">
+import {fareCard} from './fare.mjs'
+document.querySelectorAll('canvas').forEach((el,i)=>{
+ const pair=i>=2;el.width=700;el.height=pair?225:410
+ const c=el.getContext('2d')
+ c.scale(pair?1:2,pair?1:2)
+ c.translate(pair?176:175,pair?112:102)
+ fareCard(c,['JP','HK','KR','KR'][i],i===3?1:0)
+ if(pair){c.translate(348,0);fareCard(c,'SG',i===3?1:0)}
+})
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b)})
+</script></html>
