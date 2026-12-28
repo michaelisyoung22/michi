@@ -1,7 +1,7 @@
 'use strict';
 if(!V12.levels)V12.levels={};
 if(!V12.pfdir)V12.pfdir={};
-if(typeof window!=='undefined')window.michiBuild='17g';
+if(typeof window!=='undefined')window.michiBuild='17h';
 // A ticket check, transfer gate and exit gate are distinct decisions.
 // Verified changes of level are explicit. In particular B1 is NOT a universal hall.
 const GTX12={
@@ -418,7 +418,12 @@ function event12(raw,r){
  const staff=tr('직원 호출','Call staff before passing the gate','通過前に係員を呼んでください','通过前请呼叫工作人员');
  const way=/비운임구역/.test(raw)?tr('','Outside paid area','改札外','非付费区'):/운임구역/.test(raw)?tr('','Inside paid area','改札内','付费区'):'';
  const body=lang?[request?staff:'',off?verb:'',side,name,off?'':verb,...clues,way,dir].filter(Boolean).join(' · '):raw;
- return waypoint12(label,body,{from:f,sign:name,detail:dir,turn,kind:type,stage:gates?'gate':'junction',symbol:gates?'credit-card':type==='elevator'?'lift':'arrow-right-left',card:gates&&!request&&/태그|카드/.test(raw),record12:true,ride12:!!type&&type!=='lift'&&/탑승|이용|승차/.test(raw)})
+ // Only rewrite plain labels. Keep all turn, gate, assistance and equipment details.
+ const simpleMark=/^(?:\(B\d+\) )?(?:\d+호선 )?대합실로 이동$/.test(raw)?'hall':
+  /^\d+호선 방향 환승통로로 이동$/.test(raw)?'passage':
+  /^\(B\d+\) \d+호선 [^ ]+ 방면 승강장으로 이동$/.test(raw)?'platform':
+  /^\d+호선 승강장 방향 엘리베이터 탑승$/.test(raw)?'lift':''
+ return waypoint12(label,body,{simpleMark,from:f,sign:name,detail:dir,turn,kind:type,stage:gates?'gate':'junction',symbol:gates?'credit-card':type==='elevator'?'lift':'arrow-right-left',card:gates&&!request&&/태그|카드/.test(raw),record12:true,ride12:!!type&&type!=='lift'&&/탑승|이용|승차/.test(raw)})
 }
 function transfer12(base){
  const legs=rides()||[];if(!legs.length)return base;
@@ -458,7 +463,9 @@ function transfer12(base){
    rows.forEach((a,j)=>{
     let from=a.from||(!j?floor12(r.from,o.l):'');
     const to=rows[j+1]?.from;
-    if(a.ride12&&/^(B[0-9]+|[0-9]+F)$/.test(from)&&to&&from!==to)a={...ride12(from,to,a.body,a.kind),record12:true};
+    // Seoul 4 → 1 has two intervening unlabelled concourse checkpoints.
+    if(!from&&r.from==='0150'&&o.l==='4'&&r.l==='1'&&a.simpleMark==='lift'&&to==='B2'&&rows[j-3]?.from==='B1'&&rows[j-2]?.simpleMark==='passage'&&rows[j-1]?.simpleMark==='hall')from='B1';
+    if(a.ride12&&/^(B[0-9]+|[0-9]+F)$/.test(from)&&to&&from!==to)a={...ride12(from,to,a.body,a.kind),simpleMark:a.simpleMark,record12:true};
     part.push(a)
    });edited=true
   }else{
@@ -531,7 +538,7 @@ function setTour12(key){
  const same=dir===nextDir();
  closeModal();endGuide();Object.assign(state,{dir,tab:'transfer',dest:next,hub:null,goalHub:null,destinationPOI:null,view:'indoor',preferLine12:to,returnExit:'',anchorKey:same?state.anchorKey:''});startIndoor()
 }
-const leg12=()=>state.preferLine12&&outgoing[state.id]?.find(q=>q.l===state.preferLine12&&q.ids[1]===state.dest&&q.to===state.dest);
+const leg12=()=>globalThis.MichiDestinations?.selected()||state.preferLine12&&outgoing[state.id]?.find(q=>q.l===state.preferLine12&&q.ids[1]===state.dest&&q.to===state.dest);
 function mapOrigin12(o,s){
  if(!s?.at12||s.at12===o.id)return o;
  const id=s.at12,l=rides()?.[s.leg-1]?.l||S[id].l[0];

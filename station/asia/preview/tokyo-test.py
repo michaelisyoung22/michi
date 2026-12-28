@@ -15,6 +15,11 @@ with sync_playwright() as p:
   if not lang and len(sys.argv)>2:t.screenshot(path=sys.argv[2])
   tap('plan2');tap('start');tap('next')
   assert 'B1F' in t.locator('main').inner_text()
+  tap('model')
+  t.locator('#scene canvas').wait_for()
+  assert 'B1F' in t.locator('.scene-clue').inner_text()
+  if lang==1 and len(sys.argv)>2:t.screenshot(path=sys.argv[2]+'.sequence.png')
+  tap('model')
   tap('back');tap('back')
   assert t.locator('#intent .transferList').count()==2
   tap('out');assert 'M10' in t.locator('#intent').inner_text()

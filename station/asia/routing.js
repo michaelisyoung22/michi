@@ -97,3 +97,49 @@ function basicSteps(){
  add(lift&&state.easy?'lift':'flag',exitName(n)+(lift&&state.easy?' · '+t('lift'):''),state.easy?(lift?t('checkLift'):near?t('lift')+' · '+t('away')+' ≈ '+near[1]+' m. '+t('checkLift'):t('avoid')):t('notice'),'e:'+n);
  return items
 }
+
+// These names refer to the line badge, not paint on the station floor.
+function lineShade(l){
+ const shades={
+  1:['파란색','Blue','青','蓝色'],2:['초록색','Green','緑','绿色'],3:['주황색','Orange','オレンジ','橙色'],
+  4:['하늘색','Sky blue','水色','天蓝色'],5:['보라색','Purple','紫','紫色'],6:['갈색','Brown','茶色','棕色'],
+  7:['올리브색','Olive','オリーブ色','橄榄绿'],8:['분홍색','Pink','ピンク','粉色'],9:['금색','Gold','金色','金色'],
+  B:['노란색','Yellow','黄色','黄色'],S:['빨간색','Red','赤','红色'],K:['옥색','Jade','青緑','青绿色'],
+  A:['청록색','Teal','青緑','蓝绿色'],GTX:['보라색','Purple','紫','紫色']
+ }
+ return shades[l]?tr(...shades[l]):''
+}
+function transferCue(steps,index){
+ const s=steps[index]
+ if(state.tab!=='transfer'||!s||s.symbol==='flag')return null
+ const leg=rides()?.[s.leg??0]
+ if(!leg||!S[leg.ids[1]])return null
+ const next=nm(S[leg.ids[1]]),line=lineName(leg.l),label=[lineShade(leg.l),line].filter(Boolean).join(' ')
+ const toward=tr(next+' 방면','Toward '+next,next+'方面',next+'方向')
+ const direction=label+' · '+toward
+ const check=tr('다음 역이 '+next+'인지 확인하세요.','Check that the next stop is '+next+'.','次の駅が'+next+'か確認してください。','请核对下一站是否为'+next+'。')
+ const follow=tr(label+' 환승 표지를 따라가세요.','Follow transfer signs for '+label+'.',label+'の乗換表示に従ってください。','请跟随'+label+'换乘标志。')
+ let title=s.title,body=s.body
+ const after=steps[index+1]
+ if(s.symbol==='train-front'&&!s.anchor12){
+  title=direction
+  body=check+' '+s.body
+ }else if(s.simpleMark==='platform'){
+  title=[s.from,toward,t('platform')].filter(Boolean).join(' · ')
+  body=check
+ }else if(s.simpleMark==='passage'){
+  title=direction
+  body=tr('통로를 따라가며 '+toward+' 표지를 확인하세요.','In the passage, look for signs toward '+next+'.','連絡通路で'+toward+'の表示を確認。','在换乘通道内确认'+toward+'标志。')
+ }else if(s.simpleMark==='hall'){
+  if(after?.kind==='elevator'){
+   title=line+' · '+hall12()
+   body=tr(toward+' 승강장으로 가는 엘리베이터를 찾으세요.','Find the platform lift toward '+next+'.',toward+'のホーム行きエレベーターを探してください。','请找到通往'+toward+'站台的电梯。')
+  }else body=follow+' '+toward
+ }else if(s.simpleMark==='lift'&&s.to){
+  body=tr(s.to+'에서 내려 '+toward+' 표지를 확인하세요.','Get off at '+s.to+'. Look for signs toward '+next+'.',s.to+'で降りて'+toward+'の表示を確認。','在'+s.to+'下电梯，确认'+toward+'标志。')
+ }else if(s.symbol==='arrow-right-left'&&!s.stage){
+  title=direction
+  body=follow+' '+s.body
+ }
+ return {title,body,direction,color:L[leg.l][2],leg}
+}

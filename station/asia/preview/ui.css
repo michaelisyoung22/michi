@@ -127,3 +127,17 @@ main header .beta{max-width:7em}
 .transferList{margin:1em 0}
 .transferList strong{display:block;padding:0 6px 6px;color:var(--blue)}
 .transferList button{border-top:1px solid #8795aa55;width:100%;padding:14px 6px;line-height:1.45;text-align:left}
+
+/* A route cue can occur in a timeline button, a heading or a preview caption. */
+.cue{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 6px;letter-spacing:normal;line-height:1.35;font-size:1rem;font-weight:670;text-transform:none}
+.cue-line{display:inline-flex;align-items:center;gap:6px;border-radius:8px;padding:4px 9px;color:#112136;background:#fff;box-shadow:inset 0 0 0 1px #10182821}
+.cue-line:before{content:"";width:.82em;height:.82em;border-radius:50%;background:var(--route-color);box-shadow:inset 0 0 0 1px #10182838}
+.cue-role{font-weight:700}
+.cue-count{font-size:.95rem;font-weight:650}
+.cue-preview{padding:8px 12px;border-left:4px solid #1764ff;background:#eaf1ff;color:#123f92;font-size:.94rem}
+.cue[data-kind=pass] .cue-role,.cue[data-kind=unpaid] .cue-role,.cue[data-kind=cross] .cue-role{background:#ffebad;color:#433000;border-radius:6px;padding:4px 8px}
+.scene-clue{font-weight:620;font-size:1rem;overflow-wrap:anywhere;margin:4px 0 10px}
+.scene-clue small{font-weight:500;font-size:.95rem;margin-top:4px}
+#scene input[type=range]{width:100%;min-width:0;min-height:44px}
+.directions h2{font-size:clamp(1.36rem,5.5vw,1.9rem);line-height:1.36}
+.directions article .original{margin-top:8px}

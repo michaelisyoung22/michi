@@ -1,4 +1,5 @@
 import {tapCard} from './fare.mjs'
+import {cue,cueBadge} from './assist.mjs'
 import { sign } from './signs.mjs'
 
 const clamp = x => Math.max(0, Math.min(1, x))
@@ -6,8 +7,6 @@ const ease = x => clamp(x)**2 * (3-2*clamp(x))
 const lift = s => /エレベーター|リフト/.test(s)
 const gate = s => !lift(s)&&/改札|Unpaid area/.test(s)&&!/改札(?:口)?(?:前|外|への)|方面改札口前/.test(s)
 const movingStairs=s=>/エスカレーターで(?:上へ|下る)/.test(s)
-const colors = { M08:'#ec303b', M17:'#ec303b', M16:'#db1532', T20:'#694a32', Y11:'#1763a4', CEN:'#1978b7', AUS:'#945327', CG2:'#097860', 'G01/Z01/F16':'#8a6cc9' }
-
 // Kintetsu Kyoto BF-01 gives only the axis and approximate walk length.
 // Camera ranges include standoff for the signs. No fare transaction is simulated.
 export const kyotoLink=r=>r.operator==='Kintetsu'&&r.en==='Kyoto'&&
@@ -15,13 +14,13 @@ export const kyotoLink=r=>r.operator==='Kintetsu'&&r.en==='Kyoto'&&
 export const linkDepth=(i,t)=>i===0?15-4*ease(t):i===1?11-9*ease(t):2
 
 // Synthetic scene coordinates only. The signs and their order come from the record.
-function scene(ctx, station, i, t) {
+function scene(ctx, station, i, t, clue) {
   const label = station.steps[i], code = station.code
   const osaka = station.city === 'Osaka'
   const platform = /ホーム|番線 [0-9]F|Island Line/.test(label)
   const airport = code === 'CG2'
   const outside = /^地上/.test(label) || i === station.steps.length-1 && /出入口/.test(label)
-  const color = colors[code] || (station.operator==='JR East' ? '#168244' : station.operator==='JR West' ? '#1060ae' : '#52667e')
+  const color = clue.lines[0]?.color || '#52667e'
   const hall = osaka ? 4.4 : airport ? 5 : 3.5
   const ceil = osaka && platform ? 5.6 : 3.55
   const isLift = lift(label), isGate = gate(label), escalator=movingStairs(label)
@@ -65,7 +64,6 @@ function scene(ctx, station, i, t) {
       lengthwise(airport?'#b7ddf1':platform?'#324550':'#dadfdc',wall,0,wall,ceil,.2,44)
       lengthwise(color,wall,.95,wall,1.08,.2,44)
       lengthwise('#f9ffff',side*1.25,ceil,side*1.6,ceil,.2,44)
-      lengthwise('#f6c541',side*1.76,0,side*2.07,0,.2,44)
       for(let z=distance+33;z>.15;z-=3){
         const x=side*(hall-.88)
         lengthwise('#809197',wall,0,wall,ceil,z,z+.05)
@@ -99,12 +97,13 @@ function scene(ctx, station, i, t) {
     ctx.fillText(station.steps[2],x,y,1650/d)
   }
   if(!isLift || d>1.85 || t>.93){
-    // The Korean journey.js ground ribbon, attached to world space.
+    // Blue app overlay shows checkpoint order. No surveyed floor markings.
     const end=axis?d:isGate||isLift?Math.max(1.65,d+.3):25
     const pt=(q,u=0)=>project(u,.032,q)
     lengthwise('#0068fd3d',-.4,.023,.4,.023,1,end)
     lengthwise('#136afa',-.27,.026,.27,.026,1,end)
-    for(let q=distance+28.2;q>2.4;q-=1.41){
+    const turn=clue.kind==='left'?-1:clue.kind==='right'?1:0
+    if(!turn)for(let q=distance+28.2;q>2.4;q-=1.41){
       if(q+.326<end)poly('#fff',pt(q,-.214),pt(q+.326),pt(q,.214),pt(q-.135,.214),pt(q+.155),pt(q-.135,-.214))
     }
     if(end>3.4){
@@ -112,7 +111,8 @@ function scene(ctx, station, i, t) {
       for(const [r,col] of [[1.4,'#005aff26'],[1,'#fff'],[.88,'#076dff']]){
         poly(col,...Array.from({length:44},(_,i)=>pt(z+Math.sin(i*.1428)*g*r,Math.cos(i*.1428)*g*r)))
       }
-      poly('#fff',pt(z-g*.45,-g*.506),pt(z+g*.69),pt(z-g*.45,g*.506),pt(z-g*.222))
+      if(turn)poly('#fff',pt(z-g*.46,-turn*g*.48),pt(z,turn*g*.69),pt(z+g*.46,-turn*g*.48),pt(z,-turn*g*.22))
+      else poly('#fff',pt(z-g*.45,-g*.506),pt(z+g*.69),pt(z-g*.45,g*.506),pt(z-g*.222))
     }
   }
   if(isLift){
@@ -222,15 +222,84 @@ function scene(ctx, station, i, t) {
   ctx.fillStyle=color;ctx.fillRect(105,30,7,44)
   ctx.textAlign='center';ctx.fillStyle=outside?'#0d2339':'white'
   ctx.font='700 24px system-ui,sans-serif'
-  ctx.fillText(label,327,60,408)
+  // Keep the original text at a legible width instead of squeezing long names.
+  const full=(clue.arrow?clue.arrow+' ':'')+label
+  if(ctx.measureText(full).width<=408)ctx.fillText(full,327,60)
+  else{
+    let a='',b=''
+    ctx.font='700 21px system-ui,sans-serif'
+    for(const word of full.split(/(\s+|(?=[\u3000-\u9fff]))/u)){
+      if(b||ctx.measureText(a+word).width>405)b+=word
+      else a+=word
+    }
+    ctx.fillText(a.trim(),327,46,408)
+    ctx.fillText(b.trim(),327,71,408)
+  }
   const fade=axis?0:Math.max(i>0?1-t*16:0,i<station.steps.length-1?(t-.94)*16.67:0)
   if(fade>0){ctx.fillStyle='rgba(233,243,255,'+clamp(fade)+')';ctx.fillRect(0,0,640,400)}
+}
+
+// The depth axis represents checkpoint order only. No inferred turns, walls,
+// walking lengths or facility positions. The card is stable while the path moves.
+function signSequence(ctx,cues,i,phase,lang){
+ const c=cues[i],next=cues[i+1],accent=c.lines[0]?.color||'#478fff'
+ const grad=ctx.createLinearGradient(0,0,0,400)
+ grad.addColorStop(0,'#091d38');grad.addColorStop(1,'#163c60')
+ ctx.fillStyle=grad;ctx.fillRect(0,0,640,400)
+ function stroke(color,width,...points){
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath()
+  points.forEach(([x,y])=>ctx.lineTo(x,y));ctx.stroke()
+ }
+ const p=(x,z)=>[320+310*x/z,210+150/z]
+ for(let x=-8;x<=8;x++)stroke('#36546f',1,p(x,.74),p(x,12))
+ for(let j=11;j>0;j--){
+  const z=j+1-ease(phase)
+  stroke('#36546f',1,p(-9,z),p(9,z))
+ }
+ for(const [w,col] of [[.45,'#ffffff'],[.40,'#347aff']]){
+  ctx.fillStyle=col;ctx.beginPath()
+  for(const point of [p(-w,.7),p(-w,8),p(w,8),p(w,.7)])ctx.lineTo(...point)
+  ctx.fill()
+ }
+ for(let j=0;j<5;j++){
+  const z=1.05+j+ease(phase)
+  stroke('#eafaff',5/z,p(-.17,z),p(0,z+.15),p(.17,z))
+ }
+ const label=(text,x,y,size,max,color='white')=>{
+  ctx.fillStyle=color;ctx.font='700 '+size+'px system-ui,sans-serif'
+  ctx.textAlign='center';ctx.fillText(text,x,y,max)
+ }
+ ctx.fillStyle='#f7fbff';ctx.beginPath();ctx.roundRect(36,24,568,187,20);ctx.fill()
+ ctx.fillStyle=accent;ctx.fillRect(54,47,8,140)
+ label([c.arrow,c.title,c.floor].filter(Boolean).join('   '),325,73,31,495,'#163759')
+ label(c.raw,325,126,34,490,'#0a1935')
+ const translation=sign(c.raw,lang)
+ label(translation!==c.raw?translation:c.lines.map(l=>l.name).join(' · '),325,172,25,490,'#1a548c')
+ // A vertical level gauge is shown only for a known pair of floors.
+ const levels=c.floor.split(' → ')
+ if(levels.length===2){
+  const rank=f=>/^B/.test(f)?-parseInt(f.slice(1)):parseInt(f)
+  const dy=rank(levels[1])-rank(levels[0])
+  if(Number.isFinite(dy)&&dy){
+   const a=dy>0?338:253,b=591-a
+   stroke('#ccddee',5,[98,a],[98,b])
+   levels.forEach((f,k)=>label(f,152,k?b+9:a+9,24,70))
+   ctx.fillStyle='#ffe170';ctx.beginPath();ctx.arc(98,a+(b-a)*ease(phase),12,0,Math.PI*2);ctx.fill()
+  }
+ }
+ const width=510/cues.length
+ for(let k=0;k<cues.length;k++){
+  ctx.fillStyle=k<i?'#8eecdb':k===i?'#ffdb74':'#6984a3'
+  ctx.fillRect(65+k*width,378,width-5,6)
+ }
+ label((i+1)+' / '+cues.length,517,280,30,130)
+ if(next)label('›  '+next.title,517,328,23,165,'#d6eeff')
 }
 
 export function walk3d(container, station, step=0, lang=0) {
   if(!station.steps?.length)return
   const txt=(...a)=>a[lang]||a[0]
-  const warning=txt('Grade C · Illustration only, not live guidance','C등급 · 실제 길 안내가 아닌 예시','C等級 · イメージ映像、実際の案内ではありません','C级 · 示意动画，非实时导航','C級 · 示意動畫，非即時導航')
+  const warning=station.sequenceOnly?txt('Order only · Not a floor plan','표지 순서만 표시 · 실제 배치 미확인','順序のみ・実際の配置は未確認','仅示顺序，布局未核实','僅示次序，佈局未核實'):txt('C · Blue path is virtual','C등급 · 파란 선은 앱 표시','C等級 · 青い線はアプリの表示','C级 · 蓝线为应用示意','C級 · 藍線為應用程式示意')
   const play=txt('Play','재생','再生','播放','播放'), pause=txt('Pause','정지','一時停止','暂停','暫停')
   const node=tag=>document.createElement(tag)
   const canvas=node('canvas'), info=node('small'), text=node('div'), controls=node('div'), button=node('button'), slider=node('input')
@@ -241,7 +310,8 @@ export function walk3d(container, station, step=0, lang=0) {
   if(!ctx)return
   ctx.scale(1.5,1.5)
   controls.style='display:flex;align-items:center;gap:10px'
-  info.textContent=warning
+  info.className='cue-preview'
+  info.textContent=cue(station,station,0,lang).preview+' · '+warning
   button.type='button'
   button.style='justify-content:center;background:#e3efff;color:#124291;border-radius:12px;min-width:85px;padding:6px'
   slider.type='range';slider.min=0;slider.step='.01';slider.max=station.steps.length
@@ -249,13 +319,25 @@ export function walk3d(container, station, step=0, lang=0) {
   controls.append(button,slider)
   container.replaceChildren(info,canvas,text,controls)
   const limit=station.steps.length
+  const cues=station.steps.map((_,i)=>cue(station,station,i,lang))
   let pos=Math.max(0,Math.min(step,limit-1)), last=0, frame=0, previous=-1
   function render(){
     const i=Math.min(limit-1,Math.floor(pos))
     const phase=pos-i
-    scene(ctx,station,i,frame||kyotoLink(station) ? phase : .065+phase*.87)
+    if(station.sequenceOnly)signSequence(ctx,cues,i,phase,lang)
+    else scene(ctx,station,i,frame||kyotoLink(station) ? phase : .065+phase*.87,cues[i])
     if(i!==previous){
-      text.textContent=(i+1)+' / '+limit+' · '+sign(station.steps[i],lang)
+      const clue=cues[i]
+      text.className='scene-clue'
+      text.innerHTML=cueBadge(clue)
+      const translated=sign(clue.raw,lang)
+      const position=[(i+1)+' / '+limit,clue.floor,translated].filter(Boolean).join(' · ')
+      text.append(position)
+      if(translated!==clue.raw){
+        const native=node('small')
+        native.textContent=clue.raw
+        text.append(native)
+      }
       slider.setAttribute('aria-valuetext',text.textContent)
       previous=i
     }
@@ -264,7 +346,7 @@ export function walk3d(container, station, step=0, lang=0) {
   function tick(time){
     if(!canvas.isConnected){stop();return}
     const s=station.steps[Math.floor(pos)]
-    const duration=kyotoLink(station)?[4000,8500,1600][Math.floor(pos)]:movingStairs(s)?12000:lift(s)?9200:gate(s)?6600:4800
+    const duration=station.sequenceOnly?4500:kyotoLink(station)?[4000,8500,1600][Math.floor(pos)]:movingStairs(s)?12000:lift(s)?9200:gate(s)?6600:4800
     if(last)pos=Math.min(limit,pos+Math.min(80,time-last)/duration)
     last=time
     render()

@@ -43,6 +43,7 @@ function quickPick(transfer){
    const ids=nextIds(l)
    if(!ids.length)continue
    options+='<h3>'+badge(l)+' '+esc(lineName(l))+'</h3>'
+   options+=MichiDestinations.button(l)
    for(const id of ids){
     const floor=floor12(a.id,l)
     options+=bt('qline:'+l+':'+id,esc(nm(S[id],true))+' '+tr('방면','direction','方面','方向')+(floor?' · '+esc(floor):''),'qoption',[lineName(l),nm(S[id],true),floor].filter(Boolean).join(' · '))
@@ -228,7 +229,7 @@ function quickGuide(){
  if(!s)return guidance()
  const leg=state.tab==='transfer'?rides()?.[s.leg||0]:null
  const l=leg?.l
- const color=l==='3'?tr('주황색','Orange','オレンジ','橙色'):l==='2'?tr('초록색','Green','緑','绿色'):l==='4'?tr('하늘색','Sky blue','水色','天蓝色'):''
+ const cueInfo=transferCue(steps,state.step),color=lineShade(l)
  const sign=l?[color,lineName(l),nm(S[leg.ids[1]])].filter(Boolean).join(' · '):exitName(state.exit)
  const floors=s.from&&s.to&&s.stage==='rise'&&!s.title.includes(s.to)?s.from+' → '+s.to:''
  const unconfirmed=onPlatform()&&(!state.door||state.anchorKey!==currentKey())
@@ -245,8 +246,8 @@ function quickGuide(){
  <section role="status" aria-live="polite" aria-atomic="true">${unconfirmed?'<b>'+tr('출발 위치 미확인 · 예시','Preview · Start unconfirmed','出発位置未確認・例','起点未确认 · 预览')+'</b><br>':''}<small>${state.step+1} / ${steps.length} · ${cue}</small>
  <strong class="qsign" style="border-color:${l?L[l][2]:'#edb400'}">${esc(sign)}</strong>
  ${levels.length>1?'<div class="qlevels">'+levels.join(' → ')+'</div>':''}
- <h2>${esc(s.title)}</h2>${floors?'<strong>'+esc(floors)+'</strong>':''}<p>${esc(s.body)}</p>
- ${followLift?bt('qlift',icon('lift',20)+tr('문 번호를 하나씩 확인하며 이동','Check door numbers along the way','ドア番号を順に確認','逐步核对车门编号'),'qaction'):''}</section>
+ <h2>${esc(cueInfo?.title||s.title)}</h2>${floors?'<strong>'+esc(floors)+'</strong>':''}<p>${esc(cueInfo?.body||s.body)}</p>
+ ${directionCheck(s)}${followLift?bt('qlift',icon('lift',20)+tr('문 번호를 하나씩 확인하며 이동','Check door numbers along the way','ドア番号を順に確認','逐步核对车门编号'),'qaction'):''}</section>
  <div>${guideExtras()}<div class="qtools">${bt('replay',icon('volume-2',18)+sayAgain())}${bt('equipment',t('lift'))}${bt('reanchor',fixName())}</div></div>
  <div class="qactions">${bt('back',t('prev'),'qoption','',!state.step?'disabled':'')}${bt('next',state.step+1===steps.length?t('finish'):t('next'),'qaction')}</div></div>`
 }
@@ -299,6 +300,10 @@ function guideHint(){
  if(a.id===Y)return hint((onPlatform()?floorOf(state.from)+' → B1 · ':'')+exitName(n)+'<br>'+t('notice'));
  return hint(t('only')+'<br>'+t('notice'),3)
 }
+function directionCheck(s){
+ if(state.tab!=='transfer'||s.anchor12||!(s.symbol==='train-front'||s.simpleMark==='platform'))return ''
+ return bt('verify:'+(s.leg??0),icon('circle-check',18)+verifyTitle(),'directionCheck')
+}
 const verifyTitle=()=>tr('탑승 방향 확인','Check direction','方向を確認','核对方向');
 function verifyRide(idx,choice=null){
  const leg=rides()?.[idx];if(!leg)return;
@@ -308,9 +313,14 @@ function verifyRide(idx,choice=null){
  const response=good?tr('다음 역이 맞아요.','Next station matches.','次の駅が一致します。','下一站相符。'):tr('다른 방향이에요.','Different direction.','別の方向です。','方向不符。');
  show('verify',verifyTitle(),`<div class="checkfrom">${badge(leg.l)} ${esc(nm(S[leg.from]))} → ${esc(nm(S[leg.to]))}</div><p class="explain">${headline}</p>
  ${options.map(id=>bt('compare:'+idx+':'+id,`<span class="grow">${esc(nm(S[id]))}<small>${esc(subName(S[id]))}</small></span>${choice===id?icon(good?'check':'x'):icon('chevron-right',16)}`,'rowopt verifyopt '+(choice===id?good?'yes':'no':''))).join('')}
- ${choice?hint(`<b>${response}</b><br>${t('nextstop')} · ${esc(nm(S[right]))}<br>${branchCheck(leg)||t('short')}`,good?0:3):''}
+ ${choice?`<div class="verifyAnswer" role="status" tabindex="-1"><strong>${response}</strong><br>${esc(lineName(leg.l))} · ${t('nextstop')} · ${esc(nm(S[right]))}<br>${esc(branchCheck(leg)||t('short'))}</div>`:''}
  ${choice&&!good?opt("rerail:"+choice+":"+leg.l,"route",tr("이 역에 내렸어요 · 다시 찾기","I got off here · Reroute","この駅で降りたので再検索","已在此站下车，重新规划"),nm(S[choice])):""}
  <p class="micro">${t('notime')} · ${t('notice')}</p>`)
+ const feedback=modal.querySelector('.verifyAnswer')
+ if(feedback){
+  feedback.focus()
+  if(state.voice)announce(feedback.innerText,true)
+ }
 }
 function journey(){
  const legs=rides();if(!legs?.length)return hint(t('routeFail'),3);
@@ -325,11 +335,11 @@ function facilityPanel(){
 function guidance(){
  const items=buildSteps(),s=items[state.step],last=state.step===items.length-1;
  if(!s){state.guiding=false;return ''}
- const r=state.tab==='transfer';
+ const r=state.tab==='transfer',cue=transferCue(items,state.step);
  return `<div class="guide"><div class="guidehead">${ib('stop','x',t('finish'))}<button class="overview" data-act="expandroute">${state.preview?tr("경로 미리보기","Route preview","経路プレビュー","路线预览"):t("step")} ${icon("chevron-down",15)}</button>${bt("reanchor",icon("locate-fixed",16)+"<span>"+fixName()+"</span>","fixnow",fixName())}<small>${state.step+1} / ${items.length}</small>${ib('voice',state.voice?'volume-2':'volume-x',t('voice'),state.voice?'on':'')}</div>
  <div class="steps">${items.map((_,i)=>`<i class="${i<=state.step?'done':''}"></i>`).join('')}</div>
- <div class="steptext"><i>${icon(s.symbol,29)}</i><div><h2>${esc(s.title)}</h2><p>${esc(s.body)}</p></div></div>
- ${s.symbol==='train-front'&&!s.anchor12?bt('verify:'+s.leg,icon('circle-check',17)+verifyTitle(),'verifybar'):''}
+ <div class="steptext" aria-live="polite" aria-atomic="true"><i ${cue?'style="background:'+cue.color+';color:white"':''}>${icon(s.symbol,29)}</i><div><h2>${esc(cue?.title||s.title)}</h2><p>${esc(cue?.body||s.body)}</p></div></div>
+ ${directionCheck(s)}
  ${s.card?`<div class="tapdemo" aria-label="${t('demo')}"><div class="reader">${icon('nfc',34)}<i></i></div><div class="tmoney"><b>T</b>money${icon('nfc',15)}</div><span>${icon('check',21)}</span><small>${t('demo')}</small></div>`:''}
  ${s.stage==='unknown'?bt('readSign',icon('signpost',17)+signPrompt(),'verifybar confirmsign'):''}
  ${onPlatform()&&state.view==='indoor'?bt('equipment',icon('lift',17)+tr('시설 위치와 승강기 번호','Equipment IDs','機器番号','设备号'),'verifybar'):''}
@@ -673,8 +683,9 @@ function settings(){
 function stopVoice(){window.speechSynthesis?.cancel()}
 function speak(prefix='',force=false){
  if(!state.guiding)return;
- const step=buildSteps()[state.step];if(!step)return;
- announce([prefix,simpleMode?[$('.qsign')?.textContent,state.step===0?$('.qlevels')?.textContent:''].filter(Boolean).join('. '):'',step.title,step.stage==='platform'&&$('.steptext p')?$('.steptext p').textContent:step.body].filter(Boolean).join('. '),force)
+ const steps=buildSteps(),step=steps[state.step];if(!step)return;
+ const cue=transferCue(steps,state.step);
+ announce([prefix,simpleMode?[$('.qsign')?.textContent,state.step===0?$('.qlevels')?.textContent:''].filter(Boolean).join('. '):'',cue?.title||step.title,step.stage==='platform'&&$('.steptext p')?$('.steptext p').textContent:cue?.body||step.body].filter(Boolean).join('. '),force)
 }
 function endGuide(){
  simpleMode=false;
@@ -719,6 +730,7 @@ function guideStep(){
 let applyingQuick=false;
 function dispatch(act,el){
  const [kind,v,extra]=act.split(':'),a=S[state.id];
+ if(MichiDestinations.handle(act))return;
  if(kind==='compactBack'){state.expanded=false;if(state.tab==='fac')state.tab='exits';render();$('#panel').scrollTop=0;return}
  if(['destHub','gtx'].includes(kind))state.preferLine12=null;
  if(['quick','qexclude','qrestore','qconfirm','qprevious','qcorrect','qskip','qexit','qtransfer','qdoor','qlift','qread','qeasy','qvoice','qmap','qsimple','qout','qline'].includes(kind)){quickAction(kind,v,extra);return}

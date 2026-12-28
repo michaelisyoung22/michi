@@ -365,7 +365,8 @@ function indoorAction(kind,v){
  return true
 }
 function routeOverview(){
- show('steps',nm(S[state.id],true)+' · '+t('step'),buildSteps().map((x,i)=>bt('stepgoto:'+i,`<b class="opticon">${i+1}</b><span class="grow"><b>${esc(x.title)}</b><small>${esc(x.body)}</small></span>`,'rowopt '+(i===state.step?'nowstep':''))).join('')+(onPlatform()?opt('equipment','lift',tr('시설 번호 대조','Equipment IDs','機器番号','设备号')):''))
+ const steps=buildSteps()
+ show('steps',nm(S[state.id],true)+' · '+t('step'),steps.map((x,i)=>transferCue(steps,i)||x).map((x,i)=>bt('stepgoto:'+i,`<b class="opticon">${i+1}</b><span class="grow"><b>${esc(x.title)}</b><small>${esc(x.body)}</small></span>`,'rowopt '+(i===state.step?'nowstep':''))).join('')+(onPlatform()?opt('equipment','lift',tr('시설 번호 대조','Equipment IDs','機器番号','设备号')):''))
 }
 
 

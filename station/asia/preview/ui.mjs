@@ -1,4 +1,4 @@
-import {rings,speak,purpose} from './assist.mjs'
+import {rings,speak,purpose,cue,cueBadge,hasScene} from './assist.mjs'
 import {demo} from './fare.mjs'
 import {pedometer} from './steps.mjs'
 let stopCounting,voice=false
@@ -6,13 +6,7 @@ import {alternateStarts,signCandidates,nearby,readPhoto,rotation} from './scan.m
 import {live} from './live.mjs'
 let stopRotation
 let destination=-1,model=false,stopModel
-function canModel(r){
- if(r.operator==='Kintetsu')return selected(r).steps?.join('|')==='近鉄ホーム前方の改札口を出る|正面へ約10 m|JR新幹線中央口'
- if(['TST','ETS'].includes(r.code)&&selected(r).steps?.length)return true
- return destination<0?!!r.steps?.length:r.country==='JP'&&
- ['Hakata','Shinjuku','Shibuya','Umeda','Osaka','Kyoto'].includes(r.en)&&
- !selected(r).steps.some(x=>x.includes('徒歩'))
-}
+const canModel=r=>hasScene(r,destination)
 function selected(r){
  return r.routes?.[destination]||r
 }
@@ -165,7 +159,9 @@ function bindScan(){
 function sayStep(){
  const [place,raw]=guide()[step]||[]
  if(!raw)return
- speak(place+' · '+sign(raw,lang),lang,()=>{if($('#voiceStatus'))$('#voiceStatus').textContent=t(76)})
+ const c=station.country==='KR'?null:cue(station,selected(station),step,lang)
+ const spoken=c?[...c.lines.map(l=>l.name),c.title,c.floor,sign(raw,lang)].filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i).join(' · '):place+' · '+sign(raw,lang)
+ speak(spoken,lang,()=>{if($('#voiceStatus'))$('#voiceStatus').textContent=t(76)})
 }
 let intentForStation=''
 function showChoices(intent){
@@ -236,14 +232,19 @@ function draw(){
  }else{
  const list=guide(),kr=r.country==='KR',isSeoul=r.id==='0150'
  const save=button('save',saved.includes(key(r,lift))?'★ '+t(37):'☆ '+t(36),'save')
+ const sequenceOnly=!kr&&!canModel(r)&&list.length>0
+ const modelButton=()=>canModel(r)||sequenceOnly?button('model',model?t(59):sequenceOnly?['3D sign sequence','3D 표지 순서','3Dで目印の順序を見る','3D 路标顺序','3D 路標次序'][lang]:t(58),'model'):''
  const target=kr?(isSeoul?'1호선':selectedExit?selectedExit+'번 출구':''):selected(r).steps?.at(-1)||''
  const staff=()=>rideTools(lang,r.country,r.country==='SG'?r.en:r.local,target,screen==='walk',false)
  const boundary=selected(r).transfer_to
  const finish=boundary?['Transfer signs','환승 표지 확인','乗り換え表示を確認','确认换乘标志','確認轉乘指示'][lang]:t(44)
+ const clue=i=>cue(r,selected(r),i,lang)
+ const badge=i=>kr?'':cueBadge(clue(i))
  const point=i=>describe(list[i][1])
+ const position=i=>[i+1+' / '+list.length,kr?list[i][0]:clue(i).floor].filter(Boolean).join(' · ')
  const timeline=()=>'<ol>'+list.map(([floor],i)=>
-  `<li class="${step===i?'active':''}">${button('point'+i,`<span><small>${i+1} / ${list.length} · ${floor}</small>${point(i)}</span>` )}</li>`).join('')+'</ol>'
- if(['walk','lost','outside'].includes(screen))html+=`<div class="location"><b>${name(r)} · ${r.code||r.operator||(r.id==='0150'?'X106':'')}</b><small>${t(13)}</small></div>`
+  `<li class="${step===i?'active':''}">${button('point'+i,`<span><small>${position(i)}</small>${badge(i)}${point(i)}</span>` )}</li>`).join('')+'</ol>'
+ if(['walk','lost','outside'].includes(screen))html+=`<div class="location"><b>${name(r)} · ${r.code||r.operator||(r.id==='0150'?'X106':'')}</b><small>${!kr&&list.length?clue(0).partial:t(13)}</small></div>`
  else html+=`<small>${r.country} / ${r.city} · ${r.operator||''}</small><h1>${rings(r)} ${name(r)}</h1><p>${name(r)===r.local?r.en:r.local} · ${r.line}</p>`
  if(screen==='station'){
  if(kr)html+=`<a class="fast" href="../?station=${r.id}&amp;quick=1">${t(73)} · ${t(81)} / ${t(82)} / ${t(77)}</a>`
@@ -265,7 +266,7 @@ function draw(){
  if(exits.length)html+=`<details class="exits" ${selectedExit?'open':''}><summary>${t(47)} · ${exits.length}</summary><div>${exits.map(n=>button('exit'+n,n,selectedExit===n?'on':'')).join('')}</div></details>`
  }
  const plans=r.maps?.length?r.maps.map(([line,file])=>`<a class="map" href="../maps/${file}"><img src="../maps/${file}" alt="${t(6)} ${line}">${t(6)} · ${line} ↗</a>`).join(''):''
- if(list.length)html+=`<article><b>${isSeoul?t(7)+' · GTX-A → '+t(21):t(29)}</b><p>${list.map(x=>sign(x[1],lang)).join(' → ')}</p>${button('setup',t(30),'primary')}${canModel(r)?button('model',t(58),'model'):''}</article>`
+ if(list.length)html+=`<article><b>${isSeoul?t(7)+' · GTX-A → '+t(21):clue(0).partial}</b>${badge(0)}<p>${list.map(x=>sign(x[1],lang)).join(' → ')}</p>${button('setup',t(30),'primary')}${modelButton()}</article>`
  else if(!kr)html+='<p>'+t(18)+'</p>'
  if(r.rail_steps)html+=`<article>${t(7)}<p>${r.rail_steps.map(x=>sign(x,lang)).join(' → ')}</p><a href="${r.rail_source}">${t(16)} ↗</a></article>`
  if(kr)html+=`<a class="primary" href="../?station=${r.id}${selectedExit?'&amp;exit='+selectedExit:''}">${t(15)} ${selectedExit} ↗</a>`
@@ -275,19 +276,19 @@ function draw(){
  html+=plans
  html+=`<a href="${selected(r).source_url}">${t(16)} ↗</a>`
  }else if(screen==='setup'){
- html+=`<article>${(boundary||selected(r).destination_operator)?'<b>'+sign(selected(r).steps.at(-1),lang)+'</b><br>':''}${t(60)}<h2>${isSeoul?'X106 · GTX-A · B3':point(0)}</h2>`
+ html+=`<article>${(boundary||selected(r).destination_operator)?'<b>'+sign(selected(r).steps.at(-1),lang)+'</b><br>':''}${t(60)}${badge(0)}<h2>${isSeoul?'X106 · GTX-A · B3':point(0)}</h2>`
  if(isSeoul)html+=`<label>${t(8)}<input id="door" maxlength="3" placeholder="4-2" value="${door}"></label><small>${t(20)}</small>${button('lift',(lift?'✓ ':'')+t(25),'row')}`
  html+=`<p>${kr?t(27):caution(r)}</p>${selected(r).destination_operator?staff():''}${button('start',t(9),'primary')}${save}</article>`
  }else if(screen==='walk'){
  const last=step+1===list.length
  html+=`<section class="directions">
- ${canModel(r)?button('model',t(model?59:58),'model'):''}
+ ${modelButton()}
  ${model?'<div id="scene"></div>':''}
  <div class="controls"><button data-act="speak" aria-pressed="${voice}">${t(74)} ${voice?'●':'○'}</button>${button('repeat',t(75))}</div><small id="voiceStatus" role="status"></small>
  <progress max="${list.length}" value="${step+1}" aria-label="${t(42)}"></progress>
- <article aria-live="polite"><strong>${step+1} / ${list.length} · ${list[step][0]}</strong>
+ <article aria-live="polite"><span class="cue-count">${position(step)}</span>${badge(step)}
  <h2>${point(step)}</h2>${door?'<small>'+t(8)+' · '+door+'</small>':''}</article>
- ${last?'':'<section class="upcoming"><small>'+t(43)+' · '+list[step+1][0]+'</small>'+point(step+1)+'</section>'}
+ ${last?'':'<section class="upcoming"><small>'+[t(43),kr?list[step+1][0]:clue(step+1).floor].filter(Boolean).join(' · ')+'</small>'+badge(step+1)+point(step+1)+'</section>'}
  <details><summary>${t(42)}</summary>${timeline()}</details>
  ${staff()}<div class="controls">${button('lost',t(14))}${save}</div>
  <footer>${button('next',last&&boundary?finish:t(last?11:10),'primary')}</footer></section>`
@@ -295,7 +296,7 @@ function draw(){
  html+=`<h2>${t(33)}</h2><p>${t(34)}</p>${staff()}${scanUI()}<button id="rotation">${t(69)}</button><output id="angle"></output><div id="count"></div>${button('outside',t(40),'row')}${timeline()}${button('setup',t(35),'primary')}`
  }else if(screen==='outside'){
  html+=`<article><h2>${t(41)}</h2><a href="${selected(r).source_url}">${t(16)} ↗</a></article>${button('station',t(35),'row')}${button('reset',t(46),'primary')}`
- }else html+='<article>✓ '+finish+'<h2>'+point(list.length-1)+'</h2>'+(boundary?caution(r)+'<a href="'+selected(r).destination_source+'">'+selected(r).destination_provider+' ↗</a>':t(13))+button('home',t(12),'primary')+'</article>'
+ }else html+='<article>✓ '+finish+badge(list.length-1)+'<h2>'+point(list.length-1)+'</h2>'+(boundary?caution(r)+'<a href="'+selected(r).destination_source+'">'+selected(r).destination_provider+' ↗</a>':t(13))+button('home',t(12),'primary')+'</article>'
  }
  main.classList.toggle('typing',home&&!!q)
  main.dataset.screen=screen
@@ -315,7 +316,7 @@ function draw(){
  if($('#rotation'))stopRotation=rotation($('#rotation'),$('#angle'),t)
  const scene=$('#scene')
  if(scene)import('./walk3d.mjs').then(({walk3d})=>{
-  if(scene.isConnected)stopModel=walk3d(scene,{...r,steps:selected(r).steps,floors:selected(r).floors},step,lang)
+  if(scene.isConnected)stopModel=walk3d(scene,{...r,sequenceOnly:!canModel(r),steps:selected(r).steps,floors:selected(r).floors},step,lang)
  }).catch(()=>{scene.textContent=t(32)})
 
  if(home){

@@ -6,8 +6,34 @@ let sceneTime=0,animId=0,frameTime=0,space=null,lastScene='',outsize=0;
 function indoorReset(){Object.assign(eye,{zoom:1,pan:0,tilt:0})}
 const indoorName=()=>tr('실내 3D','3D view','構内3D','站内3D');
 const hintApprox=()=>tr('구조 재현 · 실측 아님','3D preview','イメージ図','示意图');
+// Match the recorded transfer by leg and checkpoint, never by step number.
+// Geometry is illustrative. Do not infer platform-door numbers, turns or shops.
+function interchangeView(steps,index,origin){
+ const s=steps[index]
+ if(state.tab!=='transfer'||!s?.at12||state.streetOnly)return null
+ const leg=rides()?.[s.leg]
+ if(!leg||!leg.ids[1]||!L[leg.l]||leg.l===origin.l||!['junction','gate','rise',undefined].includes(s.stage))return null
+ const previous=steps[index-1],next=steps[index+1]
+ const line=leg.l,city=nm(S[leg.ids[1]]),color=L[line][2]
+ const seoul=leg.from==='0150'&&origin.l==='4'&&line==='1'
+ const same=x=>x?.leg===s.leg&&x.at12===s.at12
+ const last=seoul&&steps.slice(0,index).reverse().find(x=>same(x)&&(x.to||x.from))
+ let role='',step=s
+ if(s.stage==='junction'&&!s.turn){
+  if(s.sign===hall12())role=same(next)&&next.kind==='elevator'?'lobby':'hall'
+  else if(s.sign===walk12())role='passage'
+  else if(s.sign===t('platform')&&same(previous)&&previous.kind==='elevator')role='boarding'
+ }else if(s.stage==='rise'&&s.kind==='elevator')role='lift'
+ if(!role)role='connection'
+ const floor=step.from||last?.to||last?.from||''
+ const label=role==='lift'?[step.from,step.to].filter(Boolean).join(' → '):[floor,role==='lobby'?lineName(line)+' · '+hall12():s.sign||(s.kind?devName(s.kind):tr('환승','Transfer','乗り換え','换乘'))].filter(Boolean).join(' · ')
+ return {line,city,color,role,step,floor,label,dir:leg.ids[1]}
+}
 function indoorView(){
- const steps=buildSteps(),s=state.guiding?steps[state.step]:null,o=mapOrigin12(calcOrigin(),s);
+ const steps=buildSteps(),rawStep=state.guiding?steps[state.step]:null,origin=mapOrigin12(calcOrigin(),rawStep);
+ const transfer=rawStep?interchangeView(steps,state.step,origin):null
+ const s=transfer?.step||rawStep
+ const o=transfer?{...origin,l:transfer.line,k:dKey(transfer.line,origin.id),dir:transfer.dir,key:[origin.id,transfer.line,transfer.dir].join(':'),record:DOOR[[origin.id,transfer.line,transfer.dir].join(':')],index:-1,end:-1,sign:0,relative:0,target:'',start:'',floor:transfer.floor}:origin
  const stage=state.streetOnly?'finish':s?.stage||(s?.passage?'passage':s?.card?'gate':s&&state.tab==='exits'&&state.step===steps.length-1?'finish':s?.symbol==='exit'?'corridor':!onPlatform()?'junction':s?.symbol==='train-front'?'board':'platform');
  const platform=['platform','unknown','board'].includes(stage)&&o.id===state.id;
  const id=[lang,state.streetOnly,s?.from,s?.to,s?.kind,o.key,o.start,o.target,o.facing,o.kind,state.reduce,state.tab,stage,state.step,state.guiding,state.exit,state.altLift,state.hub,s?.title].join('/');
@@ -25,7 +51,10 @@ function indoorView(){
  ${remain?bt('walk:1',tr('한 문 이동','Next door','1つ進む','前进一门'),'move'):bt(state.guiding?'next':'go',state.guiding?t('next'):t('go'),'move')}</div>`:'';
  const angle=s?.passage?.turn||0;
  const turn=s?.turn||(Math.abs(angle)>37&&Math.abs(angle)<154?Math.sign(angle):0);
- space={o,platform,stage,here,have,s,steps,floor,remain,turn};
+ space={o,platform,stage,here,have,s,steps,floor:transfer?.floor||floor,remain,turn,transfer};
+ const surface=$('#surface')
+ if(transfer)surface.setAttribute('aria-label',[lineName(transfer.line),transfer.city,transfer.label].join(' · '))
+ else surface.removeAttribute('aria-label')
  const street=stage==='finish';
  if(street||stage==='outside')loadStreet(space);
  const playable=prepareRide(space,id);
@@ -83,7 +112,8 @@ function initSpace(){
 }
 function paintStation(c,w,h,env,now,train){
  const {o,s,here,platform,stage,have,floor}=env,a=S[o.id],island=FIX.f[o.k]?.[1]==='섬';
- const accent=L[o.l]?.[2]||'#1264e9',tan='#e0a437',ink='#152539',blue='#076dff',white='#fff',yellow='#ffda49';
+ const transfer=env.transfer,boarding=transfer?.role==='boarding';
+ const accent=transfer?.color||L[o.l]?.[2]||'#1264e9',tan='#e0a437',ink='#152539',blue='#076dff',white='#fff',yellow='#ffda49';
  const symbols={elevator:'↕',escalator:'↗',stair:'↗',transfer:'⇄'};
  const narrow=w/h<1.14;
  const smooth=t=>t>=1?1:t<0?0:t*t*(3-2*t);
@@ -164,7 +194,9 @@ function paintStation(c,w,h,env,now,train){
  const glass=vgrad('#141e2c','#41556b','#2c465d','#77879a','#203b53');
  const floorCol=struct.metal?vgrad('#7e8791','#b5c3cb','#d1d8dd','#a9b5ba','#aab3bd'):vgrad('#cac9c5','#d9dcdb','#ece9e1','#e1dbcf','#d1cbbe');
  const lamp=vgrad('#fffff5','#fffdea','#dff0ff');
- const base=platform?-2:-4.4,right=platform?(island?7.5:5.95):4.4,top=3.66;
+ const isRail=boarding||platform
+ const passage=transfer?.role==='passage'
+ const base=isRail?-2:passage?-1.85:-4.4,right=isRail?(island?7.5:5.95):passage?1.85:4.4,top=passage?3.04:3.66;
  const off=-offset*scale;
  const isFinish=stage==='finish';
  c.fillStyle=vgrad('#c4d7ea','#eff4f8','#d2dfec');c.fillRect(0,0,w,h);
@@ -185,7 +217,7 @@ function paintStation(c,w,h,env,now,train){
    for(let i=0;i<4;i++)flat(x-.13+i*.08,x-.094+i*.08,.016,start,end,'#ffe079');
    for(let i=-9;i<29;i++)flat(x-.18,x+.18,.017,i+.1+off%1,i+.11+off%1,'#a57828')
   };
-  tactile(platform?-1.22:-1.08,-8,37);if(island&&platform)tactile(right-.84,-8,37);
+  tactile(isRail?-1.22:-1.08,-8,37);if(island&&isRail)tactile(right-.84,-8,37);
   {
    flat(base,right,top,-8,40,vgrad('#999c9f','#d1d3d1','#ece8e1'));
    for(let i=base;i<right;i+=struct.bay)flat(i,i+.012,top-.006,-8,40,'#63686999');
@@ -223,8 +255,8 @@ function paintStation(c,w,h,env,now,train){
    side(x,2.39,2.423,-8,35,accent);
    side(x,.25,.32,-8,35,'#ffffffab')
   }
-  if(!platform)tiled(base);
-  if(!platform||!island)tiled(right);
+  if(!isRail)tiled(base);
+  if(!isRail||!island)tiled(right);
  }
  function platformSide(x,mirrored){
   const sign=mirrored?-1:1;
@@ -381,7 +413,7 @@ function paintStation(c,w,h,env,now,train){
    front(l+s*.115,r-s*.125,1.135,1.164,z-.081,accent)
   }
   front(x-.65,x+.65,2.55,2.94,z-.055,'#142336');
-  txt('↑  '+caption,x,2.75,z-.062,.22,'#9cffe4',1.2);
+  txt((transfer?'↕  ':'↑  ')+caption,x,2.75,z-.062,.22,'#9cffe4',1.2);
   front(x+1.106,x+1.32,.93,1.5,z-.058,'#364456');
   txt('△',x+1.21,1.32,z-.066,.129,'#7ef2ff',.17);
   txt('▽',x+1.21,1.119,z-.066,.13,'#dde6ee',.17);
@@ -468,8 +500,8 @@ function paintStation(c,w,h,env,now,train){
  }
  function route(until,endX=0){
   const finish=Math.max(.7,until);
-  flat(-.396,.396,.023,.09,finish,'#0074ff5f');
-  flat(-.264,.264,.026,0,finish,'#0966f6c4');
+  flat(-.396,.396,.023,.09,finish,transfer?'#ffffffcc':'#0074ff5f');
+  flat(-.264,.264,.026,0,finish,transfer?accent:'#0966f6c4');
   for(let i=.68;i<Math.min(finish,25);i+=1.68){
    poly([[-.23,.032,i],[-.23,.032,i+.16],[0,.032,i+.4],[.23,.032,i+.16],[.23,.032,i],[0,.032,i+.222]],'#effcff')
   }
@@ -479,13 +511,95 @@ function paintStation(c,w,h,env,now,train){
   }
   marker(.04)
  }
+ // Keep wayfinding text on the pixel grid as the camera moves.
+ function transferBoard(){
+  const {line,city,label,role}=transfer
+  const compact=h<300
+  const height=compact?44:62,width=Math.min(w-20,350),x=Math.round((w-width)/2),y=compact?6:12
+  const radius=compact?15:20,cx=x+radius+10,cy=y+height/2
+  c.save()
+  c.fillStyle='#0b192cef'
+  c.beginPath();c.roundRect(x,y,width,height,12);c.fill()
+  c.beginPath();c.arc(cx,cy,radius,0,Math.PI*2);c.fillStyle=accent;c.fill()
+  c.lineWidth=2;c.strokeStyle=white;c.stroke()
+  c.textAlign='center';c.textBaseline='middle';c.fillStyle=white
+  c.font='800 '+(compact?16:21)+'px Pretendard,sans-serif'
+  c.fillText(line,cx,cy+1,radius*1.6)
+  c.textAlign='left'
+  const left=cx+radius+11,available=x+width-left-9
+  const toward=tr(city+' 방면','To '+city,city+' 方面','往'+city)
+  c.font='800 '+(compact?16:20)+'px Pretendard,sans-serif'
+  c.fillText(lineName(line)+'  ·  '+toward,left,cy-(compact?8:11),available)
+  c.fillStyle='#ffe268';c.font='700 '+(compact?13:16)+'px Pretendard,sans-serif'
+  c.fillText(role==='lift'?t('lift')+'   '+label:label,left,cy+(compact?9:13),available)
+  c.restore()
+ }
+ function interchange(){
+  const {role,line,city}=transfer
+  const nextLine=lineName(line)
+  if(boarding){
+   platformSide(base,false)
+   if(island)platformSide(right,true)
+   for(let j=6;j>=0;j--)post(2.12,1.8+j*4.55)
+   sign(.1,4.3,nm(a)+'  '+(o.record?.code||''),city,'●',false,4.05)
+   marker(.04)
+   return
+  }
+  if(passage){
+   for(let j=9;j>=0;j--){
+    const z=j*3.3-.75
+    for(const d of [-1,1]){
+     box(1.77*d,0,z,.15,top,.22,'#566875','#8495a1')
+     side(d*1.68,.14,.27,z,z+3.32,accent)
+     side(d*1.69,.94,.99,z,z+3.32,'#607480')
+     side(d*1.69,1,1.025,z,z+3.32,white)
+     flat(d*.94-.07,d*.94+.07,top-.24,z,z+3.32,lamp)
+     side(d*1.68,1.45,1.65,z,z+3.32,accent)
+    }
+    box(0,top-.22,z,3.48,.18,.23,'#a9b6bf','#d6dada')
+   }
+   sign(0,7.8,nextLine,city,'●',false,3.15)
+   route(25)
+   return
+  }
+  if(role==='lobby'){
+   front(-4.4,4.4,0,top,6.2,wall)
+   front(-4.4,4.4,1.85,2.35,6.19,accent)
+   for(const d of [-1,1]){
+    post(d*3.05,3.96)
+    box(d*1.66,0,1.42,.22,3.2,1.9,accent,'#304a79')
+    front(d*1.66-.065,d*1.66+.065,.4,2.73,1.41,lamp)
+   }
+   box(0,3.04,1.42,3.54,.19,1.9,accent,'#304a79')
+   const ride=env.steps[state.step+1]
+   const to=ride?.leg===s.leg&&ride.at12===s.at12?ride.to:''
+   lift(0,1.54,to||'E/V','')
+   route(1.02)
+   return
+  }
+  // A wide arrival hall frames the passage mouth. No gates or exits are implied.
+  for(let j=5;j>=0;j--){
+   const z=9+j*3.25
+   box(0,2.95,z,4.1,.27,.36,accent,ink)
+   for(const d of [-1,1])box(d*1.95,0,z,.25,3,.36,'#8da4b3','#657989')
+  }
+  for(const d of [-1,1]){
+   box(d*3.14,0,8.96,2.34,top,.4,wall,stone)
+   box(d*3.14,1.9,8.94,2.34,.28,.4,accent,accent)
+   post(d*2.48,5.44);post(d*2.11,.44)
+  }
+  sign(0,3.02,nextLine,walk12(),'●',false,4.11)
+  route(13)
+ }
  if(cam){
   const api={w,h,c,env,cam,at,raw,poly,front,side,flat,box,txt,shadow,grad,vgrad,material,sign,steel,stone,wall,glass,floorCol,lamp,accent,ink,blue,white,yellow,f,ycam,xcam,camZ,alpha,top,a,marker};
   if(isFinish)renderStreet(api);else renderJourney(api);
+  if(transfer)transferBoard();
   return
  }
  shell();
- if(platform){
+ if(transfer&&transfer.role!=='connection')interchange();
+ else if(platform){
   platformSide(base,false);if(island)platformSide(right,true);
   const items=[];
   if(here&&o.record&&o.index>=0)for(const type of deviceTypes)for(const d of o.record[type]){
@@ -557,5 +671,6 @@ function paintStation(c,w,h,env,now,train){
  }
  const shade=c.createRadialGradient(w*.51,h*.48,Math.min(w,h)*.22,w*.51,h*.48,Math.max(w,h)*.72);
  shade.addColorStop(0,'#09183800');shade.addColorStop(1,'#09254939');c.fillStyle=shade;c.fillRect(0,0,w,h)
+ if(transfer)transferBoard()
 }
 
