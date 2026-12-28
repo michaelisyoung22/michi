@@ -1,0 +1,99 @@
+// Network snapshot. A ride ends at a station where a new service may be taken.
+const outgoing={},neighbours={};
+function register(l,ids,branch,ring=false) {
+ const stops=ring?ids.slice(0,-1):ids;
+ stops.forEach((sid,i)=>{
+  const onward=ring?stops.slice(i).concat(stops.slice(0,i)):stops.slice(i);
+  if(onward.length<2)return;
+  const dests=neighbours[sid]??={};(dests[l]??=new Set()).add(onward[1]);
+  const seen=new Set([sid]);
+  for(let j=1;j<onward.length;j++){
+   const to=onward[j];if(seen.has(to))continue;seen.add(to);
+   (outgoing[sid]??=[]).push({l,from:sid,to,ids:onward.slice(0,j+1),count:j,branch,terminal:ring?null:onward.at(-1)});
+  }
+ })
+}
+for(const [l,ids,oneWay,branch] of DB.services){
+ if(l==='6')continue;
+ const ring=ids[0]===ids.at(-1);
+ register(l,ids,branch,ring);
+ if(!oneWay)register(l,[...ids].reverse(),branch,ring)
+}
+const six=DB.services.filter(a=>a[0]==='6');
+const trunk=six.find(a=>!a[2])[1],loop=six.find(a=>a[2])[1];
+register('6',trunk.concat(loop.slice(1),[...trunk].reverse().slice(1)),'응암순환');
+function shortest(from,to,edges) {
+ if(from===to)return [];
+ const best=new Map([[from,0]]),prev=new Map(),q=[[0,from]];
+ while(q.length){
+  q.sort((a,b)=>b[0]-a[0]);const [score,id]=q.pop();if(score!==best.get(id))continue;
+  if(id===to){const p=[];let i=to;while(i!==from){const v=prev.get(i);if(!v)return null;p.unshift(v[1]);i=v[0]}return p}
+  for(const [end,cost,edge] of edges(id)){
+   const score2=score+cost;
+   if(score2<(best.get(end)??Infinity)){best.set(end,score2);prev.set(end,[id,edge]);q.push([score2,end])}
+  }
+ }
+ return null
+}
+const railMemo=new Map();
+function railPath(id,to,platform='',easy=false){
+ const key=[id,to,platform,easy].join('/');
+ if(!railMemo.has(key))railMemo.set(key,shortest(id,to,i=>(outgoing[i]||[]).map(r=>[r.to,r.count+((i!==id||platform&&platform!==r.l)?easy?10:5:0),r])));
+ return railMemo.get(key)
+}
+function underground(a,src,to){
+ if(!src||!to||src===to||!a.match?.[src]||!a.match?.[to])return null;
+ const walk={};for(const [x,y,len,p] of a.walk){
+  (walk[x]??=[]).push([y,len,{len,p}]);(walk[y]??=[]).push([x,len,{len,p:[...p].reverse()}]);
+ }
+ return shortest(a.match[src],a.match[to],id=>walk[id]||[])
+}
+function distance(a,b){return Math.round(Math.hypot((a[0]-b[0])*111195,(a[1]-b[1])*111195*Math.cos((a[0]+b[0])*Math.PI/360)))}
+function metres(d){return d<1000?d+' m':(d/1000).toFixed(1)+' km'}
+const floorOf=k=>({'6':'B5','3':'B2',GTX:'B8',hall:'B1'})[k]||'';
+const srcText=(a,src)=>src.startsWith('e:')?exitName(src.slice(2)):src==='hall'?t('hall'):lineName(src)+' '+t('platform');
+const exitsOf=a=>Object.keys(a.ex).sort((x,y)=>x.localeCompare(y,'en',{numeric:true}));
+const originExit=()=>state.from.startsWith('e:')?state.from.slice(2):null;
+const onPlatform=()=>state.from!=='hall'&&!originExit();
+const rides=()=>leg12()?[leg12()]:railPath(state.id,state.dest,onPlatform()?state.from:'',state.easy);
+function branchCheck(r){
+ let note='';
+ if(r.l==='6'&&r.from===Y)note=tr('응암순환 단방향 · 구산 쪽만 운행','One-way Eungam loop · Gusan only','鷹岩循環は亀山方面のみ','鹰岩环线单向行驶，仅往龟山');
+ if(r.terminal&&['1','5','K'].includes(r.l)){
+ const groups=DB.services.filter(a=>a[0]===r.l&&a[1].includes(r.from)&&a[1].includes(r.to));
+ if(groups.length===1)note=tr('분기 확인','Check branch','分岐を確認','确认支线')+' · '+nm(S[r.terminal])+' '+t('direction').replace('toward','direction')
+ }
+ if(r.l==='2'&&r.branch!=='순환')note=tr(r.branch,'Branch line','支線','支线')+' · '+nm(S[r.terminal]);
+ return note
+}
+function buildSteps(){return enhance12(passageSteps(doorSteps(basicSteps())))}
+function basicSteps(){
+ const a=S[state.id],n=state.exit,src=state.from,items=[],y=a.id===Y;
+ const add=(symbol,title,body,target=null,extra={})=>items.push({symbol,title,body,target,...extra});
+ const seek=tr('표지판을 따라가세요.','Follow the signs.','案内に従ってください。','请按指示牌前进。');
+ if(state.tab==='transfer'){
+  const legs=rides()||[];
+  legs.forEach((r,i)=>{
+   const change=i>0||onPlatform()&&src!==r.l;
+   if(change)add('arrow-right-left',nm(S[r.from])+' · '+lineName(r.l)+' '+t('change'),(r.from===Y?floorOf(r.l)+' · ':'')+(state.easy?t('checkLift'):seek),r.from===Y?r.l:null,{leg:i});
+   add('train-front',t('nextstop')+' · '+nm(S[r.ids[1]]),lineName(r.l)+' → '+nm(S[r.to])+' · '+r.count+t('stops')+'\n'+(branchCheck(r)||t('short')),r.from===Y?r.l:null,{leg:i});
+   add('flag',nm(S[r.to],true)+' · '+t('alight'),i===legs.length-1?(state.destinationPOI?exitName(state.destinationPOI[0])+' · '+state.destinationPOI[lang+1]:t('arrive')):lineName(legs[i+1].l)+' '+t('change'),r.to===Y? r.l:null,{leg:i})
+  });return items
+ }
+ if(!n)return items;
+ if(onPlatform()){
+  const way=state.easy?t('lift'):y&&src==='6'?t('escalator'):t('hall');
+  if(y&&src==='GTX')add('arrow-up-to-line','B8 → B7 · GTX-A',tr('B7 대합실에서 3·6호선 환승 표지를 찾으세요.','At B7, look for Line 3 and 6 transfer signs.','地下7階で3・6号線の乗換案内を確認。','在B7站厅查找3、6号线换乘标志。'),'GTX');
+  const full=y?(src==='GTX'?'B7':floorOf(src))+' → B1 · '+way:lineName(src)+' · '+way;
+  add(state.easy?'lift':'arrow-up-to-line',full,state.easy?(y&&src!=='GTX'?tr('대합실 방향 엘리베이터를 찾아 B1로 올라가세요.','Take the elevator to the B1 concourse.','エレベーターでB1の改札階へ。','乘电梯到B1站厅。'):t('checkLift')):tr('나가는 곳 표지를 따라 대합실로 이동하세요.','Follow the Exit signs to the concourse.','出口の案内に従い改札階へ。','按出口指示前往站厅。'),src);
+  add('credit-card',t('tap'),t('taphelp'),'hall',{card:true});
+ }else if(originExit()){
+  const p=underground(a,originExit(),n);
+  add('signpost',srcText(a,src)+' → '+exitName(n),p?'≈ '+Math.round(p.reduce((v,x)=>v+x.len,0))+' m · '+t('approx'):t('only'),src)
+ }
+ const lift=a.lift.includes(n);
+ const near=Object.values(a.nearLift||{}).find(v=>v[0]===n);
+ add('exit',tr(exitName(n)+' 방면','Follow Exit '+n+' signs',exitName(n)+'方面',exitName(n)+'方向'),[exitName(n),state.poi?.[lang+1]].filter(Boolean).join(' · ')+' — '+seek,'e:'+n);
+ add(lift&&state.easy?'lift':'flag',exitName(n)+(lift&&state.easy?' · '+t('lift'):''),state.easy?(lift?t('checkLift'):near?t('lift')+' · '+t('away')+' ≈ '+near[1]+' m. '+t('checkLift'):t('avoid')):t('notice'),'e:'+n);
+ return items
+}

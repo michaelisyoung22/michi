@@ -1,0 +1,326 @@
+
+[hidden]{display:none!important}
+#indoor,#indoorUI,#surface{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#surface{touch-action:none;cursor:grab}
+#surface:active{cursor:grabbing}
+#indoorUI{pointer-events:none}
+#indoorUI button{pointer-events:auto}
+.inmodel main{background:#dee6ef}
+.inmodel #legend,.inmodel #floors,.inmodel #mapnote{display:none}
+.inmodel #map{left:0}
+.inmodel #surface,.inmodel #indoorUI,.inmodel #maptop{--left:calc(var(--panel) + 2 * var(--gutter))}
+.inmodel:not(.full) #surface,.inmodel:not(.full) #indoorUI{left:var(--left);width:calc(100% - var(--left))}
+.inmodel:not(.full) #maptop{left:calc(50% + var(--left)/2)}
+.inmodel:not(.full) #panel{top:0;left:0;border-radius:0;box-shadow:4px 0 24px #0a1e3618;border:0;width:calc(var(--panel) + var(--gutter)*2);max-height:100%;height:100%;display:flex;flex-direction:column}
+.inmodel:not(.full) #panel .panelbottom{margin-top:auto}
+.inmodel #maptop{top:16px}
+.inmodel #tools{right:14px}
+.segments{box-shadow:0 4px 24px #091c3926}
+.inmodel .segments button.active{background:#1769f8;color:white}
+.locbar,.modelbottom{position:absolute;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.locbar{top:79px;align-items:flex-start}
+.locnow,.railtime,.proof,.trackbar,.emptyhint{background:var(--white);box-shadow:0 4px 15px #0f233931;border-radius:15px}
+.locnow{text-align:left;gap:11px;padding:10px 15px 10px 10px;max-width:calc(100% - 99px);line-height:1.22}
+.locnow i{background:var(--blue);color:white;border-radius:11px;display:grid;place-items:center;width:37px;height:37px;flex-shrink:0}
+.locnow small{font-size:13px;margin-bottom:3px;font-weight:620}
+.locnow strong{font-size:18px;display:block;letter-spacing:-.025em}
+.locnow svg{flex-shrink:0}
+
+.railtime,.proof{background:#102138e8;color:#fff;gap:6px;font-size:14px;border:1px solid #ffffff33;letter-spacing:0;border-radius:11px}
+.railtime{position:absolute;top:151px;left:18px;padding:7px 12px;font-variant-numeric:tabular-nums}
+.railtime svg{color:#8bcfff}
+.modelbottom{bottom:14px;display:block}
+.modelbottom>div:last-child{display:flex;align-items:center;justify-content:space-between}
+.proof{padding:6px 10px;font-size:13px;font-weight:560}
+.doghelp{width:60px;height:59px;filter:drop-shadow(0 3px 4px #13283c40);margin-top:-23px}
+.doghelp img{height:100%}
+.trackbar{background:#102440f5;color:white;display:flex;gap:8px;align-items:center;padding:9px 12px;border-radius:19px;margin:0 auto 12px;width:min(100%,490px);box-shadow:0 8px 26px #1124414f;border:1px solid #ffffff38}
+.goalthumb{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;line-height:1.32;gap:3px;text-align:left}
+.goalthumb b{font-size:17px;color:white;letter-spacing:-.02em}
+.goalthumb span{color:#ccdef7;font-size:14px;font-weight:530;white-space:nowrap;letter-spacing:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.move,.kwalk{padding:11px 14px;border-radius:12px;background:#2072fe;font-size:15px;color:white;white-space:nowrap;flex:none}
+.kwalk{background:#ffffff1a;padding:12px 9px}
+.emptyhint{position:absolute;left:15px;bottom:75px;text-align:left;background:#152640e8;color:#fff;padding:12px 14px;max-width:min(410px,78%);font-size:14px}
+.anchor{padding:13px 1px 8px;display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;color:var(--blue)}
+.anchor b{font-size:16px}
+.anchor small{font-size:14px;color:var(--sub)}
+.anchor+.rowopt{font-size:15px;padding:9px 1px;border-bottom:1px solid var(--line)}
+.anchor+.rowopt .opticon,.anchor .opticon{width:36px;height:36px}
+.guidehead .overview{font-size:17px;flex:1;justify-content:flex-start;font-weight:740}
+.routealert{padding:12px 15px;background:var(--light);border-radius:12px;margin-bottom:10px;font-size:15px;display:grid;gap:7px}
+.routealert .linktext{color:var(--blue);font-weight:720}
+.ded{display:grid;gap:9px;font-size:15px}
+.ded p{color:var(--sub)}
+.ded label{font-weight:740}
+.dopts,.dhead{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;margin-bottom:5px}
+.dhead{margin-bottom:0}
+.dopts button,.doorgrid button{background:var(--gray);height:40px;flex:1;min-width:max-content;border-radius:11px;border:1px solid var(--line);gap:4px;font-size:14px;padding:0 7px;letter-spacing:-.035em}
+.dopts button.picked,.doorgrid button.picked{background:var(--light);border-color:var(--blue);color:var(--blue);font-weight:790}
+.doorgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.doorgrid.four{grid-template-columns:repeat(4,1fr);margin-bottom:5px}
+.doorgrid button{min-width:0;padding:0;white-space:nowrap}
+.ded input{padding:13px;background:var(--gray);border:1px solid var(--line);font-size:20px;font-weight:740;border-radius:11px;width:100%;min-width:0}
+.ded input::placeholder{font-size:16px;color:var(--sub);font-weight:590}
+#dsummary{padding:9px 12px;background:var(--gray);font-size:14px;color:var(--sub);border-radius:13px}
+#dsummary strong{display:block;color:var(--blue);font-size:16px}
+#dsummary b{display:inline-block;min-width:95px}
+.dsave{position:sticky;bottom:-4px;background:var(--white);padding:6px 0 2px}
+.equiprow{display:flex;gap:9px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.equiprow span{flex:1}
+.equiprow code{font-variant-numeric:tabular-nums;color:var(--blue);font-family:inherit}
+.nowstep{color:var(--blue)}
+@media(min-width:761px) and (max-width:1080px){
+ .inmodel #tools{right:9px;bottom:144px}
+ .locbar{top:69px;left:11px;right:11px}.railtime{top:141px;left:11px}
+ .modelbottom{left:10px;right:10px}.doghelp{margin-top:0;height:42px}
+ .segments button{padding:0 10px;font-size:13px}
+}
+@media(max-width:760px){
+ body.inmodel:not(.expanded):not(.travel-mode){--sheet:247px}
+ body.inmodel.guiding:not(.expanded){--sheet:204px}
+ .inmodel:not(.full) #surface,.inmodel:not(.full) #indoorUI{left:0;width:100%}
+ .inmodel:not(.full) #maptop,.inmodel #maptop{left:50%;top:9px}
+ .inmodel:not(.full) #panel{width:100%;height:calc(var(--sheet) + var(--safe));top:auto;bottom:0;border-radius:22px 22px 0 0;box-shadow:0 -4px 18px #0f29331a;display:block}
+ .inmodel.expanded:not(.full) #panel{height:min(calc(100% - 46px),730px + var(--safe))}
+ .inmodel:not(.expanded):not(.travel-mode) #panel .panelbottom{padding:6px var(--in) 10px}
+ body:not(.expanded) .panelbody .anchor,body:not(.expanded) .panelbody .anchor+.rowopt,body:not(.expanded) .panelbody .routealert{display:none}
+ .inmodel:not(.expanded):not(.travel-mode) .fields{display:flex;padding:0 9px;gap:12px;border-radius:12px}
+ .inmodel:not(.expanded):not(.travel-mode) .field{flex:1;min-width:0;min-height:41px;gap:2px}
+ .inmodel:not(.expanded):not(.travel-mode) .field .val{padding:6px 0;font-size:14px;gap:3px}
+ .inmodel:not(.expanded):not(.travel-mode) .field .fieldlabel,.inmodel:not(.expanded):not(.travel-mode) .field .routepoint{display:none}
+ .inmodel:not(.expanded):not(.travel-mode) .field .val small{display:none}
+ .inmodel:not(.expanded):not(.travel-mode) .field .val em{margin-left:3px;padding:2px 3px}
+ .inmodel:not(.expanded):not(.travel-mode) .field+.field:before{left:-6px;height:22px;top:calc(50% - 11px);width:1px}
+ .inmodel:not(.expanded):not(.travel-mode) .stationhead{min-height:36px;padding-bottom:3px}
+ .inmodel:not(.expanded):not(.travel-mode) .stationhead small{font-size:11px}
+ .inmodel:not(.expanded):not(.travel-mode) .tabs{margin-bottom:7px}
+ .inmodel:not(.expanded):not(.travel-mode) .tabs button{height:34px}
+ .inmodel:not(.expanded):not(.travel-mode) .toggle{padding:7px 2px;height:37px}
+ .inmodel:not(.expanded):not(.travel-mode) .handle{height:15px}
+ .inmodel:not(.expanded) .primary,.inmodel:not(.expanded) .backbtn{height:45px}
+ .inmodel:not(.expanded) .guide .hint,.inmodel:not(.expanded) .guide .helpbtn,.inmodel:not(.expanded) .guide .verifybar{display:none}
+ .inmodel:not(.expanded) .steps{margin:3px 0 10px}
+ .inmodel:not(.expanded) .guidehead .iconbtn{width:31px;height:31px}
+ .inmodel:not(.expanded) .guidehead .overview{font-size:15px}
+ .inmodel:not(.expanded) .steptext{margin:0;gap:9px;min-height:70px}
+ .inmodel:not(.expanded) .steptext i{width:35px;height:35px;border-radius:11px}
+ .inmodel:not(.expanded) .steptext i svg{width:23px}
+ .inmodel:not(.expanded) .steptext p{font-size:14px;line-height:1.35;margin-top:3px}
+ .inmodel:not(.expanded) .steptext h2{font-size:18px;line-height:1.24}
+ .inmodel:not(.expanded) .stepbuttons{margin:5px 0 0}
+ #indoorUI .tapdemo{position:absolute;width:185px;bottom:8px;left:50%;transform:translateX(-50%) scale(.75);transform-origin:bottom;background:#eff7ffbb}
+ .locbar{left:10px;right:10px;top:56px}
+ .locnow{padding:7px 9px 7px 7px;gap:7px;border-radius:13px;max-width:calc(100% - 88px)}
+ .locnow i{width:32px;height:32px;border-radius:10px}
+ .locnow small{font-size:12px}
+ .locnow strong{font-size:16px}
+ .railtime{top:116px;left:11px;padding:5px 9px;font-size:13px}
+
+ .inmodel #tools,.inmodel.full #tools{right:10px;bottom:121px;gap:5px;top:auto}
+ .inmodel #tools>div{display:none}
+ .inmodel.full #tools>div{display:flex}
+ .modelbottom{left:10px;right:10px;bottom:9px}
+ .trackbar{padding:8px;margin-bottom:7px;gap:8px;border-radius:16px}
+ .kwalk{padding:11px 6px}
+ .goalthumb span{font-size:13px}
+ .goalthumb b{font-size:15px}
+ .move{font-size:14px;padding:11px 12px}
+ .doghelp{height:37px;width:40px;margin-top:-6px}
+ .proof{font-size:12px;padding:5px 8px}
+ .ded{gap:7px}
+ .doorgrid button,.dopts button{height:37px;font-size:14px}
+ .dopts .badge{display:none}
+ .inmodel #gps{top:auto;bottom:95px;left:12px}
+ .inmodel .guide{padding-bottom:7px}
+}
+@media(max-width:760px) and (max-height:736px){
+ body.inmodel:not(.expanded):not(.travel-mode){--sheet:225px}
+ body.inmodel.guiding:not(.expanded){--sheet:187px}
+ .inmodel:not(.expanded):not(.travel-mode) .stationhead small{display:none}
+ .inmodel:not(.expanded):not(.travel-mode) .tabs button{height:31px}
+ .inmodel:not(.expanded):not(.travel-mode) .toggle{height:32px}
+ .inmodel:not(.expanded):not(.travel-mode) .stationhead{min-height:29px}
+ .inmodel:not(.expanded):not(.travel-mode) .handle{height:13px}
+ .inmodel #tools,.inmodel.full #tools{bottom:105px}
+ .inmodel:not(.expanded) .steptext{min-height:65px}
+ .inmodel:not(.expanded) .stepbuttons{margin-top:2px}
+ .locbar{top:48px}
+ .railtime{top:105px}
+ .proof{font-size:12px;padding:3px 7px}
+ .doghelp{height:32px}
+}
+@media(max-width:760px) and (max-height:620px){
+ body.inmodel:not(.expanded):not(.travel-mode){--sheet:174px}
+ body.inmodel.guiding:not(.expanded){--sheet:166px}
+ .inmodel:not(.expanded) .stationhead,.inmodel:not(.expanded) .guide .steps,.inmodel:not(.expanded) .toggle,.inmodel:not(.expanded) .doghelp,.railtime{display:none}
+ .inmodel .locbar{top:45px}
+ .inmodel #tools{bottom:88px}
+ .inmodel #tools button[data-act=reset]{display:none}
+}
+
+
+.diagramdot{position:absolute;transform:translate(-50%,-50%);width:6%;aspect-ratio:1;border-radius:50%;border:3px solid #0865ff;background:#0874ff2e;pointer-events:none;box-shadow:0 0 0 4px #fff9}
+.diagramdot:after{content:"";position:absolute;border-radius:50%;width:25%;height:25%;background:#0058ff;box-shadow:0 0 0 4px #fff;left:37.5%;top:37.5%}
+.inmodel .trackbar{margin-bottom:8px}
+#indoorUI .railtime{top:auto;left:auto;bottom:14px;right:99px;padding:6px 10px;font-size:13px}
+
+@media(min-width:761px){.inmodel #indoorUI:has(.doghelp) .trackbar{margin-bottom:25px}}
+@media(max-width:760px){
+ #indoorUI .railtime{bottom:9px;right:58px;padding:5px 8px;font-size:12px}
+ #indoorUI:not(:has(.doghelp)) .railtime{right:11px}
+ #indoorUI .tapdemo{left:52%;bottom:27px}
+ body.guiding:not(.inmodel):not(.expanded){--sheet:213px}
+ body.guiding:not(.expanded) .guide .hint,body.guiding:not(.expanded) .guide .helpbtn{display:none}
+ body.guiding:not(.expanded) .guide .steps{margin:4px 0 9px}
+ body.guiding:not(.expanded) .guide .steptext{margin-bottom:6px}
+ body.guiding:not(.expanded) .stepbuttons{margin-top:4px}
+ body.guiding:not(.inmodel):not(.expanded) .guide>.verifybar[data-act="equipment"]{display:none}
+ .segments:has(button:nth-child(5)) button{font-size:12px;padding:0 6px}
+}
+@media(max-width:380px){#indoorUI .railtime{padding:4px 6px;bottom:8px;right:51px}.trackbar{margin-bottom:8px}.goalthumb span{font-size:12px}.proof{font-size:11px}.locnow strong{font-size:15px}}
+
+
+#alignDoor:empty{display:none}
+#alignDoor .dopts{margin:5px 0 0;padding:0}
+#alignDoor b{font-size:14px}
+.ded .dsave{position:static;padding-bottom:0}
+@media(max-height:756px){.ded #dsummary{font-size:13px}.ded .dopts,.ded .doorgrid.four{margin-bottom:0}.ded .dopts button,.ded .doorgrid button{height:34px}.ded input{padding:7px}.ded .primary{height:43px}}
+
+
+@media(max-width:760px) and (max-height:735px){
+ .inmodel .locnow{padding:5px 7px;line-height:1.12}
+ .inmodel .locnow small{font-size:12px;margin-bottom:2px}
+ .inmodel .locnow strong{font-size:15px}
+ .inmodel .locbar{top:45px}
+ .inmodel .trackbar{padding:6px 8px;margin-bottom:5px}
+ .inmodel .move,.inmodel .kwalk{padding-top:9px;padding-bottom:9px}
+}
+
+/* View controls, platform information and the rendered world have separate bounds. */
+#panel .fields .field .val{column-gap:7px;min-width:0}
+#panel .val>.badge,#panel .val>.num{flex:0 0 auto}
+#panel .val>div{min-width:0}
+#panel .val strong{word-break:keep-all}
+.inmodel{--topbar:61px;--platformbar:61px;--playbar:67px}
+.inmodel #indoor{background:var(--white);--bar:var(--topbar);--foot:0px}
+.inmodel #indoor.atDoor{--bar:calc(var(--topbar) + var(--platformbar))}
+.inmodel #indoor.moving{--foot:var(--playbar)}
+.inmodel #indoor #surface{top:var(--bar);height:calc(100% - var(--bar) - var(--foot));bottom:auto}
+.inmodel #maptop,.inmodel:not(.full) #maptop{top:0;height:var(--topbar);justify-content:center;left:50%}
+@media(min-width:761px){.inmodel:not(.full) #maptop{left:calc(50% + var(--left)/2)}}
+.inmodel #maptop .segments{box-shadow:none;border:0;background:var(--gray);border-radius:14px;padding:4px}
+.inmodel #maptop .segments button{height:36px;border-radius:11px}
+.inmodel #maptop .segments button.active{box-shadow:0 2px 6px #2955ad20}
+#indoorUI .locbar{height:var(--platformbar);top:var(--topbar);align-items:center;justify-content:space-between;left:0;right:0;gap:5px;padding:0 16px 7px;background:var(--white)}
+#indoorUI .locnow{padding:0;gap:9px;box-shadow:none;min-width:0;max-width:none;flex:0 1 auto}
+#indoorUI .locnow span{min-width:0;max-width:100%;overflow:hidden}
+#indoorUI .locnow strong,#indoorUI .locnow small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#indoorUI .locnow small{color:var(--sub);margin:0 0 1px}
+#indoorUI .locnow i{background:var(--light);color:var(--blue)}
+#indoorUI .locbar .railtime{position:static;flex:none;display:flex;min-width:0;white-space:nowrap;font-size:13px;box-shadow:none;background:var(--light);color:var(--blue);border:0;font-weight:700;gap:5px}
+#indoorUI .locbar .railtime svg{color:inherit;flex:none}
+#indoorUI .locbar .railtime span{overflow:hidden;text-overflow:ellipsis}
+#indoor .proof{font-size:12px;line-height:1.1;padding:6px 9px;border-radius:9px;box-shadow:none}
+#indoor .modelbottom{display:flex;flex-direction:column;align-items:stretch;gap:7px}
+#indoor .modelbottom>div:last-child{order:-1}
+#indoor .trackbar{width:min(100%,500px);margin:0 auto}
+#indoor .modelbottom .doghelp{margin-top:-10px}
+#indoor .emptyhint{bottom:56px}
+#indoor.moving .modelbottom{bottom:0;left:0;right:0}
+#indoor.moving .modelbottom>div:last-child{padding:0 12px}
+#indoor .ridebar{height:var(--playbar);width:100%;background:var(--white);display:flex;align-items:center;justify-content:center;gap:14px;pointer-events:auto;padding:6px 15px;box-shadow:0 -2px 11px #071d3912}
+.rmain,.ragain{height:40px;width:40px;border-radius:50%;flex:none}
+.rmain{background:var(--blue);color:#fff}
+.ragain{background:var(--gray);color:var(--ink)}
+.ridebar .rlabel{display:flex;flex-direction:column;min-width:66px;max-width:36%;line-height:1.23;gap:1px}
+.rlabel b,.rlabel span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;letter-spacing:-.015em}
+.rlabel b{font-size:15px;font-weight:760}
+.rlabel span{font-size:13px;font-weight:550;color:var(--sub)}
+#seekride{margin:0;flex:1 1 160px;max-width:365px;min-width:42px;accent-color:var(--blue);height:37px;touch-action:pan-y;cursor:pointer;background:transparent;appearance:none}
+#seekride::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--blue) var(--played),var(--line) var(--played))}
+#seekride::-webkit-slider-thumb{appearance:none;width:17px;height:17px;border-radius:50%;background:var(--blue);margin-top:-6px;border:2px solid white;box-shadow:0 1px 5px #0e418b47}
+#seekride::-moz-range-track{height:5px;border-radius:5px;background:var(--line)}
+#seekride::-moz-range-progress{height:5px;border-radius:5px;background:var(--blue)}
+#seekride::-moz-range-thumb{background:var(--blue);border:2px solid white;border-radius:50%}
+#indoorUI a{pointer-events:auto}
+#indoorUI .groundinfo{display:flex;align-items:center;gap:5px;flex-wrap:wrap;width:100%;justify-content:space-between}
+#indoorUI .groundinfo a{color:white;font-size:12px;display:inline-flex;gap:4px;align-items:center;background:#142742ea;padding:7px 9px;text-decoration:none;border-radius:9px;font-weight:580}
+#indoorUI .groundinfo .osm{font-size:11px;padding:3px 6px;color:#1f3141;background:#ffffffda;border-radius:4px;letter-spacing:0;font-weight:550}
+#indoorUI .groundinfo .osmrow{width:100%;display:flex;align-items:center;justify-content:flex-end}
+.inmodel #tools,.inmodel.full #tools{top:auto;transform:none;bottom:110px}
+.inmodel #map:has(.withPath) #tools{bottom:134px}
+.inmodel #map:has(.street) #tools{bottom:92px}
+@media(max-width:760px){
+ .inmodel{--topbar:49px;--platformbar:48px;--playbar:55px}
+ .inmodel #maptop .segments{padding:3px;border-radius:12px}
+ .inmodel #maptop .segments button{height:31px;padding:0 10px;border-radius:10px}
+ .inmodel #maptop .segments:has(button:nth-child(5)) button{font-size:12px;padding:0 6px}
+ #indoorUI .locbar{padding:0 12px 6px}
+ #indoorUI .locnow{gap:6px}
+ #indoorUI .locnow strong{font-size:15px}
+ #indoorUI .locnow small,#indoorUI .locbar .railtime{font-size:12px}
+ #indoorUI .locbar .railtime{padding:7px 8px;max-width:43%}
+ #indoor .ridebar{padding:5px 12px;gap:10px}
+ .rmain,.ragain{width:36px;height:36px}
+ .rlabel b{font-size:14px}.rlabel span{font-size:12px}
+ #indoor .modelbottom .doghelp{margin-top:-4px}
+ #indoor .proof{font-size:11px;padding:5px 7px}
+ #indoorUI .tapdemo{bottom:41px}
+ .inmodel #tools,.inmodel.full #tools{bottom:98px}
+ .inmodel #map:has(.withPath) #tools{bottom:112px}
+ .inmodel #map:has(.street) #tools{bottom:80px}
+}
+@media(max-width:375px){
+ #panel .fields .field .val{column-gap:6px;font-size:13px}
+ .inmodel #maptop .segments button{font-size:12px;padding:0 7px}
+ #indoorUI .locnow i{width:27px;height:29px}
+ #indoorUI .locnow strong{font-size:14px}
+}
+@media(max-width:350px){
+ .inmodel #maptop .segments button{padding:0 5px}
+ .inmodel #maptop .segments:has(button:nth-child(5)) button{font-size:11px;padding:0 4px}
+ .inmodel:not(.expanded) .fields .field>.icon{display:none}
+ #panel .fields .field .val{font-size:12px}
+ #indoorUI .locnow i{display:none}
+}
+@media(max-height:660px){
+ .inmodel{--topbar:41px;--platformbar:40px;--playbar:48px}
+ #indoorUI .locbar{padding-bottom:3px}
+ .inmodel #maptop .segments button{height:28px}
+ #indoorUI .locnow strong{font-size:13px}
+ #indoorUI .locnow small{font-size:11px}
+ .inmodel #tools>div{display:none}
+ .inmodel #map:has(.withPath) #tools{bottom:96px}
+}
+@media(max-height:540px){
+ #indoorUI .locnow small,#indoor .doghelp{display:none}
+ .inmodel{--platformbar:34px}
+ .inmodel #tools button[data-act=reset]{display:none}
+ #indoor .modelbottom .trackbar{padding:4px 8px}
+ #indoor .modelbottom .goalthumb span{display:none}
+ #indoorUI .locnow i{height:26px;width:26px}
+ .inmodel #map:has(.withPath) #tools{bottom:86px}
+}
+
+
+#indoorUI .groundinfo{display:grid;gap:6px;grid-template-columns:1fr}
+#indoorUI .gtools,#indoorUI .osmrow{display:flex;gap:6px;justify-content:space-between;align-items:center}
+#indoorUI .pickpoint{display:flex;background:var(--white);border-radius:12px;gap:2px;padding:3px;justify-self:center;pointer-events:auto;box-shadow:var(--shade)}
+#indoorUI .pickpoint button{height:30px;padding:0 14px;border-radius:9px;font-weight:710;font-size:13px}
+#indoorUI .pickpoint .on{background:#1469f4;color:white}
+#indoorUI .groundinfo .osmrow{justify-content:flex-start;gap:4px}
+#indoorUI .groundinfo .osm{font-size:10px}
+@media(max-height:680px){#indoorUI .groundinfo{gap:3px}#indoorUI .pickpoint button{height:26px}}
+
+
+.changeMode{color:var(--ink);font-weight:640;margin-bottom:6px}
+#indoorUI .proof.creditRide{font-size:11px;line-height:1.25;padding:5px 8px;white-space:normal;max-width:calc(100% - 46px);text-align:left}
+
+/* Preserve the location arrow and keep the platform sign controls in reach. */
+#indoor.atDoor .emptyhint{bottom:10px;left:auto;right:12px;max-width:min(41%,340px);font-size:12px;line-height:1.24;padding:9px 10px;min-height:38px;text-align:center;word-break:keep-all;border-radius:12px}
+#indoor.atDoor:has(.doghelp) .emptyhint{right:63px;max-width:min(39%,300px)}
+#indoor.atDoor:has(.emptyhint) .proof{max-width:41%;font-size:11px;padding:5px 7px}
+@media(max-width:425px){
+ #indoor.atDoor:has(.doghelp):has(.emptyhint) .proof{max-width:32%;line-height:1.25}
+ #indoor.atDoor .emptyhint{right:8px;bottom:9px;max-width:47%}
+}

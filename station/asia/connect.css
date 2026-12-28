@@ -1,0 +1,65 @@
+.connect12{display:flex;align-items:stretch;gap:7px;margin:0 0 10px}.connect12 button{display:flex;align-items:center;justify-content:center;flex:1;gap:5px;min-width:0;min-height:40px;border-radius:12px;font-size:14px;font-weight:690;padding:7px 9px;background:var(--light);color:var(--blue2)}.night .connect12 button{color:#a9cdff}
+.connect12 .gtx,.connect12 .gtxon{background:#f3eaf4;color:#813b7a;white-space:nowrap}.connect12 .gtxon{color:#fff;background:#8a4077}.connect12 button span,.rowopt .grow{min-width:0;overflow-wrap:anywhere}.connect12 button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.connect12 .linkbtn b{font-size:12px;font-variant-numeric:tabular-nums}.connect12 .linkbtn svg{flex-shrink:0}
+.gtxcard{padding:18px;color:white;background:linear-gradient(120deg,#512445,#9d5183);border-radius:18px;margin-block:8px 12px}.gtxcard b{letter-spacing:.03em;font-size:15px}.gtxcard p{font-size:22px;font-weight:780;margin:10px 0}.gtxcard small{color:#fff;line-height:1.35}
+.wc12{padding:10px 12px;background:var(--gray);font-size:14px;line-height:1.6;border-radius:12px;margin:5px 0}.wc12 .badge{display:inline-flex;vertical-align:middle}
+.liveModal12{width:min(920px,100%)}.live12{height:min(58dvh,620px);overflow:auto;border:1px solid var(--line);border-radius:16px;background:white}.live12 iframe{display:block;width:100%;height:100%;border:0}
+.map12{overflow:auto;background:var(--map);border-radius:16px;padding:8px}.map12 svg{min-width:470px;max-width:100%;display:block}.map12 g[data-act]{cursor:pointer}
+.field12{background:var(--gray);padding:12px;border-radius:14px;font-size:14px;line-height:1.52}.field12 summary{font-weight:700;color:var(--ink);cursor:pointer}.field12 p{margin:8px 0}.field12 .primary,.scn12 .primary{width:100%}.field12 .verifybar{background:var(--white);margin:9px 0}.field12 input{width:100%}
+#steps12{position:fixed;z-index:18;top:calc(var(--head) + 68px);right:14px;padding:11px 14px;background:#1644a9;color:white;box-shadow:var(--shade);border-radius:14px;font-variant-numeric:tabular-nums}
+.lens12{background:#18202f;position:relative;aspect-ratio:3;overflow:hidden;border-radius:14px}.lens12 video,.lens12 img{width:100%;height:100%;object-fit:cover}.lens12 i{position:absolute;inset:23% 7.5%;border-radius:9px;border:2px solid white;box-shadow:0 0 0 160px #070d185c;pointer-events:none}.captureBtns{display:flex;gap:10px;align-items:center}.captureBtns label,.captureBtns .verifybar{flex:1;margin:0;padding:12px;border-radius:12px;background:var(--light);color:var(--ink);font-size:15px;cursor:pointer;text-align:center}.captureBtns label{position:relative}.captureBtns input{position:absolute;inset:0;opacity:0;cursor:pointer}.scn12 label{display:block}.scn12 #ocrNote12{font-size:14px;min-height:18px;margin:0}
+.guide .steptext p{white-space:pre-line;overflow-wrap:anywhere}.guide .steptext h2{word-break:keep-all;overflow-wrap:anywhere}.rowopt .badge,.val .badge{flex:none;margin-right:5px}.val>div{min-width:0;overflow-wrap:anywhere}.rowopt small{line-height:1.32}.rowopt .grow{line-height:1.33}.rowopt svg{flex-shrink:0}
+@media(max-width:760px){.connect12{margin-bottom:6px}.connect12 button{min-height:35px;padding:6px 7px;font-size:13px}.panelbody:has(.connect12) .fields{padding:0 11px}.field .val{min-width:0}.gtxcard p{font-size:19px}.guide .stepbuttons{position:sticky;bottom:0;z-index:2;background:var(--white);padding:6px 0}.rowopt .grow b{font-size:15px}.stationhead .badges{flex-wrap:wrap;justify-content:flex-end}.steptext i{flex-shrink:0}}
+@media(max-width:380px){.connect12 .linkbtn svg:first-child{display:none}.steptext h2{font-size:17px}.connect12 button{font-size:12px}}
+@media (max-width:760px){
+ body.hub12.inmodel:not(.expanded):not(.travel-mode):not(.guiding){--sheet:327px}
+ .inmodel:not(.expanded) #panel .field .val strong{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ .inmodel:not(.expanded) #panel .field .val strong:has(em){display:flex;align-items:center;gap:3px;font-size:13px}
+ .inmodel:not(.expanded) #panel .fields .val .badge{margin:0}
+ .ded .dsave{position:sticky;bottom:0;background:var(--white);padding-block:6px;z-index:1}
+}
+@media (max-width:760px) and (max-height:736px){body.hub12.inmodel:not(.expanded):not(.travel-mode):not(.guiding){--sheet:300px}}
+@media (max-width:760px) and (max-height:620px){body.hub12.inmodel:not(.expanded):not(.travel-mode):not(.guiding){--sheet:248px}}
+dialog.liveModal12{max-width:min(960px,100vw);width:100%;max-height:97dvh}
+.liveModal12 .modalbody{padding:0 12px 8px}
+.pick12,.bar12{display:flex;align-items:center;gap:9px;padding:9px 1px 0;font-size:14px}
+.pick12 b{font-weight:660;line-height:1.4}
+.bar12{justify-content:space-between;margin:0 0 7px;padding-top:4px}
+.bar12 button.verifybar,.bar12 a.external{width:auto;min-height:38px;font-size:14px;padding:4px 10px;margin:0}
+.liveModal12 small{display:block;font-size:12px;line-height:1.25;margin:6px 3px 2px;color:var(--sub)}
+.live12{position:relative;overflow:hidden;height:min(690px,max(300px,97dvh - 282px))}
+.live12 iframe{position:absolute;inset:0 auto auto 0;transform-origin:0 0;width:calc(100% + 180px)}
+.live12.wide12 iframe{width:calc(100% + 180px);left:-180px}
+#waitLive12{position:absolute;inset:0;z-index:1;display:grid;place-items:center;background:#f0f5fd;color:#385886;font-size:15px;font-weight:670;pointer-events:none}
+@media(max-width:690px){
+ dialog.liveModal12{border-radius:18px}
+ .liveModal12 .modalhead h2{font-size:18px}
+ .live12 iframe{transform:scale(.75);width:calc(133.3334% + 180px);height:133.3334%}
+ .live12.wide12 iframe{width:calc(133.3334% + 180px);left:-135px}
+}
+.connector12{padding:10px 13px;background:var(--light);font-size:15px;line-height:1.4;font-weight:700;border-radius:14px}
+.connector12 small{display:block;font-weight:500;font-size:13px;color:var(--sub);margin-top:2px}
+
+/* Localized labels can grow without hiding destinations or floors. */
+html:is(:lang(en),:lang(ja),:lang(zh)) :is(.rowopt,.steptext,.fields,.connect12,.locbar,.goalthumb,.guidehead,.railtime,.segments) {letter-spacing:normal;line-height:1.32}
+html:is(:lang(ja),:lang(zh)) :is(.steptext p,.steptext h2,.rowopt .grow,.field .val strong,.hint,.choice,#launch li){word-break:normal;line-break:strict;line-height:1.5}
+html:lang(en) :is(.steptext p,.rowopt .grow,.hint,#launch li){word-break:normal;overflow-wrap:anywhere;line-height:1.4}
+html:not(:lang(ko)) .steptext>div{min-width:0}
+html:not(:lang(ko)) .steptext h2{font-weight:750;word-break:normal;text-wrap:balance}
+html:not(:lang(ko)) .steptext p{text-wrap:pretty;color:var(--ink)}
+html:not(:lang(ko)) :is(.connect12 button span,.goalthumb span,.rlabel b,.rlabel span,#indoorUI .locbar .railtime span){white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
+html:not(:lang(ko)) .inmodel:not(.expanded) #panel .fields .field .val strong{display:block;white-space:normal;word-break:normal;overflow-wrap:anywhere;overflow:visible;line-height:1.25}
+html:not(:lang(ko)) #panel .field .val em{white-space:nowrap;display:inline-block}
+html:not(:lang(ko)) #indoorUI .locnow small{white-space:normal;overflow-wrap:anywhere;line-height:1.19;display:block}
+html:not(:lang(ko)) #indoor.atDoor{--platformbar:clamp(62px,8vh,76px)}
+html:not(:lang(ko)) #indoorUI .locbar .locnow{height:auto}
+html:not(:lang(ko)) #indoorUI .locbar .railtime{max-width:37%;line-height:1.2}
+html:not(:lang(ko)) .connect12 button{min-height:36px;height:auto}
+@media(max-width:400px){
+html:not(:lang(ko)) #indoorUI .locbar .locnow i,html:not(:lang(ko)) #indoorUI .locbar .railtime svg{display:none}
+html:not(:lang(ko)) #indoorUI .locbar{padding:0 10px 4px}
+html:not(:lang(ko)) .finder{gap:4px;padding-inline:6px}
+html:not(:lang(ko)) #panel .fields .field .val{font-size:13px;gap:4px}
+html:not(:lang(ko)) .steptext h2{font-size:17px}
+html:not(:lang(ko)) .steptext p{font-size:14px}
+html:not(:lang(ko)) #launch input{font-size:16px}
+}

@@ -1,0 +1,723 @@
+﻿국가,도시,운영사,역 이름,역 코드,노선,출구 데이터,승강장 정보,층별 정보,엘리베이터 정보,계단 정보,에스컬레이터 정보,승강장 문 번호,환승 경로,지하 연결 시설,실내 보행 그래프,3D 모델 수준,지상 환경 모델 수준,실시간 열차 지원,접근성 검증 상태,다국어 지원 상태,근거 출처,마지막 검증일,미해결 문제,검증 상태
+KR,Seoul Metro Area,,남영,,1,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,용산,,1 · K,3,,,,,,0,4,3,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,노량진,,1 · 9,10,,,,,,0,4,15,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,대방,,1 · SL,6,,,,,,0,4,9,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,영등포,,1,6,,,,,,0,0,11,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신도림,,1 · 2,6,,,,,,2,4,9,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,서빙고,,K,2,,,,,,0,0,2,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,한남,,K,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,응봉,,K,2,,,,,,0,0,5,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,회기,,1 · G · K,2,,,,,,0,24,5,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,외대앞,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신이문,,1,5,,,,,,0,0,9,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,석계,,1 · 6,7,,,,,,2,4,13,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,광운대,,1,3,,,,,,0,0,4,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,월계,,1,4,,,,,,0,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,녹천,,1,4,,,,,,0,0,2,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,한티,,B,8,,,,,,0,0,15,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,구룡,,B,5,,,,,,0,0,10,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,개포동,,B,8,,,,,,0,0,16,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,대모산입구,,B,8,,,,,,0,0,15,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,복정,,8 · B,4,,,,,,2,6,5,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신길,,1 · 5,3,,,,,,2,8,2,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,중랑,,G · K,4,,,,,,0,8,5,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,망우,,G · K,3,,,,,,0,8,4,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,양원,,K,2,,,,,,0,0,3,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,구리,,8 · K,7,,,,,,0,8,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,도농,,K,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,양정,,K,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,덕소,,K,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,도심,,K,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,팔당,,K,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,운길산,,K,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,양수,,K,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신원,,K,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,국수,,K,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,아신,,K,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,오빈,,K,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,양평,,K,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,원덕,,K,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,용문,,K,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,지평,,K,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신촌,,K,2,,,,,,0,0,2,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,서강대,,K,2,,,,,,0,0,3,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,가좌,,K,4,,,,,,0,0,10,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,수색,,K,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,한국항공대,,K,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,강매,,K,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,행신,,K,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,능곡,,K · SH,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,곡산,,K · SH,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,백마,,K · SH,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,풍산,,K · SH,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,일산,,K · SH,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,탄현,,K,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,야당,,K,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,운정,,K,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,금릉,,K,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,금촌,,K,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,월롱,,K,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,파주,,K,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,문산,,K,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,임진강,,K,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,운천,,K,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신내,,6 · G,4,,,,,,1,4,6,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,갈매,,G,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,별내,,8 · G,6,,,,,,0,4,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,퇴계원,,G,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,사릉,,G,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,금곡,,G,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,평내호평,,G,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,천마산,,G,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,마석,,G,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,대성리,,G,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,청평,,G,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,상천,,G,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,가평,,G,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,굴봉산,,G,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,백양리,,G,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,강촌,,G,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,김유정,,G,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,남춘천,,G,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,춘천,,G,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,봉명,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,쌍용,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,아산,,1,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,탕정,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,배방,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,온양온천,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신창,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,선바위,,4,6,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,경마공원,,4,6,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,대공원,,4,6,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,과천,,4,7,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,정부과천청사,,4,11,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,인덕원,,4,8,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,평촌,,4,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,범계,,4,9,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,삼동,,KK,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,경기광주,,KK,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,초월,,KK,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,곤지암,,KK,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신둔도예촌,,KK,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,이천,,KK,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,부발,,KK,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,세종대왕릉,,KK,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,여주,,KK,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,성남,,GTX · KK,5,B5,,,,,0,6,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,구로,,1,3,,,,,,0,0,8,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,가산디지털단지,,1 · 7,10,,,,,,2,8,15,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,금천구청,,1,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,석수,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,관악,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,안양,,1,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,명학,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,금정,,1 · 4,8,,,,,,0,4,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,군포,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,의왕,,1,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,성균관대,,1,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,화서,,1,6,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,수원,,1 · B,13,,,,,,0,8,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,독산,,1,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,세류,,1,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,병점,,1,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,세마,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,오산대,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,오산,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,진위,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,송탄,,1,5,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,서정리,,1,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,평택지제,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,평택,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,성환,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,직산,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,두정,,1,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,천안,,1,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,당정,,1,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,서동탄,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,광명,,1,8,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,산본,,4,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,대야미,,4,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,반월,,4,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,상록수,,4,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,한대앞,,4 · B,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,중앙,,4 · B,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,고잔,,4 · B,2,,,,,,0,4,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,초지,,4 · B · SH,5,,,,,,0,12,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,안산,,4 · B,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신길온천,,4 · B,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,정왕,,4 · B,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,오이도,,4 · B,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,수리산,,4,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,개봉,,1,2,,,,,,0,0,3,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,오류동,,1,4,,,,,,0,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,역곡,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,부천,,1,5,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,송내,,1,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,부평,,1 · I,7,,,,,,0,6,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,백운,,1,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,동암,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,주안,,1 · I2,6,,,,,,0,4,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,제물포,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,동인천,,1,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,인천,,1 · B,3,,,,,,0,1,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,구일,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,소사,,1 · SH,7,,,,,,0,2,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,부개,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,간석,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,도원,,1,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,온수,,1 · 7,8,,,,,,2,8,14,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,중동,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,도화,,1,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,서울숲,,B,4,,,,,,0,0,10,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,압구정로데오,,B,7,,,,,,0,0,12,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,선정릉,,9 · B,4,,,,,,2,8,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,가천대,,B,5,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,태평,,B,6,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,모란,,8 · B,12,,,,,,1,2,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,야탑,,B,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,서현,,B,5,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,수내,,B,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,정자,,B · S,6,,,,,,0,6,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,미금,,B · S,8,,,,,,0,8,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,오리,,B,7,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,이매,,B · KK,9,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,보정,,B,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,죽전,,B,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,구성,,GTX · B,5,B4,,,,,0,8,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신갈,,B,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,기흥,,B · E,9,,,,,,0,2,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,상갈,,B,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,청명,,B,6,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,영통,,B,8,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,망포,,B,8,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,매탄권선,,B,5,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,수원시청,,B,10,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,매교,,B,8,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,고색,,B,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,오목천,,B,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,어천,,B,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,야목,,B,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,사리,,B,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,달월,,B,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,월곶,,B,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,소래포구,,B,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,인천논현,,B,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,호구포,,B,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,남동인더스파크,,B,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,연수,,B,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,송도,,B,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,인하대,,B,7,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,숭의,,B,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신포,,B,6,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,방학,,1,3,,,,,,0,0,9,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,도봉,,1,3,,,,,,0,0,5,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,도봉산,,1 · 7,4,,,,,,2,8,10,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,망월사,,1,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,회룡,,1 · U,5,,,,,,0,4,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,의정부,,1,9,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,가능,,1,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,녹양,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,양주,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,덕계,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,덕정,,1,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,지행,,1,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,동두천중앙,,1,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,보산,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,동두천,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,소요산,,1,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,청산,,1,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,전곡,,1,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,연천,,1,0,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,원흥,,3,8,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,삼송,,3,8,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,원당,,3,6,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,화정,,3,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,대곡,,3 · GTX · K · SH,8,B8,,,,,0,16,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,백석,,3,8,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,마두,,3,8,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,정발산,,3,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,주엽,,3,8,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,대화,,3,6,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,원종,,SH,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,방화,,5,4,,,,,,1,0,6,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,개화산,,5,2,,,,,,2,0,3,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,김포공항,,5 · 9 · KP · A · SH,4,,"A:4105=B3,A:3110=B4,9:4101=B4,9:4103=B3",,,,2,40,9,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,송정,,5,4,,,,,,2,0,6,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,마곡,,5,7,,,,,,2,0,11,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,발산,,5,9,,,,,,2,0,17,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,우장산,,5,4,,,,,,2,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,화곡,,5,8,,,,,,2,0,13,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,까치산,,2 · 5,4,,,,,,2,4,8,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신정,,5,5,,,,,,2,0,4,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,목동,,5,8,,,,,,2,0,14,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,오목교,,5,8,,,,,,2,0,16,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,양평,,5,2,,,,,,2,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,영등포시장,,5,4,,,,,,2,0,6,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,여의도,,5 · 9,6,,,,,,2,8,10,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,여의나루,,5,4,,,,,,2,0,5,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,마포,,5,4,,,,,,2,0,6,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,공덕,,5 · 6 · K · A,10,,,,,,4,48,15,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,애오개,,5,4,,,,,,2,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,서대문,,5,8,,,,,,2,0,15,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,광화문,,5,9,,,,,,2,0,10,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,청구,,5 · 6,3,,,,,,4,8,4,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신금호,,5,5,,,,,,2,0,8,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,행당,,5,4,,,,,,2,0,5,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,마장,,5,4,,,,,,2,0,5,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,답십리,,5,8,,,,,,2,0,17,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,장한평,,5,8,,,,,,2,0,18,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,군자,,5 · 7,8,,,,,,4,8,15,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,아차산,,5,5,,,,,,2,0,8,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,광나루,,5,4,,,,,,2,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,천호,,5 · 8,10,,,,,,4,8,19,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,강동,,5,5,,,,,,3,0,10,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,길동,,5,3,,,,,,2,0,6,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,굽은다리,,5,4,,,,,,2,0,5,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,명일,,5,4,,,,,,2,0,8,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,고덕,,5,5,,,,,,2,0,11,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,상일동,,5,8,,,,,,2,0,17,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,둔촌동,,5,4,,,,,,2,0,14,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,올림픽공원,,5 · 9,4,,,,,,3,8,8,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,방이,,5,4,,,,,,2,0,9,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,오금,,3 · 5,7,,,,,,3,2,15,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,개롱,,5,4,,,,,,2,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,거여,,5,8,,,,,,2,0,14,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,마천,,5,2,,,,,,1,0,1,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,강일,,5,4,,,,,,2,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,미사,,5,10,,,,,,2,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,하남풍산,,5,8,,,,,,2,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,하남시청,,5,6,,,,,,2,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,하남검단산,,5,1,,,,,,1,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,응암,,6,4,,,,,,2,0,10,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,역촌,,6,4,,,,,,1,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,독바위,,6,1,,,,,,1,0,1,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,구산,,6,4,,,,,,1,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,새절,,6,4,,,,,,2,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,증산,,6,4,,,,,,2,0,6,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,디지털미디어시티,,6 · K · A,9,,,,,,2,24,9,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,월드컵경기장,,6,3,,,,,,2,0,3,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,마포구청,,6,8,,,,,,2,0,10,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,망원,,6,2,,,,,,2,0,1,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,상수,,6,4,,,,,,2,0,4,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,광흥창,,6,6,,,,,,2,0,5,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,대흥,,6,4,,,,,,2,0,4,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,효창공원앞,,6 · K,6,,,,,,2,8,9,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,녹사평,,6,4,,,,,,2,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,이태원,,6,4,,,,,,2,0,6,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,한강진,,6,2,,,,,,2,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,버티고개,,6,3,,,,,,2,0,4,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,창신,,6,4,,,,,,2,0,6,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,보문,,6 · W,8,,,,,,2,0,14,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,안암,,6,4,,,,,,2,0,8,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,고려대,,6,6,,,,,,2,0,13,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,월곡,,6,5,,,,,,2,0,10,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,상월곡,,6,4,,,,,,2,0,5,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,돌곶이,,6,8,,,,,,2,0,14,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,태릉입구,,6 · 7,8,,,,,,4,8,18,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,화랑대,,6,7,,,,,,2,0,10,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,봉화산,,6,5,,,,,,2,0,11,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,장암,,7,1,,,,,,1,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,수락산,,7,6,,,,,,2,0,9,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,마들,,7,8,,,,,,2,0,16,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,중계,,7,6,,,,,,2,0,9,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,하계,,7,6,,,,,,2,0,11,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,공릉,,7,4,,,,,,2,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,먹골,,7,7,,,,,,2,0,13,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,중화,,7,4,,,,,,2,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,상봉,,7 · G · K,8,,,,,,2,24,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,면목,,7,3,,,,,,2,0,5,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,사가정,,7,4,,,,,,2,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,용마산,,7,3,,,,,,2,0,5,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,중곡,,7,3,,,,,,2,0,3,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,어린이대공원,,7,6,,,,,,2,0,9,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,자양,,7,4,,,,,,2,0,4,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,청담,,7,14,,,,,,2,0,26,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,강남구청,,7 · B,5,,,,,,2,8,14,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,학동,,7,10,,,,,,2,0,19,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,논현,,7 · S,10,,,,,,2,8,13,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,반포,,7,6,,,,,,2,0,10,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,내방,,7,8,,,,,,2,0,17,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,남성,,7,4,,,,,,2,0,6,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,숭실대입구,,7,4,,,,,,2,0,9,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,상도,,7,5,,,,,,2,0,10,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,장승배기,,7,6,,,,,,2,0,11,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신대방삼거리,,7,6,,,,,,2,0,10,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,보라매,,7 · SL,8,,,,,,2,8,13,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신풍,,7,6,,,,,,2,0,10,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,남구로,,7,6,,,,,,2,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,철산,,7,4,,,,,,2,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,광명사거리,,7,10,,,,,,2,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,천왕,,7,4,,,,,,2,0,9,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,다산,,8,6,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,동구릉,,8,5,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,장자호수공원,,8,6,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,암사역사공원,,8,3,,,,,,2,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,암사,,8,4,,,,,,2,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,강동구청,,8,5,,,,,,2,0,10,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,몽촌토성,,8,5,,,,,,2,0,6,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,석촌,,8 · 9,8,,,,,,4,8,13,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,송파,,8,4,,,,,,2,0,4,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,가락시장,,3 · 8,9,,,,,,4,8,21,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,문정,,8,4,,,,,,2,0,3,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,장지,,8,4,,,,,,2,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,산성,,8,3,,,,,,2,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,남한산성입구,,8,4,,,,,,2,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,단대오거리,,8,7,,,,,,2,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신흥,,8,4,,,,,,2,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,수진,,8,4,,,,,,2,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,남위례,,8,2,,,,,,1,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,검단호수공원,,I,4,,,,,,0,0,0,,C,미확인,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신검단중앙,,I,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,아라,,I,8,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,계양,,I · A,1,,,,,,0,4,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,귤현,,I,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,박촌,,I,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,임학,,I,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,계산,,I,6,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,경인교대입구,,I,6,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,작전,,I,8,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,갈산,,I,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,부평구청,,7 · I,9,,,,,,0,6,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,부평시장,,I,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,동수,,I,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,부평삼거리,,I,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,간석오거리,,I,9,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,인천시청,,I · I2,9,,,,,,0,8,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,예술회관,,I,11,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,인천터미널,,I,6,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,문학경기장,,I,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,선학,,I,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신연수,,I,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,원인재,,I · B,6,,,,,,0,8,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,동춘,,I,6,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,동막,,I,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,캠퍼스타운,,I,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,테크노파크,,I,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,지식정보단지,,I,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,인천대입구,,I,5,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,센트럴파크,,I,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,국제업무지구,,I,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,송도달빛축제공원,,I,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,검단오류,,I2,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,왕길,,I2,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,검단사거리,,I2,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,마전,,I2,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,완정,,I2,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,독정,,I2,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,검바위,,I2,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,아시아드경기장,,I2,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,서구청,,I2,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,가정,,I2,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,가정중앙시장,,I2,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,석남,,7 · I2,6,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,서부여성회관,,I2,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,인천가좌,,I2,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,가재울,,I2,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,주안국가산단,,I2,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,시민공원,,I2,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,석바위시장,,I2,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,석천사거리,,I2,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,모래내시장,,I2,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,만수,,I2,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,남동구청,,I2,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,인천대공원,,I2,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,운연,,I2,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,까치울,,7,5,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,부천종합운동장,,7 · SH,5,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,춘의,,7,8,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신중동,,7,7,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,부천시청,,7,5,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,상동,,7,8,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,삼산체육관,,7,5,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,굴포천,,7,8,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,산곡,,7,7,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,개화,,9,2,,,,,,0,0,4,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,공항시장,,9,4,,,,,,0,0,6,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신방화,,9,8,,,,,,0,0,13,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,마곡나루,,9 · A,6,,,,,,0,8,17,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,양천향교,,9,8,,,,,,0,0,13,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,가양,,9,10,,,,,,0,0,15,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,증미,,9,4,,,,,,0,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,등촌,,9,8,,,,,,0,0,16,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,염창,,9,4,,,,,,0,0,8,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신목동,,9,3,,,,,,0,0,4,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,선유도,,9,8,,,,,,0,0,10,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,국회의사당,,9,6,,,,,,0,0,8,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,샛강,,9 · SL,4,,,,,,0,4,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,노들,,9,5,,,,,,0,0,9,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,흑석,,9,4,,,,,,0,0,11,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,구반포,,9,3,,,,,,0,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신반포,,9,4,,,,,,0,0,11,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,사평,,9,2,,,,,,0,0,5,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신논현,,9 · S,9,,,,,,0,4,13,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,언주,,9,8,,,,,,2,0,15,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,삼성중앙,,9,7,,,,,,2,0,14,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,봉은사,,9,7,,,,,,2,0,15,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,삼전,,9,4,,,,,,2,0,5,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,석촌고분,,9,4,,,,,,1,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,송파나루,,9,4,,,,,,1,0,13,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,한성백제,,9,4,,,,,,1,0,8,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,둔촌오륜,,9,2,,,,,,1,0,5,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,중앙보훈병원,,9,3,,,,,,1,0,8,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,검암,,I2 · A,3,,,,,,0,8,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,청라국제도시,,A,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,운서,,A,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,공항화물청사,,A,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,인천공항1터미널,,A,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,인천공항2터미널,,A,0,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,영종,,A,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,양재시민의숲,,S,5,,,,,,0,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,청계산입구,,S,2,,,,,,0,0,2,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,판교,,S · KK,4,,,,,,0,4,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,동천,,S,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,수지구청,,S,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,성복,,S,5,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,상현,,S,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,광교중앙,,S,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,광교,,S,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,서울지방병무청,,SL,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,보라매공원,,SL,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,보라매병원,,SL,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,당곡,,SL,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,서원,,SL,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,서울대벤처타운,,SL,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,관악산,,SL,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,강남대,,E,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,지석,,E,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,어정,,E,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,동백,,E,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,초당,,E,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,삼가,,E,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,시청·용인대,,E,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,명지대,,E,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,김량장,,E,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,용인중앙시장,,E,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,고진,,E,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,보평,,E,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,둔전,,E,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,전대·에버랜드,,E,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,발곡,,U,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,범골,,U,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,경전철의정부,,U,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,의정부시청,,U,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,흥선,,U,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,의정부중앙,,U,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,동오,,U,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,새말,,U,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,경기도청북부청사,,U,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,효자,,U,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,곤제,,U,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,어룡,,U,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,송산,,U,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,탑석,,U,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,북한산우이,,W,2,,,,,,0,0,4,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,솔밭공원,,W,2,,,,,,0,0,2,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,4·19민주묘지,,W,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,가오리,,W,2,,,,,,0,0,2,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,화계,,W,2,,,,,,0,0,3,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,삼양,,W,2,,,,,,0,0,4,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,삼양사거리,,W,2,,,,,,0,0,1,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,솔샘,,W,2,,,,,,0,0,5,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,북한산보국문,,W,2,,,,,,0,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,정릉,,W,2,,,,,,0,0,6,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,소새울,,SH,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,시흥대야,,SH,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신천,,SH,6,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신현,,SH,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,시흥시청,,SH,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,시흥능곡,,SH,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,달미,,SH,1,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,선부,,SH,5,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,시우,,SH,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,원시,,SH,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,양촌,,KP,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,구래,,KP,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,마산,,KP,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,장기,,KP,6,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,운양,,KP,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,걸포북변,,KP,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,사우,,KP,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,풍무,,KP,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,고촌,,KP,2,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,운정중앙,,GTX,2,B9,,,,,0,0,0,,C,미확인,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,킨텍스,,GTX,5,B7,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,수서,,3 · GTX · B,10,B4,,,,,2,12,20,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,동탄,,GTX,4,B6,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,연신내,,3 · 6 · GTX,7,B8,,,,,3,10,12,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,서울역,,1 · 4 · GTX · K · A,14,B3,,,,,4,27,28,GTX-A → 1,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,창동,,1 · 4,2,,,,,,2,8,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,청량리,,1 · G · K · B,6,,,,,,2,0,15,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,제기동,,1,6,,,,,,2,0,10,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신설동,,1 · 2 · W,12,,,,,,2,9,22,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,동묘앞,,1 · 6,10,,,,,,4,8,12,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,동대문,,1 · 4,10,,,,,,4,4,16,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,종로5가,,1,10,,,,,,2,0,28,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,종로3가,,1 · 3 · 5,16,,,,,,6,24,28,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,종각,,1,13,,,,,,2,0,23,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,시청,,1 · 2,12,,,,,,4,8,23,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신정네거리,,2,4,,,,,,2,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,양천구청,,2,2,,,,,,2,0,4,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,도림천,,2,2,,,,,,2,0,1,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,문래,,2,7,,,,,,2,0,11,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,영등포구청,,2 · 5,7,,,,,,4,8,12,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,당산,,2 · 9,13,,,,,,2,8,21,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,합정,,2 · 6,10,,,,,,4,8,19,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,홍대입구,,2 · K · A,9,,,,,,2,24,10,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신촌,,2,6,,,,,,2,0,16,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,이대,,2,6,,,,,,2,0,11,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,아현,,2,4,,,,,,2,0,6,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,충정로,,2 · 5,10,,,,,,4,8,15,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,을지로입구,,2,9,,,,,,2,0,18,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,을지로3가,,2 · 3,11,,,,,,4,8,22,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,을지로4가,,2 · 5,10,,,,,,4,8,18,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,동대문역사문화공원,,2 · 4 · 5,14,,,,,,6,24,19,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신당,,2 · 6,13,,,,,,4,8,20,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,상왕십리,,2,6,,,,,,2,0,13,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,왕십리,,2 · 5 · K · B,14,,,,,,4,48,28,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,한양대,,2,4,,,,,,1,0,8,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,뚝섬,,2,8,,,,,,2,0,16,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,성수,,2,4,,,,,,2,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,건대입구,,2 · 7,6,,,,,,4,6,5,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,구의,,2,4,,,,,,2,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,강변,,2,4,,,,,,2,0,5,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,잠실나루,,2,4,,,,,,2,0,6,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,잠실,,2 · 8,13,,,,,,4,8,22,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,잠실새내,,2,8,,,,,,2,0,14,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,종합운동장,,2 · 9,9,,,,,,4,8,27,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,삼성,,2,8,,,,,,2,0,13,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,선릉,,2 · B,10,,,,,,2,8,23,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,역삼,,2,8,,,,,,2,0,17,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,강남,,2 · S,12,,,,,,2,8,24,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,교대,,2 · 3,14,,,,,,4,8,17,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,서초,,2,8,,,,,,2,0,17,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,방배,,2,4,,,,,,2,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,사당,,2 · 4,14,,,,,,4,8,27,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,낙성대,,2,8,,,,,,2,0,13,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,서울대입구,,2,8,,,,,,2,0,12,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,봉천,,2,6,,,,,,2,0,11,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신림,,2 · SL,8,,,,,,2,8,14,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신대방,,2,4,,,,,,2,0,5,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,구로디지털단지,,2,6,,,,,,2,0,10,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,대림,,2 · 7,12,,,,,,4,8,18,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,용답,,2,2,,,,,,2,0,2,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신답,,2,1,,,,,,2,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,용두,,2,5,,,,,,2,0,11,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,지축,,3,2,,,,,,2,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,구파발,,3,4,,,,,,2,0,6,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,불광,,3 · 6,9,,,,,,3,4,16,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,녹번,,3,5,,,,,,2,0,21,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,홍제,,3,4,,,,,,2,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,무악재,,3,4,,,,,,2,0,6,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,독립문,,3,6,,,,,,2,0,10,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,경복궁,,3,8,,,,,,2,0,14,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,안국,,3,6,,,,,,2,0,14,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,충무로,,3 · 4,8,,,,,,4,8,12,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,동대입구,,3,6,,,,,,2,0,11,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,약수,,3 · 6,10,,,,,,4,8,14,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,금호,,3,4,,,,,,2,0,6,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,옥수,,3 · K,7,,,,,,2,8,17,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,압구정,,3,6,,,,,,2,0,9,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신사,,3 · S,8,,,,,,2,4,17,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,잠원,,3,4,,,,,,2,0,6,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,고속터미널,,3 · 7 · 9,10,,,,,,4,24,20,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,남부터미널,,3,8,,,,,,2,0,10,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,양재,,3 · S,12,,,,,,2,8,25,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,매봉,,3,4,,,,,,2,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,도곡,,3 · B,4,,,,,,2,8,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,대치,,3,8,,,,,,2,0,12,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,학여울,,3,1,,,,,,2,0,2,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,대청,,3,8,,,,,,2,0,14,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,일원,,3,7,,,,,,2,0,15,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,경찰병원,,3,4,,,,,,2,0,9,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,진접,,4,6,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,오남,,4,3,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,별내별가람,,4,4,,,,,,0,0,0,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,불암산,,4,5,,,,,,2,0,14,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,상계,,4,4,,,,,,2,0,4,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,노원,,4 · 7,10,,,,,,4,8,19,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,쌍문,,4,4,,,,,,2,0,6,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,수유,,4,8,,,,,,2,0,13,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,미아,,4,8,,,,,,2,0,16,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,미아사거리,,4,6,,,,,,2,0,15,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,길음,,4,10,,,,,,2,0,19,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,성신여대입구,,4 · W,7,,,,,,2,0,15,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,한성대입구,,4,7,,,,,,2,0,16,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,혜화,,4,4,,,,,,2,0,6,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,명동,,4,10,,,,,,2,0,14,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,회현,,4,7,,,,,,2,0,11,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,숙대입구,,4,10,,,,,,2,0,18,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,삼각지,,4 · 6,14,,,,,,4,8,23,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,신용산,,4,6,,,,,,2,0,11,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,이촌,,4 · K,6,,,,,,2,8,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,동작,,4 · 9,7,,,,,,2,8,16,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,총신대입구,,4 · 7,14,,,,,,4,8,26,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+KR,Seoul Metro Area,,남태령,,4,4,,,,,,2,0,7,,C,개략,미연동,미검증,기존 4개 언어,SOURCES.md,,현장 재검증,partial
+JP,Tokyo,Tokyo Metro,新宿,M08,Marunouchi,,,,일부,,,,,,표지 순서,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.tokyometro.jp/station/shinjuku/accessibility/index.html,2026-12-28,"Selected checkpoints only. Check signs, gates, hours and lift status on site.",official
+JP,Tokyo,Tokyo Metro,渋谷,G01/Z01/F16,Ginza / Hanzomon / Fukutoshin,,,,일부,,,,,,표지 순서,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.tokyometro.jp/station/shibuya/accessibility/index.html,2026-12-28,"Selected checkpoints only. Check signs, gates, hours and lift status on site.",official
+JP,Tokyo,Tokyo Metro,東京,M17,Marunouchi,,,,일부,,,,,,표지 순서,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.tokyometro.jp/station/tokyo/accessibility/index.html,2026-12-28,"Selected checkpoints only. Check signs, gates, hours and lift status on site.",official
+JP,Tokyo,Tokyo Metro,池袋,M25/Y09/F09,Marunouchi / Yurakucho / Fukutoshin,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.tokyometro.jp/station/ikebukuro/index.html,2026-12-28,Station index only. No verified route.,official
+JP,Tokyo,Tokyo Metro,上野,G16/H18,Ginza / Hibiya,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.tokyometro.jp/station/ueno/index.html,2026-12-28,Station index only. No verified route.,official
+JP,Tokyo,Tokyo Metro,浅草,G19,Ginza,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.tokyometro.jp/station/asakusa/index.html,2026-12-28,Station index only. No verified route.,official
+JP,Tokyo,Tokyo Metro,銀座,G09/M16/H09,Ginza / Marunouchi / Hibiya,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.tokyometro.jp/station/ginza/index.html,2026-12-28,Station index only. No verified route.,official
+JP,Tokyo,Tokyo Metro,秋葉原,H16,Hibiya,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.tokyometro.jp/station/akihabara/index.html,2026-12-28,Station index only. No verified route.,official
+JP,Tokyo,Tokyo Metro,表参道,G02/C04/Z02,Ginza / Chiyoda / Hanzomon,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.tokyometro.jp/station/omote-sando/index.html,2026-12-28,Station index only. No verified route.,official
+JP,Tokyo,Tokyo Metro,六本木,H04,Hibiya,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.tokyometro.jp/station/roppongi/index.html,2026-12-28,Station index only. No verified route.,official
+JP,Tokyo,Tokyo Metro,新橋,G08,Ginza,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.tokyometro.jp/station/shimbashi/index.html,2026-12-28,Station index only. No verified route.,official
+JP,Tokyo,Tokyo Metro,押上〈スカイツリー前〉,Z14,Hanzomon,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.tokyometro.jp/station/oshiage/index.html,2026-12-28,Station index only. No verified route.,official
+JP,Tokyo,JR East,新宿,,Yamanote,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.jreast.co.jp/estation/station/info.aspx?StationCd=866,2026-12-28,Station index only. No verified route.,official
+JP,Tokyo,JR East,渋谷,,Yamanote,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.jreast.co.jp/estation/station/info.aspx?StationCd=808,2026-12-28,Station index only. No verified route.,official
+JP,Tokyo,JR East,東京,,Yamanote,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.jreast.co.jp/estation/station/info.aspx?StationCd=1039,2026-12-28,Station index only. No verified route.,official
+JP,Osaka,Osaka Metro,梅田,M16,Midosuji,,,,일부,,,,,,표지 순서,D,미확인,미연동,미검증,검색 및 현지 표지,https://subway.osakametro.co.jp/station_guide/M/m16/index.php,2026-12-28,"Selected checkpoints only. Check signs, gates, hours and lift status on site.",official
+JP,Osaka,Osaka Metro,なんば,M20,Midosuji,,,,일부,,,,,,표지 순서,D,미확인,미연동,미검증,검색 및 현지 표지,https://subway.osakametro.co.jp/station_guide/M/m20/index.php,2026-12-28,"Selected checkpoints only. Check signs, gates, hours and lift status on site.",official
+JP,Osaka,Osaka Metro,新大阪,M13,Midosuji,,,,일부,,,,,,표지 순서,D,미확인,미연동,미검증,검색 및 현지 표지,https://subway.osakametro.co.jp/station_guide/M/m13/index.php,2026-12-28,"Selected checkpoints only. Check signs, gates, hours and lift status on site.",official
+JP,Osaka,Osaka Metro,本町,M18,Midosuji,,,,일부,,,,,,표지 순서,D,미확인,미연동,미검증,검색 및 현지 표지,https://subway.osakametro.co.jp/station_guide/M/m18/index.php,2026-12-28,"Selected checkpoints only. Check signs, gates, hours and lift status on site.",official
+JP,Osaka,Osaka Metro,心斎橋,M19,Midosuji,,,,일부,,,,,,표지 순서,D,미확인,미연동,미검증,검색 및 현지 표지,https://subway.osakametro.co.jp/station_guide/M/m19/index.php,2026-12-28,"Selected checkpoints only. Check signs, gates, hours and lift status on site.",official
+JP,Osaka,Osaka Metro,天王寺,M23,Midosuji,,,,일부,,,,,,표지 순서,D,미확인,미연동,미검증,검색 및 현지 표지,https://subway.osakametro.co.jp/station_guide/M/m23/index.php,2026-12-28,"Selected checkpoints only. Check signs, gates, hours and lift status on site.",official
+JP,Osaka,Osaka Metro,東梅田,T20,Tanimachi,,,,일부,,,,,,표지 순서,D,미확인,미연동,미검증,검색 및 현지 표지,https://subway.osakametro.co.jp/station_guide/T/t20/index.php,2026-12-28,"Selected checkpoints only. Check signs, gates, hours and lift status on site.",official
+JP,Osaka,Osaka Metro,西梅田,Y11,Yotsubashi,,,,일부,,,,,,표지 순서,D,미확인,미연동,미검증,검색 및 현지 표지,https://subway.osakametro.co.jp/station_guide/Y/y11/index.php,2026-12-28,"Selected checkpoints only. Check signs, gates, hours and lift status on site.",official
+JP,Osaka,JR West,大阪,,,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.westjr.co.jp/global/en/timetable/pdf/station_osaka.pdf,2026-12-28,Station index only. No verified route.,official
+JP,Kyoto,JR West,京都,,,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.westjr.co.jp/global/en/timetable/pdf/station_kyoto.pdf,2026-12-28,Station index only. No verified route.,official
+JP,Osaka,JR West,新大阪,,,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.westjr.co.jp/global/en/timetable/pdf/station_shin-osaka.pdf,2026-12-28,Station index only. No verified route.,official
+JP,Fukuoka,Fukuoka City Subway,博多,,Airport / Nanakuma,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://subway.city.fukuoka.lg.jp/eki/stations/hakata.php,2026-12-28,Station index only. No verified route.,official
+HK,Hong Kong,MTR,中環,CEN,Island · Tsuen Wan,,,,,,,,,,표지 순서,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.mtr.com.hk/archive/en/services/layouts/cen.pdf,2026-12-28,"Selected signs only. Check gates, fares and accessibility on site.",partial
+HK,Hong Kong,MTR,香港,HOK,Airport Express · Tung Chung,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://opendata.mtr.com.hk/data/mtr_lines_and_stations.csv,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+HK,Hong Kong,MTR,金鐘,ADM,East Rail · Island · South Island · Tsuen Wan,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://opendata.mtr.com.hk/data/mtr_lines_and_stations.csv,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+HK,Hong Kong,MTR,尖沙咀,TST,Tsuen Wan,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://opendata.mtr.com.hk/data/mtr_lines_and_stations.csv,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+HK,Hong Kong,MTR,尖東,ETS,Tuen Ma,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://opendata.mtr.com.hk/data/mtr_lines_and_stations.csv,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+HK,Hong Kong,MTR,佐敦,JOR,Tsuen Wan,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://opendata.mtr.com.hk/data/mtr_lines_and_stations.csv,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+HK,Hong Kong,MTR,旺角,MOK,Kwun Tong · Tsuen Wan,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://opendata.mtr.com.hk/data/mtr_lines_and_stations.csv,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+HK,Hong Kong,MTR,旺角東,MKK,East Rail,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://opendata.mtr.com.hk/data/mtr_lines_and_stations.csv,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+HK,Hong Kong,MTR,油麻地,YMT,Kwun Tong · Tsuen Wan,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://opendata.mtr.com.hk/data/mtr_lines_and_stations.csv,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+HK,Hong Kong,MTR,太子,PRE,Kwun Tong · Tsuen Wan,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://opendata.mtr.com.hk/data/mtr_lines_and_stations.csv,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+HK,Hong Kong,MTR,銅鑼灣,CAB,Island,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://opendata.mtr.com.hk/data/mtr_lines_and_stations.csv,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+HK,Hong Kong,MTR,灣仔,WAC,Island,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://opendata.mtr.com.hk/data/mtr_lines_and_stations.csv,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+HK,Hong Kong,MTR,九龍,KOW,Airport Express · Tung Chung,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://opendata.mtr.com.hk/data/mtr_lines_and_stations.csv,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+HK,Hong Kong,MTR,柯士甸,AUS,Tuen Ma,,,,,,,,,,표지 순서,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.mtr.com.hk/archive/en/services/layouts/aus.pdf,2026-12-28,"Selected signs only. Check gates, fares and accessibility on site.",partial
+HK,Hong Kong,MTR,機場,AIR,Airport Express,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://opendata.mtr.com.hk/data/mtr_lines_and_stations.csv,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+HK,Hong Kong,MTR,欣澳,SUN,Disneyland Resort · Tung Chung,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://opendata.mtr.com.hk/data/mtr_lines_and_stations.csv,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+HK,Hong Kong,MTR,迪士尼,DIS,Disneyland Resort,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://opendata.mtr.com.hk/data/mtr_lines_and_stations.csv,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+HK,Hong Kong,MTR,東涌,TUC,Tung Chung,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://opendata.mtr.com.hk/data/mtr_lines_and_stations.csv,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+HK,Hong Kong,MTR,海洋公園,OCP,South Island,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://opendata.mtr.com.hk/data/mtr_lines_and_stations.csv,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+HK,Hong Kong,MTR,香港西九龍站,,High Speed Rail,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.mtr.com.hk/archive/en/services/layouts/aus.pdf,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+SG,Singapore,SMRT,樟宜机场,CG2,East-West,,,,,,,,,,표지 순서,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.changiairport.com/en/at-changi/transport-and-directions/transferring-between-terminals-jewel.html,2026-12-28,"Walk starts at T2 Level 3, not at the MRT platform. No verified step-free route.",partial
+SG,Singapore,SMRT,丹那美拉,EW4,East-West,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver251126)_TEL-DTL3e.pdf,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+SG,Singapore,SMRT · SBS Transit,博览,CG1 · DT35,East-West · Downtown,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver251126)_TEL-DTL3e.pdf,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+SG,Singapore,SMRT,政府大厦,NS25 · EW13,North-South · East-West,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver251126)_TEL-DTL3e.pdf,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+SG,Singapore,SMRT,莱佛士坊,NS26 · EW14,North-South · East-West,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver251126)_TEL-DTL3e.pdf,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+SG,Singapore,SMRT · SBS Transit,多美歌,NS24 · NE6 · CC1,North-South · North East · Circle,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver251126)_TEL-DTL3e.pdf,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+SG,Singapore,SMRT,乌节,NS22 · TE14,North-South · Thomson-East Coast,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver251126)_TEL-DTL3e.pdf,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+SG,Singapore,SMRT,索美塞,NS23,North-South,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver251126)_TEL-DTL3e.pdf,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+SG,Singapore,SMRT · SBS Transit,武吉士,EW12 · DT14,East-West · Downtown,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver251126)_TEL-DTL3e.pdf,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+SG,Singapore,SBS Transit,牛车水,NE4 · DT19,North East · Downtown,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver251126)_TEL-DTL3e.pdf,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+SG,Singapore,SBS Transit,小印度,NE7 · DT12,North East · Downtown,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver251126)_TEL-DTL3e.pdf,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+SG,Singapore,SBS Transit · SMRT,海湾舫,DT16 · CC34,Downtown · Circle,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver251126)_TEL-DTL3e.pdf,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+SG,Singapore,SMRT,滨海湾,NS27 · TE20 · CC33,North-South · Thomson-East Coast · Circle,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver251126)_TEL-DTL3e.pdf,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+SG,Singapore,SBS Transit · SMRT,宝门廊,DT15 · CC4,Downtown · Circle,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver251126)_TEL-DTL3e.pdf,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+SG,Singapore,SMRT,滨海中心,CC3,Circle,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver251126)_TEL-DTL3e.pdf,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+SG,Singapore,SMRT · SBS Transit,港湾,CC29 · NE1,Circle · North East,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver251126)_TEL-DTL3e.pdf,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+SG,Singapore,SMRT · SBS Transit,欧南园,EW16 · NE3 · TE17,East-West · North East · Thomson-East Coast,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver251126)_TEL-DTL3e.pdf,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+SG,Singapore,SBS Transit,克拉码头,NE5,North East,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver251126)_TEL-DTL3e.pdf,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+SG,Singapore,SMRT,滨海湾花园,TE22,Thomson-East Coast,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver251126)_TEL-DTL3e.pdf,2026-12-28,Station identity only. No verified step-free route or live status.,partial
+SG,Singapore,SMRT,兀兰,NS9 · TE2,North-South · Thomson-East Coast,,,,,,,,,,,D,미확인,미연동,미검증,검색 및 현지 표지,https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver251126)_TEL-DTL3e.pdf,2026-12-28,Station identity only. No verified step-free route or live status.,partial

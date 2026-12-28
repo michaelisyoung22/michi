@@ -1,0 +1,54 @@
+*{box-sizing:border-box}
+body{--blue:#1253da;--ink:#101c37;--radius:24px;margin:0;background:#edf2f9;color:var(--ink);font:1rem/1.5 system-ui,sans-serif;line-break:strict;overflow-wrap:anywhere}
+main{max-width:620px;min-height:100dvh;margin:auto;background:#fff;padding:max(10px,env(safe-area-inset-top)) clamp(14px,4vw,26px) 48px}
+main>img{animation:enter .25s}
+button,a,input{font:inherit;color:inherit;border:none;background:transparent;min-height:44px;min-width:44px;cursor:pointer;font-weight:640}
+button,a,header,nav,label,.tools{display:flex;align-items:center;justify-content:space-between;gap:8px}
+button:active{opacity:.65}
+nav{background:#eff3fa;border-radius:16px;padding:3px}
+nav button{flex:1;justify-content:center;font-size:.875rem;border-radius:13px;gap:4px;padding:2px}
+.on{color:white;background:var(--ink)}
+header{margin:12px 0 20px}
+.brand{font-size:1.6rem;letter-spacing:-1px;font-weight:850;padding:0;margin-right:auto}
+.back{font-size:2rem;justify-content:center}
+.hero{isolation:isolate;position:relative;background:var(--blue);border-radius:var(--radius);color:white;overflow:hidden;min-height:210px;display:flex;align-items:center}
+.art{position:absolute;inset:0;background:url(lines.svg) right center/cover no-repeat;mask-image:linear-gradient(90deg,transparent 25%,black 85%);z-index:-1}
+.hero img{position:absolute;width:27%;right:1%;bottom:-5%}
+.copy{padding:24px;width:75%}
+strong{font-size:.875rem;letter-spacing:.055em}
+h1,h2{font-size:clamp(1.75rem,7vw,2.35rem);letter-spacing:-.04em;line-height:1.14;margin:10px 0;word-break:keep-all}
+h2{font-size:1.6rem}
+.panel,article,.map,.row{animation:enter .22s ease-out}
+.tools{margin:14px 0 8px;color:var(--blue);flex-wrap:wrap}
+label{padding:6px 14px;min-height:60px;border:2px solid var(--blue);border-radius:16px;color:var(--blue);margin:12px 0}
+input{flex:1;min-width:0;width:100%;color:var(--ink);font-weight:500;cursor:text}
+.row{width:100%;padding:17px 8px;border-bottom:1px solid #dae1ee;text-align:left;font-size:1.125rem}
+.row span span,.row>span:last-child,a{color:var(--blue)}
+small{display:block;font-size:.875rem;color:#50617a;font-weight:500}
+.map{display:block;margin:16px 0}
+.map img{width:100%;display:block;border:1px solid #dae1ee;border-radius:var(--radius)}
+article{padding:20px;background:#eff5ff;border-radius:var(--radius);margin:18px 0}
+.primary{display:flex;width:100%;background:var(--blue);color:white;justify-content:center;border-radius:14px;min-height:54px;margin:16px 0;padding:10px;text-decoration:none}
+ol{padding:0 0 0 16px;list-style:none}
+li{padding:8px 16px;border-left:3px solid #aec2df;position:relative}
+li:before{content:'';background:white;border:3px solid currentColor;position:absolute;width:9px;height:9px;left:-9px;top:13px;border-radius:50%}
+.active{color:var(--blue);font-weight:800;border-color:currentColor}
+[data-theme=A]{--blue:#174fb6;--radius:18px}
+[data-theme=A] .hero{color:var(--ink);background:#f3f7fc;min-height:144px}
+[data-theme=A] .art{opacity:.42;filter:grayscale(.7)}
+[data-theme=A] strong{display:none}
+[data-theme=A] label{background:white;border:0;box-shadow:0 4px 28px #24355f24}
+[data-theme=A] .panel{display:flex;flex-direction:column}
+[data-theme=A] label{order:-1}
+[data-theme=B]{--blue:#005645;--radius:6px}
+[data-theme=B] .hero{background:#122038;color:#d2ff43;min-height:240px}
+[data-theme=B] .on,[data-theme=B] .primary{background:#cff950;color:#10203a;border-radius:6px}
+[data-theme=B] h1{font-weight:950;text-transform:uppercase;font-size:2.5rem}
+[data-theme=B] .row{border-bottom:2px solid #122038}
+[data-theme=B] .active{background:#cff950;color:#122038}
+[data-theme=B] article{background:#ebf6f1}
+@keyframes enter{from{opacity:.3;transform:translateY(5px)}}
+@media(max-width:370px){nav button span{display:none}.copy{padding:14px}.tools button{font-size:.875rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+main:has(>img:only-child){display:flex;align-items:center;justify-content:center;gap:12px;font-weight:850;font-size:2rem}
+li button{padding:0;text-align:left}
