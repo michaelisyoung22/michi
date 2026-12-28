@@ -217,7 +217,7 @@ function draw(){
  const list=guide(),kr=r.country==='KR',isSeoul=r.id==='0150'
  const save=button('save',saved.includes(key(r,lift))?'★ '+t(37):'☆ '+t(36),'save')
  const target=kr?(isSeoul?'1호선':selectedExit?selectedExit+'번 출구':''):selected(r).steps?.at(-1)||''
- const staff=()=>rideTools(lang,r.country,r.local,target,screen==='walk',false)
+ const staff=()=>rideTools(lang,r.country,r.country==='SG'?r.en:r.local,target,screen==='walk',false)
  const boundary=selected(r).transfer_to
  const finish=boundary?['Transfer signs','환승 표지 확인','乗り換え表示を確認','确认换乘标志','確認轉乘指示'][lang]:t(44)
  const point=i=>describe(list[i][1])

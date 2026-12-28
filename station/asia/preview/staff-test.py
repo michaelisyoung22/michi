@@ -20,6 +20,7 @@ with sync_playwright() as pw:
   card.locator('footer button').last.click()
   assert card.locator('section').get_attribute('lang')==lang
   assert term in card.locator('p').inner_text()
+  if query=='CG2':assert 'Changi Airport' in card.inner_text()
   assert card.evaluate('el=>el.scrollWidth<=el.clientWidth')
   card.screenshot(path='/tmp/'+query+'card.png')
   t.keyboard.press('Escape')
