@@ -16,6 +16,10 @@ const facilities=a=>Boolean(a.elev?.length||a.lift.length||a.lift9?.length);
 function notify(msg){const el=$('#toast');el.textContent=msg;el.hidden=false;clearTimeout(timers.toast);timers.toast=setTimeout(()=>el.hidden=true,3500)}
 // Short, text-first path through the same station, door and routing data.
 let quickIntent='',simpleMode=false
+function guideExtras(liftOnly=false,active=true){
+ const dest=liftOnly?'':state.tab==='transfer'&&S[state.dest]?nmKo(S[state.dest]):building()?place12(building()):state.exit?state.exit+'번 출구':''
+ return rideTools([1,0,2,3,4][lang],'KR',nmKo(S[state.id]),dest,active,liftOnly)
+}
 function quickHome(){
  quickIntent=''
  const a=S[state.id],here=onPlatform()&&state.anchorKey===currentKey()&&state.door
@@ -86,7 +90,7 @@ function quickLift(position=0){
  if(omitted&&!valid){
   liftReport={key:o.key}
   const read=[excluded,stopped,noLift].join('. ')
-  show('quickLift',t('lift'),`<div class="qbox liftCues"><section role="alert"><small>${esc(excluded)}</small><h3>${stopped}</h3><p>${noLift}</p></section>
+  show('quickLift',t('lift'),`<div class="qbox liftCues"><section role="alert"><small>${esc(excluded)}</small><h3>${stopped}</h3><p>${noLift}</p></section>${guideExtras(true,false)}${liftStatusLink()}
   ${bt('qread',icon('volume-2',20)+sayAgain(),'qoption')}${bt('qcorrect',fixName(),'qoption')}${restore}${bt('quick',t('prev'),'qoption')}</div>`)
   modal.querySelector('.liftCues').dataset.read=read
   announce(read)
@@ -124,6 +128,7 @@ function quickLift(position=0){
  ${valid&&done&&!omitted?'<p>'+esc([levels,o.equipment?.[2]?unitName()+' '+o.equipment[2]:''].filter(Boolean).join(' · '))+'</p><small>'+note+'</small>':''}</section>
  ${valid&&!done?bt('qconfirm',icon('check',20)+esc(label),'qaction'):''}
  <div class="qtools">${bt('qread',icon('volume-2',20)+sayAgain(),'qoption')}${bt('qcorrect',icon('locate-fixed',20)+fixName(),'qoption')}</div>
+ ${guideExtras(true,valid&&!done)}${liftStatusLink()}
  ${valid?bt('qexclude',esc(o.target)+' · '+unavailable,'liftExclude'):''}${restore}
  ${liftCue?bt('qprevious',icon('chevron-left',18)+t('prev'),'qoption'):''}
  ${bt('equipment',t('lift')+' · '+tr('번호와 층','IDs and floors','番号・階','编号和楼层'),'qoption')}${bt('quick',tr('간편 안내','Quick guide','かんたん案内','简明指引'),'qoption')}</div>`)
@@ -207,7 +212,7 @@ function quickGuide(){
  ${levels.length>1?'<div class="qlevels">'+levels.join(' → ')+'</div>':''}
  <h2>${esc(s.title)}</h2>${floors?'<strong>'+esc(floors)+'</strong>':''}<p>${esc(s.body)}</p>
  ${followLift?bt('qlift',icon('lift',20)+tr('문 번호를 하나씩 확인하며 이동','Check door numbers along the way','ドア番号を順に確認','逐步核对车门编号'),'qaction'):''}</section>
- <div class="qtools">${bt('replay',icon('volume-2',18)+sayAgain())}${bt('equipment',t('lift'))}${bt('reanchor',fixName())}</div>
+ <div>${guideExtras()}<div class="qtools">${bt('replay',icon('volume-2',18)+sayAgain())}${bt('equipment',t('lift'))}${bt('reanchor',fixName())}</div></div>
  <div class="qactions">${bt('back',t('prev'),'qoption','',!state.step?'disabled':'')}${bt('next',state.step+1===steps.length?t('finish'):t('next'),'qaction')}</div></div>`
 }
 
@@ -297,7 +302,7 @@ function guidance(){
  ${bt('qsimple',tr('글로 보기','Text directions','文字案内','文字指引'),'verifybar')}
  ${s.record12?'<p class="micro">'+tr('국토교통부 환승 경로 · 현장 표지 우선','MOLIT route · check local signs','国土交通部経路・現地表示優先','国土交通部路线 · 以现场为准')+'</p>':''}${hint(t('confirm'),last?0:2)}
  ${lang?bt('help',icon('user-round',16)+helpTitle(),'helpbtn'):''}
- <div class="stepbuttons">${bt('back',icon('chevron-left',18)+t('prev'),'backbtn','',!state.step?'disabled':'')}${bt('next',(last?r?t('arrive'):t('finish'):t('next'))+icon(last?'check':'chevron-right',20),'primary')}</div></div>`
+ ${guideExtras()}<div class="stepbuttons">${bt('back',icon('chevron-left',18)+t('prev'),'backbtn','',!state.step?'disabled':'')}${bt('next',(last?r?t('arrive'):t('finish'):t('next'))+icon(last?'check':'chevron-right',20),'primary')}</div></div>`
 }
 function compactPlan(a,transfer){
  const start=onPlatform()?[lineName(state.from),state.anchorKey===currentKey()?state.door:''].filter(Boolean).join(' · '):srcText(a,state.from)

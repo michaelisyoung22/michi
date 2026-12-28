@@ -1,0 +1,15 @@
+.ride{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.ride small:empty{display:none}
+body .ride button,body #modal .ride button,body dialog.staffSheet button{background:var(--surface,#fff);color:var(--fg,#162238);border:1px solid var(--edge,#aabbcd);display:inline-flex;align-items:center;justify-content:center;font:600 .94rem/1.4 system-ui;min-height:44px;min-width:44px;flex:1 1 auto;border-radius:16px;padding:9px 12px;white-space:normal;word-break:keep-all}
+.ride button[aria-pressed=true],dialog.staffSheet button[aria-pressed=true]{background:#1257c8!important;color:white!important}
+.ride button[aria-pressed=true]:before,dialog.staffSheet button[aria-pressed=true]:before{content:'✓ ';margin-right:4px}
+.ride button:disabled{opacity:.65}
+dialog.staffSheet{position:fixed;box-sizing:border-box;inset:0;margin:auto;width:min(94vw,490px);max-height:92dvh;overflow:auto;padding:0;border:none;border-radius:24px;background:var(--base,#fff);color:var(--fg,#182239)}
+dialog.staffSheet::backdrop{background:#0c1727aa;backdrop-filter:blur(8px)}
+dialog.staffSheet>div{padding:20px}
+dialog.staffSheet h2{font:750 1.6rem/1.35 system-ui;margin:4px 0 18px;overflow-wrap:anywhere}
+dialog.staffSheet section{margin-top:16px}
+dialog.staffSheet p{font:700 1.5rem/1.5 system-ui;word-break:normal}
+dialog.staffSheet footer{display:flex;flex-wrap:wrap;gap:8px;position:static;padding:0;background:none}
+.rideChanged{outline:3px solid #468eff;outline-offset:2px;border-radius:16px}
+@media(prefers-reduced-motion:no-preference){.rideChanged{animation:rideCue 1.2s both}@keyframes rideCue{0%,45%{outline-color:#468eff}100%{outline-color:transparent}}}

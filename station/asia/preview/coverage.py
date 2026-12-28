@@ -11,7 +11,7 @@ with open(root.parent/'STATION_COVERAGE.csv','w',encoding='utf-8-sig') as out:
    k=c=='kr'
    x=records.get(r.get('id'),{})
    path=' / '.join(r.get('steps',[])+[s for plan in r.get('routes',[]) for s in plan['steps']])
-   model=r.get('code') in ('TST','ETS') or r.get('steps') or (c=='jp' and r.get('routes') and r['en'] in ['Hakata','Shinjuku','Shibuya','Umeda','Osaka','Kyoto'])
+   model='正面へ約10 m / JR新幹線中央口' in path or r.get('code') in ('TST','ETS') or r.get('steps') or (c=='jp' and r.get('operator')!='Kintetsu' and r.get('routes') and r['en'] in ['Hakata','Shinjuku','Shibuya','Umeda','Osaka','Kyoto'])
    row=[c.upper(),r['city'],r.get('operator'),r['local'],r.get('code'),r['line'],x.get('numbered_exits'),
         x.get('gtx_platform'),x.get('direction_specific_levels') or ' / '.join(str(p['floors']) for p in r.get('routes',[]) if p.get('floors')),'일부' if 'エレベーター' in path else '',None,None,
         x.get('directions_with_door_links'),x.get('transfer_records'),x.get('passage_records'),

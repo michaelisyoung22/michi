@@ -50,3 +50,11 @@
 - [ODPT 공개 API](https://api-public.odpt.org/api/v4/odpt:TrainInformation?odpt:operator=odpt.Operator:Toei)를 사용자가 버튼을 눌렀을 때만 호출한다. 키와 쿠키를 사용하지 않고 선택한 역·사용자 위치도 보내지 않는다. 응답의 발행 시각과 명시된 유효기간을 확인하며 최대 5분이 지나면 숨긴다. 연결 실패, 시각 이상, 누락은 정보 없음이다. 열차 도착 예정 시각 및 실측 위치는 제공하지 않는다.
 - 로컬 Chromium 320×568에서 23:32 JST 신주쿠 E-27·S-01의 최신 공지를 실제로 조회했다. node live-test.mjs는 운영사·노선 불일치와 잘못된 날짜, 미래 시각 및 만료 공지를 검사한다.
 - JR 동일본 간토, JR 서일본 긴키, Osaka Metro와 도쿄메트로 각 노선의 공식 운행 정보 페이지를 연결했다. 싱가포르 LTA의 [공식 운행 조회](https://mytransport.sg/trainstatus)는 동일 출처 제한이 있어 별도 창으로 연결한다. 서울교통공사 운행도는 공식 HTML을 확인했고 내부 통신을 복제하지 않았다.
+
+## 엘리베이터 운휴 확인과 싱가포르 피드 재검토
+
+2026-12-28 UTC에 도쿄메트로 12개 역의 공식 역 페이지에서 운휴 표의 위치를 확인했다. 신주쿠, 시부야, 도쿄, 이케부쿠로, 우에노, 아사쿠사, 긴자, 아키하바라, 오모테산도, 롯폰기, 신바시, 오시아게에 적용한다. 예를 들어 [신주쿠역 운휴표](https://www.tokyometro.jp/station/shinjuku/index.html#evStopInfo)는 해당 월과 다음 달 점검 일정을 제공한다. 休止는 표시된 기간의 종일 운휴, 点検은 일시 정지 가능성을 뜻한다. 공식 표로 이동하고 일본어를 읽기 어려우면 앱의 표 해설과 역무원 요청 문장을 이용한다.
+
+자료를 자동으로 가져오는 기능은 없다. 도쿄메트로의 조회 응답에서 다른 출처의 읽기 권한을 확인하지 못했고 역 페이지의 프레임 삽입도 제한된다. 원본을 저장하거나 복제하지 않는다. 월별 계획에 없는 고장은 반영되지 않을 수 있다. 운행 가능 여부, 접근성 판정, 경로 가중치는 바꾸지 않는다.
+
+[LTA DataMall](https://datamall.lta.gov.sg/content/datamall/en/dynamic-data.html)의 GTFS Realtime Train Trip Updates 공개 예시에는 과거 시각의 서명 URL이 들어 있다. 예시 메타데이터의 서비스 주소에 인증 없는 GET을 시도한 결과 HTTP 404가 반환됐다. [공식 API 등록](https://datamall.lta.gov.sg/content/datamall/en/request-for-api.html)은 이메일, 용도와 수동 확인을 요구한다. 실제 피드의 현행 경로 및 이용 권한을 재확인하기 전까지 예시 데이터를 사용하지 않는다. SMRT 정비 일정 페이지에서도 역별 실시간 승강기 상태를 확인하지 못했다.

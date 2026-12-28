@@ -1,3 +1,8 @@
+# 한국 16f · 글로벌 17e
+서울교통공사 [승강기 가동현황](https://data.seoul.go.kr/dataList/OA-15994/S/1/datasetView.do)은 매시간 갱신되는 공식 자료를 직접 확인하도록 연결한다. [서울 도착 정보](https://data.seoul.go.kr/dataList/OA-12764/A/1/datasetView.do)는 실제 인증키로 이용 범위와 서버 측 보관 환경 확인 필요. 도쿄메트로 점검 예정표 및 LTA 등록은 preview/ASIA.md, 긴테쓰 교토 환승은 preview/JP.md 참조.
+
+## 이전 기록
+
 # 데이터와 권리
 한국은 [기존 출처](SOURCES.md)와 [권리 안내](README.md)를 참조한다. 기존 data.js에서 검색 필드만 추출한다. 조회일과 검증일을 모르면 null로 둔다. 상용화 전 heights.json의 CC BY-NC 자료를 교체하고 ODbL 표시와 공유 조건을 재검토한다.
 일본은 [운영사별 대조](preview/JP.md), 홍콩·싱가포르는 [공식 자료와 운행 피드](preview/ASIA.md)를 참조한다. 원본 재배포 없이 사실과 링크를 기록했다. 각 국가 JSON의 verified_at은 문서 확인일이다.

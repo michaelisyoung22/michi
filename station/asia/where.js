@@ -262,11 +262,24 @@ function refreshDoor(){
  $('#dsummary').innerHTML=needDir?'<strong>'+tr('표지판의 다음 역을 선택하세요.','Select the next stop shown on the sign.','表示された次の駅を選択してください。','请选择标志上的下一站。')+'</strong>':note+fallback+(valid?'<strong>'+doorName(m)+' · '+(V12.pfdir[k+':'+e.dir]||localDetail(FIX.f[k]?.[0])||floor9(state.id,e.l)||nm(S[state.id]))+'</strong>':e.start?no:'')+(rec?opts.join(''):doorSupport());
  $('[data-act="dapply"]').disabled=needDir||!valid
 }
+// Seoul Open Data OA-15994 is refreshed hourly. It is not a live safety signal.
+function liftStatusLink(){
+ const station=S[state.id],line=state.from
+ const metro=/^[1-8]$/.test(line)
+ const title=metro?tr('서울교통공사 승강기 가동현황 · 매시 갱신','Seoul Metro lift status · Hourly','ソウル交通公社の稼働状況・毎時更新','首尔交通公社电梯状态 · 每小时更新'):tr('운행 여부 확인','Check lift service','運転状況の確認','确认电梯状态')
+ const help=tr('자료가 없거나 현장과 다르면 탑승하지 말고 역무원에게 문의하세요.','If information is missing or conflicts with signs, do not board. Ask staff.','情報がない場合や表示と異なる場合は利用せず、駅員にご相談ください。','资料缺失或与现场不符时请勿乘坐，请咨询工作人员。')
+ const lookup=metro?tr('공사 관할 역만 해당합니다. 역명과 호기, 갱신 시각을 대조하세요.','Seoul Metro stations only. Match the station, unit and update time.','公社の管理駅のみ。駅名・号機・更新時刻を確認。','仅限公社管辖车站。请核对站名、设备和更新时间。'):''
+ const link=metro?external('https://data.seoul.go.kr/dataList/OA-15994/S/1/datasetView.do',tr('공식 가동현황 열기','Open official status (Korean)','公式情報を開く（韓国語）','打开官方状态（韩语）')):''
+ const label=[station.n,/^\d$/.test(line)?line+'호선':L[line]?.[0]].filter(Boolean).join(' · ')
+ return `<details class="field12"><summary style="min-height:44px;padding-block:10px;cursor:pointer">${title}</summary>
+ <b lang="ko">${esc(label)}</b><small>${lookup} ${help}</small>${link}
+ <small>${helpTitle()}</small><p lang="ko">지금 이용 가능한 엘리베이터와 계단 없이 이동할 수 있는 길을 알려 주세요.</p></details>`
+}
 function facilityDetails(){
  const o=calcOrigin(),k=o.k,ev=evList(k),es=FIX.s[k]||[],a=S[state.id];
  const format=(r)=>`<div class="equiprow"><b>${esc(localDetail(r[0]))}</b><span>${esc(r.slice(1,-1).map(localDetail).join(' · '))}</span><code>${esc(r.at(-1)||"—")}</code></div>`;
  show('equipment',nm(a,true)+' · '+lineName(state.from),`<p class="explain">${tr('현장 은색 스티커의 승강기 번호와 운행 층을 대조하세요. 운행 여부는 현장에서 확인하세요.','Match the equipment ID and floors on site. Check service locally.','現地で機器番号・停止階・運行状況を確認。','请核对设备号、停靠楼层及运行状态。')}</p>
- ${stickerRows12()}${o.record?`<h4>${nm(S[o.dir])} · ${doorName()}</h4>${deviceTypes.map(v=>o.record[v].length?`<p>${devName(v)}　${o.record[v].join(' / ')}</p>`:'').join('')}`:doorSupport()}
+ ${liftStatusLink()}${stickerRows12()}${o.record?`<h4>${nm(S[o.dir])} · ${doorName()}</h4>${deviceTypes.map(v=>o.record[v].length?`<p>${devName(v)}　${o.record[v].join(' / ')}</p>`:'').join('')}`:doorSupport()}
  ${ev.length?`<h4>${t('lift')}</h4>`+ev.map(format).join(''):''}
  ${es.length?`<h4>${t('escalator')}</h4>`+es.map(format).join(''):''}
  ${a.imgs.length?opt('view:original','map',t('original')):''}${opt('sources','info',t('src'))}`)

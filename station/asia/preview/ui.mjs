@@ -2,11 +2,12 @@ import {rings,speak,purpose} from './assist.mjs'
 import {demo} from './fare.mjs'
 import {pedometer} from './steps.mjs'
 let stopCounting,voice=false
-import {alternateStarts,matchSign,readPhoto,rotation} from './scan.mjs'
+import {alternateStarts,signCandidates,nearby,readPhoto,rotation} from './scan.mjs'
 import {live} from './live.mjs'
 let stopRotation
 let destination=-1,model=false,stopModel
 function canModel(r){
+ if(r.operator==='Kintetsu')return selected(r).steps?.join('|')==='近鉄ホーム前方の改札口を出る|正面へ約10 m|JR新幹線中央口'
  if(['TST','ETS'].includes(r.code)&&selected(r).steps?.length)return true
  return destination<0?!!r.steps?.length:r.country==='JP'&&
  ['Hakata','Shinjuku','Shibuya','Umeda','Osaka','Kyoto'].includes(r.en)&&
@@ -68,18 +69,28 @@ async function load(country){
  }catch{failed.push(country)}
 }
 function results(){
- const found=search(rows,q,city)
- if(near)found.sort((a,b)=>near(a)-near(b))
+ let found=search(rows,q,city)
+ if(near)found=found.filter(r=>near(r)<=3000+near.error).sort((a,b)=>near(a)-near(b))
  const out=$('#results')
  out.innerHTML=''
  if(!q.trim()&&!city&&!near)return
- if(!found.length)out.textContent=t(17)
+ if(near){
+  const msg=document.createElement('p')
+  msg.setAttribute('role','status')
+  msg.textContent='GPS ± '+near.error+' m · '+[
+   'Approximate station distances. Check the platform signs.',
+   '역까지의 직선거리예요. 승강장은 현장 표지로 확인하세요.',
+   '駅までの直線距離です。ホームは案内表示で確認してください。',
+   '到车站的直线距离。请核对站台标志。','到車站的直線距離。請核對月台標誌。'][lang]
+  out.append(msg)
+ }
+ if(!found.length)out.append(document.createTextNode(t(17)))
  let i=0
  function more(){
  for(const r of found.slice(i,i+25)){
  const label=name(r)
  out.insertAdjacentHTML('beforeend',button('row'+rows.indexOf(r),
- `<span><b>${label}</b> ${label===r.local?r.en:r.local}<small>${[r.country,r.city,r.operator,r.line].filter(Boolean).join(' · ')}</small></span> ${rings(r)} ›`,'row'))
+ `<span><b>${label}</b> ${label===r.local?r.en:r.local}<small>${[near?'≈ '+near(r)+' m':null,r.country,r.city,r.operator,r.line].filter(Boolean).join(' · ')}</small></span> ${rings(r)} ›`,'row'))
  }
  i+=25
  if(i<found.length){
@@ -122,7 +133,7 @@ function bindScan(){
    return
   }
   const entries=guide()
-  const matches=matchSign(field.value,entries.map(([floor,raw])=>[station.id?floor:'',raw,sign(raw,lang)]))
+  const matches=signCandidates(field.value,entries.map(([floor,raw])=>[station.id?floor:'',raw,sign(raw,lang)]))
   const isStation=[station.local,station.en,station.code,station.ko].filter(Boolean).some(x=>field.value.trim().toUpperCase()===x.toUpperCase())
   if(isStation){
    status.textContent=name(station)+' · '+t(52)
@@ -205,6 +216,8 @@ function draw(){
  }else{
  const list=guide(),kr=r.country==='KR',isSeoul=r.id==='0150'
  const save=button('save',saved.includes(key(r,lift))?'★ '+t(37):'☆ '+t(36),'save')
+ const target=kr?(isSeoul?'1호선':selectedExit?selectedExit+'번 출구':''):selected(r).steps?.at(-1)||''
+ const staff=()=>rideTools(lang,r.country,r.local,target,screen==='walk',false)
  const boundary=selected(r).transfer_to
  const finish=boundary?['Transfer signs','환승 표지 확인','乗り換え表示を確認','确认换乘标志','確認轉乘指示'][lang]:t(44)
  const point=i=>describe(list[i][1])
@@ -254,10 +267,10 @@ function draw(){
  <h2>${point(step)}</h2>${door?'<small>'+t(8)+' · '+door+'</small>':''}</article>
  ${last?'':'<section class="upcoming"><small>'+t(43)+' · '+list[step+1][0]+'</small>'+point(step+1)+'</section>'}
  <details><summary>${t(42)}</summary>${timeline()}</details>
- <div class="controls">${button('lost',t(14))}${save}</div>
+ ${staff()}<div class="controls">${button('lost',t(14))}${save}</div>
  <footer>${button('next',last&&boundary?finish:t(last?11:10),'primary')}</footer></section>`
  }else if(screen==='lost'){
- html+=`<h2>${t(33)}</h2><p>${t(34)}</p>${scanUI()}<button id="rotation">${t(69)}</button><output id="angle"></output><div id="count"></div>${button('outside',t(40),'row')}${timeline()}${button('setup',t(35),'primary')}`
+ html+=`<h2>${t(33)}</h2><p>${t(34)}</p>${staff()}${scanUI()}<button id="rotation">${t(69)}</button><output id="angle"></output><div id="count"></div>${button('outside',t(40),'row')}${timeline()}${button('setup',t(35),'primary')}`
  }else if(screen==='outside'){
  html+=`<article><h2>${t(41)}</h2><a href="${selected(r).source_url}">${t(16)} ↗</a></article>${button('station',t(35),'row')}${button('reset',t(46),'primary')}`
  }else html+='<article>✓ '+finish+'<h2>'+point(list.length-1)+'</h2>'+(boundary?caution(r)+'<a href="'+selected(r).destination_source+'">'+selected(r).destination_provider+' ↗</a>':t(13))+button('home',t(12),'primary')+'</article>'
@@ -353,10 +366,13 @@ main.onclick=e=>{
  if(!confirm(t(4)))return
  const fail=()=>alert(t(5))
  if(!navigator.geolocation)return fail()
+ const gpsInput=$('input'),initial=q
  navigator.geolocation.getCurrentPosition(({coords:c})=>{
- if(screen!=='home')return
+ if(screen!=='home'||!gpsInput.isConnected||initial!==q)return
+ const distance=nearby(c)
+ if(!distance||!rows.some(r=>distance(r)<=3000+distance.error))return fail()
  city='Seoul Metro Area';q=''
- near=r=>Math.hypot(r.p[0]-c.latitude,(r.p[1]-c.longitude)*Math.cos(c.latitude*Math.PI/180))
+ near=distance
  draw()
  },fail,{timeout:8000});return
  }else screen=a

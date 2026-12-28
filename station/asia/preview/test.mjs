@@ -103,3 +103,15 @@ for(const p of [...busRoutes,...jrShibuya.routes]){
 assert.ok(search(rows,'JR Shibuya Hachiko').includes(jrShibuya))
 assert.ok(search(rows,'M16 한큐 고속버스').includes(m16))
 console.log('JR Shibuya six elevator routes and three Osaka bus terminal routes OK')
+
+const kintetsuKyoto=rows.find(r=>r.operator==='Kintetsu'&&r.en==='Kyoto')
+assert.equal(search(rows,'긴테쓰 교토')[0],kintetsuKyoto)
+assert.equal(kintetsuKyoto.routes.length,3)
+for(const [i,p] of kintetsuKyoto.routes.entries()){
+ assert.equal(purpose(p),'transfer')
+ assert.ok(p.source_url.endsWith('Kyoto_BF_0'+(i+1)+'.pdf'))
+ assert.equal(p.steps[1],['正面へ約10 m','左へ約30 m','右へ約30 m'][i])
+ for(const label of p.steps)for(const lang of [0,1,3,4])assert.notEqual(sign(label,lang),label)
+}
+assert.ok(kintetsuKyoto.routes[2].steps.some(s=>s.includes('横断歩道')))
+console.log('Kintetsu Kyoto · JR Shinkansen, JR West gate and Karasuma transfers OK')

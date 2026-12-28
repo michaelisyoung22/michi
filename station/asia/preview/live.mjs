@@ -174,6 +174,7 @@ function service(container,s,lang){
   a.textContent=label+' ↗'
   box.append(a)
  }
+ if(s.operator==='Tokyo Metro' && liftURL(s))liftCheck(container,s,lang)
  container.append(box)
  if(s.country.toUpperCase()==='JP' && s.city==='Tokyo' && toei[s.en])attachToei(box,s,lang)
 }
@@ -267,4 +268,48 @@ function attachToei(box,s,lang){
   }catch{result.textContent=t[2]}
   finally{clearTimeout(timeout)}
  }
+}
+
+// Tokyo Metro publishes planned lift closures on the station page. Neither an
+// empty table nor a maintenance schedule proves that a lift is operating.
+export function liftURL(station){
+ if(station.operator!=='Tokyo Metro')return null
+ const path=station.source_url?.match(/^https:\/\/www\.tokyometro\.jp\/station\/([a-z-]+)\/(?:accessibility\/)?index\.html$/)
+ return path?'https://www.tokyometro.jp/station/'+path[1]+'/index.html#evStopInfo':null
+}
+const liftText=[
+ ['Elevator outages','Check this month and next','Closed all day during the listed period','Temporary stops possible on the inspection date','Floors','Location','Dates','Planned work only. Confirm availability with staff.'],
+ ['엘리베이터 운휴 확인','이번 달·다음 달 점검표','표시된 기간 내내 종일 운휴','점검일에 일시 정지 가능','정차 층','설치 위치','운휴 기간·점검일','점검 계획만 제공합니다. 현재 운행 여부는 역무원에게 확인하세요.'],
+ ['エレベーター運転停止予定','今月・来月の予定を確認','期間中は終日利用不可','点検日は一時停止の場合あり','停止階','設置場所','休止期間・点検日','予定のみです。現在の運転状況は駅係員にご確認ください。'],
+ ['电梯停运计划','查看本月和下月的安排','所示期间全天停运','检查当天可能暂停运行','停靠楼层','位置','停运期间及检查日期','仅供查询计划。请向车站工作人员确认当前状态。'],
+ ['升降機停用計劃','查看本月及下月安排','所示期間全日停用','檢查當天可能暫停服務','停靠樓層','位置','停用期間及檢查日期','只供查閱計劃。請向車站職員確認目前狀態。']
+]
+function liftCheck(container,station,lang){
+ const t=liftText[lang]||liftText[0]
+ const box=document.createElement('details')
+ const title=document.createElement('summary')
+ title.textContent=t[0]+' · Tokyo Metro'
+ title.style.cssText='cursor:pointer;min-height:44px;padding:12px 0'
+ const link=document.createElement('a')
+ link.href=liftURL(station)
+ link.target='_blank'
+ link.rel='noopener noreferrer'
+ link.textContent=station.local+' · '+t[1]+' ↗'
+ const guide=document.createElement('p')
+ guide.style.whiteSpace='pre-line'
+ const legends=['休止','点検','停止階','設置場所','休止期間 / 点検日']
+ guide.textContent=legends.map((word,i)=>word+' · '+t[i+2]).join('\n')
+ const warning=document.createElement('p')
+ warning.textContent=t[7]
+ const staff=document.createElement('details')
+ const request=document.createElement('summary')
+ request.style.cssText='cursor:pointer;min-height:44px;padding:12px 0'
+ request.textContent=['Show station staff','역무원에게 보여주기','駅係員に見せる','向站务员出示','向車站職員出示'][lang]
+ const ja=document.createElement('p')
+ ja.lang='ja'
+ ja.style.cssText='font-size:1.2rem;line-height:1.6'
+ ja.textContent='現在使えるエレベーターはどこですか？ 階段を使わずに行ける経路を教えてください。'
+ staff.append(request,ja)
+ box.append(title,link,warning,guide,staff)
+ container.append(box)
 }

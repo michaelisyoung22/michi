@@ -102,3 +102,25 @@ export function alternateStarts(station,current,value,translate){
   return labels.some(x=>clean(x)===clean(value))?[d]:[]
  })
 }
+
+// Match complete exit tokens in a longer OCR result, even with line breaks.
+// A station code by itself must never imply a specific platform.
+export function signCandidates(value,labels){
+ const direct=matchSign(value,labels)
+ if(direct.length)return direct
+ const raw=value.normalize('NFKC').toUpperCase()
+ const tokens=raw.match(/(?<![A-Z0-9-])[A-Z]{1,3}[0-9]{1,3}[A-Z]?(?![A-Z0-9-])/g)||[]
+ return [...new Set(tokens.flatMap(token=>matchSign(token,labels)))]
+}
+export function nearby(coords){
+ const {latitude,longitude,accuracy}=coords
+ if(![latitude,longitude,accuracy].every(Number.isFinite)||accuracy<=0||accuracy>1000)return null
+ const distance=r=>{
+  if(!r.p)return Infinity
+  const rad=Math.PI/180
+  const a=Math.sin((r.p[0]-latitude)*rad/2)**2+Math.cos(latitude*rad)*Math.cos(r.p[0]*rad)*Math.sin((r.p[1]-longitude)*rad/2)**2
+  return Math.round(12742000*Math.asin(Math.min(1,Math.sqrt(a))))
+ }
+ distance.error=Math.ceil(accuracy)
+ return distance
+}

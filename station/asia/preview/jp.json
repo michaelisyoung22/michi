@@ -2448,5 +2448,110 @@
         "station_source": "https://www.narita-airport.jp/ja/access/train/"
       }
     ]
+  },
+  {
+    "city": "Kyoto",
+    "en": "Kyoto",
+    "ko": "교토",
+    "local": "京都",
+    "operator": "Kintetsu",
+    "line": "Kintetsu Kyoto Line",
+    "code": "",
+    "aliases": [
+      "近鉄京都駅",
+      "긴테쓰 교토",
+      "킨테츠 교토",
+      "긴테츠 교토",
+      "近鉄京都線",
+      "긴테쓰 교토선",
+      "近畿日本鉄道",
+      "신칸센",
+      "Shinkansen",
+      "JR West Gate",
+      "JR 서쪽 개찰구",
+      "Karasuma Line",
+      "가라스마선",
+      "烏丸線",
+      "近铁京都",
+      "近鐵京都"
+    ],
+    "source_url": "https://www.kintetsu.co.jp/soukatsu/kounai/kyoto.html",
+    "steps": [],
+    "routes": [
+      {
+        "purpose": "transfer",
+        "steps": [
+          "近鉄ホーム前方の改札口を出る",
+          "正面へ約10 m",
+          "JR新幹線中央口"
+        ],
+        "source_url": "https://www.kintetsu.co.jp/station/station_info/pdf/Kyoto_BF_01.pdf",
+        "station_source": "https://www.kintetsu.co.jp/soukatsu/kounai/kyoto.html",
+        "source_provider": "Kintetsu",
+        "source_type": "official_transfer_guide",
+        "license": "No redistribution rights assumed; facts and links only",
+        "retrieved_at": "2026-12-28",
+        "verified_at": "2026-12-28",
+        "effective_date": "2026-01-20",
+        "confidence_level": "high",
+        "verification_status": "official",
+        "limitations": "From Kintetsu only. Distances are approximate. Check fares, tickets, lift service and temporary closures."
+      },
+      {
+        "purpose": "transfer",
+        "steps": [
+          "近鉄ホーム前方の改札口を出る",
+          "左へ約30 m",
+          "階段右のエレベーターで1階分上がる",
+          "約50 m直進",
+          "右手のJR在来線西改札口"
+        ],
+        "source_url": "https://www.kintetsu.co.jp/station/station_info/pdf/Kyoto_BF_02.pdf",
+        "station_source": "https://www.kintetsu.co.jp/soukatsu/kounai/kyoto.html",
+        "source_provider": "Kintetsu",
+        "source_type": "official_transfer_guide",
+        "license": "No redistribution rights assumed; facts and links only",
+        "retrieved_at": "2026-12-28",
+        "verified_at": "2026-12-28",
+        "effective_date": "2026-01-20",
+        "confidence_level": "high",
+        "verification_status": "official",
+        "limitations": "From Kintetsu only. Distances are approximate. Check fares, tickets, lift service and temporary closures."
+      },
+      {
+        "purpose": "transfer",
+        "steps": [
+          "近鉄ホーム前方の改札口を出る",
+          "右へ約30 m",
+          "左側の階段の右脇を約20 m進む",
+          "エレベーターで地上へ",
+          "約5 m先の左側の横断歩道を渡る",
+          "右へ曲がり約100 m直進",
+          "エレベーターで地下通路へ",
+          "通路を約50 m進み左へ",
+          "地下鉄烏丸線 京都駅改札口"
+        ],
+        "source_url": "https://www.kintetsu.co.jp/station/station_info/pdf/Kyoto_BF_03.pdf",
+        "station_source": "https://www.kintetsu.co.jp/soukatsu/kounai/kyoto.html",
+        "source_provider": "Kintetsu",
+        "source_type": "official_transfer_guide",
+        "license": "No redistribution rights assumed; facts and links only",
+        "retrieved_at": "2026-12-28",
+        "verified_at": "2026-12-28",
+        "effective_date": "2026-01-20",
+        "confidence_level": "high",
+        "verification_status": "official",
+        "limitations": "From Kintetsu only. Distances are approximate. Check fares, tickets, lift service and temporary closures."
+      }
+    ],
+    "source_provider": "Kintetsu",
+    "source_type": "official_transfer_guide",
+    "license": "No redistribution rights assumed; facts and links only",
+    "retrieved_at": "2026-12-28",
+    "verified_at": "2026-12-28",
+    "effective_date": "2026-01-20",
+    "confidence_level": "high",
+    "verification_status": "official",
+    "limitations": "From Kintetsu only. Distances are approximate. Check fares, tickets, lift service and temporary closures."
   }
 ]

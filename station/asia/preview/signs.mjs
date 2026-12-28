@@ -191,3 +191,20 @@ for (const id of 'ABCDEF') {
  const level='BC'.includes(id)?1:3
  jp(id+' エレベーターで '+level+'F へ','Take elevator '+id+' to '+level+'F',id+' 엘리베이터로 '+level+'층까지 이동','乘 '+id+' 电梯往 '+level+' 楼','乘 '+id+' 升降機往 '+level+' 樓')
 }
+
+// Kintetsu Kyoto · distances are operator estimates after leaving the gates.
+jp('近鉄ホーム前方の改札口を出る','Leave through the gate at the end of the Kintetsu platform','긴테쓰 승강장 앞쪽 개찰구로 나가기','从近铁站台前方的检票口出站','從近鐵月台前方的閘口出站')
+jp('正面へ約10 m','Go straight about 10 m','앞으로 약 10 m','向前约 10 米','向前約 10 米')
+jp('JR新幹線中央口','JR Shinkansen Central gate','JR 신칸센 중앙 개찰구','JR 新干线中央检票口','JR 新幹線中央閘口')
+jp('左へ約30 m','Turn left and walk about 30 m','왼쪽으로 약 30 m','向左走约 30 米','向左走約 30 米')
+jp('階段右のエレベーターで1階分上がる','Take the elevator to the right of the stairs up one level','계단 오른쪽 엘리베이터로 한 층 올라가기','乘楼梯右侧电梯上行一层','乘樓梯右側升降機上一層')
+jp('約50 m直進','Go straight about 50 m','약 50 m 직진','直行约 50 米','直行約 50 米')
+jp('右手のJR在来線西改札口','JR conventional lines · West gate on your right','오른쪽 JR 일반 열차 서쪽 개찰구','右侧 JR 普通铁路西检票口','右側 JR 普通鐵路西閘口')
+jp('右へ約30 m','Turn right and walk about 30 m','오른쪽으로 약 30 m','向右走约 30 米','向右走約 30 米')
+jp('左側の階段の右脇を約20 m進む','Find the stairs on your left. Take the passage on their right for about 20 m','왼쪽에 계단이 보이면 계단 오른쪽 통로로 약 20 m 이동','看到左侧楼梯后，沿楼梯右边的通道走约 20 米','看到左側樓梯後，沿樓梯右邊的通道走約 20 米')
+jp('エレベーターで地上へ','Take the elevator down to street level','엘리베이터로 지상까지 내려가기','乘电梯下到地面','乘升降機下到地面')
+jp('約5 m先の左側の横断歩道を渡る','Walk about 5 m and cross at the crosswalk on your left','약 5 m 앞 왼쪽 횡단보도 건너기','向前约 5 米，走左侧人行横道过街','向前約 5 米，經左側斑馬線過馬路')
+jp('右へ曲がり約100 m直進','Turn right and go straight about 100 m','오른쪽으로 돌아 약 100 m 직진','右转后直行约 100 米','右轉後直行約 100 米')
+jp('エレベーターで地下通路へ','Take the elevator down to the underpass','엘리베이터로 지하 통로까지 내려가기','乘电梯下到地下通道','乘升降機下到地下通道')
+jp('通路を約50 m進み左へ','Follow the passage for about 50 m, then turn left','통로를 따라 약 50 m 이동 후 왼쪽으로','沿通道走约 50 米后左转','沿通道走約 50 米後左轉')
+jp('地下鉄烏丸線 京都駅改札口','Kyoto Station · Karasuma subway line gate','지하철 가라스마선 교토역 개찰구','地铁乌丸线京都站检票口','地鐵烏丸線京都站閘口')

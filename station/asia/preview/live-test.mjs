@@ -69,3 +69,25 @@ assert.equal(toeiStatus(tof,'Oedo',clock+300000),null)
 assert.equal(toeiStatus(tof,'Oedo',clock-12000),null)
 for(const overrides of [{'dct:valid':'broken'},{'odpt:operator':'odpt.Operator:TokyoMetro'},{'odpt:trainInformationText':{ja:''}}])assert.equal(toeiStatus([{...tof[0],...overrides}],'Oedo',clock),null)
 console.log('Toei operator, line and validity checks passed')
+import {liftURL} from './live.mjs'
+const metros=JSON.parse(readFileSync(new URL('jp.json',import.meta.url))).filter(r=>r.operator==='Tokyo Metro')
+assert.ok(metros.length>=12)
+for(const metro of metros){
+ const link=liftURL(metro)
+ assert.match(link,/^https:\/\/www\.tokyometro\.jp\/station\/[a-z-]+\/index\.html#evStopInfo$/)
+ for(let lang=0;lang<5;lang++){
+  const ui=document.createElement('div')
+  const old=document.createElement
+  document.createElement=tag=>Object.assign(old(tag),{setAttribute(){}})
+  live(ui,{...metro,country:'JP'},lang)
+  document.createElement=old
+  const [summary,a,warning,guide]=ui.children[0].children
+  assert.ok(summary.textContent.includes('Tokyo Metro'))
+  assert.equal(a.href,link)
+  assert.ok(warning.textContent)
+  assert.ok(guide.textContent.includes('点検'))
+ }
+}
+assert.equal(liftURL({...metros[0],operator:'JR East'}),null)
+assert.equal(liftURL({...metros[0],source_url:'https://example.org/station/tokyo/index.html'}),null)
+console.log('Tokyo Metro elevator checks',metros.length)

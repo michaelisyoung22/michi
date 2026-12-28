@@ -8,6 +8,12 @@ const gate = s => !lift(s)&&/改札|Unpaid area/.test(s)&&!/改札(?:口)?(?:前
 const movingStairs=s=>/エスカレーターで(?:上へ|下る)/.test(s)
 const colors = { M08:'#ec303b', M17:'#ec303b', M16:'#db1532', T20:'#694a32', Y11:'#1763a4', CEN:'#1978b7', AUS:'#945327', CG2:'#097860', 'G01/Z01/F16':'#8a6cc9' }
 
+// Kintetsu Kyoto BF-01 gives only the axis and approximate walk length.
+// Camera ranges include standoff for the signs. No fare transaction is simulated.
+export const kyotoLink=r=>r.operator==='Kintetsu'&&r.en==='Kyoto'&&
+ r.steps?.join('|')==='近鉄ホーム前方の改札口を出る|正面へ約10 m|JR新幹線中央口'
+export const linkDepth=(i,t)=>i===0?15-4*ease(t):i===1?11-9*ease(t):2
+
 // Synthetic scene coordinates only. The signs and their order come from the record.
 function scene(ctx, station, i, t) {
   const label = station.steps[i], code = station.code
@@ -19,7 +25,8 @@ function scene(ctx, station, i, t) {
   const hall = osaka ? 4.4 : airport ? 5 : 3.5
   const ceil = osaka && platform ? 5.6 : 3.55
   const isLift = lift(label), isGate = gate(label), escalator=movingStairs(label)
-  const distance = isLift ? 5-3.25*ease(t/.29)-2.72*ease((t-.39)/.2)-2.9*ease((t-.84)/.16)
+  const axis=kyotoLink(station)
+  const distance = axis?linkDepth(i,t):isLift ? 5-3.25*ease(t/.29)-2.72*ease((t-.39)/.2)-2.9*ease((t-.84)/.16)
     : isGate ? 5-3.4*ease(t/.48)-4*ease((t-.68)/.32) : 6-6*t
   const project = (x,y,z) => [320+346*x/z, 188+346*(1.56-y)/z]
   function poly(fill, ...points) {
@@ -82,9 +89,18 @@ function scene(ctx, station, i, t) {
     }
   }
   const d=distance
+  if(axis){
+    // A wayfinding marker, not a reproduction of the station facade.
+    face('#164676',-2.8,1.67,5.6,.84,d)
+    face('#ebf5ff',-2.8,1.64,5.6,.03,d)
+    for(const x of [-1.7,1.7])face('#d0dbe4',x-.15,0,.30,1.64,d)
+    const [x,y]=project(0,1.95,d)
+    ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold '+(125/d)+'px system-ui'
+    ctx.fillText(station.steps[2],x,y,1650/d)
+  }
   if(!isLift || d>1.85 || t>.93){
     // The Korean journey.js ground ribbon, attached to world space.
-    const end=isGate||isLift?Math.max(1.65,d+.3):25
+    const end=axis?d:isGate||isLift?Math.max(1.65,d+.3):25
     const pt=(q,u=0)=>project(u,.032,q)
     lengthwise('#0068fd3d',-.4,.023,.4,.023,1,end)
     lengthwise('#136afa',-.27,.026,.27,.026,1,end)
@@ -144,7 +160,7 @@ function scene(ctx, station, i, t) {
     doors(d+2.6,ease((t-.75)/.1))
     doors(d,ease((t-.28)/.12))
   }
-  if(isGate){
+  if(isGate&&!axis){
     for(const s of [-1,1]){
       const x=s*.55
       lengthwise('#344955',x,0,x,1.03,d,d+1.36)
@@ -198,6 +214,8 @@ function scene(ctx, station, i, t) {
       }
     }
   }
+  // The entrance marker fills the upper view as the walker reaches it.
+  if(axis&&d<4.7)return
   // The fixed overlay keeps typography stable during perspective movement.
   ctx.fillStyle=outside?'#ffe062':'#0d2339'
   ctx.beginPath();ctx.roundRect(92,19,456,66,9);ctx.fill()
@@ -205,7 +223,7 @@ function scene(ctx, station, i, t) {
   ctx.textAlign='center';ctx.fillStyle=outside?'#0d2339':'white'
   ctx.font='700 24px system-ui,sans-serif'
   ctx.fillText(label,327,60,408)
-  const fade=Math.max(i>0?1-t*16:0,i<station.steps.length-1?(t-.94)*16.67:0)
+  const fade=axis?0:Math.max(i>0?1-t*16:0,i<station.steps.length-1?(t-.94)*16.67:0)
   if(fade>0){ctx.fillStyle='rgba(233,243,255,'+clamp(fade)+')';ctx.fillRect(0,0,640,400)}
 }
 
@@ -235,7 +253,7 @@ export function walk3d(container, station, step=0, lang=0) {
   function render(){
     const i=Math.min(limit-1,Math.floor(pos))
     const phase=pos-i
-    scene(ctx,station,i,frame ? phase : .065+phase*.87)
+    scene(ctx,station,i,frame||kyotoLink(station) ? phase : .065+phase*.87)
     if(i!==previous){
       text.textContent=(i+1)+' / '+limit+' · '+sign(station.steps[i],lang)
       slider.setAttribute('aria-valuetext',text.textContent)
@@ -246,7 +264,7 @@ export function walk3d(container, station, step=0, lang=0) {
   function tick(time){
     if(!canvas.isConnected){stop();return}
     const s=station.steps[Math.floor(pos)]
-    const duration=movingStairs(s)?12000:lift(s)?9200:gate(s)?6600:4800
+    const duration=kyotoLink(station)?[4000,8500,1600][Math.floor(pos)]:movingStairs(s)?12000:lift(s)?9200:gate(s)?6600:4800
     if(last)pos=Math.min(limit,pos+Math.min(80,time-last)/duration)
     last=time
     render()
@@ -259,7 +277,7 @@ export function walk3d(container, station, step=0, lang=0) {
   }
   function start(){
     if(pos>=limit)pos=0
-    if(pos===Math.floor(pos))pos+=.065
+    if(!kyotoLink(station)&&pos===Math.floor(pos))pos+=.065
     button.textContent='Ⅱ '+pause
     frame=requestAnimationFrame(tick)
   }
