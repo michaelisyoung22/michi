@@ -19,3 +19,5 @@ assert.deepEqual(kyoto.routes.map(p=>kyotoLink({...kyoto,...p})),[true,false,fal
 assert.equal(linkDepth(0,1),linkDepth(1,0))
 assert.equal(linkDepth(1,1),linkDepth(2,0))
 assert.equal(linkDepth(2,1),2)
+assert.deepEqual(signCandidates('Exit X-A1 / A11K',labels),[])
+assert.deepEqual(signCandidates('Exit A1, Exit A1',labels),[1])

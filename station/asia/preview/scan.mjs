@@ -109,7 +109,7 @@ export function signCandidates(value,labels){
  const direct=matchSign(value,labels)
  if(direct.length)return direct
  const raw=value.normalize('NFKC').toUpperCase()
- const tokens=raw.match(/(?<![A-Z0-9-])[A-Z]{1,3}[0-9]{1,3}[A-Z]?(?![A-Z0-9-])/g)||[]
+ const tokens=raw.split(/[^A-Z0-9-]+/).filter(s=>/^[A-Z]{1,3}[0-9]{1,3}[A-Z]?$/.test(s))
  return [...new Set(tokens.flatMap(token=>matchSign(token,labels)))]
 }
 export function nearby(coords){
