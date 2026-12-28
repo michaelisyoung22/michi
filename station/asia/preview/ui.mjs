@@ -1,4 +1,5 @@
 import {district,mountArea} from './district.mjs'
+import {alignment} from './align.mjs'
 let releaseArea
 import {attachRail} from './directions.mjs'
 import {rings,speak,purpose,cue,cueBadge,hasScene} from './assist.mjs'
@@ -225,6 +226,8 @@ function draw(){
  window.speechSynthesis?.cancel()
  stopRotation?.()
  stopModel?.()
+ const keepArea=screen==='walk'&&!!document.querySelector('.directions #district[open]')
+ let anchors=[]
  releaseArea?.();releaseArea=null
  stopModel=null
  if(screen!=='walk')model=false
@@ -297,12 +300,14 @@ function draw(){
  if(isSeoul)html+=`<label>${t(8)}<input id="door" maxlength="3" placeholder="4-2" value="${door}"></label><small>${t(20)}</small>${button('lift',(lift?'✓ ':'')+t(25),'row')}`
  html+=`<p>${kr?t(27):caution(r)}</p>${!kr||selected(r).destination_operator?staff():''}${button('start',t(9),'primary')}${save}</article>`
  }else if(screen==='walk'){
+ if(!model)anchors=alignment(r,selected(r))
  const last=step+1===list.length
  const page=selected(r).photo_pages?.[step]
  const photo=Number.isInteger(page)&&page>0?
   `<a class="referencePhoto" target="_blank" rel="noopener noreferrer" href="${selected(r).source_url}#page=${page}">${['Compare official photo','공식 사진과 비교','公式写真と照合','查看官方照片','查看官方相片'][lang]} · PDF p.${page} ↗</a>`:''
 
  html+=`<section class="directions">
+ ${anchors.length?district(r,lang,anchors,step,keepArea):''}
  ${modelButton()}
  ${model?'<div id="scene"></div>'+photo:''}
  <div class="controls"><button data-act="speak" aria-pressed="${voice}">${t(74)} ${voice?'●':'○'}</button>${button('repeat',t(75))}</div><small id="voiceStatus" role="status"></small>
@@ -325,7 +330,7 @@ function draw(){
  main.classList.toggle('typing',home&&!!q)
  main.dataset.screen=screen
  main.innerHTML=html
- if($("#district"))releaseArea=mountArea($("#district"),lang)
+ if($("#district"))releaseArea=mountArea($("#district"),lang,anchors,step)
  if(screen==='blocked'){
   window.speechSynthesis?.cancel()
   $('#halt').focus()

@@ -1,4 +1,4 @@
-# 상용화 자료 점검 · 2026-12-28 UTC
+# 무료·무광고 공개 자료 점검 · 2026-12-28 UTC
 
 [접속 기록](audit/access.tsv)의 200은 해당 문서나 파일을 읽은 결과다. 계약, 인증, 배포 허가 또는 전체 데이터의 정확성을 보증하지 않는다. 0은 HTTP 응답 전 연결 실패다.
 
@@ -6,7 +6,7 @@
 
 - 국토교통성 [PLATEAU](https://www.mlit.go.jp/plateau/open-data/)의 2025 지하상가 3D Tiles 4개 권역. [정책](https://www.mlit.go.jp/plateau/site-policy/)의 출처·가공 명시 및 제3자 권리와 개별 법령 예외를 확인한다. Michi가 [원본 목록](preview/geometry/source.json)의 하위 타일 227개에서 DracoPy로 압축을 풀고 바닥·내벽·문·내부설비만 추출했다. glTF Y-up에서 ECEF 상대 좌표와 RTC 중심을 합산한 뒤 각 구역의 지역 동북상 좌표로 회전하고 중심을 옮겼다. 4개 정점 수(uint32 LE) 뒤 삼각형의 XYZ 좌표(int16 LE, 단위 0.025 m)를 담았다. 저장 단위는 측량 정확도를 뜻하지 않는다. 원본 고도와 통행 가능성, 역 시설 경계는 표시하지 않는다. 경로 엔진과 분리했다.
 - [Tesseract.js](https://github.com/naptha/tesseract.js) 및 [tessdata_fast](ocr/MODELS.txt) 언어 4종. Apache-2.0 고지와 원본 해시를 제공한다. 첫 사진 처리 때 해당 모델만 내려받고 사진을 전송하지 않는다. 브라우저가 저장 공간을 정리하면 다시 내려받아야 한다. OCR 결과로 이동을 확정하지 않는다.
-- [홍콩](preview/ASIA.md)과 [일본](preview/JP.md)의 공식 정차·운행 정보 조건은 개별 문서 참조. [서울](services/README.md)의 실시간 도착 정보는 HTTPS 정상 응답과 서버 설정 전에는 꺼 둔다.
+- [홍콩](preview/ASIA.md)과 [일본](preview/JP.md)의 공식 정차·운행 정보 조건은 개별 문서 참조. 국내 도착 정보는 현장 전광판 입력과 [운영사 운행도](https://smss.seoulmetro.co.kr/traininfo/traininfoUserView.do)로 확인한다.
 - OSM 기여자 표시와 ODbL 의무는 [기존 출처](SOURCES.md) 참조. 데이터베이스 파생물과 지도 출력의 배포 조건이 다르다. 역별 원본 도면, 3D 자료와 외부 사진의 상업적 재배포 권리는 별도 검토한다.
 
 ## 대안과 한계
@@ -18,7 +18,7 @@
 
 ## 배포
 
-[GitHub Pages 제한](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)에 따라 상거래나 상용 SaaS가 주목적인 서비스로 전환하기 전에 별도 호스팅을 마련한다. 현재 주소는 프리뷰다. python bundle.py NEW_DIRECTORY 로 새 디렉터리에 정적 검수본을 만든다. 서버 모듈, 비밀값과 테스트를 제외한다. 기존 /station/asia/ 경로와 하위 서비스워커를 유지한다. [Cloudflare Pages 제한](https://developers.cloudflare.com/pages/platform/limits/)을 기준으로 파일 수와 개별 크기를 검사한다. 계정 연결·도메인 선택·권리 확인 전에는 이전하거나 과금하지 않는다. 호스트 변경 시 기존 설치와 로컬 저장은 자동 이전되지 않는다.
+[GitHub Pages 제한](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)을 준수한다. 무료·무광고로 운영하며 이용 자료의 라이선스와 표시 의무를 별도로 확인한다. `python bundle.py NEW_DIRECTORY`로 검수용 정적 배포본을 만든다. 기존 /station/asia/ 경로와 하위 서비스워커를 유지한다.
 
 ## 오픈소스 검토
 

@@ -161,3 +161,12 @@ main header .beta{max-width:7em}
 #district small,#district a{display:block;margin:8px 0;line-height:1.5}
 .districtKeys:not([hidden]){display:flex;gap:5px}
 .districtKeys button{flex:1;min-width:0;justify-content:center;padding:5px;font-size:22px}
+#district .projected{position:relative;margin-top:10px}
+#district .projected canvas{display:block;margin:0}
+#district .projected canvas+canvas{position:absolute;inset:0;pointer-events:none}
+#district .anchorSteps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+#district .anchorSteps button{width:auto;max-width:100%;white-space:normal;text-align:start;font-size:1rem;min-height:44px;overflow-wrap:anywhere}
+#district .anchorSteps [aria-current=step]{background:#ffec59;color:#061b39}
+#district small a{display:inline}
+#district .insetToggle[hidden]{display:none}
+#district .insetToggle[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}

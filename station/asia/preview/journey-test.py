@@ -1,10 +1,16 @@
 from playwright.sync_api import sync_playwright
 import sys
-base=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:3000/asia/'
+from urllib.parse import urlsplit
+base=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:3000/asia/preview/'
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path='/usr/bin/chromium')
  t=b.new_page(viewport=dict(width=390,height=844),has_touch=True)
  errors=[]
+ external=[]
+ def track(request):
+  if request.resource_type in ('xhr','fetch') and urlsplit(request.url).netloc!=urlsplit(base).netloc:
+   external.append(request.url)
+ t.on('request',track)
  t.on('pageerror',lambda err:errors.append(str(err)))
  t.set_default_timeout(9000)
  def tap(a):
@@ -20,6 +26,9 @@ with sync_playwright() as p:
  tap('lang1')
  photo(0)
  pick('M08')
+ assert t.locator('#live button').count()==0
+ assert t.locator('#live a[href$="#evStopInfo"]').count()==1
+ assert t.locator('#live a[href$="/timetable/index.html"]').count()==1
  tap('model')
  t.wait_for_selector('canvas')
  photo(1)
@@ -36,7 +45,7 @@ with sync_playwright() as p:
  tap('next')
  photo(2)
  tap('home')
- pick('Marina Bay Sands')
+ pick('M17')
  photo(3)
  tap('home')
  t.emulate_media(color_scheme='dark')
@@ -53,9 +62,8 @@ with sync_playwright() as p:
  tap('lang4')
  pick('Central')
  photo(6)
- if t.locator('#live button').count():
-  t.locator('#live button').first.click()
-  t.wait_for_timeout(2500)
-  print('MTR',t.locator('#live').inner_text()[:200])
+ assert t.locator('#live button').count()==0
+ assert t.locator('#live a[href$="service_hours_search.php"]').count()==1
+ assert not external,external
  assert not errors,errors
  print('Journey passed',t.url)

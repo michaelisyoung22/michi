@@ -1,3 +1,0 @@
-CREATE TABLE IF NOT EXISTS transit_budget (
- provider TEXT PRIMARY KEY, day TEXT NOT NULL, used INTEGER NOT NULL CHECK (used>0)
-);

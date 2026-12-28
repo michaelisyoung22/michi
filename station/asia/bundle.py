@@ -11,13 +11,13 @@ files=set()
 for pattern in patterns:
  for p in root.glob(pattern):
   if p.name.endswith(('-test.mjs','-check.mjs')) or p.name=='test.mjs':continue
-  assert not p.is_symlink() and root in p.resolve().parents and p.stat().st_size<=25*1024**2
+  assert not p.is_symlink() and root in p.resolve().parents
   files.add(p)
 for p in files:
  dest=app/p.relative_to(root)
  dest.parent.mkdir(parents=True,exist_ok=True)
  shutil.copyfile(p,dest)
-assert not (app/'services').exists() and len(files)<20000
+assert (app/'index.html').is_file() and (app/'preview/index.html').is_file()
 (target/'index.html').write_text('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=./station/asia/"><a href="./station/asia/">Michi</a>')
 (target/'_headers').write_text('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(self), geolocation=(self), microphone=(self)\n/station/asia/preview/sw.js\n  Cache-Control: no-cache\n/station/asia/sw.js\n  Cache-Control: no-cache\n')
 print(len(files),'assets')

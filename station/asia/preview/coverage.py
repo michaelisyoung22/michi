@@ -16,7 +16,7 @@ with open(root.parent/'STATION_COVERAGE.csv','w',encoding='utf-8-sig') as out:
         x.get('gtx_platform'),x.get('direction_specific_levels') or ' / '.join(str(p['floors']) for p in r.get('routes',[]) if p.get('floors')),'일부' if 'エレベーター' in path else '',None,None,
         x.get('directions_with_door_links'),x.get('transfer_records'),x.get('passage_records'),
         'GTX-A → 1' if r.get('id')=='0150' else '이동 요약' if r['en']=='Maihama' else '표지 순서' if path else '',
-        'C' if k or model else 'D','개략' if k and int(x['osm_buildings']) else '미확인','MTR 요청형' if r.get('operator')=='MTR' and r.get('code') else '인근 도에이 운행 공지(도착 정보 제외)' if c=='jp' and r['en'] in ('Shinjuku','Asakusa','Oshiage','Shimbashi','Roppongi') else '미연동','미검증','5개 언어 UI' if k else '5개 언어 UI 및 현지 표지',
+        'C' if k or model else 'D','개략' if k and int(x['osm_buildings']) else '미확인','미연동','미검증','5개 언어 UI' if k else '5개 언어 UI 및 현지 표지',
         'SOURCES.md' if k else r['source_url'],r['verified_at'],'현장 재검증' if k else r['limitations'],r['verification_status']]
    assert len(row)==len(header)
    writer.writerow(row)
