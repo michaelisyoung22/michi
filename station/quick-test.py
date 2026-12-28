@@ -30,6 +30,7 @@ with sync_playwright() as p:
   shot(4)
   print(t.locator('.quickGuide').inner_text(),flush=True)
   assert '주황색' in t.locator('.quickGuide').inner_text()
+  assert t.locator('.quickGuide [data-act=qlift]').is_visible()
   tap('next')
   shot(5)
   tap('stop')

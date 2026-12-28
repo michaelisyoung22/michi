@@ -22,6 +22,7 @@ export function speak(text,lang,failed){
  window.speechSynthesis.speak(u)
 }
 export function purpose(plan){
+ if(plan.purpose==='transfer'||plan.purpose==='out')return plan.purpose
  const end=plan.steps.at(-1)
  if(/^[東西]改札|^西口$|ロビー|チェックイン|ヒルズ|専用口|三番街|地下街|ディズニー|出入口|出口|地上|Ground level|Jewel|Tower|Shopping|Hotel|Shoppes|Gardens|Convention|Museum|Boardwalk|SkyPark|Lobby|バスタ|バスのりば|京都タワー/.test(end))return 'out'
  if(/ホーム|番線|改札口|Station|Line |Express|コンコース|地下鉄|阪急|JR |新幹線|捷運| Line|High Speed Rail|Cable Car/.test(end))return 'transfer'

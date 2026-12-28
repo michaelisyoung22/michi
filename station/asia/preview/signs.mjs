@@ -161,3 +161,14 @@ T2 国際線チェックインカウンター|T2 · International check-in|T2 �
 連絡通路を進む|Follow the connecting passage|연결 통로로 이동|沿连接通道前行|沿連接通道前行
 T3 出発ロビー|T3 · Departures|T3 출발 로비|T3 出发大厅|T3 出發大堂`.split('\n')) jp(...row.split('|'))
 for (const n of [1,2]) jp('エスカレーターで '+n+'F へ','Take the escalator up to '+n+'F','에스컬레이터로 '+n+'층까지 올라가기','乘扶梯上至 '+n+' 楼','乘扶手電梯上至 '+n+' 樓')
+
+// M16 transfer guidance stops at wayfinding signs outside the Metro gates.
+jp('2番線ホーム', 'Platform 2', '2번 승강장', '2 号站台', '2 號月台')
+jp('E階段手前で2番線ホーム側へ', 'Before stairs E, cross to the platform 2 side', 'E 계단 앞에서 2번 승강장 쪽으로 이동', '在 E 楼梯前转至 2 号站台一侧', '在 E 樓梯前轉往 2 號月台一側')
+jp('南改札口へのエレベーター', 'Elevator to the South gate', '남쪽 개찰구로 가는 엘리베이터', '前往南检票口的电梯', '往南閘口的升降機')
+jp('1号出口・阪急三番街方面', 'Toward exit 1 and Hankyu Sanbangai', '1번 출구·한큐 삼번가 방면', '往 1 号出口及阪急三番街', '往 1 號出口及阪急三番街')
+for (const n of ['3A','13','17']) jp(n+'号出口方面', 'Toward exit '+n, n+'번 출구 방면', '往 '+n+' 号出口', '往 '+n+' 號出口')
+jp('JR大阪駅方面', 'Toward JR Osaka Station', 'JR 오사카역 방면', '往 JR 大阪站', '往 JR 大阪站')
+jp('阪神大阪梅田駅方面', 'Toward Hanshin Osaka-Umeda Station', '한신 오사카우메다역 방면', '往阪神大阪梅田站', '往阪神大阪梅田站')
+jp('谷町線 東梅田駅 T20 方面', 'Toward Higashi-Umeda T20 · Tanimachi Line', '다니마치선 히가시우메다역 T20 방면', '往谷町线东梅田站 T20', '往谷町線東梅田站 T20')
+jp('四つ橋線 西梅田駅 Y11 方面', 'Toward Nishi-Umeda Y11 · Yotsubashi Line', '요츠바시선 니시우메다역 Y11 방면', '往四桥线西梅田站 Y11', '往四橋線西梅田站 Y11')

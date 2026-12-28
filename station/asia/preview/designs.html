@@ -1,0 +1,30 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Michi · 디자인 비교</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f9;font:16px/1.45 system-ui;color:#101828;word-break:keep-all}main{max-width:1080px;margin:auto;padding:26px 16px}header{display:flex;align-items:center;gap:10px;font-weight:750;color:#1355cf}h1{letter-spacing:-.06em;font-size:clamp(1.6rem,5vw,2.3rem);margin:18px 0 6px}p{margin:4px 0 16px;color:#47546a}nav{display:flex;gap:4px;background:#dfe6f0;border-radius:18px;padding:4px;position:sticky;top:6px;z-index:1}button{font:inherit;border:0;border-radius:15px;min-height:46px;background:none;flex:1;color:#1b3456;cursor:pointer}button[aria-pressed=true]{background:white;font-weight:750;box-shadow:0 2px 6px #13295514}section{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}article{padding:16px;background:white;border-radius:26px}h2{font-size:1.25rem;margin:2px 0}article img{width:100%;border-radius:20px;display:block;border:1px solid #dde4ef;margin:auto}article div{display:flex;gap:8px;margin:12px 0}a{display:grid;place-items:center;text-decoration:none;flex:1;color:white;background:#1256cc;border-radius:32px;min-height:48px;font-weight:660}a+a{background:#edf3ff;color:#154fba}small{display:block;margin:20px 0;color:#495972}
+@media(max-width:720px){section{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}article{flex:0 0 min(89%,360px);scroll-snap-align:start}article img{max-height:54svh;object-fit:contain;border:none}nav button{font-size:.93rem}}
+</style>
+<main><header><img src="../michi.svg" width="34" alt="">Michi　/　디자인 프리뷰</header>
+<h1>어떤 안내가 가장 잘 보이나요?</h1>
+<p>화면을 선택하고 옆으로 넘겨 보세요. 한국판에서 연신내, 글로벌판에서 우메다를 검색해 직접 사용해 볼 수 있어요.</p>
+<nav aria-label="비교할 화면"></nav><section></section>
+<small>브라우저에서 캡처한 예시입니다. 월렛은 다크 모드, 나머지는 라이트 모드로 촬영했습니다. 세 시안 모두 기기 테마에 대응합니다.</small></main>
+<script>
+const styles=[['glass','A　글래스','반투명 시트와 간결한 목록'],['wallet','B　월렛','목적별로 색을 나눈 교통카드'],['drive','C　큰 글씨','큰 글자와 진한 색의 이동 안내']]
+const screens={station:'역 선택',home:'홈',map:'지도',m16:'환승',walk:'안내'}
+for(const [id,title,caption] of styles){
+ document.querySelector('section').insertAdjacentHTML('beforeend','<article><h2>'+title+'</h2><p>'+caption+'</p><div><a href="../../?look='+id+'">한국판</a><a href="./?look='+id+'">글로벌판</a></div><img data-id="'+id+'"></article>')
+}
+for(const [key,text] of Object.entries(screens)){
+ const btn=document.createElement('button')
+ btn.textContent=text
+ btn.onclick=()=>{
+  document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn))
+  for(const img of document.querySelectorAll('article img')){
+   img.src='review/'+img.dataset.id+key+'.png'
+   img.alt=img.dataset.id+' '+text
+  }
+ }
+ document.querySelector('nav').append(btn)
+}
+document.querySelector('button').click()
+</script></html>

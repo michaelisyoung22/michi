@@ -54,15 +54,44 @@ function quickPick(transfer){
  }
  show('quickPick',t(transfer?'transfer':'exits'),'<div class="qbox">'+bt('quick',t('prev'),'qoption')+options+'</div>')
 }
-function quickLift(){
- const o=calcOrigin(),valid=state.anchorKey===o.key&&state.door&&o.record?.elevator?.length&&o.kind==='elevator'&&o.target&&!o.field
- const title=valid?doorName(o.target)+' · '+t('lift'):tr('인접 문 미확인','Nearest door unknown','最寄りのドアは未確認','最近门号未确认')
- const levels=valid&&o.floor&&o.hall&&o.knownHall?o.floor+' → '+o.hall:''
- const msg=valid?[o.index===o.end?doorName(o.target):shortWalk(o.index,o.end),levels].filter(Boolean).join('\n'):doorSupport()
+// Walk one car at a time. Advance only when the visitor confirms a floor mark.
+let liftCue=0
+function quickLift(position=0){
+ const o=calcOrigin(),valid=state.anchorKey===o.key&&state.door&&o.index>=0&&o.end>=0&&o.kind==='elevator'&&o.record?.elevator?.includes(o.target)&&!o.field
+ const checkpoints=[o.index]
+ if(valid){
+  const width=width12(o.l)
+  for(let i=o.index;i!==o.end;i+=o.sign){
+   const next=i+o.sign
+   if(next===o.end||Math.floor(next/width)!==Math.floor(i/width))checkpoints.push(next)
+  }
+ }
+ liftCue=Math.max(0,Math.min(position,checkpoints.length-1))
+ const here=checkpoints[liftCue],next=checkpoints[liftCue+1],done=next===undefined
+ const current=doorLabel(here),target=done?o.target:doorLabel(next)
+ const direction=o.relative===1?tr('오른쪽','right','右','右'):tr('왼쪽','left','左','左')
+ const adjacent=doorLabel(here+o.sign)
+ const move=o.relative?tr('스크린도어를 보고 '+direction+'으로 가세요.','Face the doors and walk '+direction+'.','ドアに向かって'+direction+'へ。','面向屏蔽门，向'+direction+'走。'):
+ tr('바닥에 적힌 '+adjacent+' 쪽으로 가세요.','Follow the floor numbers toward '+adjacent+'.','足元の '+adjacent+' の方向へ。','朝地面编号 '+adjacent+' 的方向走。')
+ const levels=o.floor&&o.hall&&o.knownHall&&o.hall===o.other?o.floor+' → '+o.hall:''
+ const title=valid?[o.floor,t('lift')+' · '+o.target].filter(Boolean).join('  /  '):tr('인접 문 미확인','Nearest door unknown','最寄りのドアは未確認','最近门号未确认')
+ const action=done?tr('승강장 안쪽에서 엘리베이터 표지를 찾으세요.','Look for the elevator sign inside the platform.','ホーム内側のエレベーター表示を確認。','请查看站台内侧的电梯标志。'):move
+ const label=tr(target+' 확인했어요','I see '+target,target+' を確認','已看到 '+target)
  const note=tr('운행 여부와 연결 층은 현장에서 확인하세요.','Check service and floors on site.','停止階と運行状況は現地で確認。','请现场确认运行情况和停靠楼层。')
- show('quickLift',t('lift'),`<div class="qbox"><h3>${esc(title)}</h3><p role="status">${esc(msg)}</p><small>${note}</small>
- ${bt('qread',icon('volume-2',20)+sayAgain(),'qoption')}${bt('equipment',t('lift')+' · '+tr('번호와 층','IDs and floors','番号・階','编号和楼层'),'qoption')}${bt('quick',t('prev'),'qaction')}</div>`)
- announce([title,msg,note].join('. '))
+ const sequence=valid&&!done?stepWindow(here,next).join(' → '):''
+ const read=valid?[title,current,action,done?levels:tr('다음 확인 번호 ','Next marker ','次の番号 ','下一编号 ')+target,done?note:''].filter(Boolean).join('. '):doorSupport()
+ const titleBar=esc(t('lift'))+' · '+esc(nm(S[state.id]))
+ show('quickLift',titleBar,`<div class="qbox liftCues"><section role="status" aria-live="polite"><small>${esc(title)}${valid?' · '+(liftCue+1)+' / '+checkpoints.length:''}</small>
+ <h3>${valid?esc(done?doorName(current):current+' → '+target):t('unconfirmed')}</h3>
+ <p>${esc(valid?action:doorSupport())}</p>
+ ${sequence?'<div class="doorTrail">'+esc(sequence)+'</div>':''}
+ ${valid&&done?'<p>'+esc([levels,o.equipment?.[2]?unitName()+' '+o.equipment[2]:''].filter(Boolean).join(' · '))+'</p><small>'+note+'</small>':''}</section>
+ ${valid&&!done?bt('qconfirm',icon('check',20)+esc(label),'qaction'):''}
+ <div class="qtools">${bt('qread',icon('volume-2',20)+sayAgain(),'qoption')}${bt('qcorrect',icon('locate-fixed',20)+fixName(),'qoption')}</div>
+ ${liftCue?bt('qprevious',icon('chevron-left',18)+t('prev'),'qoption'):''}
+ ${bt('equipment',t('lift')+' · '+tr('번호와 층','IDs and floors','番号・階','编号和楼层'),'qoption')}${bt('quick',tr('간편 안내','Quick guide','かんたん案内','简明指引'),'qoption')}</div>`)
+ modal.querySelector('.liftCues').dataset.read=read
+ announce(read)
 }
 function quickBegin(){
  quickIntent=''
@@ -79,6 +108,8 @@ function quickAfterDoor(){
  else if(pending==='home')quickHome()
 }
 function quickAction(k,v,x){
+ if(k==='qconfirm'||k==='qprevious'){quickLift(liftCue+(k==='qconfirm'?1:-1));return}
+ if(k==='qcorrect'){quickIntent='lift';doorEditor(false);return}
  if(k==='qskip'){quickIntent='';closeModal();quickBegin();return}
  if(k==='quick'){quickHome();return}
  if(k==='qexit'||k==='qtransfer'){quickPick(k==='qtransfer');return}
@@ -89,7 +120,7 @@ function quickAction(k,v,x){
   }
   quickIntent=k==='qlift'?'lift':'home';doorEditor(false);return
  }
- if(k==='qread'){announce([...modal.querySelectorAll('.qbox h3,.qbox p,.qbox small')].map(el=>el.textContent).join('. '),true);return}
+ if(k==='qread'){announce(modal.querySelector('.liftCues').dataset.read,true);return}
  if(k==='qeasy'||k==='qvoice'){
   const key=k==='qeasy'?'easy':'voice'
   state[key]=!state[key];putLocal(key,state[key])
@@ -130,12 +161,14 @@ function quickGuide(){
    for(const level of matches)if(levels.at(-1)!==level)levels.push(level)
   }
  }
+ const followLift=s.stage==='platform'&&!unconfirmed&&state.easy&&calcOrigin().kind==='elevator'
  const cue=l?tr('환승 표지 확인','Check transfer signs','乗換案内を確認','确认换乘标志'):t('exits')
  return `<div class="quickGuide"><div class="qtools">${bt('stop',t('finish'))}${bt('qmap',t('mapmore')+' / 3D')}${bt('voice',icon(state.voice?'volume-2':'volume-x',22), '',t('voice'),'aria-pressed="'+state.voice+'"')}</div>
  <section role="status" aria-live="polite" aria-atomic="true">${unconfirmed?'<b>'+tr('출발 위치 미확인 · 예시','Preview · Start unconfirmed','出発位置未確認・例','起点未确认 · 预览')+'</b><br>':''}<small>${state.step+1} / ${steps.length} · ${cue}</small>
  <strong class="qsign" style="border-color:${l?L[l][2]:'#edb400'}">${esc(sign)}</strong>
  ${levels.length>1?'<div class="qlevels">'+levels.join(' → ')+'</div>':''}
- <h2>${esc(s.title)}</h2>${floors?'<strong>'+esc(floors)+'</strong>':''}<p>${esc(s.body)}</p></section>
+ <h2>${esc(s.title)}</h2>${floors?'<strong>'+esc(floors)+'</strong>':''}<p>${esc(s.body)}</p>
+ ${followLift?bt('qlift',icon('lift',20)+tr('문 번호를 하나씩 확인하며 이동','Check door numbers along the way','ドア番号を順に確認','逐步核对车门编号'),'qaction'):''}</section>
  <div class="qtools">${bt('replay',icon('volume-2',18)+sayAgain())}${bt('equipment',t('lift'))}${bt('reanchor',fixName())}</div>
  <div class="qactions">${bt('back',t('prev'),'qoption','',!state.step?'disabled':'')}${bt('next',state.step+1===steps.length?t('finish'):t('next'),'qaction')}</div></div>`
 }
@@ -228,7 +261,22 @@ function guidance(){
  ${lang?bt('help',icon('user-round',16)+helpTitle(),'helpbtn'):''}
  <div class="stepbuttons">${bt('back',icon('chevron-left',18)+t('prev'),'backbtn','',!state.step?'disabled':'')}${bt('next',(last?r?t('arrive'):t('finish'):t('next'))+icon(last?'check':'chevron-right',20),'primary')}</div></div>`
 }
+function compactPlan(a,transfer){
+ const start=onPlatform()?[lineName(state.from),state.anchorKey===currentKey()?state.door:''].filter(Boolean).join(' · '):srcText(a,state.from)
+ const target=transfer?nm(S[state.dest],true):building()?place12(building()):seaAlt()?streetLift():state.exit?exitName(state.exit):t('pickExit')
+ const pick=transfer?'dest':'to'
+ const ready=transfer?!!rides()?.length:!!(state.exit||building())
+ const item=(act,key,value)=>bt(act,'<small>'+t(key)+'</small><b>'+esc(value)+'</b>'+icon('chevron-down',17),'planField')
+ return `<div class="compactPlan"><div class="planTop"><b>${esc(nm(a,true))}</b>${bt('expand',t('open')+icon('chevron-up',17),'planDetails','','aria-expanded="false"')}</div>
+ ${item(onPlatform()?'door':'from','from',start)}${item(pick,'to',target)}
+ <div class="planActions">${bt('quick',icon('route',20)+tr('간편 안내','Quick guide','かんたん案内','简明指引'),'planQuick')}${bt(ready?'go':pick,icon('navigation',19,true)+t(ready?'go':transfer?'dest':'pickExit'),'primary')}</div></div>`
+}
 function renderPanel(){
+ const look=typeof location==='undefined'?'':new URLSearchParams(location.search).get('look')
+ const modern=['glass','wallet','drive'].includes(look)
+ const compact=modern&&!state.guiding&&!state.expanded&&state.tab!=='fac'
+ document.body.classList.toggle('compactMap',compact)
+ if(modern)document.body.dataset.planLook=look
  document.body.classList.toggle('simpleGuide',!!(state.guiding&&simpleMode))
  if(state.guiding&&simpleMode){
   $('#panel').innerHTML=quickGuide()
@@ -237,13 +285,14 @@ function renderPanel(){
  const a=S[state.id],saved=state.saved.includes(a.id),T=state.tab==='transfer',f=state.tab==='fac';
  const tabs=[['exits','exit'],['transfer','arrow-right-left'],['fac','layout-grid']];
  const panel=$('#panel');panel.classList.toggle('travel',T&&!state.guiding);
- panel.innerHTML=`<button class="handle" data-act="expand" aria-label="${t(state.expanded?'less':'more')}"><i></i></button>`+(state.guiding?guidance():`
+ panel.innerHTML=compact?compactPlan(a,T):`<button class="handle"  data-act="expand" aria-label="${t(state.expanded?'less':'more')}"><i></i></button>`+(state.guiding?guidance():`
  <div class="stationhead"><div class="identity"><div class="stationname"><h1>${esc(nm(a,true))}</h1>${bt('star',icon('star',22,saved),'star '+(saved?'gold':''),t(saved?'unsave':'save'))}</div><small>${esc(subName(a))}</small></div><div class="badges">${badges(a)}</div></div>
  <div class="shortcuts">${bt('quick',tr('간편 안내','Quick guide','かんたん案内','简明指引'),'quickOpen')}${bt("reanchor",icon("locate-fixed",16)+fixName(),"fixnow")}${bt("ground",icon("eye",16)+(state.streetOnly?indoorName():previewName()),"fixnow")}</div>
  <nav class="tabs">${tabs.map(([key,ic])=>bt('tab:'+key,icon(ic,18)+t(key),state.tab===key?'selected':'',t(key),`aria-pressed="${state.tab===key}"`)).join('')}</nav>
  <div class="panelbody">${f?opt('ref12','map',hubsTitle())+facilityPanel()+nearbyRows12():(T&&onPlatform()&&records12().length?bt('chooseTour',icon('arrow-right-left',16)+tourLabel12(),'verifybar'):T?'':shortcuts12())+formRows()+(onPlatform()?stationCard():'')+statusToggle('easy','priority','lift')+(T?journey():guideHint())+
  (state.poi&&!T?external(state.poi[5],state.poi[lang+1]):'')}</div>
  ${f?'':`<div class="panelbottom">${T&&!rides()?.length?bt('dest',icon('search')+t('dest'),'primary'):!T&&!state.exit&&!building()&&allLinks(a.id).some(q=>q[6]==='liftExit')?bt('links',icon('exit')+t('pickExit'),'primary'):!T&&!state.exit&&!building()?bt(a.imgs.length?'view:original':'tab:transfer',icon('map')+t(a.imgs.length?'mapmore':'transfer'),'primary'):bt('go',icon('navigation',21,true)+t('go'),'primary')}</div>`}`);
+ if(modern&&state.expanded&&!state.guiding)panel.insertAdjacentHTML('afterbegin',bt('compactBack',icon('chevron-down',17)+t('less'),'compactBack'))
  document.body.classList.toggle('hub12',!T&&!f&&!!(GTX12[state.id]||allLinks(state.id).length));document.body.classList.toggle('expanded',state.expanded);document.body.classList.toggle('travel-mode',T&&!state.guiding);
  document.body.classList.toggle('guiding',state.guiding);
  document.body.classList.toggle('full',state.full);
@@ -258,6 +307,15 @@ function renderMap(reset=false){
  const imgs=orig&&a.imgs.length>1?`<div class="imgpick">${a.imgs.map(([l],i)=>bt('image:'+i,l==='photo'?t('photo'):lineName(l),state.img===i?'active':'')).join('')}</div>`:'';
  $('#maptop').innerHTML=`<div class="segments">${views.map(k=>bt('view:'+k,icon(({indoor:'eye',original:'map',lineMap:'route','2d':'map-pinned','3d':'box'})[k],17)+name(k),k===mode?'active':'',name(k),`aria-pressed="${mode===k}"`)).join('')}</div>`+imgs;
  $('#tools').innerHTML=ib('full',state.full?'minimize':'maximize',t(state.full?'small':'full'))+`<div>${ib('plus','plus',t('zoomIn'),'',23)}${ib('minus','minus',t('zoomOut'),'',23)}</div>`+ib('reset','scan-line',t('reset'));
+ if(document.body.classList.contains('compactMap')&&!state.full){
+  const switcher=$('#maptop .segments .active')
+  if(switcher){
+   switcher.dataset.act='expand'
+   switcher.setAttribute('aria-label',name(mode)+' · '+t('more'))
+   switcher.removeAttribute('aria-pressed')
+   switcher.insertAdjacentHTML('beforeend',icon('chevron-down',15))
+  }
+ }
  const inside=mode==='indoor';document.body.classList.toggle('inmodel',inside);
  $('#indoor').hidden=!inside;scene.hidden=inside;
  if(inside){
@@ -330,13 +388,14 @@ window.addEventListener('pointerup',e=>fingers.delete(e.pointerId));window.addEv
 scene.addEventListener('click',e=>{if(blockClick){e.stopPropagation();blockClick=false}},true);
 scene.ondblclick=e=>{if(!e.target.closest('[data-act]'))zoom(position.scale>1.6?1/position.scale:1.9)};
 function show(id,title,body,extra=''){
+ if(currentModal==='quickLift'&&id!=='quickLift')stopVoice();
  if(currentModal==='scan12'&&id!=='scan12')stopScan12();
  if(currentModal==='loc'&&id!=='loc'&&!following)stopGPS();
  currentModal=id;modal.className=extra;
  modal.innerHTML=`<div class="modalhead"><h2 id="modalTitle">${title}</h2>${ib('close','x',t('close'))}</div><div class="modalbody">${body}</div>`;
  if(!modal.open)modal.showModal()
 }
-function closeModal(){if(currentModal==='door'&&!applyingQuick)quickIntent='';if(currentModal==='metro12')clearLive12();if(currentModal==='scan12')stopScan12();if(currentModal==='loc'&&!following){stopGPS();state.gps=null}currentModal='';modal.close()}
+function closeModal(){if(currentModal==='quickLift')stopVoice();if(currentModal==='door'&&!applyingQuick)quickIntent='';if(currentModal==='metro12')clearLive12();if(currentModal==='scan12')stopScan12();if(currentModal==='loc'&&!following){stopGPS();state.gps=null}currentModal='';modal.close()}
 modal.addEventListener('cancel',e=>{e.preventDefault();closeModal()});
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientY<r.top||e.clientY>r.bottom||e.clientX>r.right)closeModal()}});
 const stationRow=(a,poi=-1,after='')=>{
@@ -527,8 +586,9 @@ function guideStep(){
 let applyingQuick=false;
 function dispatch(act,el){
  const [kind,v,extra]=act.split(':'),a=S[state.id];
+ if(kind==='compactBack'){state.expanded=false;if(state.tab==='fac')state.tab='exits';render();$('#panel').scrollTop=0;return}
  if(['destHub','gtx'].includes(kind))state.preferLine12=null;
- if(['quick','qskip','qexit','qtransfer','qdoor','qlift','qread','qeasy','qvoice','qmap','qsimple','qout','qline'].includes(kind)){quickAction(kind,v,extra);return}
+ if(['quick','qconfirm','qprevious','qcorrect','qskip','qexit','qtransfer','qdoor','qlift','qread','qeasy','qvoice','qmap','qsimple','qout','qline'].includes(kind)){quickAction(kind,v,extra);return}
  if(quickIntent&&(kind==='dapply'||kind==='dstop13')){
   applyingQuick=true
   try{indoorAction(kind,v)}finally{applyingQuick=false}

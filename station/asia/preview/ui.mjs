@@ -96,6 +96,12 @@ function guide(start=0){
  return checkpoints(walkingGraph(station),destination,start).map((s,i)=>[selected(station).floors?.[i+start]||station.code||station.operator,s])
 }
 function caution(r){
+ if(selected(r).transfer_to)return [
+ 'Ends at the transfer signs. Exit numbers mark directions. Check fares before leaving the gate.',
+ '환승 표지까지 안내해요. 출구 번호는 방향을 찾는 기준이에요. 개찰구를 나가기 전에 운임을 확인하세요.',
+ '乗り換え案内表示までです。出口番号は方向の目印です。改札を出る前に運賃をご確認ください。',
+ '仅引导至换乘标志。出口编号仅指方向。出闸前请确认票价。',
+ '只引導至轉乘指示牌。出口編號僅指方向。出閘前請確認車費。'][lang]
  const text=selected(r).limitations||''
  const specific=['Inside the paid','Walk starts','Walking estimate','Separate rail','JR East mobility','Airport Line only']
  const i=specific.findIndex(k=>text.startsWith(k))
@@ -149,13 +155,25 @@ function showChoices(intent){
  const r=station
  const choices=[...(r.steps?.length?[-1]:[]),...(r.routes||[]).keys()]
  const matches=[]
+ const byTarget=new Map()
  for(const d of choices){
   const path=r.routes?.[d]||r
   const elevator=path.steps.findIndex(x=>/エレベーター|リフト|\blift\b|elevator/i.test(x))
   if(intent==='lifts'?elevator===-1:purpose(path)!==intent)continue
-  const info=intent==='lifts'?path.steps.slice(0,elevator+1):[path.steps[0],path.steps.at(-1)]
-  matches.push(button('plan'+d,info.map(x=>sign(x,lang)).join(' → '),'row'))
+  if(intent==='transfer'&&path.transfer_to){
+   const label=sign(path.steps.at(-1),lang)
+   byTarget.set(label,(byTarget.get(label)||'')+button('plan'+d,sign(path.steps[0],lang)))
+   continue
+  }
+  const info=intent==='lifts'?[path.steps[0],path.steps[elevator],path.steps.at(-1)]:[path.steps[0],path.steps.at(-1)]
+  const label=[...new Set(info)].map(x=>sign(x,lang)).join(' → ')
+  matches.push(button('plan'+d,label,'row'))
  }
+ for(const [target,platforms] of byTarget){
+  matches.push('<div class="interchange" role="group" aria-label="'+target+'"><b>'+target+'</b><div>'+platforms+'</div></div>')
+ }
+ if(byTarget.size)matches.unshift('<p>'+['Choose your arrival platform','내린 승강장을 선택하세요','降りたホームを選択','选择下车站台','選擇下車月台'][lang]+'</p>')
+ for(const b of main.querySelectorAll('.intents button'))b.setAttribute('aria-pressed',String(b.dataset.act===intent))
  $('#intent').innerHTML=matches.length?(intent==='lifts'?'<p>'+t(84)+'</p>':'')+matches.join(''):t(intent==='lifts'?78:83)
 }
 function draw(){
@@ -183,6 +201,8 @@ function draw(){
  }else{
  const list=guide(),kr=r.country==='KR',isSeoul=r.id==='0150'
  const save=button('save',saved.includes(key(r,lift))?'★ '+t(37):'☆ '+t(36),'save')
+ const boundary=selected(r).transfer_to
+ const finish=boundary?['Transfer signs','환승 표지 확인','乗り換え表示を確認','确认换乘标志','確認轉乘指示'][lang]:t(44)
  const point=i=>describe(list[i][1])
  const timeline=()=>'<ol>'+list.map(([floor],i)=>
   `<li class="${step===i?'active':''}">${button('point'+i,`<span><small>${i+1} / ${list.length} · ${floor}</small>${point(i)}</span>` )}</li>`).join('')+'</ol>'
@@ -216,7 +236,7 @@ function draw(){
  html+=plans
  html+=`<a href="${selected(r).source_url}">${t(16)} ↗</a>`
  }else if(screen==='setup'){
- html+=`<article>${t(60)}<h2>${isSeoul?'X106 · GTX-A · B3':point(0)}</h2>`
+ html+=`<article>${boundary?'<b>'+sign(selected(r).steps.at(-1),lang)+'</b><br>':''}${t(60)}<h2>${isSeoul?'X106 · GTX-A · B3':point(0)}</h2>`
  if(isSeoul)html+=`<label>${t(8)}<input id="door" maxlength="3" placeholder="4-2" value="${door}"></label><small>${t(20)}</small>${button('lift',(lift?'✓ ':'')+t(25),'row')}`
  html+=`<p>${kr?t(27):caution(r)}</p>${button('start',t(9),'primary')}${save}</article>`
  }else if(screen==='walk'){
@@ -231,15 +251,24 @@ function draw(){
  ${last?'':'<section class="upcoming"><small>'+t(43)+' · '+list[step+1][0]+'</small>'+point(step+1)+'</section>'}
  <details><summary>${t(42)}</summary>${timeline()}</details>
  <div class="controls">${button('lost',t(14))}${save}</div>
- <footer>${button('next',t(last?11:10),'primary')}</footer></section>`
+ <footer>${button('next',last&&boundary?finish:t(last?11:10),'primary')}</footer></section>`
  }else if(screen==='lost'){
  html+=`<h2>${t(33)}</h2><p>${t(34)}</p>${scanUI()}<button id="rotation">${t(69)}</button><output id="angle"></output><div id="count"></div>${button('outside',t(40),'row')}${timeline()}${button('setup',t(35),'primary')}`
  }else if(screen==='outside'){
  html+=`<article><h2>${t(41)}</h2><a href="${selected(r).source_url}">${t(16)} ↗</a></article>${button('station',t(35),'row')}${button('reset',t(46),'primary')}`
- }else html+='<article>✓ '+t(44)+'<h2>'+point(list.length-1)+'</h2>'+t(13)+button('home',t(12),'primary')+'</article>'
+ }else html+='<article>✓ '+finish+'<h2>'+point(list.length-1)+'</h2>'+(boundary?caution(r)+'<a href="'+selected(r).destination_source+'">'+selected(r).destination_provider+' ↗</a>':t(13))+button('home',t(12),'primary')+'</article>'
  }
  main.classList.toggle('typing',home&&!!q)
+ main.dataset.screen=screen
  main.innerHTML=html
+ const look=document.documentElement.dataset.look
+ if(look){
+  for(const a of main.querySelectorAll('a[href^="../?"]')){
+   const u=new URL(a.href)
+   u.searchParams.set('look',look)
+   a.href=u.href
+  }
+ }
  if($('#count'))stopCounting=pedometer($('#count'),lang)
  if($('.demo canvas'))demo($('.demo canvas'),r.country)
  if($('#live'))live($('#live'),r,lang)
@@ -299,7 +328,7 @@ main.onclick=e=>{
  selectedExit=a.slice(4)
  for(const el of main.querySelectorAll('.exits button'))el.classList.toggle('on',el===e.target)
  const link=$('a.primary')
- link.href='../?station='+station.id+'&exit='+selectedExit
+ link.href='../?station='+station.id+'&exit='+selectedExit+(document.documentElement.dataset.look?'&look='+document.documentElement.dataset.look:'')
  link.textContent=t(15)+' '+selectedExit+' ↗'
  return
  }

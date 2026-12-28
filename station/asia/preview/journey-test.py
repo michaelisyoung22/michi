@@ -29,6 +29,7 @@ with sync_playwright() as p:
  assert 'B12a' in t.locator('h2').inner_text()
  tap('home')
  pick('M16')
+ if not t.locator('details.dest').evaluate('x=>x.open'):t.locator('details.dest summary').click()
  tap('dest0')
  tap('setup')
  tap('start')

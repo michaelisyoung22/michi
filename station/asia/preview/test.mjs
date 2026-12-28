@@ -58,3 +58,24 @@ assert.deepEqual(checkpoints(graph,-1),[])
 assert.deepEqual(checkpoints(graph,0),[])
 assert.deepEqual(matchSign('A1',[['Exit A11'],['Exit A1']]),[1])
 console.log('19 queries, all path suffixes and closed branches OK')
+
+import {purpose} from './assist.mjs'
+const m16=rows.find(r=>r.code==='M16')
+const m16Transfers=m16.routes.filter(p=>purpose(p)==='transfer')
+assert.equal(purpose(m16.routes[0]),'out') // Hankyu Sanbangai shopping area
+for(const target of ['Hankyu','JR','Hanshin','T20','Y11']){
+ const paths=m16Transfers.filter(p=>p.transfer_to===target)
+ assert.deepEqual(paths.map(p=>p.steps[0]).sort(),['1番線ホーム','2番線ホーム'])
+ for(const p of paths){
+  assert.ok(p.steps.includes(['Hankyu','JR'].includes(target)?'スロープ・北改札口':'南改札口'))
+  assert.match(p.steps.at(-1),/方面$/)
+  assert.match(p.destination_source,/^https:/)
+  assert.equal(p.verification_status,'partial')
+  for(const label of p.steps){
+   assert.notEqual(sign(label,1),label)
+   for(let lang=0;lang<5;lang++)assert.ok(sign(label,lang).trim())
+  }
+ }
+}
+for(const q of ['M16 한큐','Umeda Hanshin','梅田 阪急電車'])assert.ok(search(rows,q).includes(m16))
+console.log('Umeda · 5 transfer directions from both platforms OK')

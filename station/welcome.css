@@ -1,0 +1,14 @@
+.michi-welcome{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 12px;text-align:start;margin:14px 0;color:var(--fg,var(--ink,#101828));line-break:strict;overflow-wrap:anywhere}
+.michi-welcome .welcome-dog{width:clamp(45px,13vw,66px);height:auto;max-height:98px;object-fit:contain}
+.michi-welcome .welcome-question,#launch .michi-welcome .welcome-question{margin:0 0 6px;color:inherit;font-weight:740;font-size:clamp(1.08rem,4.9vw,1.35rem);line-height:1.35}
+.welcome-actions,.welcome-consent{display:flex;flex-wrap:wrap;gap:6px}
+.michi-welcome button{display:inline-flex;align-items:center;justify-content:center;gap:5px;font:inherit;font-size:.875rem;font-weight:680;line-height:1.4;padding:7px 10px;border:1px solid transparent;border-radius:14px;min-height:44px;min-width:44px;background:#edf3ff;color:#114bb8;cursor:pointer}
+.michi-welcome svg{flex:none}
+.michi-welcome .welcome-mic,.michi-welcome .welcome-allow{background:var(--action,#1455d5);color:white}
+.michi-welcome button:focus-visible{outline:3px solid currentColor;outline-offset:-4px}
+.michi-welcome .welcome-status,#launch .michi-welcome .welcome-status,.welcome-consent{grid-column:1/-1;margin:8px 0 0;font-size:.94rem;line-height:1.5;color:inherit}
+.michi-welcome [hidden],.michi-welcome .welcome-status:empty{display:none}
+main:has(.michi-welcome) .hero img{display:none}
+main:has(.michi-welcome) .hero .copy{width:100%}
+@media(max-width:370px){.michi-welcome{column-gap:6px}.michi-welcome button{padding-inline:7px}}
+@media(max-height:520px){.michi-welcome{margin:4px 0}.michi-welcome .welcome-dog{max-height:64px}.michi-welcome .welcome-question,#launch .michi-welcome .welcome-question{font-size:1rem}}

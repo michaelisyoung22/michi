@@ -112,3 +112,4 @@ body.simpleGuide .quickGuide{min-height:100%;grid-template-rows:auto 1fr auto au
 .quickGuide .qtools button{flex:1 1 auto}
 .quickGuide section{padding-top:8px}
 @media(max-height:550px){body.simpleGuide .quickGuide{gap:6px}}
+.quickGuide section button[data-act=qlift]{width:100%;margin-top:18px;font-size:1rem;line-height:1.5}

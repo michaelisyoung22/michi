@@ -1,0 +1,61 @@
+/* Optional design review. Each PWA caches its own copy. */
+html[data-look]{
+ --surface:#ffffffed;--base:#eff3f9;--fg:#152139;--action:#005bc8;--edge:#2238581a;--tint:#e4efff;
+ --paper:radial-gradient(ellipse at 15% 8%,#b1e3ff91,transparent 49%),radial-gradient(ellipse at 93% 44%,#b9f1de83,transparent 44%),var(--base);
+ --round:28px;--shadow:0 9px 32px #1936530d,inset 0 1px 1px #ffffff75;
+}
+html[data-look=wallet]{--base:#f2f1f6;--paper:var(--base);--action:#1644ad;--round:20px}
+html[data-look=drive]{--base:#f8fbfc;--paper:var(--base);--action:#00634d;--tint:#d8f7ec;--round:16px}
+@media(prefers-color-scheme:dark){
+ html[data-look]{--surface:#222831f7;--fg:#f5f8ff;--base:#10131a;--edge:#ffffff24;--tint:#273c52;--shadow:0 8px 24px #0002,inset 0 1px #ffffff1f}
+ html[data-look=glass]{--paper:radial-gradient(ellipse at top,#183c54,transparent 65%),var(--base)}
+}
+html.night[data-look]{--surface:#222831f7;--fg:#f5f8ff;--base:#10131a;--edge:#ffffff24;--tint:#273c52;--paper:var(--base)}
+[data-look] :is(#launch,#modal,.quickGuide,main){font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;letter-spacing:-.02em;color:var(--fg);word-break:keep-all;overflow-wrap:anywhere}
+[data-look] #launch,[data-look] main,[data-look] body.simpleGuide #panel{background:var(--paper)}
+[data-look] #launch article:not(.typed):not(.install){padding-top:clamp(26px,12svh,110px)}
+[data-look] #launch .word{font-size:30px;margin-bottom:8px}
+[data-look] #launch .word img{width:37px}
+[data-look] #launch label,[data-look] main.panel label,[data-look] main .panel label{background:var(--surface);border:1px solid var(--edge);border-radius:32px;box-shadow:var(--shadow);color:var(--fg)}
+[data-look] #launch input,[data-look] main .panel input{color:var(--fg)}
+[data-look] label:focus-within{outline:3px solid #378bf5;outline-offset:2px}
+[data-look] #modal:has(.qbox){border:1px solid var(--edge);border-radius:var(--round);background:var(--surface);backdrop-filter:blur(32px) saturate(155%);max-height:94dvh;box-shadow:var(--shadow)}
+[data-look] #modal::backdrop{background:#071b3452;backdrop-filter:blur(7px)}
+[data-look] #modal:has(.qbox) .modalhead{border:0;padding:20px 22px 10px}
+[data-look] #modalTitle{font-size:1.65rem;letter-spacing:-.04em}
+[data-look] #modal .qbox{gap:5px;color:inherit}
+[data-look] #modal .qbox button,[data-look] .quickGuide .qtools button,[data-look] main .intents button{border:0;background:transparent;color:var(--fg);padding:13px 10px;line-height:1.35;min-height:48px;letter-spacing:inherit;text-align:left;justify-content:flex-start}
+[data-look] #modal .qbox .qdoor{border-radius:16px;background:var(--tint);font-size:.98rem;margin-bottom:10px;text-wrap:balance}
+[data-look] #modal .qbox .qactions,[data-look] main .intents{display:flex;flex-direction:column;gap:0}
+[data-look] #modal .qbox .qaction,[data-look] main .intents button{flex-direction:row;font-size:1.15rem;font-weight:680;min-height:60px;border-radius:0;border-bottom:1px solid var(--edge)}
+[data-look] #modal .qbox .qaction:after,[data-look] main .intents button:after{content:'›';font:400 1.45rem system-ui;margin-left:auto;opacity:.6}
+[data-look] #modal .qbox .qoption{font-size:.94rem;font-weight:530}
+[data-look] #modal .qbox button[aria-pressed]:after{content:'';margin-left:auto;border-radius:15px;background:radial-gradient(circle at 13px 50%,white 9px,transparent 10px),#777e8b;flex:0 0 43px;height:26px}
+[data-look] #modal .qbox button[aria-pressed=true]:after{background:radial-gradient(circle at 30px 50%,white 9px,transparent 10px),#008554}
+[data-look] main .intents,[data-look] main article,[data-look] .quickGuide section,[data-look] main #intent:not(:empty){background:var(--surface);color:var(--fg);box-shadow:var(--shadow);border-radius:var(--round);padding:8px 16px;border:1px solid var(--edge)}
+[data-look] main .intents button:last-child{border:0}
+[data-look] main .intents button[aria-pressed=true]{background:var(--tint);border-radius:14px}
+[data-look] .quickGuide section,[data-look] main article{padding:22px 18px}
+[data-look] .quickGuide .qtools button{background:var(--surface);border-radius:30px;justify-content:center;font-size:.92rem}
+[data-look] .quickGuide .qsign{background:transparent;border-radius:4px;margin:14px 0}
+[data-look] .quickGuide>.qactions{background:transparent}
+[data-look] .quickGuide .qaction,[data-look] main .primary,[data-look] main .fast{background:var(--action);color:white;border-radius:30px;min-height:56px}
+[data-look] main nav,[data-look] main[data-screen=home] .hero{display:none}
+[data-look] main header{margin-bottom:14px}
+[data-look] main .row{color:var(--fg);border-color:var(--edge);padding:14px 5px}
+[data-look] main article p{line-height:1.65}
+[data-look] main .model{color:var(--fg);background:var(--tint)}
+[data-look=wallet] #modal .qbox .qactions,[data-look=wallet] main .intents{display:grid;grid-template-columns:1fr 1fr;gap:9px;background:none;border:0;padding:0;box-shadow:none}
+[data-look=wallet] #modal .qbox .qactions .qaction,[data-look=wallet] main .intents button,[data-look=wallet] .quickGuide .qsign{background:#163577;color:white;border-radius:18px;padding:16px;align-items:start;flex-direction:column;min-height:94px;justify-content:space-between}
+[data-look=wallet] #modal .qbox .qactions .qaction:last-child,[data-look=wallet] main .intents button:nth-child(2){background:#ffcf58;color:#241e12}
+[data-look=wallet] main .intents button:last-child{background:#00675b;min-height:60px;flex-direction:row}
+[data-look=wallet] .quickGuide .qsign{min-height:0}
+[data-look=wallet] main .intents button[aria-pressed=true]{outline:3px solid #438aff;outline-offset:2px}
+[data-look=drive] #modal .qbox .qaction,[data-look=drive] main .intents button{font-size:1.3rem;min-height:68px;font-weight:780}
+[data-look=drive] #modal .qbox .qaction svg{color:#008572}
+[data-look=drive] .quickGuide section,[data-look=drive] main .directions article{background:#003e38;color:white}
+[data-look=drive] .quickGuide h2{font-size:1.9rem}
+[data-look=drive] .quickGuide p{font-size:1.24rem}
+[data-look=drive] .quickGuide .qaction,[data-look=drive] main .primary{border-radius:14px;font-size:1.2rem}
+@media(max-height:640px){[data-look] #launch article:not(.typed):not(.install){padding-top:20px}}
+@media(prefers-reduced-transparency:reduce){[data-look] #modal:has(.qbox){background:var(--base);backdrop-filter:none}}

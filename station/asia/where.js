@@ -95,7 +95,11 @@ function walkText(o){
  if(i===j)return tr('이미 해당 문 앞이에요. 승강장 안쪽의 시설 표지를 찾으세요.','You are at the matching door. Look for the sign toward the inside of the platform.','目的のドアです。ホーム内側の標識を確認。','已在目标门，请查看站台内侧标识。');
  const adj=doorLabel(i+Math.sign(j-i)),dist=Math.abs(i-j);
  const side=o.relative===1?tr('오른쪽','right','右','右'):tr('왼쪽','left','左','左');
- const text=o.relative?tr('문을 보고 '+side+' '+adj+' 쪽으로 '+dist+'개 문 간격 이동. ','Face the doors. Go '+side+' toward '+adj+'. ','ドアに向かって'+side+'の'+adj+'へ。','面朝屏蔽门，向'+side+'侧 '+adj+' 前进。'):tr(adj+' 방향으로 '+dist+'개 문 간격 이동. ', 'Walk '+dist+' door spaces towards '+adj+'. ',adj+' 側へドア '+dist+' 区間。','向 '+adj+' 走 '+dist+' 个门距。');
+ const text=o.relative?tr('스크린도어를 바라보고 '+side+'으로 가세요. 다음 바닥 번호는 '+adj+'입니다. ','Face the doors. Go '+side+' toward '+adj+'. ','ドアに向かって'+side+'の'+adj+'へ。','面朝屏蔽门，向'+side+'侧 '+adj+' 前进。'):tr(adj+' 쪽으로 가세요. ', 'Walk '+dist+' door spaces towards '+adj+'. ',adj+' 側へドア '+dist+' 区間。','向 '+adj+' 走 '+dist+' 个门距。');
+ if(dist>5){
+  const mid=stepWindow(i,j).filter((v,n,all)=>n>0&&n<all.length-1&&v.split('-')[0]!==all[n-1].split('-')[0])
+  if(mid.length)return text+tr('이 순서로 바닥 번호를 확인하세요. ','Check floor markers: ','足元の番号を確認：','确认地面编号：')+mid.concat(target).join(' → ')
+ }
  return text+shortWalk(i,j)
 }
 function crossing(o){

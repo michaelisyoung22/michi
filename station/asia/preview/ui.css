@@ -106,3 +106,7 @@ li button{width:100%}
 .demo button{width:100%;justify-content:center}
 .original{font-size:1.08rem;font-weight:600}
 @media(prefers-color-scheme:dark){.intents button,.fast{background:#134fbc;color:white}}
+.interchange{border-top:1px solid #8795aa55;padding:13px 0}
+.interchange>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:7px}
+.interchange button{flex:1 1 auto;justify-content:center;padding:8px 12px;background:#487de51a;color:inherit;border-radius:14px}
+.interchange button:focus-visible{outline:3px solid #2882ff}
