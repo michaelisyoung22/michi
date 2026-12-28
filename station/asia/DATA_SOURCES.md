@@ -45,3 +45,14 @@ OSM map XML 범위는 서·남·동·북 순으로 아래와 같다. 보관한 �
 - 139.763,35.680,139.768,35.684
 
 높이 0의 수평 좌표만 동북 방향으로 투영한다. 승강장 전체 윤곽은 탑승 위치를 의미하지 않는다. 도쿄역 마루노우치 환승 구간은 야에스 지하상가 모델 외부다. 신주쿠 동서자유통로 서쪽 끝에서 서쪽 개찰구까지 떨어진 부분은 이어 그리지 않는다. 대조용 선을 경로 비용이나 휠체어 통과 근거로 쓰지 않는다.
+
+## 17n · 연속 3D 미리보기
+
+2026-12-28 UTC에 재조회했다. 공식 사이트의 시설 순서와 층, 통로 관계만 사용하며 원본 도면과 사진을 배포하지 않는다. 도면상 배치와 모델의 높이, 카메라, 시점, 보행 속도, 폭, 조명, 벽과 재질은 예시다. 시설 정상 가동이나 무단차 통행을 확정하지 않는다.
+
+- [신주쿠](https://www.tokyometro.jp/station/shinjuku/accessibility/index.html), [도쿄](https://www.tokyometro.jp/station/tokyo/accessibility/index.html). 기존 ODbL 데이터에 B2 승강장 접근선 두 개와 [프롬나드](https://www.openstreetmap.org/way/670992442) 일부를 추가했다. 17m 검증 도구로 25개 지물을 확인한다. 도쿄 7개 경로의 앞부분은 같은 보행선이다. 도쿄는 JR 개찰구, 신주쿠 B12a는 동쪽 개찰구, JR 신주쿠 동서통로는 서쪽 개찰구 전까지만 지도에 맞춘다. 프롬나드는 B12a 출구로 이어 그리지 않는다.
+- [JR 시부야](https://www.jreast.co.jp/estation/stations/808.html) 2026년 11월 안내도의 A~F 승강기별 개찰구 연결, [메트로 시부야](https://www.tokyometro.jp/station/shibuya/yardmap/index.html), [이케부쿠로](https://www.tokyometro.jp/station/ikebukuro/yardmap/index.html) 층별 구조를 대조했다. JR 하치코 부근의 OSM 승강기 노드 8401492103은 B/C 구분이 없어 연결하지 않는다.
+- [우메다](https://subway.osakametro.co.jp/station_guide/M/m16/index.php) 13개, [난바](https://subway.osakametro.co.jp/station_guide/M/m20/index.php) 25개 표지 경로 추가. source_route는 운영사 경로 번호다. 우메다 6·15번은 외부 승강기 식별 부족으로 보류했다. 난카이 환승은 웹 1F 안내와 M20 PDF의 4번 출입구 B1F 안내가 달라 사용자가 직원에게 확인하도록 했다. 미도스지선과 센니치마에선 환승은 별도다.
+- [긴테쓰](https://www.kintetsu.co.jp/station/station_info/pdf/Osaka-Namba_BF_01.pdf) 오사카난바 1·2번 승강장 뒤쪽 및 3번 앞쪽 승강기, 서쪽 개찰구 이후 약 10 m 이동과 오른쪽 메트로 개찰구. 교토 BF-01, BF-02의 개찰구와 승강기 관계는 jp.json의 원본 링크를 참고한다.
+- [하카타](https://subway.city.fukuoka.lg.jp/eki/stations/hakata.php) 역 입체도 2장. 공항선 B3F → 환승통로 B4F → 나나쿠마선 B5F와 반대 방향 모두 무빙워크를 확인 지점으로 쓴다. 탑승 방향은 지정하지 않는다. 중앙 개찰구 B2F를 통과하는 JR 경로와 분리한다.
+- [홍콩 MTR 금종역](https://www.mtr.com.hk/archive/en/services/layouts/adm.pdf) L2의 3·4번 및 L3의 1·2번 승강장 쌍을 같은 층으로 모델링했다. 선로 횡단이나 승강기 이동을 가정하지 않는다. 나머지 홍콩 5개 연결은 표지 순서다.

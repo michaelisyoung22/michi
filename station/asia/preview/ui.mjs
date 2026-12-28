@@ -1,3 +1,4 @@
+import {complex,routeLabel,platformGroups} from './options.mjs'
 import {district,mountArea} from './district.mjs'
 import {alignment} from './align.mjs'
 let releaseArea
@@ -35,6 +36,9 @@ const describe=raw=>{
  const label=sign(raw,lang)
  return label===raw?raw:raw+'<small class="original">'+label+'</small>'
 }
+// Preserve saved Hakata plans after replacing the generic second lift label.
+saved=saved.map(id=>id.endsWith('|空港線 ホーム B3F>エレベーター>中央改札口 B2F>エレベーター>JRコンコース 1F')?
+ id.replace('B2F>エレベーター>JR','B2F>エレベーターで 1F JR総合案内所付近へ>JR'):id)
 function changeSaved(){
  const id=key(station,lift)
  const updated=saved.includes(id)?saved.filter(k=>k!==id):[id,...saved]
@@ -46,7 +50,7 @@ function library(){
  for(const r of rows){
   for(const d of [-1,...(r.routes||[]).keys()])for(const byLift of r.id==='0150'?[false,true]:[false]){
    if(!saved.includes(key(r,byLift,d)))continue
-   const end=r.id==='0150'?t(byLift?25:22):sign((r.routes?.[d]||r).steps.at(-1),lang)
+   const end=r.id==='0150'?t(byLift?25:22):complex(r)?routeLabel(r.routes?.[d]||r,lang):sign((r.routes?.[d]||r).steps.at(-1),lang)
    choices.push(button('saved'+rows.indexOf(r)+':'+d+(byLift?'L':'D'),
     `<span>${name(r)}<small>${r.code||r.operator||(r.id==='0150'?'X106':'')} · ${end}</small></span> ${rings(r)} ›`,'row'))
   }
@@ -184,7 +188,7 @@ function showChoices(intent){
  $('#unfiltered').hidden=true
  const choices=[...(r.steps?.length?[-1]:[]),...(r.routes||[]).keys()]
  const matches=[]
- const byTarget=new Map(), operators=new Map()
+ const byTarget=new Map(), operators=new Map(),groups=new Map()
  for(const d of choices){
   const path=r.routes?.[d]||r
   const elevator=path.steps.findIndex(x=>/エレベーター|リフト|\blift\b|elevator/i.test(x)&&!/(なし|ありません|no lift|not available)/i.test(x))
@@ -200,10 +204,17 @@ function showChoices(intent){
    byTarget.set(label,(byTarget.get(label)||'')+button('plan'+d,sign(path.steps[0],lang)))
    continue
   }
+  if(complex(r)){
+   const platform=sign(path.steps[0],lang)
+   if(!groups.has(platform))groups.set(platform,[])
+   groups.get(platform).push(button('plan'+d,routeLabel(path,lang),'row'))
+   continue
+  }
   const info=intent==='lifts'?[path.steps[0],path.steps[elevator],path.steps.at(-1)]:[path.steps[0],path.steps.at(-1)]
   const label=[...new Set(info)].map(x=>sign(x,lang)).join(' → ')
   matches.push(button('plan'+d,label,'row'))
  }
+ if(groups.size)matches.push(platformGroups(groups))
  for(const [label,options] of operators)matches.push('<section class="transferList" role="group" aria-label="'+label+'"><strong>'+label+'</strong>'+options+'</section>')
  for(const [target,platforms] of byTarget){
   matches.push('<div class="interchange" role="group" aria-label="'+target+'"><b>'+target+'</b><div>'+platforms+'</div></div>')
@@ -214,6 +225,11 @@ function showChoices(intent){
  const note=['Transfer available. The walking route is not mapped yet. Ask staff before leaving the gates.','환승할 수 있어요. 세부 동선은 확인 중입니다. 개찰구를 나가기 전에 직원에게 문의하세요.','乗り換え可能です。経路は確認中です。改札を出る前に駅係員にご相談ください。','可以换乘。步行路线待确认，出闸前请咨询工作人员。','可以轉乘。步行路線待確認，出閘前請向職員查詢。'][lang]
  const empty=['We haven’t mapped this route yet. Check the station map or ask staff.','세부 경로를 확인 중이에요. 역 안내도나 직원에게 확인하세요.','経路は確認中です。構内図や駅係員にご確認ください。','路线待核实。请查看车站地图或咨询工作人员。','路線待核實。請查閱車站地圖或向職員查詢。'][lang]
  const results=$('#intent')
+ const review=r.interchange_review
+ if(review?.status==='conflicting'&&intent!=='out'){
+  const warning=['Nankai Namba · The operator lists different lifts on its website and map. Ask staff before leaving the gates.','난카이 난바 환승 · 운영사 웹 안내와 도면의 승강기 위치가 다릅니다. 개찰구를 나가기 전에 역무원에게 확인하세요.','南海なんば駅への乗換えはウェブ案内と構内図でエレベーターが異なります。改札を出る前に駅係員にご確認ください。','换乘南海难波站时，官网与车站图所示电梯不同。出闸前请询问站务员。','轉乘南海難波站時，官網與車站圖所示升降機不同。出閘前請詢問站務員。'][lang]
+  matches.unshift('<article class="conflict">'+warning+'<p><a href="'+r.source_url+'">Osaka Metro ↗</a> · <a href="'+review.source_url+'">PDF ↗</a></p>'+rideTools(lang,r.country,r.local,review.local,false,true)+'</article>')
+ }
  const staffFor=target=>rideTools(lang,r.country,r.local,target,false,intent==='lifts')
  results.innerHTML=(matches.length?(intent==='lifts'?'<p>'+t(84)+'</p>':'')+matches.join(''):'')+
   (links.length?'<p>'+note+'</p>'+links.map(link=>'<section class="operatorHelp"><strong>'+sign(link.local,lang)+'</strong><small lang="ja">'+link.local+'</small>'+staffFor(link.local)+'</section>').join('')+'<a href="'+links[0].source_url+'">'+t(16)+' ↗</a>':
@@ -250,7 +266,7 @@ function draw(){
  const save=button('save',saved.includes(key(r,lift))?'★ '+t(37):'☆ '+t(36),'save')
  const sequenceOnly=!kr&&!canModel(r)&&list.length>0
  const modelButton=()=>canModel(r)||sequenceOnly?button('model',model?t(59):sequenceOnly?['3D sign sequence','3D 표지 순서','3Dで目印の順序を見る','3D 路标顺序','3D 路標次序'][lang]:t(58),'model'):''
- const target=kr?(isSeoul?'1호선':selectedExit?selectedExit+'번 출구':''):selected(r).steps?.at(-1)||''
+ const target=kr?(isSeoul?'1호선':selectedExit?selectedExit+'번 출구':''):complex(r)?routeLabel(selected(r),2):selected(r).steps?.at(-1)||''
  const blockedLabel=['Path blocked or lift out of service','통로가 막혔거나 승강기가 멈췄어요','通行止め・エレベーター休止','通道封闭或电梯停运','通道封閉或升降機停用'][lang]
  const safety=['Stop in a safe place. No accessible detour verified. Ask staff before continuing.','안전한 곳에서 멈추세요. 이용 가능한 우회로가 확인되지 않았습니다. 아래 카드를 역무원에게 보여 주세요.','安全な場所で立ち止まってください。バリアフリーの迂回路は未確認です。駅員にカードを見せてください。','请在安全处停下。尚未确认无障碍绕行路线，请向站务员出示下方卡片。','請在安全處停下。尚未確認無障礙繞行路線，請向職員出示下方卡片。'][lang]
  const staff=()=>rideTools(lang,r.country,r.local,target,screen==='walk',screen==='blocked')
@@ -277,7 +293,7 @@ function draw(){
  const last=path.at(-1)
  const duplicate=choices.some(k=>k!==d&&(r.routes[k]||r).steps.at(-1)===last)
  const via=duplicate?path.find((x,i)=>choices.some(k=>k!==d&&(r.routes[k]||r).steps.at(-1)===last&&(r.routes[k]||r).steps[i]!==x)) :null
- return button('dest'+d,(d===destination?'✓ ':'')+sign(last,lang)+(via?'<small>'+sign(via,lang)+'</small>':''),d===destination?'row selected':'row')
+ return button('dest'+d,(d===destination?'✓ ':'')+(complex(r)?routeLabel(r.routes[d]||r,lang):sign(last,lang))+(via&&!complex(r)?'<small>'+sign(via,lang)+'</small>':''),d===destination?'row selected':'row')
  }).join('')}</details>`
  }
 
@@ -296,7 +312,7 @@ function draw(){
  html+=plans
  html+=`<a href="${selected(r).source_url}">${t(16)} ↗</a>`
  }else if(screen==='setup'){
- html+=`<article>${(boundary||selected(r).destination_operator)?'<b>'+sign(selected(r).steps.at(-1),lang)+'</b><br>':''}${t(60)}${badge(0)}<h2>${isSeoul?'X106 · GTX-A · B3':point(0)}</h2>`
+ html+=`<article>${complex(r)?'<b>'+routeLabel(selected(r),lang)+'</b><br>':''}${(boundary||selected(r).destination_operator)?'<b>'+sign(selected(r).steps.at(-1),lang)+'</b><br>':''}${t(60)}${badge(0)}<h2>${isSeoul?'X106 · GTX-A · B3':point(0)}</h2>`
  if(isSeoul)html+=`<label>${t(8)}<input id="door" maxlength="3" placeholder="4-2" value="${door}"></label><small>${t(20)}</small>${button('lift',(lift?'✓ ':'')+t(25),'row')}`
  html+=`<p>${kr?t(27):caution(r)}</p>${!kr||selected(r).destination_operator?staff():''}${button('start',t(9),'primary')}${save}</article>`
  }else if(screen==='walk'){

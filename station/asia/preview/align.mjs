@@ -7,7 +7,7 @@ export function alignment(row,plan){
  const s=plan.steps
  const labels={
   '東京/Tokyo Metro':{'丸ノ内線 ホーム（中央）':'tokyo','エレベーターで B1F へ':'tLift','東京メトロ中央改札を出る':'metroGate','JR線の案内に従う':'toJR','JR丸の内地下中央口':'jrGate','M10 出入口（オアゾ内 5:10～終車時）':'m10'},
-  '新宿/Tokyo Metro':{'丸ノ内線 ホーム（池袋寄り）':'shinjuku','東改札':'mEast','B12a 出入口':'b12'},
+  '新宿/Tokyo Metro':{'丸ノ内線 ホーム（池袋寄り）':'shinjuku','東改札':'mEast','B12a 出入口':'b12','メトロプロムナード 東改札付近':'promenade'},
   '新宿/JR East':{'成田エクスプレス 5・6番線':'narita','新南改札 5:45～24:00':'south','東改札 B1F':'east','西改札 B1F':'west','東改札外 B1F':'east','東西自由通路':'eastWest','西改札前 B1F':'west'},
   '渋谷/Tokyo Metro':{'半蔵門線 ホーム（押上寄り）':'shibuya'},
   '渋谷/JR East':{'ハチ公改札 1F':'hachi','新南改札 3F':'newSouth'},
@@ -64,7 +64,7 @@ export function overlay(canvas,points,step){
      if(line.length===1)ctx.arc(u,v,active?17:10,0,2*Math.PI)
      else ctx.lineTo(u,v)
     }
-    if(active&&(p.id==='toJR'||p.id==='eastWest')){
+    if(active&&(p.id==='toJR'||p.id==='eastWest'||p.id==='promenade')){
      const lengths=projected.slice(1).map(([u,v],i)=>Math.hypot(u-projected[i][0],v-projected[i][1]))
      const total=lengths.reduce((a,b)=>a+b,0)
      let remaining=total*.58

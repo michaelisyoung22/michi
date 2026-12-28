@@ -82,7 +82,7 @@ export function walkingGraph(station){
   const plan=station.routes?.[d]||station
   if(!plan.steps?.length)continue
   const nodes=plan.steps.map((label,i)=>{
-   const common=station.code==='M16'&&i<=2&&label===station.steps[i]&&
+   const common=station.code==='M16'&&plan.steps[2]===station.steps[2]&&i<=2&&label===station.steps[i]&&
     plan.steps.slice(0,i).every((s,j)=>s===station.steps[j])
    return {id:common?'north-'+i:d+'-'+i,label}
   })

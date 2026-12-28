@@ -313,3 +313,33 @@ JR難波駅改札口|JR Namba gates|JR 난바역 개찰구|JR难波站检票口|
  const [ja,en,ko,cn,tw]=row.split('|')
  signs.set(ja,[en,ko,ja,cn,tw])
 }
+
+jp('メトロプロムナード 東改札付近','Metro Promenade near East Gate','동쪽 개찰구 인근 메트로 프롬나드','东检票口附近的地下步道','東閘口附近的地下步道')
+jp('中北西改札口','Central northwest gate','중앙 북서 개찰구','中央西北检票口','中央西北閘口')
+jp('中改札口','Central gate','중앙 개찰구','中央检票口','中央閘口')
+jp('南北改札口','South area · north gate','남쪽 구역 북측 개찰구','南区北检票口','南區北閘口')
+jp('南南改札口','South area · south gate','남쪽 구역 남측 개찰구','南区南检票口','南區南閘口')
+jp('北西改札口','Northwest gate','북서 개찰구','西北检票口','西北閘口')
+jp('22号出入口','Exit 22','22번 출구','22号出口','22號出口')
+jp('なんばウォーク','Namba Walk','난바워크','难波地下街','難波地下街')
+jp('千日前線1･2番線ホーム','Sennichimae Line · platforms 1 and 2','센니치마에선 1·2번 승강장','千日前线 1、2 号站台','千日前線 1、2 號月台')
+for(const [raw,en,ko,sc,tc] of [
+ ['阪神百貨店横','By Hanshin Department Store','한신백화점 옆','阪神百货旁','阪神百貨旁'],
+ ['阪急百貨店横','By Hankyu Department Store','한큐백화점 옆','阪急百货旁','阪急百貨旁'],
+ ['近鉄難波ビル','Kintetsu Namba Building','긴테쓰 난바 빌딩','近铁难波大厦','近鐵難波大廈'],
+ ['1号出入口','Exit 1','1번 출구','1号出口','1號出口'],
+ ['24号出入口御堂筋グランドビル','Exit 24 · Midosuji Grand Building','24번 출구 미도스지 그랜드 빌딩','24号出口 御堂筋Grand大厦','24號出口 御堂筋Grand大廈'],
+ ['10号出入口難波御堂筋センタービル','Exit 10 · Namba Midosuji Center Building','10번 출구 난바 미도스지 센터 빌딩','10号出口 难波御堂筋中心大厦','10號出口 難波御堂筋中心大廈'],
+ ['13号出入口難波御堂筋ビル','Exit 13 · Namba Midosuji Building','13번 출구 난바 미도스지 빌딩','13号出口 难波御堂筋大厦','13號出口 難波御堂筋大廈'],
+])jp(raw+'エレベーター',en+' · elevator',ko+' 엘리베이터',sc+' 电梯',tc+' 升降機')
+jp('エレベーターで B3F へ','Take the lift to B3','엘리베이터로 지하 3층 이동','乘电梯到地下3层','乘升降機往地庫3樓')
+jp('副都心線 ホーム（渋谷寄り）','Fukutoshin Line · Shibuya end','후쿠토신선 승강장 시부야 쪽','副都心线站台涩谷侧','副都心線月台澀谷側')
+jp('副都心線 ホーム（中央）','Fukutoshin Line · platform centre','후쿠토신선 승강장 중앙','副都心线站台中央','副都心線月台中央')
+jp('中二階','Mezzanine','중간층','夹层','夾層')
+jp('西通路東改札','West passage · east gate','서쪽 통로 동쪽 개찰구','西通道东检票口','西通道東閘口')
+for(const code of ['C9','C1b'])jp(code+'番出入口','Exit '+code,code+'번 출구',code+'号出口',code+'號出口')
+jp('エレベーターで 1F JR総合案内所付近へ','Lift to 1F near JR information','엘리베이터로 1층 JR 종합안내소 부근까지 이동','乘电梯到1楼JR综合服务台附近','乘升降機往1樓JR綜合服務台附近')
+jp('七隈線連絡通路 B4F','B4 · Nanakuma Line transfer passage','지하 4층 나나쿠마선 연결통로','地下4层 七隈线换乘通道','地庫4樓 七隈線轉乘通道')
+jp('動く歩道 B4F','B4 · Moving walkway landmark','지하 4층 무빙워크 표지 확인','地下4层 留意自动步道','地庫4樓 留意自動行人道')
+jp('七隈線改札口付近 B4F','B4 · Near Nanakuma gate · stay inside','지하 4층 나나쿠마선 개찰구 부근 · 나가지 마세요','地下4层 七隈线检票口附近，不出站','地庫4樓 七隈線閘口附近，請勿出閘')
+jp('七隈線 ホーム B5F','B5 · Nanakuma Line platform','지하 5층 나나쿠마선 승강장','地下5层 七隈线站台','地庫5樓 七隈線月台')

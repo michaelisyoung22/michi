@@ -25,7 +25,9 @@
       "新宿駅",
       "신쥬쿠",
       "Sinjuku",
-      "마루노우치선"
+      "마루노우치선",
+      "Metro Promenade",
+      "메트로 프롬나드"
     ],
     "source_url": "https://www.tokyometro.jp/station/shinjuku/accessibility/index.html",
     "source_provider": "Tokyo Metro",
@@ -94,6 +96,37 @@
         "source_url": "https://www.tokyometro.jp/station/shinjuku/index.html",
         "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately."
       }
+    ],
+    "routes": [
+      {
+        "steps": [
+          "丸ノ内線 ホーム（池袋寄り）",
+          "エレベーター",
+          "東改札",
+          "メトロプロムナード 東改札付近"
+        ],
+        "floors": [
+          "B2F",
+          "B1F",
+          "B1F",
+          "B1F"
+        ],
+        "purpose": "out",
+        "source_url": "https://www.tokyometro.jp/station/shinjuku/accessibility/index.html",
+        "source_urls": [
+          "https://www.tokyometro.jp/station/shinjuku/accessibility/index.html",
+          "https://www.openstreetmap.org/way/670992442"
+        ],
+        "source_provider": "Tokyo Metro / OpenStreetMap contributors",
+        "source_type": "station_page_and_footway",
+        "license": "Official facts only. OSM geometry ODbL 1.0",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "verification_status": "partial",
+        "confidence_level": "partial",
+        "limitations": "Ends on Metro Promenade, not at an exit or another operator gate. No verified step-free passage."
+      }
     ]
   },
   {
@@ -108,6 +141,7 @@
       "半蔵門線 ホーム（押上寄り）",
       "エレベーター",
       "副都心線連絡通路 B4F",
+      "エレベーターで B3F へ",
       "渋谷ヒカリエ1改札 B3F",
       "エレベーター",
       "15番出入口"
@@ -181,6 +215,56 @@
         "local": "京王電鉄",
         "source_url": "https://www.tokyometro.jp/station/shibuya/index.html",
         "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately."
+      }
+    ],
+    "floors": [
+      "B3F",
+      "B4F",
+      "B4F",
+      "B3F",
+      "B3F",
+      null,
+      null
+    ],
+    "source_urls": [
+      "https://www.tokyometro.jp/station/shibuya/accessibility/index.html",
+      "https://www.tokyometro.jp/station/shibuya/yardmap/index.html"
+    ],
+    "routes": [
+      {
+        "steps": [
+          "副都心線 ホーム（渋谷寄り）",
+          "エレベーター",
+          "副都心線連絡通路 B4F",
+          "エレベーターで B3F へ",
+          "渋谷ヒカリエ1改札 B3F",
+          "エレベーター",
+          "15番出入口"
+        ],
+        "source_url": "https://www.tokyometro.jp/station/shibuya/accessibility/index.html",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Tokyo Metro",
+        "confidence_level": "high",
+        "floors": [
+          "B5F",
+          "B4F",
+          "B4F",
+          "B3F",
+          "B3F",
+          null,
+          null
+        ],
+        "source_urls": [
+          "https://www.tokyometro.jp/station/shibuya/accessibility/index.html",
+          "https://www.tokyometro.jp/station/shibuya/yardmap/index.html"
+        ],
+        "purpose": "out"
       }
     ]
   },
@@ -621,7 +705,84 @@
         "effective_date": null,
         "source_type": "official_access",
         "source_provider": "Tokyo Metro",
-        "confidence_level": "high"
+        "confidence_level": "high",
+        "floors": [
+          "B2F",
+          "B1F",
+          "B1F",
+          null,
+          null
+        ],
+        "source_urls": [
+          "https://www.tokyometro.jp/station/ikebukuro/accessibility/index.html",
+          "https://www.tokyometro.jp/station/ikebukuro/yardmap/index.html"
+        ]
+      },
+      {
+        "steps": [
+          "副都心線 ホーム（中央）",
+          "エレベーター",
+          "中二階",
+          "西通路東改札",
+          "エレベーター",
+          "C9番出入口"
+        ],
+        "source_url": "https://www.tokyometro.jp/station/ikebukuro/accessibility/index.html",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Tokyo Metro",
+        "confidence_level": "high",
+        "floors": [
+          "B4F",
+          null,
+          null,
+          "B1F",
+          null,
+          null
+        ],
+        "source_urls": [
+          "https://www.tokyometro.jp/station/ikebukuro/accessibility/index.html",
+          "https://www.tokyometro.jp/station/ikebukuro/yardmap/index.html"
+        ],
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "副都心線 ホーム（中央）",
+          "エレベーター",
+          "中二階",
+          "西通路東改札",
+          "エレベーター",
+          "C1b番出入口"
+        ],
+        "source_url": "https://www.tokyometro.jp/station/ikebukuro/accessibility/index.html",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Tokyo Metro",
+        "confidence_level": "high",
+        "floors": [
+          "B4F",
+          null,
+          null,
+          "B1F",
+          null,
+          null
+        ],
+        "source_urls": [
+          "https://www.tokyometro.jp/station/ikebukuro/accessibility/index.html",
+          "https://www.tokyometro.jp/station/ikebukuro/yardmap/index.html"
+        ],
+        "purpose": "out"
       }
     ],
     "transfers": [
@@ -2081,6 +2242,284 @@
         "confidence_level": "partial",
         "verification_status": "partial",
         "limitations": "Landmark-based directions. Check signs and street crossings. Not verified step-free."
+      },
+      {
+        "steps": [
+          "1番線ホーム",
+          "エレベーター",
+          "スロープ・中北東改札口",
+          "通路",
+          "阪神百貨店横エレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m16/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 4,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "1番線ホーム",
+          "エレベーター",
+          "スロープ・中北東改札口",
+          "通路",
+          "阪急百貨店横エレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m16/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 5,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "1番線ホーム",
+          "E階段手前で2番線ホーム側へ",
+          "南改札口へのエレベーター",
+          "南改札口",
+          "梅田地下街方面"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m16/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 7,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "1番線ホーム",
+          "E階段手前で2番線ホーム側へ",
+          "南改札口へのエレベーター",
+          "南改札口",
+          "阪神百貨店横エレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m16/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 8,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "1番線ホーム",
+          "E階段手前で2番線ホーム側へ",
+          "南改札口へのエレベーター",
+          "南改札口",
+          "阪急百貨店横エレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m16/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 9,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "2番線ホーム",
+          "エレベーター",
+          "スロープ・北改札口",
+          "スロープ",
+          "阪急三番街方面"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m16/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 10,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "2番線ホーム",
+          "エレベーター",
+          "スロープ・北改札口",
+          "ヨドバシカメラ梅田ビルエレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m16/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 11,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "2番線ホーム",
+          "エレベーター",
+          "中北西改札口",
+          "通路",
+          "梅田地下街方面"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m16/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 12,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "2番線ホーム",
+          "エレベーター",
+          "中北西改札口",
+          "通路",
+          "阪神百貨店横エレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m16/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 13,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "2番線ホーム",
+          "エレベーター",
+          "中北西改札口",
+          "通路",
+          "阪急百貨店横エレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m16/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 14,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "2番線ホーム",
+          "エレベーター",
+          "南改札口",
+          "梅田地下街方面"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m16/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 16,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "2番線ホーム",
+          "エレベーター",
+          "南改札口",
+          "阪神百貨店横エレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m16/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 17,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "2番線ホーム",
+          "エレベーター",
+          "南改札口",
+          "阪急百貨店横エレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m16/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 18,
+        "purpose": "out"
       }
     ]
   },
@@ -2119,7 +2558,19 @@
       "Doutonbori",
       "도톤보리",
       "道頓堀",
-      "道顿堀"
+      "道顿堀",
+      "Nankai Namba",
+      "南海なんば",
+      "난카이 난바",
+      "Sennichimae",
+      "센니치마에",
+      "Namba Walk",
+      "난바워크",
+      "Exit 22",
+      "Exit 24",
+      "Exit 1",
+      "Exit 10",
+      "Exit 13"
     ],
     "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
     "source_provider": "Osaka Metro",
@@ -2131,7 +2582,543 @@
     "confidence_level": "high",
     "verification_status": "official",
     "limitations": "Selected checkpoints only. Check signs, gates, hours and lift status on site.",
-    "landmark_source": "https://osaka-info.jp/spot/dotonbori/"
+    "landmark_source": "https://osaka-info.jp/spot/dotonbori/",
+    "routes": [
+      {
+        "steps": [
+          "1番線ホーム",
+          "エレベーター",
+          "北西改札口",
+          "22号出入口",
+          "なんばウォーク",
+          "近鉄難波ビルエレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 2,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "1番線ホーム",
+          "エレベーター",
+          "北西改札口",
+          "24号出入口御堂筋グランドビルエレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 3,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "1番線ホーム",
+          "エレベーター",
+          "中改札口",
+          "1号出入口エレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 4,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "1番線ホーム",
+          "エレベーター",
+          "中改札口",
+          "10号出入口難波御堂筋センタービルエレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 5,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "1番線ホーム",
+          "エレベーター",
+          "中改札口",
+          "13号出入口難波御堂筋ビルエレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 6,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "1番線ホーム",
+          "エレベーター",
+          "南北改札口",
+          "1号出入口エレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 7,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "1番線ホーム",
+          "エレベーター",
+          "南北改札口",
+          "10号出入口難波御堂筋センタービルエレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 8,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "1番線ホーム",
+          "エレベーター",
+          "南北改札口",
+          "13号出入口難波御堂筋ビルエレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 9,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "1番線ホーム",
+          "エレベーター",
+          "南南改札口",
+          "1号出入口エレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 10,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "1番線ホーム",
+          "エレベーター",
+          "南南改札口",
+          "10号出入口難波御堂筋センタービルエレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 11,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "1番線ホーム",
+          "エレベーター",
+          "南南改札口",
+          "13号出入口難波御堂筋ビルエレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 12,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "2番線ホーム",
+          "エレベーター",
+          "北東改札口",
+          "15-B号出入口",
+          "なんばHIPSエレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 13,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "2番線ホーム",
+          "エレベーター",
+          "北西改札口",
+          "22号出入口",
+          "なんばウォーク",
+          "近鉄難波ビルエレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 14,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "2番線ホーム",
+          "エレベーター",
+          "北西改札口",
+          "24号出入口御堂筋グランドビルエレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 15,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "2番線ホーム",
+          "エレベーター",
+          "中改札口",
+          "1号出入口エレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 16,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "2番線ホーム",
+          "エレベーター",
+          "中改札口",
+          "10号出入口難波御堂筋センタービルエレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 17,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "2番線ホーム",
+          "エレベーター",
+          "中改札口",
+          "13号出入口難波御堂筋ビルエレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 18,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "2番線ホーム",
+          "エレベーター",
+          "南北改札口",
+          "1号出入口エレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 19,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "2番線ホーム",
+          "エレベーター",
+          "南北改札口",
+          "10号出入口難波御堂筋センタービルエレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 20,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "2番線ホーム",
+          "エレベーター",
+          "南北改札口",
+          "13号出入口難波御堂筋ビルエレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 21,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "2番線ホーム",
+          "エレベーター",
+          "南南改札口",
+          "1号出入口エレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 22,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "2番線ホーム",
+          "エレベーター",
+          "南南改札口",
+          "10号出入口難波御堂筋センタービルエレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 23,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "2番線ホーム",
+          "エレベーター",
+          "南南改札口",
+          "13号出入口難波御堂筋ビルエレベーター",
+          "地上"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 24,
+        "purpose": "out"
+      },
+      {
+        "steps": [
+          "1番線ホーム",
+          "エレベーター",
+          "千日前線1･2番線ホーム"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 25,
+        "purpose": "transfer"
+      },
+      {
+        "steps": [
+          "2番線ホーム",
+          "スロープ",
+          "エレベーター",
+          "千日前線1･2番線ホーム"
+        ],
+        "source_url": "https://subway.osakametro.co.jp/station_guide/M/m20/index.php",
+        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "verification_status": "official",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Osaka Metro",
+        "confidence_level": "high",
+        "source_route": 26,
+        "purpose": "transfer"
+      }
+    ],
+    "interchange_review": {
+      "local": "南海なんば駅",
+      "status": "conflicting",
+      "verified_at": "2026-12-28",
+      "source_url": "https://subway.osakametro.co.jp/station_guide/station/M20_%E3%81%AA%E3%82%93%E3%81%B0_%E6%A7%8B%E5%86%85%E5%9B%B3.pdf",
+      "limitations": "The website lists 1F approaches. The station plan lists an exit 4 ramp and B1 lift. No route selected."
+    }
   },
   {
     "city": "Osaka",
@@ -2710,11 +3697,11 @@
           "空港線 ホーム B3F",
           "エレベーター",
           "中央改札口 B2F",
-          "エレベーター",
+          "エレベーターで 1F JR総合案内所付近へ",
           "JRコンコース 1F"
         ],
         "source_url": "https://subway.city.fukuoka.lg.jp/eki/stations/hakata.php",
-        "limitations": "Airport Line only. Confirm the central gate and elevator signs.",
+        "limitations": "Central gate only. Check the Naka 1 lift and JR concourse signs. Lift availability is unknown.",
         "verification_status": "official",
         "verified_at": "2026-12-28",
         "retrieved_at": "2026-12-28",
@@ -2727,9 +3714,87 @@
           "B3F",
           null,
           "B2F",
-          null,
+          "1F",
           "1F"
-        ]
+        ],
+        "source_urls": [
+          "https://subway.city.fukuoka.lg.jp/eki/stations/hakata.php",
+          "https://subway.city.fukuoka.lg.jp/eki/stations/img/map_hakata.jpg",
+          "https://subway.city.fukuoka.lg.jp/eki/stations/img/map_hakata2.jpg"
+        ],
+        "purpose": "transfer"
+      },
+      {
+        "steps": [
+          "空港線 ホーム B3F",
+          "エレベーター",
+          "七隈線連絡通路 B4F",
+          "動く歩道 B4F",
+          "七隈線改札口付近 B4F",
+          "エレベーター",
+          "七隈線 ホーム B5F"
+        ],
+        "source_url": "https://subway.city.fukuoka.lg.jp/eki/stations/hakata.php",
+        "limitations": "Use the B4F transfer corridor inside the paid area. Walkway direction and lift availability are not confirmed.",
+        "verification_status": "partial",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Fukuoka City Subway",
+        "confidence_level": "partial",
+        "floors": [
+          "B3F",
+          null,
+          "B4F",
+          "B4F",
+          "B4F",
+          null,
+          "B5F"
+        ],
+        "source_urls": [
+          "https://subway.city.fukuoka.lg.jp/eki/stations/hakata.php",
+          "https://subway.city.fukuoka.lg.jp/eki/stations/img/map_hakata.jpg",
+          "https://subway.city.fukuoka.lg.jp/eki/stations/img/map_hakata2.jpg"
+        ],
+        "purpose": "transfer"
+      },
+      {
+        "steps": [
+          "七隈線 ホーム B5F",
+          "エレベーター",
+          "七隈線改札口付近 B4F",
+          "動く歩道 B4F",
+          "七隈線連絡通路 B4F",
+          "エレベーター",
+          "空港線 ホーム B3F"
+        ],
+        "source_url": "https://subway.city.fukuoka.lg.jp/eki/stations/hakata.php",
+        "limitations": "Use the B4F transfer corridor inside the paid area. Walkway direction and lift availability are not confirmed.",
+        "verification_status": "partial",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "source_type": "official_access",
+        "source_provider": "Fukuoka City Subway",
+        "confidence_level": "partial",
+        "floors": [
+          "B5F",
+          null,
+          "B4F",
+          "B4F",
+          "B4F",
+          null,
+          "B3F"
+        ],
+        "source_urls": [
+          "https://subway.city.fukuoka.lg.jp/eki/stations/hakata.php",
+          "https://subway.city.fukuoka.lg.jp/eki/stations/img/map_hakata.jpg",
+          "https://subway.city.fukuoka.lg.jp/eki/stations/img/map_hakata2.jpg"
+        ],
+        "purpose": "transfer"
       }
     ]
   },
@@ -3673,7 +4738,13 @@
         "verified_at": "2026-12-28",
         "confidence_level": "high",
         "verification_status": "official",
-        "limitations": "Outbound only. Recheck lift availability and fares. Moving walkway bypass and tactile continuity unverified."
+        "limitations": "Outbound only. Recheck lift availability and fares. Moving walkway bypass and tactile continuity unverified.",
+        "floors": [
+          "B3F",
+          "B2F",
+          "B2F",
+          null
+        ]
       },
       {
         "steps": [
@@ -3699,7 +4770,13 @@
         "verified_at": "2026-12-28",
         "confidence_level": "high",
         "verification_status": "official",
-        "limitations": "Outbound only. Recheck lift availability and fares. Moving walkway bypass and tactile continuity unverified."
+        "limitations": "Outbound only. Recheck lift availability and fares. Moving walkway bypass and tactile continuity unverified.",
+        "floors": [
+          "B3F",
+          "B2F",
+          "B2F",
+          null
+        ]
       },
       {
         "steps": [
@@ -3741,7 +4818,21 @@
         "verified_at": "2026-12-28",
         "confidence_level": "high",
         "verification_status": "official",
-        "limitations": "Outbound only. Recheck lift availability and fares. Moving walkway bypass and tactile continuity unverified."
+        "limitations": "Outbound only. Recheck lift availability and fares. Moving walkway bypass and tactile continuity unverified.",
+        "floors": [
+          "B3F",
+          "B2F",
+          "B2F",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
       },
       {
         "steps": [
@@ -3783,7 +4874,21 @@
         "verified_at": "2026-12-28",
         "confidence_level": "high",
         "verification_status": "official",
-        "limitations": "Outbound only. Recheck lift availability and fares. Moving walkway bypass and tactile continuity unverified."
+        "limitations": "Outbound only. Recheck lift availability and fares. Moving walkway bypass and tactile continuity unverified.",
+        "floors": [
+          "B3F",
+          "B2F",
+          "B2F",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
       },
       {
         "steps": [
@@ -3821,7 +4926,19 @@
         "verified_at": "2026-12-28",
         "confidence_level": "high",
         "verification_status": "official",
-        "limitations": "Outbound only. Recheck lift availability and fares. Moving walkway bypass and tactile continuity unverified."
+        "limitations": "Outbound only. Recheck lift availability and fares. Moving walkway bypass and tactile continuity unverified.",
+        "floors": [
+          "B3F",
+          "B2F",
+          "B2F",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
       },
       {
         "steps": [
@@ -3859,7 +4976,19 @@
         "verified_at": "2026-12-28",
         "confidence_level": "high",
         "verification_status": "official",
-        "limitations": "Outbound only. Recheck lift availability and fares. Moving walkway bypass and tactile continuity unverified."
+        "limitations": "Outbound only. Recheck lift availability and fares. Moving walkway bypass and tactile continuity unverified.",
+        "floors": [
+          "B3F",
+          "B2F",
+          "B2F",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
       }
     ],
     "source_provider": "Kintetsu",

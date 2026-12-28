@@ -1,6 +1,10 @@
 // © OpenStreetMap contributors, ODbL 1.0, 2026-12-28. https://www.openstreetmap.org/copyright
 // East, north in metres in the corresponding PLATEAU mesh frame. No elevation.
-export default {"m10":{"source":["node/5415072318"],"lines":[[[-400.3,267.8]]]},
+export default {
+"promenade":{"source":["way/1419410650","way/670992442"],"lines":[[[39.1,-64.2],[39.3,-68.2],[59.2,-67.4],[65.5,-65.2]]]},
+"tokyoApproach":{"source":["way/1359488793","way/1563589496"],"lines":[[[-424.2,144.5],[-427.6,144.7],[-427.5,145.5]]]},
+"shinjukuApproach":{"source":["way/1419410651","way/1450697658"],"lines":[[[43.8,-66.3],[45.5,-64.0],[47.5,-63.9]]]},
+"m10":{"source":["node/5415072318"],"lines":[[[-400.3,267.8]]]},
 "jrGate":{"source":["node/12596099147"],"lines":[[[-370.8,132.2]]]},
 "metroGate":{"source":["node/6193806097"],"lines":[[[-425.1,142.5]]]},
 "tLift":{"source":["node/14232265875"],"lines":[[[-427.5,145.5]]]},

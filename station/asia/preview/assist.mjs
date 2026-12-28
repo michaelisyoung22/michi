@@ -58,7 +58,7 @@ const lineMap=[
  ['丸ノ内線','Marunouchi',jp.M],['半蔵門線','Hanzomon',jp.Z],['銀座線','Ginza',jp.G],
  ['副都心線','Fukutoshin',jp.F],['日比谷線','Hibiya',jp.H],['有楽町線','Yurakucho',jp.Y],
  ['千代田線','Chiyoda',jp.C],['京浜東北線','Keihin-Tohoku','#00b2e5'],['山手線','Yamanote','#80c241'],
- ['御堂筋線','Midosuji','#e5171f'],['谷町線','Tanimachi','#522886'],['四つ橋線','Yotsubashi','#0078aa'],
+ ['七隈線','Nanakuma','#00833e'],['空港線','Airport Line','#ee8000'],['千日前線','Sennichimae','#e44d93'],['御堂筋線','Midosuji','#e5171f'],['谷町線','Tanimachi','#522886'],['四つ橋線','Yotsubashi','#0078aa'],
  ['Tuen Ma Line','Tuen Ma','#9a3b26'],['Island Line','Island','#0075c2'],
  ['Tsuen Wan Line','Tsuen Wan','#e2231a'],['Tung Chung Line','Tung Chung','#f39800'],
  ['Disneyland Resort Line','Disneyland Resort','#e777cb'],['Airport Express','Airport Express','#00888a']
@@ -82,6 +82,7 @@ function cueKind(s,last){
  if(/エスカレーター/.test(s))return 'stairs'
  if(/Unpaid area|改札外/.test(s))return 'unpaid'
  if(/乗車券/.test(s))return 'ticket'
+ if(/改札口付近/.test(s))return 'signs'
  if(/改札|のりかえ口/.test(s))return 'gate'
  if(/出口方面/.test(s))return 'outward'
  if(/出入口|出口|^Exit /.test(s))return 'exit'

@@ -20,12 +20,15 @@ frames = {
     '13116': (2.4384235209687155,0.6236010893767057,-0.040843175375215424,-20263.944628943496)
 }
 groups = {
-    '13101':'tokyo m10 jrGate metroGate tLift toCentral toJR',
-    '13104':'shinjuku narita east west south mEast sLift b12 eastWest toEast',
+    '13101':'tokyoApproach tokyo m10 jrGate metroGate tLift toCentral toJR',
+    '13104':'promenade shinjukuApproach shinjuku narita east west south mEast sLift b12 eastWest toEast',
     '13113':'shibuya hachi newSouth',
     '13116':'ikebukuro esola'
 }
 paths = {
+    'promenade':'6237237563 13043216485 13043216484 6458690097',
+    'tokyoApproach':'13542003986 14232265877 14232265875',
+    'shinjukuApproach':'13043216491 13043216490 11542150812',
     'toCentral':'14232265875 14232265878 6193806096 6193806097',
     'toJR':'6193806097 12633117585 12589905542 12596099147',
     'toEast':'11542150812 11542150811 6237237563',
@@ -55,4 +58,4 @@ for code, names in groups.items():
             lines = [path]
         assert [[project(code,node) for node in line] for line in lines]==spec['lines'], name
 assert not features
-print('All 22 features matched. No elevation or access inference.')
+print('All 25 features matched. No elevation or access inference.')

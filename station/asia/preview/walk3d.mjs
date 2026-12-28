@@ -1,3 +1,4 @@
+import {trajectory,ribbon,travel} from './journey3d.mjs'
 import {tapCard} from './fare.mjs'
 import {cue,cueBadge} from './assist.mjs'
 import { sign } from './signs.mjs'
@@ -15,7 +16,7 @@ export function segment(station,i){
   const turn=/左折|左へ/.test(s)?-1:/右折|右へ/.test(s)?1:0
   const lift=/エレベーター|リフト/.test(s)&&!/なし|専用口|階段[（(]|階段\(/.test(s)
   const moving=!lift&&/エスカレーター/.test(s)&&!!vertical
-  const gate=!/通過|通り過ぎ/.test(s)&&/改札|乗車券を確認して入場|のりかえ口/.test(s)&&!/改札(?:口)?(?:前|外|内連絡|への)|方面改札口前|エレベーター/.test(s)
+  const gate=!/通過|通り過ぎ/.test(s)&&/改札|乗車券を確認して入場|のりかえ口/.test(s)&&!/改札(?:口)?(?:付近|前|外|内連絡|への)|方面改札口前|エレベーター/.test(s)
   const crossing=/横断歩道を渡る|信号を渡る|交差点を渡る/.test(s)
   const bridge=/連絡橋/i.test(s)
   const platform=/番線|ホーム|番のりば|Line [1-9] · |Airport Express [1-9] · /.test(s)&&!/側へ|経由/.test(s)
@@ -439,14 +440,51 @@ export function walk3d(container, station, step=0, lang=0) {
   const reference=container.nextElementSibling?.matches('.referencePhoto')?container.nextElementSibling:null
   container.replaceChildren(info,canvas,text,controls)
   if(reference)container.insertBefore(reference,controls)
-  const limit=station.steps.length
+  let limit=station.steps.length
   const cues=station.steps.map((_,i)=>cue(station,station,i,lang))
   const parts=station.steps.map((_,i)=>segment(station,i))
+  const route=trajectory(station,parts)
+  const mode=node('select')
+  const max=station.steps.length
+  let continuous=!!route&&(!route.mapped||step<route.mapped)
+  const basic=info.textContent
+  function configure(){
+    continuous=mode.value!=='detail'
+    limit=continuous&&route.mapped?route.mapped:max
+    slider.max=max
+    canvas.dataset.mode=mode.value
+    canvas.dataset.view=continuous?route.mapped?'projected':route.diagram?'diagram':'sequence':'detail'
+    info.textContent=!continuous?basic:route.mapped?
+      txt('Mapped path · illustrative heights and fixtures · stops at','지도상 경로 · 높이와 시설은 예시 · 여기까지','地図経路・高さは概略・ここまで','地图路径 · 高度为示意 · 终点','地圖路徑 · 高度為示意 · 終點')+' '+sign(station.steps[limit-1],lang)+(station.steps[1]==='東西自由通路'?' · '+txt('before west gate','서쪽 개찰구 전','西改札の手前','西检票口前','西閘口前'):''):
+      route.diagram?txt('Blue path · schematic from station guide, not to scale','파란 선은 운영사 자료 기반 약도 · 실측 아님','青線は構内案内に基づく模式図・縮尺は概略','蓝线为车站资料示意，非实测','藍線為車站資料示意，非實測'):
+      txt('Sign order only · shape and spacing are illustrative','파란 선은 표지 순서 예시 · 실제 방향과 거리 미확인','目印の順序のみ・方向と距離は模式図','仅示意路标顺序 · 非实际方向及距离','僅示意路標順序 · 非實際方向及距離')
+  }
+  if(route){
+    mode.setAttribute('aria-label',txt('3D view','3D 보기 방식','3D表示','三维视图','立體檢視'))
+    mode.add(new Option(txt('Continuous 3D preview','연속 3D 미리보기','連続3Dプレビュー','连续三维预览','連續立體預覽'),'travel'))
+    mode.add(new Option(route.mapped?txt('3D path','연속 3D 경로','3D経路','三维路线','立體路線'):txt('3D sequence','연속 3D 순서도','3D順路図','三维顺序图','立體順序圖'),'path'))
+    mode.add(new Option(txt('Facility details','시설 상세 보기','設備の詳細','设施详情','設施詳情'),'detail'))
+    mode.style.cssText='width:100%;min-height:44px;font:inherit;border-radius:14px;padding:8px'
+    mode.value=continuous?(route.mapped||route.diagram?'travel':'path'):'detail'
+    container.insertBefore(mode,info)
+    configure()
+    mode.onchange=()=>{stop();configure();pos=Math.min(pos,limit);previous=-1;render()}
+    if(route.mapped){
+      const source=node('a')
+      source.href='https://www.openstreetmap.org/copyright'
+      source.target='_blank';source.rel='noopener'
+      source.textContent='© OpenStreetMap contributors'
+      const data=node('a');data.href='./anchors.mjs';data.download='anchors.mjs';data.textContent=' · ODbL ↓'
+      const credit=node('small');credit.append(source,data);container.append(credit)
+    }
+  }
   let pos=Math.max(0,Math.min(step,limit-1)), last=0, frame=0, previous=-1
   function render(){
     const i=Math.min(limit-1,Math.floor(pos))
     const phase=pos-i
-    scene(ctx,station,i,frame||kyotoLink(station) ? phase : .065+phase*.87,cues[i],parts[i])
+    if(mode.value==='travel')travel(ctx,route,station,parts,cues,pos,lang)
+    else if(continuous)ribbon(ctx,route,station,parts,cues,pos,lang)
+    else scene(ctx,station,i,frame||kyotoLink(station) ? phase : .065+phase*.87,cues[i],parts[i])
     if(i!==previous){
       const clue=cues[i]
       if(reference){
@@ -474,8 +512,9 @@ export function walk3d(container, station, step=0, lang=0) {
     slider.value=pos
   }
   function tick(time){
-    if(!canvas.isConnected){stop();return}
-    const duration=kyotoLink(station)?[4000,8500,1600][Math.floor(pos)]:({escalator:12000,lift:9200,gate:6600})[parts[Math.floor(pos)].kind]||4800
+    if(!canvas.isConnected||document.hidden){stop();return}
+    const length=continuous?route.stops[Math.floor(pos)+1]-route.stops[Math.floor(pos)]:0
+    const duration=continuous?Math.min(18000,Math.max(3200,length*530)):kyotoLink(station)?[4000,8500,1600][Math.floor(pos)]:({escalator:12000,lift:9200,gate:6600})[parts[Math.floor(pos)].kind]||4800
     if(last)pos=Math.min(limit,pos+Math.min(80,time-last)/duration)
     last=time
     render()
@@ -488,12 +527,16 @@ export function walk3d(container, station, step=0, lang=0) {
   }
   function start(){
     if(pos>=limit)pos=0
-    if(!kyotoLink(station)&&pos===Math.floor(pos))pos+=.065
+    if(!continuous&&!kyotoLink(station)&&pos===Math.floor(pos))pos+=.065
     button.textContent='Ⅱ '+pause
     frame=requestAnimationFrame(tick)
   }
   button.onclick=()=>frame?stop():start()
-  slider.oninput=()=>{stop();pos=slider.valueAsNumber;render()}
+  slider.oninput=()=>{
+    stop();pos=slider.valueAsNumber
+    if(continuous&&limit<max&&pos>=limit){mode.value='detail';configure();previous=-1}
+    render()
+  }
   render()
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)stop()
   else start()
