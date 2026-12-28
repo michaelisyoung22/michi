@@ -1,0 +1,62 @@
+// Columns match languages in words.mjs. The Japanese source is the sign text.
+const signs = new Map()
+function jp(raw, en, ko, hans, hant) {
+  signs.set(raw, [en, ko, raw, hans, hant])
+}
+
+jp('丸ノ内線 ホーム（池袋寄り）', 'Marunouchi Line · Ikebukuro end of platform', '마루노우치선 승강장 · 이케부쿠로 쪽', '丸之内线站台靠池袋一端', '丸之內線月台靠池袋一端')
+jp('エレベーター', 'Elevator', '엘리베이터', '电梯', '升降機')
+jp('東改札', 'East gate', '동쪽 개찰구', '东检票口', '東閘口')
+jp('B12a 出入口', 'Exit B12a', 'B12a번 출구', 'B12a 出口', 'B12a 出口')
+jp('半蔵門線 ホーム（押上寄り）', 'Hanzomon Line · Oshiage end of platform', '한조몬선 승강장 · 오시아게 쪽', '半藏门线站台靠押上一端', '半藏門線月台靠押上一端')
+jp('副都心線連絡通路 B4F', 'B4F · Fukutoshin Line passage', '지하 4층 · 후쿠토신선 연결 통로', 'B4F · 副都心线连接通道', 'B4F · 副都心線連接通道')
+jp('渋谷ヒカリエ1改札 B3F', 'B3F · Shibuya Hikarie gate 1', '지하 3층 · 시부야 히카리에 1 개찰구', 'B3F · 涩谷 Hikarie 1 号检票口', 'B3F · 澀谷 Hikarie 1 號閘口')
+jp('15番出入口', 'Exit 15', '15번 출구', '15 号出口', '15 號出口')
+jp('丸ノ内線 ホーム（中央）', 'Marunouchi Line · Middle of platform', '마루노우치선 승강장 중앙', '丸之内线站台中部', '丸之內線月台中央')
+jp('改札', 'Ticket gate', '개찰구', '检票口', '閘口')
+jp('M10 出入口（オアゾ内 5:10～終車時）', 'Exit M10 · Inside Oazo, 05:10 to last train', 'M10 출구 · 오아조 안, 05시 10분부터 막차까지', 'M10 出口 · Oazo 内，05:10 至末班车', 'M10 出口 · Oazo 內，05:10 至尾班車')
+jp('1番線ホーム', 'Platform 1', '1번 승강장', '1 号站台', '1 號月台')
+jp('スロープ・北改札口', 'Ramp · North gate', '경사로 · 북쪽 개찰구', '坡道 · 北检票口', '斜道 · 北閘口')
+jp('ヨドバシカメラ梅田ビルエレベーター', 'Yodobashi Camera Umeda building elevator', '요도바시 카메라 우메다 빌딩 엘리베이터', '友都八喜梅田大楼电梯', '友都八喜梅田大樓升降機')
+jp('地上', 'Street level', '지상', '地面', '地面')
+jp('北東改札口', 'Northeast gate', '북동쪽 개찰구', '东北检票口', '東北閘口')
+jp('15-B号出入口', 'Exit 15-B', '15-B번 출구', '15-B 号出口', '15-B 號出口')
+jp('なんばHIPSエレベーター', 'Namba HIPS elevator', '난바 HIPS 엘리베이터', '难波 HIPS 电梯', '難波 HIPS 升降機')
+jp('1･2番線ホーム', 'Platforms 1 and 2', '1·2번 승강장', '1、2 号站台', '1、2 號月台')
+jp('北改札', 'North gate', '북쪽 개찰구', '北检票口', '北閘口')
+jp('北南改札', 'North–South gate', '북남 개찰구', '北南检票口', '北南閘口')
+jp('北中～北北連絡通路', 'North Central to North North passage', '북중~북북 연결 통로', '北中至北北连接通道', '北中至北北連接通道')
+for (const letter of ['B', 'K']) {
+  jp(letter+'階段(エレベーター)', 'Elevator at stairs '+letter, letter+' 계단 쪽 엘리베이터', letter+' 楼梯旁的电梯', letter+' 樓梯旁的升降機')
+}
+jp('北改札口', 'North gate', '북쪽 개찰구', '北检票口', '北閘口')
+jp('クリスタ長堀(エレベーター)', 'Crysta Nagahori elevator', '크리스타 나가호리 엘리베이터', 'Crysta 长堀电梯', 'Crysta 長堀升降機')
+jp('スロープ・東改札口', 'Ramp · East gate', '경사로 · 동쪽 개찰구', '坡道 · 东检票口', '斜道 · 東閘口')
+jp('4号出口', 'Exit 4', '4번 출구', '4 号出口', '4 號出口')
+jp('近鉄広場エレベーター', 'Kintetsu Plaza elevator', '긴테쓰 광장 엘리베이터', '近铁广场电梯', '近鐵廣場升降機')
+jp('地上(あびこ筋南側)', 'Street level · South side of Abiko-suji', '지상 · 아비코스지 남쪽', '地面 · 我孙子筋南侧', '地面 · 我孫子筋南側')
+jp('南改札口', 'South gate', '남쪽 개찰구', '南检票口', '南閘口')
+jp('駅コンコース', 'Station concourse', '역 대합실', '站厅', '車站大堂')
+jp('スロープ', 'Ramp', '경사로', '坡道', '斜道')
+jp('梅田地下街', 'Umeda underground mall', '우메다 지하상가', '梅田地下街', '梅田地下街')
+jp('富国生命ビル内エレベーター', 'Elevator inside Fukoku Seimei Building', '후코쿠 생명 빌딩 안 엘리베이터', '富国生命大楼内电梯', '富國生命大樓內升降機')
+jp('吉本ビルディング(リフト)', 'Yoshimoto Building lift', '요시모토 빌딩 리프트', '吉本大楼升降机', '吉本大樓升降機')
+jp('吉本ビルディング', 'Yoshimoto Building', '요시모토 빌딩', '吉本大楼', '吉本大樓')
+jp('地下街', 'Underground mall', '지하상가', '地下街', '地下街')
+
+signs.set('L2 · Island Line 3 · Chai Wan 柴灣', ['L2 · Island Line · Platform 3 for Chai Wan', 'L2 · 홍콩섬선 3번 승강장 · 차이완 방면', 'L2 · 港島線 3番ホーム · 柴湾方面', 'L2 · 港岛线 3 号站台 · 往柴湾', 'L2 · 港島綫 3 號月台 · 往柴灣'])
+signs.set('To Hong Kong Station 往香港站', ['To Hong Kong Station', '홍콩역 방면', '香港駅方面', '往香港站', '往香港站'])
+signs.set('Hong Kong 香港', ['Hong Kong Station', '홍콩역', '香港駅', '香港站', '香港站'])
+signs.set('Austin 柯士甸 · Tuen Ma Line', ['Austin · Tuen Ma Line', '오스틴역 · 튄마선', '柯士甸駅 · 屯馬線', '柯士甸站 · 屯马线', '柯士甸站 · 屯馬綫'])
+signs.set('Exit C', ['Exit C', 'C 출구', 'C出口', 'C 出口', 'C 出口'])
+signs.set('High Speed Rail 高速鐵路 · Hong Kong West Kowloon 香港西九龍站', ['High Speed Rail · Hong Kong West Kowloon', '고속철도 · 홍콩 서구룡역', '高速鉄道 · 香港西九龍駅', '高速铁路 · 香港西九龙站', '高速鐵路 · 香港西九龍站'])
+signs.set('Terminal 2 · Level 3', ['Terminal 2 · Level 3', '제2터미널 3층', '第2ターミナル 3階', '2 号航站楼 3 层', '2 號航廈 3 樓'])
+signs.set('Link bridge', ['Link bridge', '연결 보행교', '連絡橋', '连接天桥', '連接天橋'])
+signs.set('Jewel', ['Jewel', '주얼 창이', 'ジュエル', '星耀樟宜', '星耀樟宜'])
+signs.set('Changi Airport CG2', ['Changi Airport CG2', '창이공항 CG2', 'チャンギ空港 CG2', '樟宜机场 CG2', '樟宜機場 CG2'])
+signs.set('Tanah Merah EW4', ['Tanah Merah EW4', '타나메라 EW4', 'タナ・メラ EW4', '丹那美拉 EW4', '丹那美拉 EW4'])
+signs.set('East-West Line → Tuas Link EW33', ['East-West Line → Tuas Link EW33', '동서선 → 투아스 링크 EW33 방면', '東西線 → トゥアス・リンク EW33 方面', '东西线 → 往大士连路 EW33', '東西線 → 往大士連路 EW33'])
+
+export function sign(raw, lang) {
+  return signs.get(raw)?.[lang] ?? raw
+}

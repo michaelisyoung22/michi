@@ -34,3 +34,20 @@ export const words=[
 'Choose your language|언어 선택|言語を選択|选择语言|選擇語言',
 'Retry|다시 시도|再試行|重试|重試'
 ].map(s=>s.split('|'))
+words.push(...[
+'Which sign can you see?|어떤 표지판이 보이나요?|見えている案内表示は？|您看到哪个标志？|您看到哪個標誌？',
+'Choose a checkpoint to resume the preview. Check the order if signs repeat.|확인한 지점부터 다시 보세요. 같은 표지가 여러 번 나오면 순서를 확인하세요.|確認した地点から再開します。同じ表示がある場合は順序を確認してください。|选择已确认的位置继续预览。重复的标志请核对顺序。|選擇已確認的位置繼續預覽。重複的標誌請核對次序。',
+'Change starting point|출발 지점 변경|出発地点を変更|更改起点|更改起點',
+'Save route|경로 저장|経路を保存|收藏路线|儲存路線',
+'Saved|저장됨|保存済み|已收藏|已儲存',
+'Saved routes|저장한 경로|保存した経路|收藏的路线|已儲存的路線',
+'Cannot save on this device|이 기기에 저장할 수 없습니다|この端末には保存できません|此设备无法保存|此裝置無法儲存',
+'Not on this route|경로에 없는 장소예요|経路上にいません|不在这条路线上|不在這條路線上',
+'Pause here. Check the station map or ask staff before continuing.|이곳에서 멈추고 역 안내도나 역무원에게 위치를 확인하세요.|ここで止まり、構内図か駅係員に現在地をご確認ください。|请停下，查看站内图或向工作人员确认位置。|請停下，查看車站平面圖或向職員確認位置。',
+'Route overview|전체 경로|経路一覧|路线概览|路線概覽',
+'Next|다음 지점|次の目印|下一处|下一個標記',
+'End of preview|안내 구간 끝|プレビュー終了|预览结束|預覽結束',
+'No saved routes yet|저장한 경로가 없습니다|保存した経路はありません|暂无收藏路线|暫無已儲存路線',
+'Search again|다시 검색|再検索|重新搜索|重新搜尋'
+].map(s=>s.split('|')))
+words.push('Choose an exit|출구 선택|出口を選択|选择出口|選擇出口'.split('|'))

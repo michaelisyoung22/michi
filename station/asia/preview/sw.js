@@ -1,0 +1,50 @@
+// Increment for every change to the preview bundle or its station data.
+// Let old sessions finish before replacing a complete, compatible bundle.
+const root = self.registration.scope
+const prefix = 'michi-preview:' + root + ':'
+const version = prefix + '3'
+const shell = new Set([
+  'index.html', 'ui.css', 'ui.mjs', 'engine.mjs', 'words.mjs', 'signs.mjs',
+  'lines.svg', '../icons.js', '../michi.svg', '../shiba0.webp',
+  'kr.json', 'jp.json', 'hk.json', 'sg.json'
+].map(file => new URL(file, root).href))
+const maps = new URL('../maps/', root).href
+
+self.addEventListener('install', event => event.waitUntil((async () => {
+  const cache = await caches.open(version)
+  await cache.addAll([...shell].map(url => new Request(url, {cache: 'reload'})))
+})()))
+
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  for (const key of await caches.keys()) {
+    if (key.startsWith(prefix) && key !== version) await caches.delete(key)
+  }
+  await self.clients.claim()
+})()))
+
+self.addEventListener('fetch', event => {
+  const request = event.request
+  if (request.method !== 'GET') return
+  const url = new URL(request.url)
+  if (request.mode === 'navigate') {
+    url.search = ''
+    if (url.href === root) url.pathname += 'index.html'
+    if (url.href !== root + 'index.html') return
+  }
+  // Shared read-only assets are for preview clients only. Never handle
+  // navigation to the original app, arbitrary paths, or external links.
+  const map = request.destination === 'image' && url.href.startsWith(maps) &&
+    /^[\w-]+\.webp$/.test(url.href.slice(maps.length))
+  if (!shell.has(url.href) && !map) return
+  event.respondWith((async () => {
+    const cache = await caches.open(version)
+    const saved = await cache.match(url.href)
+    if (saved) return saved
+    const result = await fetch(request)
+    if (map && result.status === 200 && !result.redirected &&
+        result.headers.get('Content-Type')?.startsWith('image/webp')) {
+      await cache.put(url.href, result.clone()).catch(() => {})
+    }
+    return result
+  })())
+})

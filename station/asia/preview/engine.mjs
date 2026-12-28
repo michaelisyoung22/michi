@@ -1,4 +1,4 @@
-const norm=s=>String(s).normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[\s·.-]/g,'')
+const norm=s=>String(s).replace(/(\d)-(?=\d)/g,'$1:').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[\s·.-]/g,'')
 function typo(a,b){
  if(a.length<5||Math.abs(a.length-b.length)>1)return false
  if(a.length<b.length)return typo(b,a)
@@ -6,14 +6,41 @@ function typo(a,b){
  while(i<b.length&&a[i]===b[i])i++
  return a.slice(i+1)===b.slice(i+(a.length===b.length))
 }
+const areas={
+ KR:['South Korea','Korea','한국','대한민국','韓国','韩国','韓國','수도권'],
+ JP:['Japan','일본','日本'],HK:['Hong Kong','홍콩','香港'],SG:['Singapore','싱가포르','新加坡'],
+ Tokyo:['도쿄','東京','东京'],Osaka:['오사카','大阪'],Kyoto:['교토','京都'],Fukuoka:['후쿠오카','福岡','福冈']
+}
 export function index(row){
- row.keys=[row.en,row.local,row.ko,row.code,row.line,row.city,row.country,row.operator,...row.aliases].filter(Boolean).map(norm)
+ row.names=[row.en,row.local,row.ko].map(norm)
+ row.keys=[...row.names,row.code,row.line,row.city,row.country,row.operator,...row.aliases,
+  ...(row.steps||[]),...(areas[row.country.toUpperCase()]||[]),...(areas[row.city]||[])].filter(Boolean).map(norm)
  return row
 }
+function rank(row,q){
+ if(row.names.includes(q))return -1
+ if(row.keys.includes(q))return 0
+ if(/^exit[0-9:]+$/.test(q)&&row.country.toUpperCase()==='KR')return 4
+ if(row.keys.some(k=>k.startsWith(q)))return 1
+ if(row.keys.some(k=>k.includes(q)))return 2
+ return /^[a-z]{5,}$/.test(q)&&row.names.some(k=>typo(k,q))?3:4
+}
+export function exitNumber(query){
+ return query.match(/(?:exit|出口)\s*(\d+(?:-\d+)?)(?![\w-])/i)?.[1]||
+  query.match(/(\d+(?:-\d+)?)\s*(?:번\s*출구|출구|番出口|号出口|號出口)/)?.[1]||''
+}
 export function search(rows,query,city){
- const q=norm(query.replace(/(\d+(?:-\d+)?)\s*번?\s*출구/g,'Exit$1'))
- return rows.filter(r=>!city||r.city===city).map(r=>[r,r.keys.slice(0,3).includes(q)?-1:r.keys.reduce((n,k)=>Math.min(n,k===q?0:k.startsWith(q)?1:k.includes(q)?2:typo(k,q)?3:4),4)])
- .filter(([,n])=>n<4).sort((a,b)=>a[1]-b[1]).map(([r])=>r)
+ const input=query.trim().replace(/(\d+(?:-\d+)?)\s*(?:번\s*출구|출구|番出口|号出口|號出口)/g,' Exit$1').replace(/(?:exit|出口)\s*(?=\d)/gi,' Exit').trim()
+ const parts=input.split(/\s+/).filter(Boolean).map(norm)
+ const q=norm(input)
+ const found=[]
+ for(const r of rows){
+  if(city&&r.city!==city)continue
+  let score=rank(r,q)
+  if(score>=3&&parts.length>1&&parts.every(k=>rank(r,k)<4))score=2
+  if(score<4)found.push([r,score])
+ }
+ return found.sort((a,b)=>a[1]-b[1]).map(([r])=>r)
 }
 // Directed graph. Missing proof never authorizes a step-free connection.
 export function route(edges,start,end,mode='steps'){

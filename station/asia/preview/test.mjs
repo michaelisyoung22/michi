@@ -20,3 +20,23 @@ assert.equal(route(a,'X106','platform','fast'),null)
 a[1].closed=true
 assert.equal(route(a,'X106','platform'),null)
 console.log('722 records checked')
+import {sign} from './signs.mjs'
+for(const row of rows){
+ for(const raw of [...row.steps||[],...row.rail_steps||[]]){
+  for(let i=0;i<5;i++)assert.ok(sign(raw,i))
+ }
+}
+assert.equal(search(rows,'서울역 9-1번 출구')[0].id,'0150')
+assert.ok(!search(rows,'서울역 12번 출구').some(r=>r.id==='0150'))
+assert.equal(search(rows,'일본 신주쿠 B12a')[0].code,'M08')
+assert.equal(search(rows,'M08 B12a')[0].code,'M08')
+assert.equal(search(rows,'Tokyo M08')[0].code,'M08')
+assert.equal(search(rows,'新宿 B12a').length,1)
+assert.equal(search(rows,'M09X').length,0)
+console.log('Combined searches OK')
+import {exitNumber} from './engine.mjs'
+for(const q of ['서울역 9-1번 출구','Seoul Station Exit 9-1','首尔站 9-1号出口','首爾 出口9-1','ソウル駅 9-1番出口']){
+ assert.equal(exitNumber(q),'9-1')
+ assert.equal(search(rows,q)[0].id,'0150')
+}
+assert.ok(!search(rows,'서울역 91번 출구').length)
