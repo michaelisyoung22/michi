@@ -234,8 +234,87 @@ for(const row of `近鉄西改札口を出る|Exit through the Kintetsu West gat
 右側の通路を約50 m直進|Take the passage on the right for about 50 m|오른쪽 통로로 약 50 m 직진|沿右侧通道直行约 50 米|沿右側通道直行約 50 米
 右側のJR鶴橋駅入口へ|Use the JR Tsuruhashi entrance on your right|오른쪽 JR 쓰루하시역 입구로 이동|前往右侧 JR 鹤桥站入口|前往右側 JR 鶴橋站入口
 JR大阪環状線改札口|JR Osaka Loop Line gate|JR 오사카 순환선 개찰구|JR 大阪环状线检票口|JR 大阪環狀線閘口
-この千日前線入口は通過（EVなし）|No elevator at this Sennichimae Line entrance|이 센니치마에선 입구에는 엘리베이터가 없어요|此千日前线入口没有电梯|此千日前線入口沒有升降機
+この千日前線入口は通過（EVなし）|Walk past this Sennichimae Line entrance. There is no elevator here.|이 센니치마에선 입구에는 엘리베이터가 없어요. 이 입구를 지나가세요.|此千日前线入口没有电梯，请继续往前走。|此千日前線入口沒有升降機，請繼續往前走。
 JR鶴橋駅コンコースを通り抜ける|Walk through the JR Tsuruhashi concourse|JR 쓰루하시역 대합실 통과|穿过 JR 鹤桥站站厅|穿過 JR 鶴橋站大堂
 駅を出て左へ|Turn left outside the station|역에서 나와 왼쪽으로|出站后左转|出站後左轉
 交差点を渡る|Cross the intersection|교차로 건너기|穿过路口|穿過路口
 千日前線 鶴橋駅改札口|Sennichimae Line · Tsuruhashi gate|센니치마에선 쓰루하시역 개찰구|千日前线鹤桥站检票口|千日前線鶴橋站閘口`.split('\n')) jp(...row.split('|'))
+
+// Operator names listed by Tokyo Metro
+jp('都営地下鉄','Toei Subway','도에이 지하철','都营地铁','都營地鐵')
+jp('JR東日本','JR East','JR 동일본','JR 东日本','JR 東日本')
+jp('JR東海','JR Central','JR 도카이','JR 东海','JR 東海')
+jp('京王電鉄','Keio','게이오 전철','京王电铁','京王電鐵')
+jp('小田急電鉄','Odakyu','오다큐 전철','小田急电铁','小田急電鐵')
+jp('東急電鉄','Tokyu','도큐 전철','东急电铁','東急電鐵')
+jp('東武鉄道','Tobu Railway','도부 철도','东武铁道','東武鐵道')
+jp('西武鉄道','Seibu Railway','세이부 철도','西武铁道','西武鐵道')
+jp('京成電鉄','Keisei','게이세이 전철','京成电铁','京成電鐵')
+jp('つくばエクスプレス','Tsukuba Express','쓰쿠바 익스프레스','筑波快线','筑波快線')
+jp('ゆりかもめ','Yurikamome','유리카모메','百合海鸥线','百合海鷗線')
+
+// M17 · moving between the Tokyo Metro and JR paid areas
+jp('エレベーターで B1F へ','Take the elevator up to B1F','엘리베이터로 지하 1층까지 올라가기','乘电梯上至 B1F','乘升降機上至 B1F')
+jp('東京メトロ中央改札を出る','Exit through the Tokyo Metro Central gate','도쿄메트로 중앙 개찰구로 나가기','从东京地铁中央检票口出站','從東京地下鐵中央閘口出站')
+jp('JR線の案内に従う','Follow signs for JR lines','JR 노선 표지 따라가기','沿 JR 线指示前行','沿 JR 線指示前行')
+jp('JR丸の内地下中央口','JR Marunouchi Underground Central gate','JR 마루노우치 지하 중앙 개찰구','JR 丸之内地下中央检票口','JR 丸之內地下中央閘口')
+jp('JR乗車券を確認して入場','Check your JR ticket before entering','JR 승차권을 확인한 뒤 입장','确认 JR 车票后进站','確認 JR 車票後入閘')
+jp('中央地下通路・スクエア ゼロ','Central underground passage · Square Zero','중앙 지하 통로 · 스퀘어 제로','中央地下通道 · Square Zero','中央地下通道 · Square Zero')
+jp('3番線 京浜東北線 上野・大宮方面','Platform 3 · Keihin-Tohoku Line toward Ueno and Omiya','3번 승강장 · 게이힌토호쿠선 우에노·오미야 방면','3 号站台 · 京滨东北线往上野、大宫','3 號月台 · 京濱東北線往上野、大宮')
+jp('4番線 山手線 上野・池袋方面','Platform 4 · Yamanote Line toward Ueno and Ikebukuro','4번 승강장 · 야마노테선 우에노·이케부쿠로 방면','4 号站台 · 山手线往上野、池袋','4 號月台 · 山手線往上野、池袋')
+jp('5番線 山手線 品川・渋谷方面','Platform 5 · Yamanote Line toward Shinagawa and Shibuya','5번 승강장 · 야마노테선 시나가와·시부야 방면','5 号站台 · 山手线往品川、涩谷','5 號月台 · 山手線往品川、澀谷')
+jp('6番線 京浜東北線 蒲田・関内方面','Platform 6 · Keihin-Tohoku Line toward Kamata and Kannai','6번 승강장 · 게이힌토호쿠선 가마타·간나이 방면','6 号站台 · 京滨东北线往蒲田、关内','6 號月台 · 京濱東北線往蒲田、關內')
+for(const id of ['C','E'])jp(id+' エレベーターで 2F へ','Take elevator '+id+' up to 2F',id+' 엘리베이터로 2층까지 올라가기','乘 '+id+' 电梯上至 2 楼','乘 '+id+' 升降機上至 2 樓')
+jp('新幹線改札前へのエレベーターで 1F へ','Take the elevator for the Shinkansen gates up to 1F','신칸센 개찰구 앞행 엘리베이터로 1층까지 올라가기','乘开往新干线检票口的电梯上至 1 楼','乘往新幹線閘口的升降機上至 1 樓')
+jp('東海道・山陽新幹線 中央のりかえ口','Tokaido and Sanyo Shinkansen · Central transfer gate','도카이도·산요 신칸센 중앙 환승 개찰구','东海道、山阳新干线中央换乘口','東海道、山陽新幹線中央轉乘口')
+jp('東北・山形・秋田・北海道・上越・北陸新幹線 北のりかえ口','North transfer gate · Tohoku, Yamagata, Akita, Hokkaido, Joetsu and Hokuriku Shinkansen','도호쿠·야마가타·아키타·홋카이도·조에쓰·호쿠리쿠 신칸센 북쪽 환승 개찰구','东北、山形、秋田、北海道、上越、北陆新干线北换乘口','東北、山形、秋田、北海道、上越、北陸新幹線北轉乘口')
+
+// Keep original signs alongside translations in the step view.
+for(const row of `
+Airport Express 2 · To city 往市區|공항철도 2번 · 도심 방면|機場快線 2番 · 市内方面|机场快线 2号 · 往市区|機場快綫 2號 · 往市區
+Airport Express 4 · To city 往市區|공항철도 4번 · 도심 방면|機場快線 4番 · 市内方面|机场快线 4号 · 往市区|機場快綫 4號 · 往市區
+Disneyland Resort Line 3 · Disneyland Resort 迪士尼|디즈니랜드선 3번 · 디즈니랜드 방면|ディズニーランド線 3番 · ディズニーランド方面|迪士尼线 3号 · 往迪士尼|迪士尼綫 3號 · 往迪士尼
+East Tsim Sha Tsui · Unpaid area|이스트침사추이 · 개찰구 밖|尖東 · 改札外|尖东 · 非付费区|尖東 · 非付費區
+East Tsim Sha Tsui 尖東 · Tuen Ma Line|이스트침사추이 · 튄마선|尖東 · 屯馬線|尖东 · 屯马线|尖東 · 屯馬綫
+G · In-town Check-in|G층 · 도심 체크인|G階 · インタウンチェックイン|G层 · 市区预办登机|G層 · 市區預辦登機
+L2 · Airport Express 1 · Airport / AsiaWorld-Expo|L2 · 공항철도 1번 · 공항·아시아월드엑스포 방면|L2 · 機場快線 1番 · 空港・博覧館方面|L2 · 机场快线 1号 · 往机场及博览馆|L2 · 機場快綫 1號 · 往機場及博覽館
+L2 · Tsuen Wan Line 4 · Central 中環|L2 · 췬완선 4번 · 센트럴 방면|L2 · 荃湾線 4番 · 中環方面|L2 · 荃湾线 4号 · 往中环|L2 · 荃灣綫 4號 · 往中環
+L3 · Island Line 2 · Kennedy Town 堅尼地城|L3 · 아일랜드선 2번 · 케네디타운 방면|L3 · 港島線 2番 · 堅尼地城方面|L3 · 港岛线 2号 · 往坚尼地城|L3 · 港島綫 2號 · 往堅尼地城
+L3 · Tsuen Wan Line 1 · Tsuen Wan 荃灣|L3 · 췬완선 1번 · 췬완 방면|L3 · 荃湾線 1番 · 荃湾方面|L3 · 荃湾线 1号 · 往荃湾|L3 · 荃灣綫 1號 · 往荃灣
+L3 · Tung Chung Line Concourse|L3 · 퉁충선 대합실|L3 · 東涌線コンコース|L3 · 东涌线大堂|L3 · 東涌綫大堂
+L4 · Tung Chung Line 東涌綫|L4 · 퉁충선|L4 · 東涌線|L4 · 东涌线|L4 · 東涌綫
+To Central Station 往中環站|센트럴역 방면|中環駅方面|往中环站|往中環站
+Tsim Sha Tsui · Unpaid area|침사추이 · 개찰구 밖|尖沙咀 · 改札外|尖沙咀 · 非付费区|尖沙咀 · 非付費區
+Tsim Sha Tsui 尖沙咀 · Tsuen Wan Line|침사추이 · 췬완선|尖沙咀 · 荃湾線|尖沙咀 · 荃湾线|尖沙咀 · 荃灣綫
+Tung Chung Line 1 · Tung Chung 東涌|퉁충선 1번 · 퉁충 방면|東涌線 1番 · 東涌方面|东涌线 1号 · 往东涌|東涌綫 1號 · 往東涌
+Terminal 3 · Departure Halls|3터미널 · 출발층|第3ターミナル · 出発ロビー|3号航站楼 · 出发大厅|3號航廈 · 出發大堂
+Underground linkway|지하 연결 통로|地下連絡通路|地下通道|地下通道
+VivoCity · Lobby F · Level 1|비보시티 · F 로비 · 1층|ビボシティ · ロビーF · 1階|怡丰城 · F大堂 · 1层|怡豐城 · F大堂 · 1樓
+VivoCity · Lobby L · Level 3|비보시티 · L 로비 · 3층|ビボシティ · ロビーL · 3階|怡丰城 · L大堂 · 3层|怡豐城 · L大堂 · 3樓
+Crowne Plaza · Link bridge|크라운 플라자 · 연결 다리|クラウンプラザ · 連絡橋|皇冠假日酒店 · 连桥|皇冠假日酒店 · 連橋
+Sentosa Boardwalk|센토사 보행로|セントーサ・ボードウォーク|圣淘沙步行道|聖淘沙步行道
+Sentosa Express|센토사 익스프레스|セントーサ・エクスプレス|圣淘沙捷运|聖淘沙捷運
+Singapore Cable Car|싱가포르 케이블카|シンガポール・ケーブルカー|新加坡缆车|新加坡纜車
+SkyPark Observation Deck|스카이파크 전망대|スカイパーク展望台|空中花园观景台|空中花園觀景台
+`.trim().split('\n')){
+ const fields=row.split('|')
+ signs.set(fields[0],fields)
+}
+for(const s of ['B4','D4','1','B','C / D','E'])signs.set('Exit '+s,['Exit '+s,s+' 출구',s+' 出口',s+' 出口',s+' 出口'])
+for(const i of [1,2])signs.set('Terminal '+i+' · L5',['Terminal '+i+' · L5',i+'터미널 · L5','第'+i+'ターミナル · L5',i+'号客运大楼 · L5',i+'號客運大樓 · L5'])
+for(const row of `
+ArtScience Museum|아트사이언스 뮤지엄|アートサイエンス・ミュージアム|艺术科学博物馆|藝術科學博物館
+Bayfront MRT|베이프런트 MRT역|ベイフロント駅|海湾舫地铁站|海灣舫地鐵站
+Dragonfly Bridge|드래곤플라이 브리지|ドラゴンフライ橋|蜻蜓桥|蜻蜓橋
+Gardens by the Bay|가든스 바이 더 베이|ガーデンズ・バイ・ザ・ベイ|滨海湾花园|濱海灣花園
+Gardens by the Bay MRT|가든스 바이 더 베이 MRT역|ガーデンズ・バイ・ザ・ベイ駅|滨海湾花园地铁站|濱海灣花園地鐵站
+HarbourFront MRT|하버프런트 MRT역|ハーバーフロント駅|港湾地铁站|港灣地鐵站
+HarbourFront Tower 2|하버프런트 타워 2|ハーバーフロントタワー2|港湾大厦2座|港灣大廈2座
+Marina Bay Sands Hotel|마리나 베이 샌즈 호텔|マリーナベイ・サンズホテル|滨海湾金沙酒店|濱海灣金沙酒店
+Meadow Bridge|메도 브리지|メドウ橋|草地桥|草地橋
+Sands Expo & Convention Centre|샌즈 엑스포 컨벤션 센터|サンズ・エキスポ＆コンベンションセンター|金沙会展中心|金沙會展中心
+The Shoppes at Marina Bay Sands|마리나 베이 샌즈 쇼핑몰|ザ・ショップス アット マリーナベイ・サンズ|滨海湾金沙购物商城|濱海灣金沙購物商城
+`.trim().split('\n')){
+ const fields=row.split('|')
+ signs.set(fields[0],fields)
+}

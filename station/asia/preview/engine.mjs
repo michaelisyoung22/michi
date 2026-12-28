@@ -55,8 +55,8 @@ export function route(edges,start,end,mode='steps'){
    return path
   }
   for(const e of edges){
-   if(e.from!==u||e.closed||!e.source||!['official','cross','partial'].includes(e.status))continue
-   if(['wheelchair','stepFree'].includes(mode)&&(!e[mode]||e.status==='partial'||e.type==='stairs'))continue
+   if(e.from!==u||e.closed||e.blocked||e.outOfService||!e.source||!['official','cross','partial'].includes(e.status))continue
+   if(['wheelchair','stepFree'].includes(mode)&&(e[mode]!==true||e.status==='partial'||['stairs','staircase','escalator'].includes(e.type)||e.stepFree===false))continue
    const cost=mode==='fast'?e.seconds:mode==='short'?e.meters:
     mode==='gates'?Number(e.gate):mode==='luggage'?({lift:1,stairs:20}[e.type]??3):
     ['lift','escalator','underground'].includes(mode)&&e.type!==mode?3:1

@@ -136,3 +136,28 @@ for(const p of tsuru.routes){
 }
 assert.ok(walkingGraph(tsuru).edges.filter(e=>e.label.includes('EVなし')).every(e=>e.type!=='lift'))
 console.log('Osaka-Abenobashi and Tsuruhashi · 8 transfer routes OK')
+
+const m17=rows.find(r=>r.code==='M17')
+assert.deepEqual(m17.transfers.map(t=>t.operator).sort(),['JR Central','JR East'])
+for(const r of rows.filter(r=>r.operator==='Tokyo Metro')){
+ for(const t of r.transfers||[]){
+  assert.match(t.source_url,/^https:\/\/www\.tokyometro\.jp\/station\//)
+  assert.equal(sign(t.local,0),t.operator)
+  assert.equal(!!t.mapped,!!r.routes?.some(p=>p.destination_operator===t.operator&&purpose(p)==='transfer'))
+ }
+}
+assert.equal(m17.routes.length,7)
+for(const plan of m17.routes){
+ assert.equal(plan.steps.length,plan.floors.length)
+ assert.equal(plan.steps[4],'JR丸の内地下中央口')
+ assert.ok(!plan.steps.some(s=>s.includes('M10')))
+ assert.equal(plan.verification_status,'partial')
+ assert.ok(plan.source_urls.length>=3)
+ for(const raw of plan.steps)for(const i of [0,1,3,4])assert.notEqual(sign(raw,i),raw)
+}
+for(const [track,car] of [[3,'C'],[4,'C'],[5,'E'],[6,'E']]){
+ const route=m17.routes.find(r=>r.steps.at(-1).startsWith(track+'番線'))
+ assert.equal(route.steps.at(-2),car+' エレベーターで 2F へ')
+}
+assert.match(sign('この千日前線入口は通過（EVなし）',1),/이 입구를 지나가세요/)
+console.log('M17 · seven routes and Tokyo Metro transfer operator references OK')

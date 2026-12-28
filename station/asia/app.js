@@ -60,12 +60,42 @@ function quickPick(transfer){
 }
 // Walk one car at a time. Advance only when the visitor confirms a floor mark.
 let liftCue=0,liftReport=null
+function canFollowLift(o){
+ if(!onPlatform()||state.preview||state.anchorKey!==o.key||state.dir!==o.dir||!nextIds().includes(o.dir))return false
+ if(o.kind!=='elevator'||o.field||!o.record||o.index<0||o.end<0)return false
+ if(o.index>=count12(o.record,o.l)*width12(o.l))return false
+ if(!facilityDoors(o.record,'elevator',o.id,o.l,o.dir).includes(o.target))return false
+ const span=o.record.spans?.[o.target]
+ return !span||!o.floor||span.split('-').includes(o.floor)
+}
+// Looking back at an instruction must never undo a confirmed location.
+function advanceLift(confirm){
+ const last=liftReport
+ if(currentModal!=='quickLift'||!last?.target)return
+ const o=calcOrigin()
+ if(!canFollowLift(o)||o.key!==last.key||o.target!==last.target||state.door!==last.confirmed){
+  quickLift()
+  return
+ }
+ const position=liftCue+(confirm?1:-1)
+ if(confirm&&position>last.progress){
+  if(!last.next)return
+  state.door=last.next
+  last.confirmed=state.door
+  last.progress=position
+  doorOffset=0
+  render(true)
+ }
+ quickLift(position,last)
+}
 function changeLiftAvailability(restore){
  const o=calcOrigin()
  if(currentModal!=='quickLift'||o.key!==liftReport?.key)return
  if(restore)unavailableLiftDoors.delete(o.key)
  else{
-  if(!liftReport.target||liftReport.target!==o.target||o.key!==state.anchorKey)return
+  if(!canFollowLift(o)||liftReport.target!==o.target||state.door!==liftReport.confirmed)return
+  // An active route may otherwise resume behind the warning after dismissal.
+  if(state.guiding)endGuide()
   const blocked=unavailableLiftDoors.get(o.key)||new Set()
   blocked.add(o.target)
   unavailableLiftDoors.set(o.key,blocked)
@@ -78,8 +108,10 @@ function changeLiftAvailability(restore){
  render(true)
  quickLift()
 }
-function quickLift(position=0){
- const o=calcOrigin(),valid=state.anchorKey===o.key&&state.door&&o.index>=0&&o.end>=0&&o.kind==='elevator'&&o.record?.elevator?.includes(o.target)&&!o.field
+function quickLift(position=0,history=null){
+ const o=calcOrigin(),valid=canFollowLift(o)
+ const start=history?.start??o.index
+ const sign=Math.sign(o.end-start)
  const omitted=unavailableLiftDoors.get(o.key)
  const excluded=omitted?tr('이번 화면에서 제외','Excluded this session','今回の除外','本次排除')+' · '+[...omitted].join(', '):''
  const restore=omitted?bt('qrestore',tr('제외 취소','Undo exclusions','除外を解除','取消排除'),'qoption'):''
@@ -96,40 +128,43 @@ function quickLift(position=0){
   announce(read)
   return
  }
- const checkpoints=[o.index]
+ const checkpoints=[start]
  if(valid){
   const width=width12(o.l)
-  for(let i=o.index;i!==o.end;i+=o.sign){
-   const next=i+o.sign
+  for(let i=start;i!==o.end;i+=sign){
+   const next=i+sign
    if(next===o.end||Math.floor(next/width)!==Math.floor(i/width))checkpoints.push(next)
   }
  }
  liftCue=Math.max(0,Math.min(position,checkpoints.length-1))
  const here=checkpoints[liftCue],next=checkpoints[liftCue+1],done=next===undefined
  const current=doorLabel(here),target=done?o.target:doorLabel(next)
- const direction=o.relative===1?tr('오른쪽','right','右','右'):tr('왼쪽','left','左','左')
- const adjacent=doorLabel(here+o.sign)
- const move=o.relative?tr('스크린도어를 보고 '+direction+'으로 가세요.','Face the doors and walk '+direction+'.','ドアに向かって'+direction+'へ。','面向屏蔽门，向'+direction+'走。'):
+ const relative=o.facing*sign
+ const direction=relative===1?tr('오른쪽','right','右','右'):tr('왼쪽','left','左','左')
+ const adjacent=doorLabel(here+sign)
+ const move=relative?tr('스크린도어를 보고 '+direction+'으로 가세요.','Face the doors and walk '+direction+'.','ドアに向かって'+direction+'へ。','面向屏蔽门，向'+direction+'走。'):
  tr('바닥에 적힌 '+adjacent+' 쪽으로 가세요.','Follow the floor numbers toward '+adjacent+'.','足元の '+adjacent+' の方向へ。','朝地面编号 '+adjacent+' 的方向走。')
- const levels=o.floor&&o.hall&&o.knownHall&&o.hall===o.other?o.floor+' → '+o.hall:''
+ const levels=o.floor&&o.hall&&o.knownHall&&o.hall===o.other&&o.hall!==o.floor&&state.tab!=='transfer'?o.floor+' → '+o.hall:''
  const title=valid?[o.floor,t('lift')+' · '+o.target].filter(Boolean).join('  /  '):tr('인접 문 미확인','Nearest door unknown','最寄りのドアは未確認','最近门号未确认')
  const action=done?tr('승강장 안쪽에서 엘리베이터 표지를 찾으세요.','Look for the elevator sign inside the platform.','ホーム内側のエレベーター表示を確認。','请查看站台内侧的电梯标志。'):move
  const label=tr(target+' 확인했어요','I see '+target,target+' を確認','已看到 '+target)
  const note=omitted?caution:tr('운행 여부와 연결 층은 현장에서 확인하세요.','Check service and floors on site.','停止階と運行状況は現地で確認。','请现场确认运行情况和停靠楼层。')
  const sequence=valid&&!done?stepWindow(here,next).join(' → '):''
- liftReport={key:o.key,confirmed:current,target:valid?o.target:null}
- const read=valid?[omitted&&!position?excluded+'. '+caution:'',title,current,action,done&&!omitted?levels:done?'':tr('다음 확인 번호 ','Next marker ','次の番号 ','下一编号 ')+target,done?note:''].filter(Boolean).join('. '):doorSupport()
+ liftReport={key:o.key,start,confirmed:state.door,progress:history?.progress??0,next:done?null:target,target:valid?o.target:null}
+ const review=liftCue<liftReport.progress
+ const reviewing=tr('이전 단계 보기 · 마지막 확인 위치 ','Review · Last confirmed door ','前の手順・最終確認位置 ','回顾步骤 · 最后确认位置 ')+liftReport.confirmed
+ const read=review?reviewing:valid?[omitted&&!position?excluded+'. '+caution:'',title,current,action,done&&!omitted?levels:done?'':tr('다음 확인 번호 ','Next marker ','次の番号 ','下一编号 ')+target,done?note:''].filter(Boolean).join('. '):doorSupport()
  const titleBar=esc(t('lift'))+' · '+esc(nm(S[state.id]))
  show('quickLift',titleBar,`<div class="qbox liftCues"><section role="status" aria-live="polite"><small>${esc(title)}${valid?' · '+(liftCue+1)+' / '+checkpoints.length:''}</small>
  <h3>${valid?esc(done?doorName(current):current+' → '+target):t('unconfirmed')}</h3>
- <p>${esc(valid?action:doorSupport())}</p>
+ <p>${esc(review?reviewing:valid?action:doorSupport())}</p>
  ${omitted?'<small class="liftExcluded">'+esc(excluded)+'<br>'+esc(caution)+'</small>':''}
  ${sequence?'<div class="doorTrail">'+esc(sequence)+'</div>':''}
  ${valid&&done&&!omitted?'<p>'+esc([levels,o.equipment?.[2]?unitName()+' '+o.equipment[2]:''].filter(Boolean).join(' · '))+'</p><small>'+note+'</small>':''}</section>
- ${valid&&!done?bt('qconfirm',icon('check',20)+esc(label),'qaction'):''}
+ ${valid&&!done?bt('qconfirm',icon(review?'chevron-right':'check',20)+esc(review?t('next'):label),'qaction'):''}
  <div class="qtools">${bt('qread',icon('volume-2',20)+sayAgain(),'qoption')}${bt('qcorrect',icon('locate-fixed',20)+fixName(),'qoption')}</div>
  ${guideExtras(true,valid&&!done)}${liftStatusLink()}
- ${valid?bt('qexclude',esc(o.target)+' · '+unavailable,'liftExclude'):''}${restore}
+ ${valid&&!review?bt('qexclude',esc(o.target)+' · '+unavailable,'liftExclude'):''}${restore}
  ${liftCue?bt('qprevious',icon('chevron-left',18)+t('prev'),'qoption'):''}
  ${bt('equipment',t('lift')+' · '+tr('번호와 층','IDs and floors','番号・階','编号和楼层'),'qoption')}${bt('quick',tr('간편 안내','Quick guide','かんたん案内','简明指引'),'qoption')}</div>`)
  modal.querySelector('.liftCues').dataset.read=read
@@ -151,7 +186,7 @@ function quickAfterDoor(){
 }
 function quickAction(k,v,x){
  if(k==='qexclude'||k==='qrestore'){changeLiftAvailability(k==='qrestore');return}
- if(k==='qconfirm'||k==='qprevious'){quickLift(liftCue+(k==='qconfirm'?1:-1));return}
+ if(k==='qconfirm'||k==='qprevious'){advanceLift(k==='qconfirm');return}
  if(k==='qcorrect'){quickIntent='lift';doorEditor(false);return}
  if(k==='qskip'){quickIntent='';closeModal();quickBegin();return}
  if(k==='quick'){quickHome();return}
@@ -204,7 +239,7 @@ function quickGuide(){
    for(const level of matches)if(levels.at(-1)!==level)levels.push(level)
   }
  }
- const followLift=s.stage==='platform'&&!unconfirmed&&state.easy&&calcOrigin().kind==='elevator'
+ const followLift=s.stage==='platform'&&!unconfirmed&&state.easy&&canFollowLift(calcOrigin())
  const cue=l?tr('환승 표지 확인','Check transfer signs','乗換案内を確認','确认换乘标志'):t('exits')
  return `<div class="quickGuide"><div class="qtools">${bt('stop',t('finish'))}${bt('qmap',t('mapmore')+' / 3D')}${bt('voice',icon(state.voice?'volume-2':'volume-x',22), '',t('voice'),'aria-pressed="'+state.voice+'"')}</div>
  <section role="status" aria-live="polite" aria-atomic="true">${unconfirmed?'<b>'+tr('출발 위치 미확인 · 예시','Preview · Start unconfirmed','出発位置未確認・例','起点未确认 · 预览')+'</b><br>':''}<small>${state.step+1} / ${steps.length} · ${cue}</small>

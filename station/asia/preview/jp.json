@@ -36,7 +36,65 @@
     "effective_date": null,
     "confidence_level": "high",
     "verification_status": "official",
-    "limitations": "Selected checkpoints only. Check signs, gates, hours and lift status on site."
+    "limitations": "Selected checkpoints only. Check signs, gates, hours and lift status on site.",
+    "transfers": [
+      {
+        "source_provider": "Tokyo Metro",
+        "source_type": "official_station_page",
+        "license": "No redistribution rights assumed; facts and links only",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "operator": "Toei Subway",
+        "local": "都営地下鉄",
+        "source_url": "https://www.tokyometro.jp/station/shinjuku/index.html",
+        "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately."
+      },
+      {
+        "source_provider": "Tokyo Metro",
+        "source_type": "official_station_page",
+        "license": "No redistribution rights assumed; facts and links only",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "operator": "JR East",
+        "local": "JR東日本",
+        "source_url": "https://www.tokyometro.jp/station/shinjuku/index.html",
+        "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately."
+      },
+      {
+        "source_provider": "Tokyo Metro",
+        "source_type": "official_station_page",
+        "license": "No redistribution rights assumed; facts and links only",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "operator": "Keio",
+        "local": "京王電鉄",
+        "source_url": "https://www.tokyometro.jp/station/shinjuku/index.html",
+        "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately."
+      },
+      {
+        "source_provider": "Tokyo Metro",
+        "source_type": "official_station_page",
+        "license": "No redistribution rights assumed; facts and links only",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "operator": "Odakyu",
+        "local": "小田急電鉄",
+        "source_url": "https://www.tokyometro.jp/station/shinjuku/index.html",
+        "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately."
+      }
+    ]
   },
   {
     "city": "Tokyo",
@@ -80,7 +138,51 @@
     "effective_date": null,
     "confidence_level": "high",
     "verification_status": "official",
-    "limitations": "Selected checkpoints only. Check signs, gates, hours and lift status on site."
+    "limitations": "Selected checkpoints only. Check signs, gates, hours and lift status on site.",
+    "transfers": [
+      {
+        "source_provider": "Tokyo Metro",
+        "source_type": "official_station_page",
+        "license": "No redistribution rights assumed; facts and links only",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "operator": "JR East",
+        "local": "JR東日本",
+        "source_url": "https://www.tokyometro.jp/station/shibuya/index.html",
+        "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately."
+      },
+      {
+        "source_provider": "Tokyo Metro",
+        "source_type": "official_station_page",
+        "license": "No redistribution rights assumed; facts and links only",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "operator": "Tokyu",
+        "local": "東急電鉄",
+        "source_url": "https://www.tokyometro.jp/station/shibuya/index.html",
+        "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately."
+      },
+      {
+        "source_provider": "Tokyo Metro",
+        "source_type": "official_station_page",
+        "license": "No redistribution rights assumed; facts and links only",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "operator": "Keio",
+        "local": "京王電鉄",
+        "source_url": "https://www.tokyometro.jp/station/shibuya/index.html",
+        "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately."
+      }
+    ]
   },
   {
     "city": "Tokyo",
@@ -108,7 +210,21 @@
       "도쿄역",
       "토쿄",
       "丸ノ内線",
-      "마루노우치선"
+      "마루노우치선",
+      "JR East",
+      "JR Central",
+      "JR 동일본",
+      "JR 도카이",
+      "JR東海",
+      "JR東日本",
+      "Shinkansen",
+      "신칸센",
+      "Yamanote",
+      "야마노테선",
+      "Keihin-Tohoku",
+      "게이힌토호쿠선",
+      "JR 丸の内地下中央口",
+      "마루노우치 지하 중앙 개찰구"
     ],
     "source_url": "https://www.tokyometro.jp/station/tokyo/accessibility/index.html",
     "source_provider": "Tokyo Metro",
@@ -119,7 +235,342 @@
     "effective_date": null,
     "confidence_level": "high",
     "verification_status": "official",
-    "limitations": "Selected checkpoints only. Check signs, gates, hours and lift status on site."
+    "limitations": "Selected checkpoints only. Check signs, gates, hours and lift status on site.",
+    "transfers": [
+      {
+        "source_provider": "Tokyo Metro",
+        "source_type": "official_station_page",
+        "license": "No redistribution rights assumed; facts and links only",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "operator": "JR Central",
+        "local": "JR東海",
+        "source_url": "https://www.tokyometro.jp/station/tokyo/index.html",
+        "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately.",
+        "mapped": true
+      },
+      {
+        "source_provider": "Tokyo Metro",
+        "source_type": "official_station_page",
+        "license": "No redistribution rights assumed; facts and links only",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "operator": "JR East",
+        "local": "JR東日本",
+        "source_url": "https://www.tokyometro.jp/station/tokyo/index.html",
+        "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately.",
+        "mapped": true
+      }
+    ],
+    "routes": [
+      {
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "purpose": "transfer",
+        "destination_operator": "JR East",
+        "steps": [
+          "丸ノ内線 ホーム（中央）",
+          "エレベーターで B1F へ",
+          "東京メトロ中央改札を出る",
+          "JR線の案内に従う",
+          "JR丸の内地下中央口"
+        ],
+        "floors": [
+          "B2F",
+          "B1F",
+          "B1F",
+          "B1F",
+          "B1F"
+        ],
+        "source_url": "https://www.jreast.co.jp/estation/stations/1039.html",
+        "station_source": "https://www.tokyometro.jp/station/tokyo/index.html",
+        "destination_source": "https://www.jreast.co.jp/estation/stations/1039.html",
+        "source_urls": [
+          "https://www.tokyometro.jp/station/tokyo/index.html",
+          "https://www.tokyometro.jp/station/tokyo/accessibility/index.html",
+          "https://www.jreast.co.jp/estation/stations/1039.html"
+        ],
+        "source_type": "official_station_maps",
+        "source_provider": "Tokyo Metro / JR East",
+        "source_map_month": "2026-09",
+        "confidence_level": "partial",
+        "verification_status": "partial",
+        "limitations": "Selected checkpoints across operator maps. Confirm a valid JR ticket before entry and check the departure board. No live lift or corridor status."
+      },
+      {
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "purpose": "transfer",
+        "destination_operator": "JR East",
+        "steps": [
+          "丸ノ内線 ホーム（中央）",
+          "エレベーターで B1F へ",
+          "東京メトロ中央改札を出る",
+          "JR線の案内に従う",
+          "JR丸の内地下中央口",
+          "JR乗車券を確認して入場",
+          "中央地下通路・スクエア ゼロ",
+          "C エレベーターで 2F へ",
+          "3番線 京浜東北線 上野・大宮方面"
+        ],
+        "floors": [
+          "B2F",
+          "B1F",
+          "B1F",
+          "B1F",
+          "B1F",
+          "B1F",
+          "B1F",
+          "2F",
+          "2F"
+        ],
+        "source_url": "https://www.jreast.co.jp/estation/stations/1039.html",
+        "station_source": "https://www.tokyometro.jp/station/tokyo/index.html",
+        "destination_source": "https://www.jreast.co.jp/estation/stations/1039.html",
+        "source_urls": [
+          "https://www.tokyometro.jp/station/tokyo/index.html",
+          "https://www.tokyometro.jp/station/tokyo/accessibility/index.html",
+          "https://www.jreast.co.jp/estation/stations/1039.html"
+        ],
+        "source_type": "official_station_maps",
+        "source_provider": "Tokyo Metro / JR East",
+        "source_map_month": "2026-09",
+        "confidence_level": "partial",
+        "verification_status": "partial",
+        "limitations": "Selected checkpoints across operator maps. Confirm a valid JR ticket before entry and check the departure board. No live lift or corridor status."
+      },
+      {
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "purpose": "transfer",
+        "destination_operator": "JR East",
+        "steps": [
+          "丸ノ内線 ホーム（中央）",
+          "エレベーターで B1F へ",
+          "東京メトロ中央改札を出る",
+          "JR線の案内に従う",
+          "JR丸の内地下中央口",
+          "JR乗車券を確認して入場",
+          "中央地下通路・スクエア ゼロ",
+          "C エレベーターで 2F へ",
+          "4番線 山手線 上野・池袋方面"
+        ],
+        "floors": [
+          "B2F",
+          "B1F",
+          "B1F",
+          "B1F",
+          "B1F",
+          "B1F",
+          "B1F",
+          "2F",
+          "2F"
+        ],
+        "source_url": "https://www.jreast.co.jp/estation/stations/1039.html",
+        "station_source": "https://www.tokyometro.jp/station/tokyo/index.html",
+        "destination_source": "https://www.jreast.co.jp/estation/stations/1039.html",
+        "source_urls": [
+          "https://www.tokyometro.jp/station/tokyo/index.html",
+          "https://www.tokyometro.jp/station/tokyo/accessibility/index.html",
+          "https://www.jreast.co.jp/estation/stations/1039.html"
+        ],
+        "source_type": "official_station_maps",
+        "source_provider": "Tokyo Metro / JR East",
+        "source_map_month": "2026-09",
+        "confidence_level": "partial",
+        "verification_status": "partial",
+        "limitations": "Selected checkpoints across operator maps. Confirm a valid JR ticket before entry and check the departure board. No live lift or corridor status."
+      },
+      {
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "purpose": "transfer",
+        "destination_operator": "JR East",
+        "steps": [
+          "丸ノ内線 ホーム（中央）",
+          "エレベーターで B1F へ",
+          "東京メトロ中央改札を出る",
+          "JR線の案内に従う",
+          "JR丸の内地下中央口",
+          "JR乗車券を確認して入場",
+          "中央地下通路・スクエア ゼロ",
+          "E エレベーターで 2F へ",
+          "5番線 山手線 品川・渋谷方面"
+        ],
+        "floors": [
+          "B2F",
+          "B1F",
+          "B1F",
+          "B1F",
+          "B1F",
+          "B1F",
+          "B1F",
+          "2F",
+          "2F"
+        ],
+        "source_url": "https://www.jreast.co.jp/estation/stations/1039.html",
+        "station_source": "https://www.tokyometro.jp/station/tokyo/index.html",
+        "destination_source": "https://www.jreast.co.jp/estation/stations/1039.html",
+        "source_urls": [
+          "https://www.tokyometro.jp/station/tokyo/index.html",
+          "https://www.tokyometro.jp/station/tokyo/accessibility/index.html",
+          "https://www.jreast.co.jp/estation/stations/1039.html"
+        ],
+        "source_type": "official_station_maps",
+        "source_provider": "Tokyo Metro / JR East",
+        "source_map_month": "2026-09",
+        "confidence_level": "partial",
+        "verification_status": "partial",
+        "limitations": "Selected checkpoints across operator maps. Confirm a valid JR ticket before entry and check the departure board. No live lift or corridor status."
+      },
+      {
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "purpose": "transfer",
+        "destination_operator": "JR East",
+        "steps": [
+          "丸ノ内線 ホーム（中央）",
+          "エレベーターで B1F へ",
+          "東京メトロ中央改札を出る",
+          "JR線の案内に従う",
+          "JR丸の内地下中央口",
+          "JR乗車券を確認して入場",
+          "中央地下通路・スクエア ゼロ",
+          "E エレベーターで 2F へ",
+          "6番線 京浜東北線 蒲田・関内方面"
+        ],
+        "floors": [
+          "B2F",
+          "B1F",
+          "B1F",
+          "B1F",
+          "B1F",
+          "B1F",
+          "B1F",
+          "2F",
+          "2F"
+        ],
+        "source_url": "https://www.jreast.co.jp/estation/stations/1039.html",
+        "station_source": "https://www.tokyometro.jp/station/tokyo/index.html",
+        "destination_source": "https://www.jreast.co.jp/estation/stations/1039.html",
+        "source_urls": [
+          "https://www.tokyometro.jp/station/tokyo/index.html",
+          "https://www.tokyometro.jp/station/tokyo/accessibility/index.html",
+          "https://www.jreast.co.jp/estation/stations/1039.html"
+        ],
+        "source_type": "official_station_maps",
+        "source_provider": "Tokyo Metro / JR East",
+        "source_map_month": "2026-09",
+        "confidence_level": "partial",
+        "verification_status": "partial",
+        "limitations": "Selected checkpoints across operator maps. Confirm a valid JR ticket before entry and check the departure board. No live lift or corridor status."
+      },
+      {
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "purpose": "transfer",
+        "destination_operator": "JR Central",
+        "steps": [
+          "丸ノ内線 ホーム（中央）",
+          "エレベーターで B1F へ",
+          "東京メトロ中央改札を出る",
+          "JR線の案内に従う",
+          "JR丸の内地下中央口",
+          "JR乗車券を確認して入場",
+          "中央地下通路・スクエア ゼロ",
+          "新幹線改札前へのエレベーターで 1F へ",
+          "東海道・山陽新幹線 中央のりかえ口"
+        ],
+        "floors": [
+          "B2F",
+          "B1F",
+          "B1F",
+          "B1F",
+          "B1F",
+          "B1F",
+          "B1F",
+          "1F",
+          "1F"
+        ],
+        "source_url": "https://www.jreast.co.jp/estation/stations/1039.html",
+        "station_source": "https://www.tokyometro.jp/station/tokyo/index.html",
+        "destination_source": "https://railway.jr-central.co.jp/station-guide/shinkansen/tokyo/map.html",
+        "source_urls": [
+          "https://www.tokyometro.jp/station/tokyo/index.html",
+          "https://www.tokyometro.jp/station/tokyo/accessibility/index.html",
+          "https://www.jreast.co.jp/estation/stations/1039.html",
+          "https://railway.jr-central.co.jp/station-guide/shinkansen/tokyo/map.html"
+        ],
+        "source_type": "official_station_maps",
+        "source_provider": "Tokyo Metro / JR East / JR Central",
+        "source_map_month": "2026-09",
+        "confidence_level": "partial",
+        "verification_status": "partial",
+        "limitations": "Selected checkpoints across operator maps. Confirm a valid JR ticket before entry and check the departure board. No live lift or corridor status."
+      },
+      {
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "license": "No redistribution rights assumed; facts and links only",
+        "effective_date": null,
+        "purpose": "transfer",
+        "destination_operator": "JR East",
+        "steps": [
+          "丸ノ内線 ホーム（中央）",
+          "エレベーターで B1F へ",
+          "東京メトロ中央改札を出る",
+          "JR線の案内に従う",
+          "JR丸の内地下中央口",
+          "JR乗車券を確認して入場",
+          "中央地下通路・スクエア ゼロ",
+          "新幹線改札前へのエレベーターで 1F へ",
+          "東北・山形・秋田・北海道・上越・北陸新幹線 北のりかえ口"
+        ],
+        "floors": [
+          "B2F",
+          "B1F",
+          "B1F",
+          "B1F",
+          "B1F",
+          "B1F",
+          "B1F",
+          "1F",
+          "1F"
+        ],
+        "source_url": "https://www.jreast.co.jp/estation/stations/1039.html",
+        "station_source": "https://www.tokyometro.jp/station/tokyo/index.html",
+        "destination_source": "https://www.jreast.co.jp/estation/stations/1039.html",
+        "source_urls": [
+          "https://www.tokyometro.jp/station/tokyo/index.html",
+          "https://www.tokyometro.jp/station/tokyo/accessibility/index.html",
+          "https://www.jreast.co.jp/estation/stations/1039.html"
+        ],
+        "source_type": "official_station_maps",
+        "source_provider": "Tokyo Metro / JR East",
+        "source_map_month": "2026-09",
+        "confidence_level": "partial",
+        "verification_status": "partial",
+        "limitations": "Selected checkpoints across operator maps. Confirm a valid JR ticket before entry and check the departure board. No live lift or corridor status."
+      }
+    ]
   },
   {
     "city": "Tokyo",
@@ -172,6 +623,50 @@
         "source_provider": "Tokyo Metro",
         "confidence_level": "high"
       }
+    ],
+    "transfers": [
+      {
+        "source_provider": "Tokyo Metro",
+        "source_type": "official_station_page",
+        "license": "No redistribution rights assumed; facts and links only",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "operator": "JR East",
+        "local": "JR東日本",
+        "source_url": "https://www.tokyometro.jp/station/ikebukuro/index.html",
+        "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately."
+      },
+      {
+        "source_provider": "Tokyo Metro",
+        "source_type": "official_station_page",
+        "license": "No redistribution rights assumed; facts and links only",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "operator": "Tobu Railway",
+        "local": "東武鉄道",
+        "source_url": "https://www.tokyometro.jp/station/ikebukuro/index.html",
+        "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately."
+      },
+      {
+        "source_provider": "Tokyo Metro",
+        "source_type": "official_station_page",
+        "license": "No redistribution rights assumed; facts and links only",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "operator": "Seibu Railway",
+        "local": "西武鉄道",
+        "source_url": "https://www.tokyometro.jp/station/ikebukuro/index.html",
+        "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately."
+      }
     ]
   },
   {
@@ -213,7 +708,7 @@
           "JR上野駅コンコース"
         ],
         "source_url": "https://www.tokyometro.jp/station/ueno/accessibility/index.html",
-        "limitations": "Selected checkpoints only. Check access, hours and elevator status on site.",
+        "limitations": "From the Ginza Line only. Ends at the JR Ueno concourse, not a JR platform.",
         "verification_status": "official",
         "verified_at": "2026-12-28",
         "retrieved_at": "2026-12-28",
@@ -221,7 +716,40 @@
         "effective_date": null,
         "source_type": "official_access",
         "source_provider": "Tokyo Metro",
-        "confidence_level": "high"
+        "confidence_level": "high",
+        "purpose": "transfer",
+        "destination_operator": "JR East"
+      }
+    ],
+    "transfers": [
+      {
+        "source_provider": "Tokyo Metro",
+        "source_type": "official_station_page",
+        "license": "No redistribution rights assumed; facts and links only",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "operator": "JR East",
+        "local": "JR東日本",
+        "source_url": "https://www.tokyometro.jp/station/ueno/index.html",
+        "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately.",
+        "mapped": true
+      },
+      {
+        "source_provider": "Tokyo Metro",
+        "source_type": "official_station_page",
+        "license": "No redistribution rights assumed; facts and links only",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "operator": "Keisei",
+        "local": "京成電鉄",
+        "source_url": "https://www.tokyometro.jp/station/ueno/index.html",
+        "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately."
       }
     ]
   },
@@ -274,6 +802,36 @@
         "source_type": "official_access",
         "source_provider": "Tokyo Metro",
         "confidence_level": "high"
+      }
+    ],
+    "transfers": [
+      {
+        "source_provider": "Tokyo Metro",
+        "source_type": "official_station_page",
+        "license": "No redistribution rights assumed; facts and links only",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "operator": "Toei Subway",
+        "local": "都営地下鉄",
+        "source_url": "https://www.tokyometro.jp/station/asakusa/index.html",
+        "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately."
+      },
+      {
+        "source_provider": "Tokyo Metro",
+        "source_type": "official_station_page",
+        "license": "No redistribution rights assumed; facts and links only",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "operator": "Tobu Railway",
+        "local": "東武鉄道",
+        "source_url": "https://www.tokyometro.jp/station/asakusa/index.html",
+        "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately."
       }
     ]
   },
@@ -376,6 +934,50 @@
         "source_type": "official_access",
         "source_provider": "Tokyo Metro",
         "confidence_level": "high"
+      }
+    ],
+    "transfers": [
+      {
+        "source_provider": "Tokyo Metro",
+        "source_type": "official_station_page",
+        "license": "No redistribution rights assumed; facts and links only",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "operator": "JR East",
+        "local": "JR東日本",
+        "source_url": "https://www.tokyometro.jp/station/akihabara/index.html",
+        "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately."
+      },
+      {
+        "source_provider": "Tokyo Metro",
+        "source_type": "official_station_page",
+        "license": "No redistribution rights assumed; facts and links only",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "operator": "Tsukuba Express",
+        "local": "つくばエクスプレス",
+        "source_url": "https://www.tokyometro.jp/station/akihabara/index.html",
+        "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately."
+      },
+      {
+        "source_provider": "Tokyo Metro",
+        "source_type": "official_station_page",
+        "license": "No redistribution rights assumed; facts and links only",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "operator": "Toei Subway",
+        "local": "都営地下鉄",
+        "source_url": "https://www.tokyometro.jp/station/akihabara/index.html",
+        "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately."
       }
     ]
   },
@@ -480,6 +1082,22 @@
         "source_provider": "Tokyo Metro",
         "confidence_level": "high"
       }
+    ],
+    "transfers": [
+      {
+        "source_provider": "Tokyo Metro",
+        "source_type": "official_station_page",
+        "license": "No redistribution rights assumed; facts and links only",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "operator": "Toei Subway",
+        "local": "都営地下鉄",
+        "source_url": "https://www.tokyometro.jp/station/roppongi/index.html",
+        "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately."
+      }
     ]
   },
   {
@@ -529,6 +1147,50 @@
         "source_type": "official_access",
         "source_provider": "Tokyo Metro",
         "confidence_level": "high"
+      }
+    ],
+    "transfers": [
+      {
+        "source_provider": "Tokyo Metro",
+        "source_type": "official_station_page",
+        "license": "No redistribution rights assumed; facts and links only",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "operator": "Toei Subway",
+        "local": "都営地下鉄",
+        "source_url": "https://www.tokyometro.jp/station/shimbashi/index.html",
+        "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately."
+      },
+      {
+        "source_provider": "Tokyo Metro",
+        "source_type": "official_station_page",
+        "license": "No redistribution rights assumed; facts and links only",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "operator": "JR East",
+        "local": "JR東日本",
+        "source_url": "https://www.tokyometro.jp/station/shimbashi/index.html",
+        "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately."
+      },
+      {
+        "source_provider": "Tokyo Metro",
+        "source_type": "official_station_page",
+        "license": "No redistribution rights assumed; facts and links only",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "operator": "Yurikamome",
+        "local": "ゆりかもめ",
+        "source_url": "https://www.tokyometro.jp/station/shimbashi/index.html",
+        "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately."
       }
     ]
   },
@@ -600,6 +1262,50 @@
         "source_type": "official_access",
         "source_provider": "Tokyo Metro",
         "confidence_level": "high"
+      }
+    ],
+    "transfers": [
+      {
+        "source_provider": "Tokyo Metro",
+        "source_type": "official_station_page",
+        "license": "No redistribution rights assumed; facts and links only",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "operator": "Toei Subway",
+        "local": "都営地下鉄",
+        "source_url": "https://www.tokyometro.jp/station/oshiage/index.html",
+        "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately."
+      },
+      {
+        "source_provider": "Tokyo Metro",
+        "source_type": "official_station_page",
+        "license": "No redistribution rights assumed; facts and links only",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "operator": "Tobu Railway",
+        "local": "東武鉄道",
+        "source_url": "https://www.tokyometro.jp/station/oshiage/index.html",
+        "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately."
+      },
+      {
+        "source_provider": "Tokyo Metro",
+        "source_type": "official_station_page",
+        "license": "No redistribution rights assumed; facts and links only",
+        "verified_at": "2026-12-28",
+        "retrieved_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "operator": "Keisei",
+        "local": "京成電鉄",
+        "source_url": "https://www.tokyometro.jp/station/oshiage/index.html",
+        "limitations": "Operator listed by Tokyo Metro. Check gate locations, tickets and transfer conditions separately."
       }
     ]
   },

@@ -1,0 +1,95 @@
+{
+  "engine": "0de66d3d219c6845697704c5dc50ca13145de3e17d1ba30e8e9aa8914d63ecf3",
+  "signs": "41649e43dda2ef04c0cff532c7946db8b9265483cc34f27f2f94f2f1dad00ed7",
+  "countries": {
+    "JP": {
+      "sha256": "00b51a304f7495ca5078099d91db10046d37174a7a991389343d09534fea75d7",
+      "rows": 36,
+      "guidedRows": 34,
+      "names": 30,
+      "routes": 83,
+      "edges": 367,
+      "nodes": 442,
+      "starts": 459,
+      "pairs": 13124,
+      "rejections": 332,
+      "simulations": 6135,
+      "safetyWords": 288,
+      "review": [
+        "この千日前線入口は通過（EVなし）"
+      ],
+      "original": [],
+      "hours": [
+        [
+          "Tokyo",
+          -1
+        ],
+        [
+          "Roppongi",
+          0
+        ],
+        [
+          "Shinjuku",
+          1
+        ],
+        [
+          "Kyoto",
+          1
+        ]
+      ]
+    },
+    "HK": {
+      "sha256": "14fdc0ede79aeb6271ea4aada3e69c278060fd94395ae5d9adbadaf968f14e2c",
+      "rows": 20,
+      "guidedRows": 8,
+      "names": 8,
+      "routes": 13,
+      "edges": 22,
+      "nodes": 35,
+      "starts": 35,
+      "pairs": 148,
+      "rejections": 52,
+      "simulations": 123,
+      "safetyWords": 0,
+      "review": [],
+      "original": [],
+      "hours": []
+    },
+    "SG": {
+      "sha256": "8a3740a6619854d4695063b30cf7269949a8bc95387f3a5cd760d6462d836924",
+      "rows": 20,
+      "guidedRows": 4,
+      "names": 4,
+      "routes": 13,
+      "edges": 31,
+      "nodes": 44,
+      "starts": 44,
+      "pairs": 726,
+      "rejections": 52,
+      "simulations": 471,
+      "safetyWords": 0,
+      "review": [],
+      "original": [],
+      "hours": []
+    }
+  },
+  "sourceHosts": [
+    "shinjuku-busterminal.co.jp",
+    "subway.city.fukuoka.lg.jp",
+    "subway.osakametro.co.jp",
+    "tokyo-haneda.com",
+    "www.changiairport.com",
+    "www.gardensbythebay.com.sg",
+    "www.hankyu-kankobus.co.jp",
+    "www.jreast.co.jp",
+    "www.kintetsu.co.jp",
+    "www.kyoto-tower.jp",
+    "www.marinabaysands.com",
+    "www.mtr.com.hk",
+    "www.narita-airport.jp",
+    "www.sentosa.com.sg",
+    "www.tokyodisneyresort.jp",
+    "www.tokyometro.jp",
+    "www.westjr.co.jp"
+  ]
+}

@@ -110,3 +110,20 @@ li button{width:100%}
 .interchange>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:7px}
 .interchange button{flex:1 1 auto;justify-content:center;padding:8px 12px;background:#487de51a;color:inherit;border-radius:14px}
 .interchange button:focus-visible{outline:3px solid #2882ff}
+
+#unfiltered[hidden]{display:none!important}
+#unfiltered:not([hidden]){display:contents}
+.operatorHelp{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;border-block-start:1px solid #8094ab55;padding:14px 0}
+.operatorHelp .ride{grid-column:2;grid-row:1/3;display:block;margin:0}
+.operatorHelp small{grid-column:1}
+.operatorHelp strong{overflow-wrap:anywhere}
+.operatorHelp button{min-height:44px}
+main header{flex-wrap:wrap;row-gap:0}
+main header .brand,main header [data-act=language]{flex:none;white-space:nowrap;overflow-wrap:normal}
+main header .beta{max-width:7em}
+@media(max-width:440px){
+ main header .beta{max-width:none;flex-basis:100%;order:4;text-align:right;font-size:.82rem}
+}
+.transferList{margin:1em 0}
+.transferList strong{display:block;padding:0 6px 6px;color:var(--blue)}
+.transferList button{border-top:1px solid #8795aa55;width:100%;padding:14px 6px;line-height:1.45;text-align:left}

@@ -1,3 +1,8 @@
+# 한국 16h · 글로벌 17g
+도쿄메트로·JR동일본·JR도카이의 M17 근거 지도와 한계는 preview/JP.md, 운영사별 메타데이터는 preview/jp.json 참조. 오프라인 검사 도구는 audit/README.md와 audit/LICENSE.md에 출처 및 재사용 조건을 기록했다.
+
+## 이전 기록
+
 # 한국 16f · 글로벌 17e
 서울교통공사 [승강기 가동현황](https://data.seoul.go.kr/dataList/OA-15994/S/1/datasetView.do)은 매시간 갱신되는 공식 자료를 직접 확인하도록 연결한다. [서울 도착 정보](https://data.seoul.go.kr/dataList/OA-12764/A/1/datasetView.do)는 실제 인증키로 이용 범위와 서버 측 보관 환경 확인 필요. 도쿄메트로 점검 예정표 및 LTA 등록은 preview/ASIA.md, 긴테쓰 교토 환승은 preview/JP.md 참조.
 
