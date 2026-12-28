@@ -4,7 +4,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('nod
 let elements={};
 const node=k=>elements[k]||(elements[k]={innerHTML:'',style:{setProperty(){}},dataset:{},value:'',classList:{toggle(){},add(){},remove(){}},setAttribute(){},addEventListener(){},append(){},querySelector(){return node('other')},focus(){},showModal(){},close(){},getBoundingClientRect(){return{width:390,height:350}}});
 const context=vm.createContext({console,assert,navigator:{language:'ko'},fs,performance,Date,fetch:async()=>({ok:false}),requestAnimationFrame:()=>1,document:{querySelector:k=>k==='#seekride'?null:node(k),querySelectorAll:()=>[],addEventListener(){},getElementById:node,body:node('body'),documentElement:node('html')},matchMedia:()=>({matches:false,addEventListener(){}}),window:{addEventListener(){}},ResizeObserver:class{observe(){}},setTimeout:()=>0,clearTimeout(){}});
-const src=['icons','data','translations','routing','maps','anchors','times','doors','plans','metro9','where','arrivals','journey','street','model','areas','plus','inventory','passages','hubs','field','app'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n').split('initSpace();routeExample();render(true);')[0]
+const src=['icons','data','translations','routing','maps','anchors','times','doors','plans','metro9','where','arrivals','journey','street','model','areas','plus','inventory','passages','hubs','field','app'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n').split('initSpace();')[0]
 
 vm.runInContext(src+String.raw`
 let runCount=0

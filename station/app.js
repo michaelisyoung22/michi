@@ -150,6 +150,7 @@ function renderMap(reset=false){
  }
 }
 function render(reset=false){
+ if(document.getElementById("launch"))return;
  renderHead();renderPanel();renderMap(reset);locationChip();$('#map').setAttribute('aria-label',t('station'));scene.setAttribute('aria-label',t('2d'))
 }
 let baseScale=1;
@@ -236,6 +237,7 @@ function results(){
   r=ranked.slice(0,90).map(([,x])=>stationRow(x.a,x.i)).join('')||hint(t(f==='saved'&&!state.saved.length?'nosave':'none'),3);
  }
  const more=search12(q,f);
+ if($('#launch')&&catalog.some(x=>x.i===-1&&x.v.includes(q))){el.innerHTML=r.replace(/<\/button>/,m=>m+more);el.scrollTop=0;return}
  el.innerHTML=more+(more&&r.indexOf('stationrow')<0?'':r);el.scrollTop=0
 }
 function openPosition(dest){
@@ -399,7 +401,7 @@ function dispatch(act,el){
  if(indoorAction(kind,v))return;
  if(['select','exit','herepoi','fromset','image','view','go','point','tab','startleg'].includes(kind))closeModal();
  switch(kind){
- case 'home':closeModal();setStation(Y);break;
+ case 'home':location.assign('./');break;
  case 'search':search();break;
  case 'dest':search('dest');break;
  case 'filter':searchFilter=v;results();break;
@@ -480,6 +482,7 @@ function dispatch(act,el){
 }
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(el&&!el.disabled)dispatch(el.dataset.act,el)});
 document.addEventListener('keydown',e=>{
+ if(document.getElementById('launch')){if(e.key==='/'&&e.target.tagName!=='INPUT'){e.preventDefault();$('#query14')?.focus()}return}
  if(modal.open)return;
  if(e.key==='/'&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();search()}
  if(e.key==='Escape'&&state.full)dispatch('full');
@@ -516,5 +519,39 @@ function routeExample(){
  state.step=idx;
  if(key==='exit6')state.preview='exit6'
 }
-initSpace();routeExample();render(true);
-if(new URLSearchParams(location.search).get('live')==='1'&&/^[1-8]$/.test(state.from))requestLive12();
+function launch14(install){
+ document.body.classList.add('launch');
+ document.documentElement.lang=locales[lang];document.documentElement.classList.toggle('night',state.night);
+ const root=document.createElement('div');root.id='launch';document.body.append(root);
+ root.innerHTML='<article><div class="word"><img alt="" src="michi.svg" width="49">Michi</div><div id="entry"></div></article>';
+ const box=$('#entry'),article=root.firstChild;
+ if(!install){
+  document.title='Michi · '+t('search');
+  box.innerHTML='<label>'+icon('search',24)+'<input type="search" enterkeyhint="search" autocomplete="off" id="query14" aria-label="'+esc(t('search'))+'" placeholder="'+esc(t('search'))+'"></label><div hidden id="filters"></div><div id="results" aria-live="polite"></div>';
+  const q=$('#query14');
+  q.oninput=()=>{searchVal=q.value;article.classList.toggle('typed',!!q.value);if(normalize(q.value))results();else $('#results').innerHTML=''};
+  q.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('#results button')?.click()};
+  root.addEventListener('click',e=>{if(e.target.closest('[data-act]')){document.body.classList.remove('launch');root.remove();searchVal='';}},true);
+  return
+ }
+ article.className='install';
+ let ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+ let done=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+ const title=tr('Michi 설치하기','Install Michi','Michi をインストール','安装 Michi');
+ document.title=title;
+ window.refreshInstall=()=>{
+ const steps=ios?[tr('Safari에서 이 링크를 열어요.','Open this link in Safari.','Safari でこのリンクを開きます。','在 Safari 中打开此链接。'),tr('공유 버튼을 누르고 ‘홈 화면에 추가’를 선택해요.','Tap Share, then Add to Home Screen.','共有から「ホーム画面に追加」を選びます。','轻点“共享”，再选“添加到主屏幕”。'),tr('‘웹 앱으로 열기’가 보이면 켜고 ‘추가’를 눌러요.','Enable Open as Web App if shown, then tap Add.','「Webアプリとして開く」があればオンにし、「追加」をタップします。','若显示“作为网页 App 打开”，请开启，然后轻点“添加”。')]:
+ [tr('Android의 Chrome에서 이 링크를 열어요.','Open this link in Chrome on Android.','Android の Chrome でこのリンクを開きます。','用 Android 设备上的 Chrome 打开此链接。'),tr('오른쪽 위 ⋮ 메뉴에서 ‘설치 및 바로가기 만들기’ 또는 ‘홈 화면에 추가’를 찾아요.','Open ⋮ and choose Install and create shortcuts or Add to Home screen.','右上の ⋮ から「インストールとショートカットの作成」または「ホーム画面に追加」を選びます。','点按右上角 ⋮，选择“安装和创建快捷方式”或“添加到主屏幕”。'),tr('‘설치’ 또는 ‘추가’를 눌러 확인해요.','Tap Install or Add to confirm.','「インストール」または「追加」をタップします。','点按“安装”或“添加”以确认。')];
+ const native=installEvent&&!ios&&!done;
+ box.innerHTML='<h1>'+(done?tr('설치 완료','Installed','インストール完了','已安装'):title)+'</h1>'+(done?'':'<div class="os"><button aria-pressed="'+!ios+'">Android</button><button aria-pressed="'+ios+'">iPhone · iPad</button></div><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>'+(native?'<button class="cta" id="install14">'+title+'</button>':''))+'<a href="./" class="'+(native?'quiet':'')+'">'+tr('Michi 열기','Open Michi','Michi を開く','打开 Michi')+'</a>';
+ box.querySelectorAll('.os button').forEach((b,i)=>b.onclick=()=>{ios=!!i;refreshInstall()});
+ if(native)$('#install14').onclick=async()=>{const ev=installEvent;installEvent=null;try{await ev.prompt();await ev.userChoice}catch{}refreshInstall()}
+ };
+ window.addEventListener('appinstalled',()=>{done=true;refreshInstall()});refreshInstall()
+}
+initSpace();
+const p14=new URLSearchParams(location.search);
+if(p14.has('install'))launch14(true);
+else if(S[p14.get('gtx')||p14.get('station')]||/^(lift|stairs|escalator|turn|right|street|exit6|outside)$/.test(p14.get('michi'))){routeExample();render(true);
+if(p14.get('live')==='1'&&/^[1-8]$/.test(state.from))requestLive12()}
+else launch14(false);
