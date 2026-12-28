@@ -9,7 +9,8 @@ with sync_playwright() as p:
    t.set_default_timeout(12000)
    errs=[]
    t.on('pageerror',lambda e:errs.append(str(e)))
-   t.goto(base+('asia/preview/' if asia else '')+'?look='+look)
+   t.goto(base+('asia/preview/' if asia else '') + ('' if look=='glass' else '?look='+look))
+   assert t.locator('html').get_attribute('data-look')==look
    t.locator('[data-act=lang1]' if asia else '#pick0').click()
    def shot(n):
     t.wait_for_timeout(370)
@@ -28,6 +29,13 @@ with sync_playwright() as p:
     t.locator('#intent button').first.click()
     t.locator('[data-act=start]').click()
     shot('walk')
+    t.locator('[data-act=lost]').click()
+    t.locator('#sign').fill('Platform 2')
+    choice=t.locator('[data-act^=reroute]')
+    assert '한큐' in choice.inner_text()
+    choice.click()
+    assert '2번 승강장' in t.locator('h2').inner_text()
+    assert '한큐' in t.locator('ol').text_content()
    else:
     shot('station')
     t.locator('#modal [data-act=close]').last.click()

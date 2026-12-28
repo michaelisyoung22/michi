@@ -172,3 +172,22 @@ jp('JR大阪駅方面', 'Toward JR Osaka Station', 'JR 오사카역 방면', '�
 jp('阪神大阪梅田駅方面', 'Toward Hanshin Osaka-Umeda Station', '한신 오사카우메다역 방면', '往阪神大阪梅田站', '往阪神大阪梅田站')
 jp('谷町線 東梅田駅 T20 方面', 'Toward Higashi-Umeda T20 · Tanimachi Line', '다니마치선 히가시우메다역 T20 방면', '往谷町线东梅田站 T20', '往谷町線東梅田站 T20')
 jp('四つ橋線 西梅田駅 Y11 方面', 'Toward Nishi-Umeda Y11 · Yotsubashi Line', '요츠바시선 니시우메다역 Y11 방면', '往四桥线西梅田站 Y11', '往四橋線西梅田站 Y11')
+
+// Hankyu Kanko Bus terminal and JR Shibuya station
+jp('阪急三番街バスターミナルの案内表示','Follow signs for Hankyu Sanbangai Bus Terminal','한큐 삼번가 버스터미널 표지 따라가기','沿阪急三番街巴士总站指示前行','沿阪急三番街巴士總站指示前行')
+jp('1F 紀伊國屋書店の北側','1F · North of Kinokuniya bookstore','1층 기노쿠니야 서점 북쪽','1 楼纪伊国屋书店北侧','1 樓紀伊國屋書店北側')
+jp('阪急高速バス大阪梅田ターミナル（阪急三番街）','Hankyu Expressway Bus Terminal · Osaka-Umeda, Hankyu Sanbangai','한큐 고속버스 오사카우메다 터미널 · 한큐 삼번가','阪急高速巴士大阪梅田总站（阪急三番街）','阪急高速巴士大阪梅田總站（阪急三番街）')
+jp('阪急百貨店側へ横断歩道を渡る','Use the crosswalk toward Hankyu Department Store','한큐 백화점 쪽으로 횡단보도 건너기','过人行横道前往阪急百货一侧','經斑馬線往阪急百貨一側')
+jp('渡ってすぐ左へ（北）','Turn left immediately after crossing · North','건너자마자 왼쪽으로 · 북쪽','过马路后立即向左转（北）','過馬路後立即向左轉（北）')
+jp('ガード下を直進','Go straight under the railway bridge','철도 고가 아래로 직진','从铁路桥下直行','從鐵路橋下直行')
+jp('スクランブル交差点の通りを右へ（東）','Turn right onto the street with the diagonal crossing · East','대각선 횡단보도가 있는 길로 우회전 · 동쪽','右转进入有对角人行横道的街道（东）','右轉進入有對角斑馬線的街道（東）')
+jp('阪急電鉄のガード下','Under the Hankyu railway bridge','한큐 전철 고가 아래','阪急铁路桥下','阪急鐵路橋下')
+jp('山手線 1・2番線 2F','2F · Yamanote Line, platforms 1 and 2','2층 야마노테선 1·2번 승강장','2 楼山手线 1、2 号站台','2 樓山手線 1、2 號月台')
+jp('JR 3・4番線 2F','2F · JR platforms 3 and 4','2층 JR 3·4번 승강장','2 楼 JR 3、4 号站台','2 樓 JR 3、4 號月台')
+jp('ハチ公改札 1F','1F · Hachiko gate','1층 하치코 개찰구','1 楼八公检票口','1 樓八公閘口')
+jp('中央改札 3F','3F · Central gate','3층 중앙 개찰구','3 楼中央检票口','3 樓中央閘口')
+jp('新南改札 3F','3F · New South gate','3층 신남 개찰구','3 楼新南检票口','3 樓新南閘口')
+for (const id of 'ABCDEF') {
+ const level='BC'.includes(id)?1:3
+ jp(id+' エレベーターで '+level+'F へ','Take elevator '+id+' to '+level+'F',id+' 엘리베이터로 '+level+'층까지 이동','乘 '+id+' 电梯往 '+level+' 楼','乘 '+id+' 升降機往 '+level+' 樓')
+}

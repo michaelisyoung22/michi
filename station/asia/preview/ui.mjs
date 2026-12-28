@@ -2,14 +2,14 @@ import {rings,speak,purpose} from './assist.mjs'
 import {demo} from './fare.mjs'
 import {pedometer} from './steps.mjs'
 let stopCounting,voice=false
-import {matchSign,readPhoto,rotation} from './scan.mjs'
+import {alternateStarts,matchSign,readPhoto,rotation} from './scan.mjs'
 import {live} from './live.mjs'
 let stopRotation
 let destination=-1,model=false,stopModel
 function canModel(r){
  if(['TST','ETS'].includes(r.code)&&selected(r).steps?.length)return true
  return destination<0?!!r.steps?.length:r.country==='JP'&&
- ['Hakata','Shinjuku','Umeda','Osaka','Kyoto'].includes(r.en)&&
+ ['Hakata','Shinjuku','Shibuya','Umeda','Osaka','Kyoto'].includes(r.en)&&
  !selected(r).steps.some(x=>x.includes('徒歩'))
 }
 function selected(r){
@@ -54,7 +54,7 @@ function library(){
  return '<h1>'+t(38)+'</h1>'+(choices.join('')||t(45))
 }
 let selectedExit='',city='',q='',station,step=0,door='',lift=false,theme=location.hash.slice(1),near=null
-if(!['A','B','C'].includes(theme))theme='C'
+if(!['A','B','C'].includes(theme))theme='A'
 const t=n=>words[n][lang],name=r=>lang===1?r.ko:lang===0?r.en:r.local
 const icon=k=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">'+ICONS[k]+'</svg>'
 const button=(a,s,c='')=>`<button class="${c}" data-act="${a}">${s}</button>`
@@ -129,8 +129,12 @@ function bindScan(){
    $('#matches').textContent=t(33)
    return
   }
-  status.textContent=matches.length||!field.value?t(52):t(61)
-  $('#matches').innerHTML=matches.map(i=>button('point'+i,(i+1)+' · '+describe(entries[i][1]),'row')).join('')
+  const other=alternateStarts(station,destination,field.value,s=>sign(s,lang))
+  status.textContent=other.length?['Confirm your new platform. Destination unchanged.','내린 승강장을 다시 확인하세요. 목적지는 유지됩니다.','降りたホームを確認してください。目的地は変わりません。','请确认下车站台，目的地不变。','請確認下車月台，目的地不變。'][lang]:matches.length||!field.value?t(52):t(61)
+  $('#matches').innerHTML=matches.map(i=>button('point'+i,(i+1)+' · '+describe(entries[i][1]),'row')).join('')+other.map(d=>{
+   const p=station.routes[d]
+   return button('reroute'+d,sign(p.steps[0],lang)+' → '+sign(p.steps.at(-1),lang),'row')
+  }).join('')
  }
  file.onchange=async()=>{
   if(!file.files.length)return
@@ -276,7 +280,7 @@ function draw(){
  if($('#rotation'))stopRotation=rotation($('#rotation'),$('#angle'),t)
  const scene=$('#scene')
  if(scene)import('./walk3d.mjs').then(({walk3d})=>{
-  if(scene.isConnected)stopModel=walk3d(scene,{...r,steps:selected(r).steps},step,lang)
+  if(scene.isConnected)stopModel=walk3d(scene,{...r,steps:selected(r).steps,floors:selected(r).floors},step,lang)
  }).catch(()=>{scene.textContent=t(32)})
 
  if(home){
@@ -331,6 +335,12 @@ main.onclick=e=>{
  link.href='../?station='+station.id+'&exit='+selectedExit+(document.documentElement.dataset.look?'&look='+document.documentElement.dataset.look:'')
  link.textContent=t(15)+' '+selectedExit+' ↗'
  return
+ }
+ else if(a.startsWith('reroute')){
+  const d=Number(a.slice(7))
+  if(!alternateStarts(station,destination,$('#sign').value,s=>sign(s,lang)).includes(d))return
+  if(!checkpoints(walkingGraph(station),d,0).length)return
+  destination=d;step=0;screen='walk'
  }
  else if(a.startsWith('point')){const i=+a.slice(5);if(guide(i).length){step=i;screen='walk'}}
  else if(a==='save')changeSaved()

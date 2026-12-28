@@ -79,3 +79,27 @@ for(const target of ['Hankyu','JR','Hanshin','T20','Y11']){
 }
 for(const q of ['M16 한큐','Umeda Hanshin','梅田 阪急電車'])assert.ok(search(rows,q).includes(m16))
 console.log('Umeda · 5 transfer directions from both platforms OK')
+
+const jrShibuya=rows.find(r=>r.en==='Shibuya'&&r.operator==='JR East')
+for(const [gate,letters,floor] of [['ハチ公改札','BC','1F'],['中央改札','FA','3F'],['新南改札','ED','3F']]){
+ const paths=jrShibuya.routes.filter(p=>p.steps.at(-1)===gate+' '+floor)
+ assert.equal(paths.length,2)
+ for(const [i,p] of paths.entries()){
+  assert.equal(purpose(p),'out')
+  assert.deepEqual(p.floors,['2F',floor,floor])
+  assert.equal(p.steps[1],letters[i]+' エレベーターで '+floor+' へ')
+ }
+}
+const busTerminal='阪急高速バス大阪梅田ターミナル（阪急三番街）'
+const busRoutes=rows.flatMap(r=>r.routes||[]).filter(p=>p.steps.at(-1)===busTerminal)
+assert.equal(busRoutes.length,3)
+assert.equal(busRoutes.filter(p=>p.steps.includes('スロープ・北改札口')).length,2)
+assert.equal(busRoutes.filter(p=>p.steps.includes('阪急百貨店側へ横断歩道を渡る')).length,1)
+for(const p of [...busRoutes,...jrShibuya.routes]){
+ for(const s of p.steps){
+  for(const lang of [0,1,3,4])assert.notEqual(sign(s,lang),s)
+ }
+}
+assert.ok(search(rows,'JR Shibuya Hachiko').includes(jrShibuya))
+assert.ok(search(rows,'M16 한큐 고속버스').includes(m16))
+console.log('JR Shibuya six elevator routes and three Osaka bus terminal routes OK')

@@ -87,3 +87,18 @@ export function rotation(button,output,t){
  }
  return stop
 }
+
+// Allow only another documented start for exactly the same transfer.
+// Bare numbers, elevator names and common corridor signs are ambiguous.
+export function alternateStarts(station,current,value,translate){
+ const active=station.routes?.[current]
+ if(!active?.transfer_to||!/[0-9]/.test(value.normalize('NFKC')))return []
+ return station.routes.flatMap((p,d)=>{
+  if(d===current||p.transfer_to!==active.transfer_to||p.steps[0]===active.steps[0])return []
+  const start=p.steps[0]
+  if(!/ホーム|番線/.test(start))return []
+  const mark=start.match(/\d+番線/)?.[0]
+  const labels=[start,translate(start),mark,mark&&'Platform '+mark.slice(0,-2)].filter(Boolean)
+  return labels.some(x=>clean(x)===clean(value))?[d]:[]
+ })
+}

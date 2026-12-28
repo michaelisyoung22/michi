@@ -21,12 +21,33 @@ const isY6=()=>dKey()==='0311:6';
 const doorSupport=()=>tr('이 방면은 시설별 문 번호 자료가 없어요. 원본 안내도와 현장 표지를 확인하세요.','No facility doors recorded here. Check the plan and signs.','この方面の設備位置は未収録です。案内図と標識をご確認ください。','此方向暂无设施门号。请核对站内图与标志。');
 const checkExitSign=()=>tr('‘나가는 곳’과 출구 번호를 함께 확인하세요.','Follow the Exit sign and check the number.','出口の案内と番号を確認してください。','请核对出口标志和编号。');
 const doorMethod=()=>state.easy?'elevator':state.preference==='escalator'?'escalator':'stair';
+// Session-only reports. A door on one platform is not a system-wide outage.
+const unavailableLiftDoors=new Map();
+function eligibleLiftDoor(id,line,dir,door){
+ const key=id+':'+line+':'+dir,blocked=unavailableLiftDoors.get(key);
+ if(!blocked)return true;
+ if(blocked.has(door))return false;
+ // A different door may still point to the same lift. Require evidence
+ // of multiple internal units serving this platform level before suggesting it.
+ const floor=V12.pfdir[key]||FIX.f[id+':'+line]?.[0]||floor9(id,line);
+ if(!/^(B[0-9]+|[0-9]+F)$/.test(floor))return false;
+ const units=new Set(evList(id+':'+line).filter(r=>r[2]&&!r[0].includes('외부')&&r[1].split('-').includes(floor)).map(r=>r[2]));
+ if(units.size<=blocked.size)return false;
+ const lifts=line==='9'&&NINE[id]?.lifts;
+ if(lifts){
+  const unit=lifts[dir+':'+door];
+  if(!unit?.[2]||unit[3]||!unit[1].split('-').includes(floor))return false;
+  for(const n of blocked)if(lifts[dir+':'+n]?.[2]===unit[2])return false
+ }
+ return true
+}
 // Use the same platform and service filters in the editor and the route.
 function facilityDoors(record,kind,id,line,dir){
  if(!record)return [];
  return (record[kind]||[]).filter(n=>{
   const i=doorIndex(n,line);
   if(i<0||i>=count12(record,line)*width12(line))return false;
+  if(kind==='elevator'&&!eligibleLiftDoor(id,line,dir,n))return false;
   // The Line 4 far-end escalator serves transfers, not the exit concourse.
   if(state.tab!=='transfer'&&id==='0150'&&line==='4'&&kind==='escalator')return false;
   return !(state.tab==='exits'&&record.source==='metro9'&&kind==='elevator'&&NINE[id]?.lifts[dir+':'+n]?.[3])
@@ -60,7 +81,7 @@ function calcOrigin(){
   const fast=V12.fast[pathKey12(o,leg)];
   if(fast&&doorIndex(fast)>=0){o.target=fast;o.kind='transfer';o.leg=leg;o.transfer=[dir,fast,leg.ids[1],''];o.fast12=true}
  }
- if(state.fieldTarget?.key===key&&state.fieldTarget.kind===kind&&o.index>=0){o.kind=kind;o.target=state.fieldTarget.door;o.field=true}
+ if(state.fieldTarget?.key===key&&state.fieldTarget.kind===kind&&o.index>=0&&!(kind==='elevator'&&unavailableLiftDoors.has(key))){o.kind=kind;o.target=state.fieldTarget.door;o.field=true}
  o.end=doorIndex(o.target);o.sign=o.end>=0&&o.index>=0?Math.sign(o.end-o.index):0;
  o.facing=state.anchorKey===key?state.faces||0:0;
  o.relative=o.sign*o.facing;
@@ -259,6 +280,10 @@ function routeWarning(){
  return `<div class="routealert">${seaAlt()?streetLift():tr('9-1은 지상까지 에스컬레이터로 연결돼요. 엘리베이터 직결은 확인되지 않았어요.','Exit 9-1 has an escalator. Direct lift not verified.','9-1はエスカレーター。直通EVは未確認。','9-1有扶梯，直达电梯未确认。')}${bt('alternative',seaAlt()?exitName('9-1'):streetLift()+' · '+tr('목적지 변경','Change','変更','更改'),'linktext')}</div>`
 }
 function startIndoor(){
+ // An alternate marker alone does not verify an onward step-free route.
+ if(onPlatform()&&state.easy&&unavailableLiftDoors.has(currentKey())){
+  simpleMode=false;quickLift();return
+ }
  if(!buildSteps().length)return;
  state.guiding=true;state.step=0;state.expanded=false;state.full=false;state.view=building()||onPlatform()?'indoor':state.tab==='transfer'?'lineMap':'2d';doorOffset=0;guideStep()
 }

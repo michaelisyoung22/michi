@@ -55,9 +55,43 @@ function quickPick(transfer){
  show('quickPick',t(transfer?'transfer':'exits'),'<div class="qbox">'+bt('quick',t('prev'),'qoption')+options+'</div>')
 }
 // Walk one car at a time. Advance only when the visitor confirms a floor mark.
-let liftCue=0
+let liftCue=0,liftReport=null
+function changeLiftAvailability(restore){
+ const o=calcOrigin()
+ if(currentModal!=='quickLift'||o.key!==liftReport?.key)return
+ if(restore)unavailableLiftDoors.delete(o.key)
+ else{
+  if(!liftReport.target||liftReport.target!==o.target||o.key!==state.anchorKey)return
+  const blocked=unavailableLiftDoors.get(o.key)||new Set()
+  blocked.add(o.target)
+  unavailableLiftDoors.set(o.key,blocked)
+  // Never infer that a visitor reached the out-of-service unit.
+  state.door=liftReport.confirmed
+  state.fieldTarget=null
+ }
+ stopVoice()
+ doorOffset=0
+ render(true)
+ quickLift()
+}
 function quickLift(position=0){
  const o=calcOrigin(),valid=state.anchorKey===o.key&&state.door&&o.index>=0&&o.end>=0&&o.kind==='elevator'&&o.record?.elevator?.includes(o.target)&&!o.field
+ const omitted=unavailableLiftDoors.get(o.key)
+ const excluded=omitted?tr('이번 화면에서 제외','Excluded this session','今回の除外','本次排除')+' · '+[...omitted].join(', '):''
+ const restore=omitted?bt('qrestore',tr('제외 취소','Undo exclusions','除外を解除','取消排除'),'qoption'):''
+ const unavailable=tr('이용 불가 · 다른 엘리베이터 찾기','Out of service · Find another lift','利用不可・別のエレベーターを探す','无法使用 · 查找其他电梯')
+ const caution=tr('다른 문까지 안내합니다. 별도 승강기인지, 운행 여부와 연결 층은 현장에서 확인하세요.','Guidance ends at another door. Verify the lift, service and floors there.','別のドアまで案内します。別の設備か、運転状況と停止階を確認。','仅引导至另一门号。请现场确认是否为另一部电梯、运行情况和停靠楼层。')
+ const stopped=tr('안내 중지','Guidance stopped','案内を停止','已停止引导')
+ const noLift=tr('같은 방면의 다른 엘리베이터 위치를 확인할 수 없어요. 역무원에게 이동 지원을 요청하세요.','No other verified lift location in this direction. Ask station staff for help.','同じ方面の別のエレベーターは未確認です。駅員にご相談ください。','未确认同方向有其他电梯。请联系站务员协助。')
+ if(omitted&&!valid){
+  liftReport={key:o.key}
+  const read=[excluded,stopped,noLift].join('. ')
+  show('quickLift',t('lift'),`<div class="qbox liftCues"><section role="alert"><small>${esc(excluded)}</small><h3>${stopped}</h3><p>${noLift}</p></section>
+  ${bt('qread',icon('volume-2',20)+sayAgain(),'qoption')}${bt('qcorrect',fixName(),'qoption')}${restore}${bt('quick',t('prev'),'qoption')}</div>`)
+  modal.querySelector('.liftCues').dataset.read=read
+  announce(read)
+  return
+ }
  const checkpoints=[o.index]
  if(valid){
   const width=width12(o.l)
@@ -77,17 +111,20 @@ function quickLift(position=0){
  const title=valid?[o.floor,t('lift')+' · '+o.target].filter(Boolean).join('  /  '):tr('인접 문 미확인','Nearest door unknown','最寄りのドアは未確認','最近门号未确认')
  const action=done?tr('승강장 안쪽에서 엘리베이터 표지를 찾으세요.','Look for the elevator sign inside the platform.','ホーム内側のエレベーター表示を確認。','请查看站台内侧的电梯标志。'):move
  const label=tr(target+' 확인했어요','I see '+target,target+' を確認','已看到 '+target)
- const note=tr('운행 여부와 연결 층은 현장에서 확인하세요.','Check service and floors on site.','停止階と運行状況は現地で確認。','请现场确认运行情况和停靠楼层。')
+ const note=omitted?caution:tr('운행 여부와 연결 층은 현장에서 확인하세요.','Check service and floors on site.','停止階と運行状況は現地で確認。','请现场确认运行情况和停靠楼层。')
  const sequence=valid&&!done?stepWindow(here,next).join(' → '):''
- const read=valid?[title,current,action,done?levels:tr('다음 확인 번호 ','Next marker ','次の番号 ','下一编号 ')+target,done?note:''].filter(Boolean).join('. '):doorSupport()
+ liftReport={key:o.key,confirmed:current,target:valid?o.target:null}
+ const read=valid?[omitted&&!position?excluded+'. '+caution:'',title,current,action,done&&!omitted?levels:done?'':tr('다음 확인 번호 ','Next marker ','次の番号 ','下一编号 ')+target,done?note:''].filter(Boolean).join('. '):doorSupport()
  const titleBar=esc(t('lift'))+' · '+esc(nm(S[state.id]))
  show('quickLift',titleBar,`<div class="qbox liftCues"><section role="status" aria-live="polite"><small>${esc(title)}${valid?' · '+(liftCue+1)+' / '+checkpoints.length:''}</small>
  <h3>${valid?esc(done?doorName(current):current+' → '+target):t('unconfirmed')}</h3>
  <p>${esc(valid?action:doorSupport())}</p>
+ ${omitted?'<small class="liftExcluded">'+esc(excluded)+'<br>'+esc(caution)+'</small>':''}
  ${sequence?'<div class="doorTrail">'+esc(sequence)+'</div>':''}
- ${valid&&done?'<p>'+esc([levels,o.equipment?.[2]?unitName()+' '+o.equipment[2]:''].filter(Boolean).join(' · '))+'</p><small>'+note+'</small>':''}</section>
+ ${valid&&done&&!omitted?'<p>'+esc([levels,o.equipment?.[2]?unitName()+' '+o.equipment[2]:''].filter(Boolean).join(' · '))+'</p><small>'+note+'</small>':''}</section>
  ${valid&&!done?bt('qconfirm',icon('check',20)+esc(label),'qaction'):''}
  <div class="qtools">${bt('qread',icon('volume-2',20)+sayAgain(),'qoption')}${bt('qcorrect',icon('locate-fixed',20)+fixName(),'qoption')}</div>
+ ${valid?bt('qexclude',esc(o.target)+' · '+unavailable,'liftExclude'):''}${restore}
  ${liftCue?bt('qprevious',icon('chevron-left',18)+t('prev'),'qoption'):''}
  ${bt('equipment',t('lift')+' · '+tr('번호와 층','IDs and floors','番号・階','编号和楼层'),'qoption')}${bt('quick',tr('간편 안내','Quick guide','かんたん案内','简明指引'),'qoption')}</div>`)
  modal.querySelector('.liftCues').dataset.read=read
@@ -108,6 +145,7 @@ function quickAfterDoor(){
  else if(pending==='home')quickHome()
 }
 function quickAction(k,v,x){
+ if(k==='qexclude'||k==='qrestore'){changeLiftAvailability(k==='qrestore');return}
  if(k==='qconfirm'||k==='qprevious'){quickLift(liftCue+(k==='qconfirm'?1:-1));return}
  if(k==='qcorrect'){quickIntent='lift';doorEditor(false);return}
  if(k==='qskip'){quickIntent='';closeModal();quickBegin();return}
@@ -272,7 +310,7 @@ function compactPlan(a,transfer){
  <div class="planActions">${bt('quick',icon('route',20)+tr('간편 안내','Quick guide','かんたん案内','简明指引'),'planQuick')}${bt(ready?'go':pick,icon('navigation',19,true)+t(ready?'go':transfer?'dest':'pickExit'),'primary')}</div></div>`
 }
 function renderPanel(){
- const look=typeof location==='undefined'?'':new URLSearchParams(location.search).get('look')
+ const look=document.documentElement.dataset.look||'glass'
  const modern=['glass','wallet','drive'].includes(look)
  const compact=modern&&!state.guiding&&!state.expanded&&state.tab!=='fac'
  document.body.classList.toggle('compactMap',compact)
@@ -588,7 +626,7 @@ function dispatch(act,el){
  const [kind,v,extra]=act.split(':'),a=S[state.id];
  if(kind==='compactBack'){state.expanded=false;if(state.tab==='fac')state.tab='exits';render();$('#panel').scrollTop=0;return}
  if(['destHub','gtx'].includes(kind))state.preferLine12=null;
- if(['quick','qconfirm','qprevious','qcorrect','qskip','qexit','qtransfer','qdoor','qlift','qread','qeasy','qvoice','qmap','qsimple','qout','qline'].includes(kind)){quickAction(kind,v,extra);return}
+ if(['quick','qexclude','qrestore','qconfirm','qprevious','qcorrect','qskip','qexit','qtransfer','qdoor','qlift','qread','qeasy','qvoice','qmap','qsimple','qout','qline'].includes(kind)){quickAction(kind,v,extra);return}
  if(quickIntent&&(kind==='dapply'||kind==='dstop13')){
   applyingQuick=true
   try{indoorAction(kind,v)}finally{applyingQuick=false}

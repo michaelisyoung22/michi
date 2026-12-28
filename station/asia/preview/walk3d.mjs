@@ -4,20 +4,21 @@ import { sign } from './signs.mjs'
 const clamp = x => Math.max(0, Math.min(1, x))
 const ease = x => clamp(x)**2 * (3-2*clamp(x))
 const lift = s => /エレベーター|リフト/.test(s)
-const gate = s => /改札|Unpaid area/.test(s)&&!/改札前|方面改札口前/.test(s)
+const gate = s => !lift(s)&&/改札|Unpaid area/.test(s)&&!/改札(?:口)?(?:前|外|への)|方面改札口前/.test(s)
+const movingStairs=s=>/エスカレーターで(?:上へ|下る)/.test(s)
 const colors = { M08:'#ec303b', M17:'#ec303b', M16:'#db1532', T20:'#694a32', Y11:'#1763a4', CEN:'#1978b7', AUS:'#945327', CG2:'#097860', 'G01/Z01/F16':'#8a6cc9' }
 
 // Synthetic scene coordinates only. The signs and their order come from the record.
 function scene(ctx, station, i, t) {
   const label = station.steps[i], code = station.code
   const osaka = station.city === 'Osaka'
-  const platform = /ホーム|Island Line/.test(label)
+  const platform = /ホーム|番線 [0-9]F|Island Line/.test(label)
   const airport = code === 'CG2'
   const outside = /^地上/.test(label) || i === station.steps.length-1 && /出入口/.test(label)
-  const color = colors[code] || '#cc223d'
+  const color = colors[code] || (station.operator==='JR East' ? '#168244' : station.operator==='JR West' ? '#1060ae' : '#52667e')
   const hall = osaka ? 4.4 : airport ? 5 : 3.5
   const ceil = osaka && platform ? 5.6 : 3.55
-  const isLift = lift(label), isGate = gate(label)
+  const isLift = lift(label), isGate = gate(label), escalator=movingStairs(label)
   const distance = isLift ? 5-3.25*ease(t/.29)-2.72*ease((t-.39)/.2)-2.9*ease((t-.84)/.16)
     : isGate ? 5-3.4*ease(t/.48)-4*ease((t-.68)/.32) : 6-6*t
   const project = (x,y,z) => [320+346*x/z, 188+346*(1.56-y)/z]
@@ -120,9 +121,19 @@ function scene(ctx, station, i, t) {
       face(t<.22?'#bdd0d9':'#64ffc9',.93,1.26,.08,.08,z)
       face('#f8fdff',-.36,2.32,.72,.08,z)
       if(t>.58&&t<.76&&z>.15){
-        const y=1.12+.3*((t-.58)/.18)
+        const levels=station.floors||[]
+        const from=levels[i-1],to=levels[i]||levels[i+1]
+        const numeric=f=>/^B?\d+F$/.test(f)?parseInt(f.replace('B','-')):NaN
+        const delta=numeric(to)-numeric(from)
+        const direction=Math.sign(delta)||0
+        const y=1.25+direction*.24*((t-.67)/.18)
         face('#132e44',-.18,1.07,.36,.55,z)
-        poly('#4ef7bd',project(-.1,y,z),project(0,y+.13,z),project(.1,y,z))
+        if(direction){
+          poly('#4ef7bd',project(-.1,y,z),project(0,y+.13*direction,z),project(.1,y,z))
+          const [cx,cy]=project(0,1.51,z)
+          ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold 26px system-ui'
+          ctx.fillText(t<.68?from:to,cx,cy)
+        }else face('#4ef7bd',-.1,1.31,.2,.025,z)
       }
       if(z>.15){
         const [x,y]=project(0,1.8,z)
@@ -145,6 +156,47 @@ function scene(ctx, station, i, t) {
       face('#1da3b9',s>0?x-wing:x,.21,wing,.68,d+.33)
     }
     tapCard(ctx,station.country||(station.city==='Hong Kong'?'HK':'JP'),t)
+  }
+  // A schematic moving staircase only when the operator specifies up/down.
+  // Camera and treads share the same vertical profile on the inclined section.
+  if(escalator){
+    const up=/上へ/.test(label)?1:-1
+    const eye=-4+16*t
+    const height=z=>up*3.2*clamp(z/8)
+    const tilt=Math.atan(.4)*up*ease((eye+2)/3)*ease((10-eye)/3)
+    const at=(x,y,z)=>{
+      const h=y+height(z)-height(eye)-1.56,f=z-eye
+      const depth=Math.max(.1,f*Math.cos(tilt)+h*Math.sin(tilt))
+      return [320+346*x/depth,181-346*(h*Math.cos(tilt)-f*Math.sin(tilt))/depth]
+    }
+    ctx.fillStyle=gradient('#9caebb','#ecf3f6',0,285)
+    ctx.fillRect(0,0,640,400)
+    const step=.4,offset=eye-Math.floor(eye/step)*step
+    for(let k=72;k>=-12;k--){
+      const a=k*step+offset,b=a+step
+      if(a-eye<.2)continue
+      const dy=height(a)-height(b)
+      const quad=(fill,x1,x2,y,h)=>poly(fill,at(x1,y,a),at(x2,y,a),at(x2,h,b),at(x1,h,b))
+      quad('#ced6da',-4,4,-.05,-.05)
+      for(const side of [-1,1]){
+        const x=side*4
+        poly('#dee5e8',at(x,0,a),at(x,4,a),at(x,4,b),at(x,0,b))
+        quad('#f8ffff',side*1.6,side*1.9,3.6,3.6)
+      }
+      if(a< -1||a>=9)continue
+      quad('#536572',-.85,.85,0,dy)
+      for(let j=-7;j<=7;j++)quad('#819098',j*.11,j*.11+.012,0,dy)
+      poly('#243944',at(-.85,dy,b),at(.85,dy,b),at(.85,0,b),at(-.85,0,b))
+      quad('#ffcb44',-.85,-.814,.01,dy+.01)
+      quad('#ffcb44',.814,.85,.01,dy+.01)
+      poly('#ffe481',at(-.85,0,a),at(.85,0,a),at(.85,.018,a+.032),at(-.85,.018,a+.032))
+      if(a>=-1&&a<9)for(const side of [-1,1]){
+        const x=side*.86
+        poly('#7aabbfcc',at(x,0,a),at(x,.94,a),at(x,.94,b),at(x,0,b))
+        quad('#253743',x-.07,x+.07,.98,.98)
+        quad('#ecfaff',x-.04,x+.04,.87,.87)
+      }
+    }
   }
   // The fixed overlay keeps typography stable during perspective movement.
   ctx.fillStyle=outside?'#ffe062':'#0d2339'
@@ -194,7 +246,7 @@ export function walk3d(container, station, step=0, lang=0) {
   function tick(time){
     if(!canvas.isConnected){stop();return}
     const s=station.steps[Math.floor(pos)]
-    const duration=lift(s)?9200:gate(s)?6600:4800
+    const duration=movingStairs(s)?12000:lift(s)?9200:gate(s)?6600:4800
     if(last)pos=Math.min(limit,pos+Math.min(80,time-last)/duration)
     last=time
     render()

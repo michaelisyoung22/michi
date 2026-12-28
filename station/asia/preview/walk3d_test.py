@@ -27,6 +27,16 @@ with sync_playwright() as p:
       if(host.scrollWidth>host.clientWidth)throw Error('overflow')
     }""")
     print(t.evaluate('routes.length'),'routes')
+    t.evaluate("""async()=>{
+      const jp=await fetch('jp.json').then(r=>r.json())
+      window.sample=(name,index)=>{
+        const r=jp.find(s=>s.en===name&&s.routes?.length)
+        show(host,{...r,...r.routes[index]},0,1)
+      }
+    }""")
+    for name,idx,pos in [('Kyoto',0,2.5),('Shibuya',0,1.7),('Shibuya',1,1.7)]:
+        t.evaluate('([name,i,n])=>{sample(name,i);seek(n)}',[name,idx,pos])
+        t.locator('canvas').screenshot(path=f'/tmp/{name}{idx}.png')
     for code in ['M08','M16']:
         t.evaluate("code=>show(host,routes.find(r=>r.code===code),0,1) && true",code)
         for pos in [.1,1.4,1.74,2.55,4.15]:

@@ -760,7 +760,7 @@
     "en": "Shibuya",
     "local": "渋谷",
     "ko": "시부야",
-    "line": "Yamanote",
+    "line": "Yamanote / Saikyo / Shonan-Shinjuku / Narita Express",
     "code": "",
     "operator": "JR East",
     "steps": [],
@@ -768,7 +768,16 @@
       "山手線",
       "야마노테선",
       "시부야역",
-      "しぶや"
+      "しぶや",
+      "하치코 개찰구",
+      "Hachiko Gate",
+      "하치공",
+      "Central Gate",
+      "New South Gate",
+      "신남 개찰구",
+      "나리타 익스프레스",
+      "사이쿄선",
+      "쇼난신주쿠선"
     ],
     "source_url": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=808",
     "source_provider": "JR East",
@@ -779,7 +788,159 @@
     "effective_date": null,
     "confidence_level": "high",
     "verification_status": "official",
-    "limitations": "Station index only. No verified route."
+    "limitations": "Selected checkpoints only. See each route source. No live closures.",
+    "routes": [
+      {
+        "steps": [
+          "山手線 1・2番線 2F",
+          "B エレベーターで 1F へ",
+          "ハチ公改札 1F"
+        ],
+        "purpose": "out",
+        "source_url": "https://www.jreast.co.jp/estation/stations/808.html",
+        "station_source": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=808",
+        "source_provider": "JR East",
+        "source_type": "official_station_map",
+        "license": "No redistribution rights assumed; facts and links only",
+        "retrieved_at": "2026-12-28",
+        "verified_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "limitations": "Station refurbishment in progress. Recheck gates and elevator availability.",
+        "floors": [
+          "2F",
+          "1F",
+          "1F"
+        ],
+        "source_map_month": "2026-11"
+      },
+      {
+        "steps": [
+          "山手線 1・2番線 2F",
+          "F エレベーターで 3F へ",
+          "中央改札 3F"
+        ],
+        "purpose": "out",
+        "source_url": "https://www.jreast.co.jp/estation/stations/808.html",
+        "station_source": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=808",
+        "source_provider": "JR East",
+        "source_type": "official_station_map",
+        "license": "No redistribution rights assumed; facts and links only",
+        "retrieved_at": "2026-12-28",
+        "verified_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "limitations": "Station refurbishment in progress. Recheck gates and elevator availability.",
+        "floors": [
+          "2F",
+          "3F",
+          "3F"
+        ],
+        "source_map_month": "2026-11"
+      },
+      {
+        "steps": [
+          "山手線 1・2番線 2F",
+          "E エレベーターで 3F へ",
+          "新南改札 3F"
+        ],
+        "purpose": "out",
+        "source_url": "https://www.jreast.co.jp/estation/stations/808.html",
+        "station_source": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=808",
+        "source_provider": "JR East",
+        "source_type": "official_station_map",
+        "license": "No redistribution rights assumed; facts and links only",
+        "retrieved_at": "2026-12-28",
+        "verified_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "limitations": "Station refurbishment in progress. Recheck gates and elevator availability.",
+        "floors": [
+          "2F",
+          "3F",
+          "3F"
+        ],
+        "source_map_month": "2026-11"
+      },
+      {
+        "steps": [
+          "JR 3・4番線 2F",
+          "C エレベーターで 1F へ",
+          "ハチ公改札 1F"
+        ],
+        "purpose": "out",
+        "source_url": "https://www.jreast.co.jp/estation/stations/808.html",
+        "station_source": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=808",
+        "source_provider": "JR East",
+        "source_type": "official_station_map",
+        "license": "No redistribution rights assumed; facts and links only",
+        "retrieved_at": "2026-12-28",
+        "verified_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "limitations": "Station refurbishment in progress. Recheck gates and elevator availability.",
+        "floors": [
+          "2F",
+          "1F",
+          "1F"
+        ],
+        "source_map_month": "2026-11"
+      },
+      {
+        "steps": [
+          "JR 3・4番線 2F",
+          "A エレベーターで 3F へ",
+          "中央改札 3F"
+        ],
+        "purpose": "out",
+        "source_url": "https://www.jreast.co.jp/estation/stations/808.html",
+        "station_source": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=808",
+        "source_provider": "JR East",
+        "source_type": "official_station_map",
+        "license": "No redistribution rights assumed; facts and links only",
+        "retrieved_at": "2026-12-28",
+        "verified_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "limitations": "Station refurbishment in progress. Recheck gates and elevator availability.",
+        "floors": [
+          "2F",
+          "3F",
+          "3F"
+        ],
+        "source_map_month": "2026-11"
+      },
+      {
+        "steps": [
+          "JR 3・4番線 2F",
+          "D エレベーターで 3F へ",
+          "新南改札 3F"
+        ],
+        "purpose": "out",
+        "source_url": "https://www.jreast.co.jp/estation/stations/808.html",
+        "station_source": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=808",
+        "source_provider": "JR East",
+        "source_type": "official_station_map",
+        "license": "No redistribution rights assumed; facts and links only",
+        "retrieved_at": "2026-12-28",
+        "verified_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "high",
+        "verification_status": "official",
+        "limitations": "Station refurbishment in progress. Recheck gates and elevator availability.",
+        "floors": [
+          "2F",
+          "3F",
+          "3F"
+        ],
+        "source_map_month": "2026-11"
+      }
+    ]
   },
   {
     "city": "Tokyo",
@@ -865,7 +1026,13 @@
       "谷町線乗り換え",
       "Nishi-Umeda transfer",
       "니시우메다 환승",
-      "四つ橋線乗り換え"
+      "四つ橋線乗り換え",
+      "Hankyu Expressway Bus Terminal",
+      "Hankyu Sanbangai Bus Terminal",
+      "한큐 고속버스",
+      "한큐 삼번가 버스터미널",
+      "阪急三番街バスターミナル",
+      "阪急高速巴士"
     ],
     "source_url": "https://subway.osakametro.co.jp/station_guide/M/m16/index.php",
     "source_provider": "Osaka Metro",
@@ -876,7 +1043,7 @@
     "effective_date": null,
     "confidence_level": "high",
     "verification_status": "official",
-    "limitations": "Selected checkpoints only. Consult each route source. No live access data.",
+    "limitations": "Selected checkpoints only. See each route source. No live closures.",
     "routes": [
       {
         "steps": [
@@ -1158,6 +1325,56 @@
         "confidence_level": "partial",
         "verification_status": "partial",
         "limitations": "Stops at transfer signs outside the Osaka Metro gate. Exit numbers are direction references only. Check fares, transfer rules and accessibility on site."
+      },
+      {
+        "steps": [
+          "1番線ホーム",
+          "エレベーター",
+          "スロープ・北改札口",
+          "スロープ",
+          "1号出口・阪急三番街方面",
+          "阪急大阪梅田駅方面",
+          "阪急三番街バスターミナルの案内表示",
+          "1F 紀伊國屋書店の北側",
+          "阪急高速バス大阪梅田ターミナル（阪急三番街）"
+        ],
+        "purpose": "out",
+        "source_url": "https://www.hankyu-kankobus.co.jp/highway/map/post/",
+        "station_source": "https://subway.osakametro.co.jp/station_guide/station/M16_%E6%A2%85%E7%94%B0_%E6%A7%8B%E5%86%85%E5%9B%B3_1.pdf",
+        "source_provider": "Hankyu Kanko Bus",
+        "source_type": "official_access",
+        "license": "No redistribution rights assumed; facts and links only",
+        "retrieved_at": "2026-12-28",
+        "verified_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "partial",
+        "verification_status": "partial",
+        "limitations": "Landmark-based directions. Check signs and street crossings. Not verified step-free."
+      },
+      {
+        "steps": [
+          "2番線ホーム",
+          "エレベーター",
+          "スロープ・北改札口",
+          "スロープ",
+          "1号出口・阪急三番街方面",
+          "阪急大阪梅田駅方面",
+          "阪急三番街バスターミナルの案内表示",
+          "1F 紀伊國屋書店の北側",
+          "阪急高速バス大阪梅田ターミナル（阪急三番街）"
+        ],
+        "purpose": "out",
+        "source_url": "https://www.hankyu-kankobus.co.jp/highway/map/post/",
+        "station_source": "https://subway.osakametro.co.jp/station_guide/station/M16_%E6%A2%85%E7%94%B0_%E6%A7%8B%E5%86%85%E5%9B%B3_1.pdf",
+        "source_provider": "Hankyu Kanko Bus",
+        "source_type": "official_access",
+        "license": "No redistribution rights assumed; facts and links only",
+        "retrieved_at": "2026-12-28",
+        "verified_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "partial",
+        "verification_status": "partial",
+        "limitations": "Landmark-based directions. Check signs and street crossings. Not verified step-free."
       }
     ]
   },
@@ -1457,7 +1674,13 @@
       "Hankyu Osaka-Umeda",
       "한큐 오사카우메다",
       "Osaka Metro",
-      "미도스지선"
+      "미도스지선",
+      "Hankyu Expressway Bus Terminal",
+      "Hankyu Sanbangai Bus Terminal",
+      "한큐 고속버스",
+      "한큐 삼번가 버스터미널",
+      "阪急三番街バスターミナル",
+      "阪急高速巴士"
     ],
     "source_url": "https://www.westjr.co.jp/global/en/timetable/pdf/station_osaka.pdf",
     "source_provider": "JR West",
@@ -1468,7 +1691,7 @@
     "effective_date": "2026-01-14",
     "confidence_level": "high",
     "verification_status": "official",
-    "limitations": "Selected checkpoints only. Check the route-specific source and facility status.",
+    "limitations": "Selected checkpoints only. See each route source. No live closures.",
     "routes": [
       {
         "steps": [
@@ -1530,6 +1753,29 @@
           null
         ],
         "limitations": "Leave JR. Ends at the direction sign, not the metro gate. Separate fare may apply."
+      },
+      {
+        "steps": [
+          "御堂筋口 1F",
+          "阪急百貨店側へ横断歩道を渡る",
+          "渡ってすぐ左へ（北）",
+          "ガード下を直進",
+          "スクランブル交差点の通りを右へ（東）",
+          "阪急電鉄のガード下",
+          "阪急高速バス大阪梅田ターミナル（阪急三番街）"
+        ],
+        "purpose": "out",
+        "source_url": "https://www.hankyu-kankobus.co.jp/highway/map/post/",
+        "station_source": "https://www.westjr.co.jp/global/en/timetable/pdf/station_osaka.pdf",
+        "source_provider": "Hankyu Kanko Bus",
+        "source_type": "official_access",
+        "license": "No redistribution rights assumed; facts and links only",
+        "retrieved_at": "2026-12-28",
+        "verified_at": "2026-12-28",
+        "effective_date": null,
+        "confidence_level": "partial",
+        "verification_status": "partial",
+        "limitations": "Landmark-based directions. Check signs and street crossings. Not verified step-free."
       }
     ]
   },

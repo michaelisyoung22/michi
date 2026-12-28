@@ -50,13 +50,14 @@ export function live(container,station,lang) {
   button.type='button'
   button.textContent=t[0]+' · '+(names[i]||line)+' ('+line+')'
   container.append(button,output)
-  let timer
+  let timer,detach
   button.onclick=async()=>{
    if (Date.now() < (last.get(key)||0)+10000) return
    last.set(key,Date.now())
    button.disabled=true
    setTimeout(()=>{button.disabled=false},10000)
    clearTimeout(timer)
+   detach?.()
    output.textContent=t[1]
    const ctrl=new AbortController()
    const timeout=setTimeout(()=>ctrl.abort(),8000)
@@ -66,6 +67,7 @@ export function live(container,station,lang) {
     if (!response.ok) throw Error('MTR')
     const result=estimates(await response.json(),key)
     const resume=()=>{clearTimeout(timer);show()}
+    detach=()=>document.removeEventListener('visibilitychange',resume)
     const show=()=>{
      document.removeEventListener('visibilitychange',resume)
      if (!output.isConnected) return
@@ -106,9 +108,22 @@ export function official(s){
   else if(op==='JR East'&&id)add(op,'https://timetables.jreast.co.jp/timetable/list'+id.padStart(4,'0')+'.html')
   else if(op==='JR West')add(op,west?'https://eki.jr-odekake.net/top?id='+west:'https://www.jr-odekake.net/railroad/')
   else add(op,url)
+  const alerts={
+   'JR East':'https://traininfo.jreast.co.jp/train_info/kanto.aspx',
+   'JR West':'https://trafficinfo.westjr.co.jp/kinki.html',
+   'Osaka Metro':'https://subway.osakametro.co.jp/guide/subway_information.php'
+  }
+  if(alerts[op])add(op+' · 運行情報',alerts[op])
+  if(op==='Tokyo Metro'){
+   for(const name of s.line.split(' / ')){
+    const slug=name.toLowerCase().replace('hanzomon','hanzoumon')
+    add(name+' · 運行情報','https://www.tokyometro.jp/unkou/history/'+slug+'.html')
+   }
+  }
   break
  }
  case 'SG':
+  add('LTA · MRT/LRT','https://mytransport.sg/trainstatus')
   if(code==='CG2')add('Changi Airport',s.rail_source)
   if(op.includes('SMRT'))add('SMRT','https://www.smrt.com.sg/public-transport/train-information/train-service-updates/')
   if(op.includes('SBS Transit'))add('SBS Transit','https://www.sbstransit.com.sg/Service/TrainService')
@@ -160,4 +175,96 @@ function service(container,s,lang){
   box.append(a)
  }
  container.append(box)
+ if(s.country.toUpperCase()==='JP' && s.city==='Tokyo' && toei[s.en])attachToei(box,s,lang)
+}
+
+// These are separate Toei stations. No connecting path or fare is inferred.
+const toei={
+ Shinjuku:[['E-27','Oedo'],['S-01','Shinjuku']],
+ Asakusa:[['A-18','Asakusa']],Oshiage:[['A-20','Asakusa']],
+ Shimbashi:[['A-10','Asakusa']],Roppongi:[['E-23','Oedo']]
+}
+const statusText=[
+ ['Check Toei lines separately','No delays of 15 minutes or more reported.'],
+ ['별도 운영사 도에이 운행 조회','15분 이상 지연 보고 없음'],
+ ['都営地下鉄の運行情報を確認','現在、１５分以上の遅延はありません。'],
+ ['另查都营地铁运行信息','暂无15分钟或以上的延误报告。'],
+ ['另查都營地下鐵服務狀況','暫無15分鐘或以上的延誤報告。']
+]
+export function toeiStatus(data,line,now=Date.now()){
+ if(!Array.isArray(data))return null
+ const row=data.find(r=>r?.['@type']==='odpt:TrainInformation' &&
+  r['odpt:operator']==='odpt.Operator:Toei' && r['odpt:railway']==='odpt.Railway:Toei.'+line)
+ const stamp=row?.['dc:date'],valid=row?.['dct:valid'],text=row?.['odpt:trainInformationText']?.ja
+ if(typeof text!=='string'||!text.trim()||![stamp,valid].every(t=>/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+09:00$/.test(t)))return null
+ const updated=Date.parse(stamp),until=Math.min(updated+300000,Date.parse(valid))
+ if(!(updated<=now+10000&&now<until&&until>updated))return null
+ return {text,until,time:stamp.slice(11,16)}
+}
+function attachToei(box,s,lang){
+ const btn=document.createElement('button'),result=document.createElement('div')
+ btn.type='button'
+ btn.className='row'
+ btn.textContent=statusText[lang][0]+' · '+toei[s.en].map(r=>r[0]).join(' / ')
+ result.setAttribute('role','status')
+ const src=document.createElement('a')
+ src.href='https://ckan.odpt.org/dataset/r_train_status-toei'
+ src.rel='noopener noreferrer'
+ src.target='_blank'
+ src.textContent='東京都交通局 · ODPT ↗'
+ const license=document.createElement('a')
+ license.href='https://creativecommons.org/licenses/by/4.0/'
+ license.rel='noopener noreferrer'
+ license.target='_blank'
+ license.textContent='CC BY 4.0 · '+['Adapted','가공 자료','加工済み','经处理','經處理'][lang]+' ↗'
+ box.append(btn,result,src,license)
+ let timer,refresh
+ const t=copy[lang]
+ btn.onclick=async()=>{
+  const remaining=(last.get('Toei')||0)+10000-Date.now()
+  if(remaining>0){
+   btn.disabled=true
+   result.textContent=t[2]+' · '+Math.ceil(remaining/1000)+' s'
+   setTimeout(()=>{btn.disabled=false;result.textContent=''},remaining)
+   return
+  }
+  last.set('Toei',Date.now())
+  btn.disabled=true
+  setTimeout(()=>{btn.disabled=false},10000)
+  clearTimeout(timer)
+  if(refresh)document.removeEventListener('visibilitychange',refresh)
+  result.textContent=t[1]
+  const ctrl=new AbortController()
+  const timeout=setTimeout(()=>ctrl.abort(),8000)
+  try{
+   const response=await fetch('https://api-public.odpt.org/api/v4/odpt:TrainInformation?odpt:operator=odpt.Operator:Toei',
+    {cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:ctrl.signal})
+   if(!response.ok)throw Error('Toei')
+   const data=await response.json()
+   refresh=()=>{
+    document.removeEventListener('visibilitychange',refresh)
+    clearTimeout(timer)
+    if(!result.isConnected)return
+    result.textContent=''
+    let expiry=Infinity
+    const now=Date.now()
+    for(const [code,line] of toei[s.en]){
+     const p=document.createElement('p')
+     const report=toeiStatus(data,line,now)
+     p.textContent='Toei · '+code+' '+line+' · '
+     if(report){
+      expiry=Math.min(expiry,report.until)
+      p.textContent+=t[8]+' '+report.time+' JST · '+(report.text===statusText[2][1]?statusText[lang][1]:report.text)
+     }else p.textContent+=t[2]
+     result.append(p)
+    }
+    if(expiry<Infinity){
+     timer=setTimeout(refresh,expiry-now)
+     document.addEventListener('visibilitychange',refresh)
+    }
+   }
+   refresh()
+  }catch{result.textContent=t[2]}
+  finally{clearTimeout(timeout)}
+ }
 }

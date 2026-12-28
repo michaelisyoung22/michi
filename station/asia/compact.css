@@ -30,3 +30,6 @@ body[data-plan-look=drive] .planActions .primary{font-size:1.1rem}
 @media(max-height:500px) and (max-width:760px){
  body.compactMap:not(.full){--sheet:128px!important}
 }
+
+.liftCues .liftExclude,.liftCues .liftExcluded{border:1px solid #d5a473;color:#833800;background:#fff6eb}
+.liftCues .liftExcluded{display:block;padding:10px 12px;border-radius:12px;margin:10px 0;line-height:1.5}

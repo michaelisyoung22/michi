@@ -41,3 +41,12 @@
 - 일본은 [도쿄메트로 신주쿠](https://www.tokyometro.jp/station/shinjuku/timetable/index.html), [JR 동일본 신주쿠](https://timetables.jreast.co.jp/timetable/list0866.html)의 역별 시간표 주소 형식을 확인했다. [JR 서일본](https://www.jr-odekake.net/railroad/)의 교토·오사카·신오사카 역 ID를 대조했다. 오사카메트로 우메다와 후쿠오카시 하카타는 역 페이지의 時刻表를 이용한다. 그 밖의 공항·관광지 등은 철도 이용 안내가 포함된 공식 페이지를 연결한다. 모든 링크의 HTTP 응답을 검증하지는 않았다.
 - 싱가포르는 [SMRT](https://www.smrt.com.sg/public-transport/train-information/train-service-updates/)와 [SBS Transit](https://www.sbstransit.com.sg/Service/TrainService)의 안내 페이지를 확인했다. 창이공항 공식 자료에 명시된 Tanah Merah행 첫차 및 환승 방향별 막차 연결 시각은 현지 시각 기준 스냅샷이다. 휴일과 임시 운행 변경은 공식 안내를 우선한다.
 - 한국·일본·싱가포르에 대해 인증키 없이 재사용 가능한 브라우저용 실시간 도착 API를 확인하지 못했다. API 부재를 의미하지 않는다. node live-test.mjs의 링크 검사는 문자열 형식과 HTTPS 여부만 검사한다.
+
+## 도쿄 도에이 운행 공지와 외부 운행 조회 추가
+
+2026-12-28 UTC에 [도쿄도 교통국 운행 공지](https://ckan.odpt.org/dataset/r_train_status-toei)와 [공개 역 목록](https://api-public.odpt.org/api/v4/odpt:Station?odpt:operator=odpt.Operator:Toei)을 대조했다. 제공처는 東京都交通局 및 ODPT이며 운행 공지의 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)에 따라 역과 노선을 연결하고 15분 이상 지연 보고가 없다는 정형 문구만 번역했다. 그 외 공지는 오역을 피하려고 일본어 원문 그대로 표시한다.
+
+- 신주쿠 E-27·S-01, 아사쿠사 A-18, 오시아게 A-20, 신바시 A-10, 롯폰기 E-23의 도에이 운행 공지를 해당 지역의 상세 화면에 추가했다. JR·도쿄메트로 운행 상태로 해석하지 않는다. 역을 합치거나 이동 가능 경로를 추론하지 않았다.
+- [ODPT 공개 API](https://api-public.odpt.org/api/v4/odpt:TrainInformation?odpt:operator=odpt.Operator:Toei)를 사용자가 버튼을 눌렀을 때만 호출한다. 키와 쿠키를 사용하지 않고 선택한 역·사용자 위치도 보내지 않는다. 응답의 발행 시각과 명시된 유효기간을 확인하며 최대 5분이 지나면 숨긴다. 연결 실패, 시각 이상, 누락은 정보 없음이다. 열차 도착 예정 시각 및 실측 위치는 제공하지 않는다.
+- 로컬 Chromium 320×568에서 23:32 JST 신주쿠 E-27·S-01의 최신 공지를 실제로 조회했다. node live-test.mjs는 운영사·노선 불일치와 잘못된 날짜, 미래 시각 및 만료 공지를 검사한다.
+- JR 동일본 간토, JR 서일본 긴키, Osaka Metro와 도쿄메트로 각 노선의 공식 운행 정보 페이지를 연결했다. 싱가포르 LTA의 [공식 운행 조회](https://mytransport.sg/trainstatus)는 동일 출처 제한이 있어 별도 창으로 연결한다. 서울교통공사 운행도는 공식 HTML을 확인했고 내부 통신을 복제하지 않았다.

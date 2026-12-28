@@ -60,3 +60,12 @@ for(let lang=0;lang<5;lang++){
  assert.ok(details.children.some(e=>e.href?.startsWith('https://www.changiairport.com/')))
 }
 console.log('CG2 schedule rendered in five languages')
+import {toeiStatus} from './live.mjs'
+const tof=[{'@type':'odpt:TrainInformation','odpt:operator':'odpt.Operator:Toei','odpt:railway':'odpt.Railway:Toei.Oedo','dc:date':'2026-12-28T23:30:00+09:00','dct:valid':'2026-12-28T23:35:00+09:00','odpt:trainInformationText':{ja:'試験'}}]
+const clock=Date.parse(tof[0]['dc:date'])
+assert.equal(toeiStatus(tof,'Oedo',clock).text,'試験')
+assert.equal(toeiStatus(tof,'Asakusa',clock),null)
+assert.equal(toeiStatus(tof,'Oedo',clock+300000),null)
+assert.equal(toeiStatus(tof,'Oedo',clock-12000),null)
+for(const overrides of [{'dct:valid':'broken'},{'odpt:operator':'odpt.Operator:TokyoMetro'},{'odpt:trainInformationText':{ja:''}}])assert.equal(toeiStatus([{...tof[0],...overrides}],'Oedo',clock),null)
+console.log('Toei operator, line and validity checks passed')

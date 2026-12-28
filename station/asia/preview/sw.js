@@ -2,7 +2,7 @@
 // Let old sessions finish before replacing a complete, compatible bundle.
 const root = self.registration.scope
 const prefix = 'michi-preview:' + root + ':'
-const version = prefix + '9'
+const version = prefix + '10'
 const shell = new Set([
   'index.html','welcome.js','welcome.css','looks.css', 'ui.css', 'ui.mjs', 'engine.mjs', 'words.mjs', 'signs.mjs', 'live.mjs', 'scan.mjs', 'walk3d.mjs','fare.mjs','assist.mjs','steps.mjs','PEDOMETER-LICENSE.txt',
   'lines.svg', '../icons.js', '../michi.svg', '../shiba0.webp',
