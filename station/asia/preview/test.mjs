@@ -115,3 +115,24 @@ for(const [i,p] of kintetsuKyoto.routes.entries()){
 }
 assert.ok(kintetsuKyoto.routes[2].steps.some(s=>s.includes('横断歩道')))
 console.log('Kintetsu Kyoto · JR Shinkansen, JR West gate and Karasuma transfers OK')
+
+const abeno=rows.find(r=>r.en==='Osaka-Abenobashi')
+const tsuru=rows.find(r=>r.en==='Tsuruhashi')
+assert.ok(search(rows,'쓰루하시').includes(tsuru))
+assert.ok(search(rows,'오사카아베노바시').includes(abeno))
+for(const item of [abeno,tsuru]){
+ assert.equal(item.routes.length,4)
+ for(const plan of item.routes){
+  assert.equal(purpose(plan),'transfer')
+  assert.match(plan.source_url,/kintetsu\.co\.jp\/station\/station_info\/pdf\/.+_BF_0[1-4]\.pdf$/)
+  for(const s of plan.steps)for(const i of [0,1,3,4])assert.notEqual(sign(s,i),s)
+ }
+}
+for(const p of tsuru.routes){
+ assert.equal(p.steps[1].startsWith('後方'),p.steps[0].startsWith('奈良'))
+ const metro=p.steps.at(-1).startsWith('千日前線')
+ assert.equal(metro,p.steps.includes('交差点を渡る'))
+ assert.equal(metro,p.steps.some(s=>s.includes('EVなし')))
+}
+assert.ok(walkingGraph(tsuru).edges.filter(e=>e.label.includes('EVなし')).every(e=>e.type!=='lift'))
+console.log('Osaka-Abenobashi and Tsuruhashi · 8 transfer routes OK')

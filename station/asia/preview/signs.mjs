@@ -208,3 +208,34 @@ jp('右へ曲がり約100 m直進','Turn right and go straight about 100 m','오
 jp('エレベーターで地下通路へ','Take the elevator down to the underpass','엘리베이터로 지하 통로까지 내려가기','乘电梯下到地下通道','乘升降機下到地下通道')
 jp('通路を約50 m進み左へ','Follow the passage for about 50 m, then turn left','통로를 따라 약 50 m 이동 후 왼쪽으로','沿通道走约 50 米后左转','沿通道走約 50 米後左轉')
 jp('地下鉄烏丸線 京都駅改札口','Kyoto Station · Karasuma subway line gate','지하철 가라스마선 교토역 개찰구','地铁乌丸线京都站检票口','地鐵烏丸線京都站閘口')
+
+// Kintetsu transfers in Osaka
+for(const row of `近鉄西改札口を出る|Exit through the Kintetsu West gate|긴테쓰 서쪽 개찰구로 나가기|从近铁西检票口出站|從近鐵西閘口出站
+右へ約50 m|Turn right and walk about 50 m|오른쪽으로 약 50 m|向右走约 50 米|向右走約 50 米
+階段右のエレベーターで下へ|Take the elevator on the right of the stairs down|계단 오른쪽 엘리베이터로 내려가기|乘楼梯右侧的电梯下楼|乘樓梯右側的升降機下樓
+右手の御堂筋線西改札口|Midosuji Line West gate on your right|오른쪽 미도스지선 서쪽 개찰구|右侧御堂筋线西检票口|右側御堂筋線西閘口
+右斜め前へ|Bear right|오른쪽 대각선 방향으로|往右前方走|往右前方走
+商業施設内を約50 m直進|Go straight through the shopping area for about 50 m|상가 안에서 약 50 m 직진|在商场内直行约 50 米|在商場內直行約 50 米
+谷町線入口を右へ|Turn right at the Tanimachi Line entrance|다니마치선 입구에서 우회전|在谷町线入口右转|在谷町線入口右轉
+エレベーターで下へ|Take the elevator down|엘리베이터로 내려가기|乘电梯下楼|乘升降機下樓
+直進して谷町線改札口へ|Continue straight to the Tanimachi Line gate|다니마치선 개찰구까지 직진|直行到谷町线检票口|直行至谷町線閘口
+階段左のエレベーターで1階分上がる|Take the elevator left of the stairs up one level|계단 왼쪽 엘리베이터로 한 층 올라가기|乘楼梯左侧电梯上一层|乘樓梯左側升降機上一層
+右手のJR中央改札口|JR Central gate on your right|오른쪽 JR 중앙 개찰구|右侧 JR 中央检票口|右側 JR 中央閘口
+左折して通路を直進|Turn left and go straight along the passage|왼쪽으로 돌아 통로를 따라 직진|左转后沿通道直行|左轉後沿通道直行
+突き当たりを右へ|Turn right at the end|통로 끝에서 우회전|走到尽头右转|走到盡頭右轉
+すぐ右のエレベーターで1階分上がる|Take the elevator immediately on your right up one level|바로 오른쪽 엘리베이터로 한 층 올라가기|乘紧靠右侧的电梯上一层|乘緊靠右側的升降機上一層
+約20 m先の阪堺電車 天王寺駅前駅改札口|Hankai tram · Tennoji-ekimae gate about 20 m ahead|약 20 m 앞 한카이 전차 덴노지에키마에역 개찰구|前方约 20 米，阪堺电车天王寺站前站检票口|前方約 20 米，阪堺電車天王寺站前站閘口
+奈良方面 1・2番のりば|Platforms 1 and 2 toward Nara|나라 방면 1·2번 승강장|往奈良 1、2 号站台|往奈良 1、2 號月台
+大阪上本町・大阪難波方面 3・4番のりば|Platforms 3 and 4 toward Osaka-Uehommachi and Osaka-Namba|오사카우에혼마치·오사카난바 방면 3·4번 승강장|往大阪上本町、大阪难波 3、4 号站台|往大阪上本町、大阪難波 3、4 號月台
+後方のエレベーターで西改札口へ下りる|Take the elevator at the rear down to the West gate|열차 뒤쪽 엘리베이터로 서쪽 개찰구까지 내려가기|乘车尾方向的电梯下至西检票口|乘車尾方向的升降機下至西閘口
+前方のエレベーターで西改札口へ下りる|Take the elevator at the front down to the West gate|열차 앞쪽 엘리베이터로 서쪽 개찰구까지 내려가기|乘车头方向的电梯下至西检票口|乘車頭方向的升降機下至西閘口
+右手の西改札口を出る|Exit through the West gate on your right|오른쪽 서쪽 개찰구로 나가기|从右侧西检票口出站|從右側西閘口出站
+左へ約2 m|Turn left and walk about 2 m|왼쪽으로 약 2 m|向左走约 2 米|向左走約 2 米
+右側の通路を約50 m直進|Take the passage on the right for about 50 m|오른쪽 통로로 약 50 m 직진|沿右侧通道直行约 50 米|沿右側通道直行約 50 米
+右側のJR鶴橋駅入口へ|Use the JR Tsuruhashi entrance on your right|오른쪽 JR 쓰루하시역 입구로 이동|前往右侧 JR 鹤桥站入口|前往右側 JR 鶴橋站入口
+JR大阪環状線改札口|JR Osaka Loop Line gate|JR 오사카 순환선 개찰구|JR 大阪环状线检票口|JR 大阪環狀線閘口
+この千日前線入口は通過（EVなし）|No elevator at this Sennichimae Line entrance|이 센니치마에선 입구에는 엘리베이터가 없어요|此千日前线入口没有电梯|此千日前線入口沒有升降機
+JR鶴橋駅コンコースを通り抜ける|Walk through the JR Tsuruhashi concourse|JR 쓰루하시역 대합실 통과|穿过 JR 鹤桥站站厅|穿過 JR 鶴橋站大堂
+駅を出て左へ|Turn left outside the station|역에서 나와 왼쪽으로|出站后左转|出站後左轉
+交差点を渡る|Cross the intersection|교차로 건너기|穿过路口|穿過路口
+千日前線 鶴橋駅改札口|Sennichimae Line · Tsuruhashi gate|센니치마에선 쓰루하시역 개찰구|千日前线鹤桥站检票口|千日前線鶴橋站閘口`.split('\n')) jp(...row.split('|'))

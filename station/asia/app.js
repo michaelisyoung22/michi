@@ -45,7 +45,7 @@ function quickPick(transfer){
    options+='<h3>'+badge(l)+' '+esc(lineName(l))+'</h3>'
    for(const id of ids){
     const floor=floor12(a.id,l)
-    options+=bt('qline:'+l+':'+id,esc(nm(S[id],true))+' '+tr('방면','direction','方面','方向')+(floor?' · '+esc(floor):''),'qoption')
+    options+=bt('qline:'+l+':'+id,esc(nm(S[id],true))+' '+tr('방면','direction','方面','方向')+(floor?' · '+esc(floor):''),'qoption',[lineName(l),nm(S[id],true),floor].filter(Boolean).join(' · '))
    }
   }
   options+=bt('dest',icon('search',20)+t('dest'),'qoption')
@@ -323,6 +323,8 @@ function renderPanel(){
  document.body.classList.toggle('simpleGuide',!!(state.guiding&&simpleMode))
  if(state.guiding&&simpleMode){
   $('#panel').innerHTML=quickGuide()
+  const guide=$('.quickGuide')
+  if(guide)focusCue(guide)
   return
  }
  const a=S[state.id],saved=state.saved.includes(a.id),T=state.tab==='transfer',f=state.tab==='fac';
@@ -430,15 +432,68 @@ scene.onpointermove=e=>{
 window.addEventListener('pointerup',e=>fingers.delete(e.pointerId));window.addEventListener('pointercancel',e=>fingers.delete(e.pointerId));
 scene.addEventListener('click',e=>{if(blockClick){e.stopPropagation();blockClick=false}},true);
 scene.ondblclick=e=>{if(!e.target.closest('[data-act]'))zoom(position.scale>1.6?1/position.scale:1.9)};
+// Modal contents and station panels are replaced on each choice. Keep a
+// logical return target even when the original control no longer exists.
+let dialogOrigin=''
+function focusCue(root){
+ const section=root.querySelector('section')
+ const heading=section?.querySelector('h2,h3')
+ if(!heading)return
+ const prefix=root.classList.contains('liftCues')?'liftNote':'routeNote'
+ const ids=[...section.children].filter(node=>node!==heading&&node.tagName!=='BUTTON')
+  .map((node,i)=>node.id=prefix+i)
+ heading.id=prefix+'Title'
+ section.tabIndex=-1
+ section.setAttribute('aria-labelledby',heading.id)
+ section.setAttribute('aria-describedby',ids.join(' '))
+ if(!modal.open||modal.contains(root))section.focus({preventScroll:true})
+}
+function restoreAction(root,action){
+ if(!action)return false
+ const el=[...root.querySelectorAll('[data-act]')].find(b=>b.dataset.act===action&&!b.disabled&&b.getClientRects().length)
+ el?.focus()
+ return !!el
+}
 function show(id,title,body,extra=''){
+ if(!modal.open)dialogOrigin=document.activeElement?.closest?.('[data-act]')?.dataset.act||''
+
  if(currentModal==='quickLift'&&id!=='quickLift')stopVoice();
  if(currentModal==='scan12'&&id!=='scan12')stopScan12();
  if(currentModal==='loc'&&id!=='loc'&&!following)stopGPS();
  currentModal=id;modal.className=extra;
  modal.innerHTML=`<div class="modalhead"><h2 id="modalTitle">${title}</h2>${ib('close','x',t('close'))}</div><div class="modalbody">${body}</div>`;
  if(!modal.open)modal.showModal()
+ if(id==='quickLift')focusCue(modal.querySelector('.liftCues'))
+ else if(['quick','quickPick','door','equipment','reanchor'].includes(id)){
+  const title=modal.querySelector('#modalTitle')
+  title.tabIndex=-1
+  title.focus({preventScroll:true})
+ }
+ if(id==='door'){
+  modal.querySelector('#dinput').setAttribute('aria-describedby','doorFormat dsummary')
+  modal.querySelector('#dsummary').setAttribute('aria-atomic','true')
+  for(const [i,row] of modal.querySelectorAll('.dopts').entries()){
+   const label=row.previousElementSibling
+   if(label?.tagName==='B'){
+    label.id='doorChoice'+i
+    row.setAttribute('role','group')
+    row.setAttribute('aria-labelledby',label.id)
+   }
+  }
+ }
 }
-function closeModal(){if(currentModal==='quickLift')stopVoice();if(currentModal==='door'&&!applyingQuick)quickIntent='';if(currentModal==='metro12')clearLive12();if(currentModal==='scan12')stopScan12();if(currentModal==='loc'&&!following){stopGPS();state.gps=null}currentModal='';modal.close()}
+function closeModal(){if(currentModal==='quickLift')stopVoice();if(currentModal==='door'&&!applyingQuick)quickIntent='';if(currentModal==='metro12')clearLive12();if(currentModal==='scan12')stopScan12();if(currentModal==='loc'&&!following){stopGPS();state.gps=null}currentModal='';modal.close()
+ const origin=dialogOrigin
+ dialogOrigin=''
+ requestAnimationFrame(()=>{
+  if(modal.open||document.activeElement!==document.body&&!modal.contains(document.activeElement))return
+  if(!restoreAction(document.querySelector('main'),origin)){
+   const guide=$('.quickGuide')
+   if(guide)focusCue(guide)
+   else $('#panel [data-act="quick"]')?.focus()
+  }
+ })
+}
 modal.addEventListener('cancel',e=>{e.preventDefault();closeModal()});
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientY<r.top||e.clientY>r.bottom||e.clientX>r.right)closeModal()}});
 const stationRow=(a,poi=-1,after='')=>{
@@ -724,7 +779,40 @@ function dispatch(act,el){
  case 'stop':endGuide();render(true);break;
  }
 }
-document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(el&&!el.disabled)dispatch(el.dataset.act,el)});
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-act]')
+ if(!el||el.disabled)return
+ const action=el.dataset.act
+ dispatch(action,el)
+ if(!el.isConnected){
+  if(modal.open&&/^(qeasy|qvoice|dline:|ddir:|dkind:|dface:)/.test(action))restoreAction(modal,action)
+  if(!modal.open){
+   if(action==='voice')restoreAction($('#panel'),action)
+   if(action==='compactBack')$('#panel .planDetails')?.focus()
+   if(action==='expand')$('#panel .compactBack')?.focus()
+   if(action==='stop'||action==='next'&&!state.guiding)$('#panel [data-act="quick"]')?.focus()
+  }
+ }
+});
+// The editor's legacy Enter handler applies the door but bypasses the quick
+// guide dispatcher. Use the same path as pressing the visible submit button.
+modal.addEventListener('keydown',e=>{
+ if(e.key!=='Enter'||e.isComposing||e.target.id!=='dinput')return
+ e.preventDefault()
+ e.stopPropagation()
+ const submit=modal.querySelector('[data-act="dapply"]')
+ if(!submit.disabled){submit.click();return}
+ const direction=modal.querySelector('[data-act^="ddir:"]')
+ if(direction&&!modal.querySelector('[data-act^="ddir:"][aria-pressed="true"]'))direction.focus()
+ else{
+  const feedback=modal.querySelector('#dsummary')
+  feedback.tabIndex=-1
+  feedback.focus()
+ }
+},true)
+modal.addEventListener('input',e=>{
+ if(e.target.id==='dinput')e.target.setAttribute('aria-invalid',String(!!e.target.value&&!parseDoor(e.target.value)))
+})
 document.addEventListener('keydown',e=>{
  if(document.getElementById('launch')){if(e.key==='/'&&e.target.tagName!=='INPUT'){e.preventDefault();$('#query14')?.focus()}return}
  if(modal.open)return;
