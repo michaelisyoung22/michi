@@ -1,3 +1,4 @@
+import {attachRail} from './directions.mjs'
 import {rings,speak,purpose,cue,cueBadge,hasScene} from './assist.mjs'
 import {demo} from './fare.mjs'
 import {pedometer} from './steps.mjs'
@@ -166,6 +167,7 @@ function sayStep(){
 let intentForStation=''
 function showChoices(intent){
  intentForStation=intent
+ const picker=document.querySelector('.railPicker');if(picker)picker.open=false
  const r=station
  // Never leave another destination's start controls under a filtered result.
  $('#unfiltered').hidden=true
@@ -247,6 +249,7 @@ function draw(){
  if(['walk','lost','outside'].includes(screen))html+=`<div class="location"><b>${name(r)} · ${r.code||r.operator||(r.id==='0150'?'X106':'')}</b><small>${!kr&&list.length?clue(0).partial:t(13)}</small></div>`
  else html+=`<small>${r.country} / ${r.city} · ${r.operator||''}</small><h1>${rings(r)} ${name(r)}</h1><p>${name(r)===r.local?r.en:r.local} · ${r.line}</p>`
  if(screen==='station'){
+ if(!kr)html+='<div id="railDirections"></div>'
  if(kr)html+=`<a class="fast" href="../?station=${r.id}&amp;quick=1">${t(73)} · ${t(81)} / ${t(82)} / ${t(77)}</a>`
  else if(list.length||r.transfers?.length)html+=`<div class="intents">${button('transfer',t(81))}${button('out',t(82))}${button('lifts',t(77))}</div><div role="status" id="intent"></div>`
  html+='<div id="unfiltered">'
@@ -311,6 +314,7 @@ function draw(){
  }
  if($('#count'))stopCounting=pedometer($('#count'),lang)
  if($('.demo canvas'))demo($('.demo canvas'),r.country)
+ if($('#railDirections'))attachRail($('#railDirections'),r,rows,lang,speak)
  if($('#live'))live($('#live'),r,lang)
  if($('#sign'))bindScan()
  if($('#rotation'))stopRotation=rotation($('#rotation'),$('#angle'),t)

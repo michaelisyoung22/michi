@@ -111,9 +111,14 @@ function lineShade(l){
 }
 function transferCue(steps,index){
  const s=steps[index]
- if(state.tab!=='transfer'||!s||s.symbol==='flag')return null
+ if(state.tab!=='transfer'||!s)return null
  const leg=rides()?.[s.leg??0]
  if(!leg||!S[leg.ids[1]])return null
+ if(s.symbol==='flag'){
+  const station=nm(S[leg.to],true),floor=localDetail(floor12(leg.to,leg.l))
+  const direction=[lineName(leg.l),floor,t('platform')].filter(Boolean).join(' · ')
+  return {title:s.title,body:direction+' · '+s.body,direction,station,floor,color:L[leg.l][2],leg,alight:true}
+ }
  const next=nm(S[leg.ids[1]]),line=lineName(leg.l),label=[lineShade(leg.l),line].filter(Boolean).join(' ')
  const toward=tr(next+' 방면','Toward '+next,next+'方面',next+'方向')
  const direction=label+' · '+toward
@@ -123,7 +128,9 @@ function transferCue(steps,index){
  const after=steps[index+1]
  if(s.symbol==='train-front'&&!s.anchor12){
   title=direction
-  body=check+' '+s.body
+  const stop=nm(S[leg.to],true)
+  const off=tr(stop+' 하차','Get off at '+stop,stop+'で下車','在'+stop+'下车')
+  body=check+' '+leg.count+t('stops')+' · '+off+'\n'+(branchCheck(leg)||t('short'))
  }else if(s.simpleMark==='platform'){
   title=[s.from,toward,t('platform')].filter(Boolean).join(' · ')
   body=check

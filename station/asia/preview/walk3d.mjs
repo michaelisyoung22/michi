@@ -4,9 +4,25 @@ import { sign } from './signs.mjs'
 
 const clamp = x => Math.max(0, Math.min(1, x))
 const ease = x => clamp(x)**2 * (3-2*clamp(x))
-const lift = s => /エレベーター|リフト/.test(s)
-const gate = s => !lift(s)&&/改札|Unpaid area/.test(s)&&!/改札(?:口)?(?:前|外|への)|方面改札口前/.test(s)
-const movingStairs=s=>/エスカレーターで(?:上へ|下る)/.test(s)
+// Only a recorded facility can trigger its animation. An area outside the
+// gates, a directional sign or a gate mentioned as a landmark is not a tap.
+const level=f=>/^B?\d+F$/.test(f)?parseInt(f.replace('B','-')):NaN
+export function segment(station,i){
+  const s=station.steps[i], levels=station.floors||[]
+  const from=levels[i-1],to=levels[i]||levels[i+1]
+  const delta=level(to)-level(from)
+  const vertical=Number.isFinite(delta)?Math.sign(delta):/上へ|上がる/.test(s)?1:/下へ|下りる|下る/.test(s)?-1:0
+  const turn=/左折|左へ/.test(s)?-1:/右折|右へ/.test(s)?1:0
+  const lift=/エレベーター|リフト/.test(s)&&!/なし|専用口|階段[（(]|階段\(/.test(s)
+  const moving=/エスカレーター/.test(s)&&!!vertical
+  const gate=/改札|乗車券を確認して入場|のりかえ口/.test(s)&&!/改札(?:口)?(?:前|外|内連絡|への)|方面改札口前|エレベーター/.test(s)
+  const crossing=/横断歩道を渡る|信号を渡る|交差点を渡る/.test(s)
+  const bridge=/連絡橋|link bridge|Dragonfly Bridge|Meadow Bridge/i.test(s)
+  const platform=/番線|ホーム|番のりば|Line [1-9] · |Airport Express [1-9] · /.test(s)&&!/側へ|経由/.test(s)
+  const outdoor=crossing||/^地上|^駅を出て|^徒歩 |^Sentosa Boardwalk/.test(s)
+  const kind=lift?'lift':moving?'escalator':gate?'gate':crossing?'crossing':outdoor?'street':bridge?'bridge':platform?'platform':/スロープ/.test(s)?'ramp':/ターミナル|Terminal |Jewel|Arrival|Departure|ロビー/.test(s)?'terminal':'hall'
+  return {kind,vertical,from,to,turn,through:gate&&/改札(?:口)?を出|乗車券を確認して入場|乗換改札口/.test(s)}
+}
 // Kintetsu Kyoto BF-01 gives only the axis and approximate walk length.
 // Camera ranges include standoff for the signs. No fare transaction is simulated.
 export const kyotoLink=r=>r.operator==='Kintetsu'&&r.en==='Kyoto'&&
@@ -14,20 +30,23 @@ export const kyotoLink=r=>r.operator==='Kintetsu'&&r.en==='Kyoto'&&
 export const linkDepth=(i,t)=>i===0?15-4*ease(t):i===1?11-9*ease(t):2
 
 // Synthetic scene coordinates only. The signs and their order come from the record.
-function scene(ctx, station, i, t, clue) {
-  const label = station.steps[i], code = station.code
+function scene(ctx, station, i, t, clue, part) {
+  const label = station.steps[i]
   const osaka = station.city === 'Osaka'
-  const platform = /ホーム|番線 [0-9]F|Island Line/.test(label)
-  const airport = code === 'CG2'
-  const outside = /^地上/.test(label) || i === station.steps.length-1 && /出入口/.test(label)
-  const color = clue.lines[0]?.color || '#52667e'
-  const hall = osaka ? 4.4 : airport ? 5 : 3.5
-  const ceil = osaka && platform ? 5.6 : 3.55
-  const isLift = lift(label), isGate = gate(label), escalator=movingStairs(label)
+  const platform = part.kind==='platform'
+  const airport = part.kind==='terminal'
+  const outside = ['crossing','street'].includes(part.kind)
+  const bridge=part.kind==='bridge'
+  const color = clue.lines[0]?.color || '#61768b'
+  const hall = bridge?2.45:platform?3.75:airport?5.25:part.kind==='hall'?4.6:3.35
+  const ceil = bridge?3.08:osaka && platform?5.6:airport?5.4:3.55
+  const isLift=part.kind==='lift',isGate=part.kind==='gate',escalator=part.kind==='escalator'
   const axis=kyotoLink(station)
-  const distance = axis?linkDepth(i,t):isLift ? 5-3.25*ease(t/.29)-2.72*ease((t-.39)/.2)-2.9*ease((t-.84)/.16)
-    : isGate ? 5-3.4*ease(t/.48)-4*ease((t-.68)/.32) : 6-6*t
-  const project = (x,y,z) => [320+346*x/z, 188+346*(1.56-y)/z]
+  // The virtual camera stops at gates unless the record specifies passage.
+  const distance = axis?linkDepth(i,t):isLift ? 6-4.25*ease(t/.28)-2.72*ease((t-.39)/.2)-3.9*ease((t-.84)/.16)
+    : isGate ? 6-4.4*ease(t/.48)-(part.through?4*ease((t-.68)/.32):0) : 8-6.4*t
+  const focal=346
+  const project = (x,y,z) => [320+focal*x/z, 188+focal*(1.56-y)/z]
   function poly(fill, ...points) {
     ctx.fillStyle=fill
     ctx.beginPath()
@@ -51,42 +70,119 @@ function scene(ctx, station, i, t, clue) {
     g.addColorStop(0,a);g.addColorStop(1,b)
     return g
   }
-  ctx.fillStyle=gradient(outside?'#86cefa':'#8d9daa','#eef7ff',0,190)
+  // Movable texture coordinates keep grout, reflections and beams anchored in world space.
+  const phase=(distance%3.2+3.2)%3.2
+  const steel=(x,w)=>{
+    const g=ctx.createLinearGradient(x,0,x+w,0)
+    for(const [p,col] of [[0,'#657786'],[.07,'#ebf1f2'],[.22,'#b5c5d0'],[.58,'#8797a5'],[.92,'#e4ebed'],[1,'#768796']])g.addColorStop(p,col)
+    return g
+  }
+  const daylight=outside||bridge||airport
+  ctx.fillStyle=gradient(daylight?'#5d9ccc':'#657281','#fffef7',0,190)
   ctx.fillRect(0,0,640,400)
-  ctx.fillStyle=gradient('#f9fafb',osaka?'#b6b2a9':'#98aebe',188,400)
+  ctx.fillStyle=gradient(outside?'#adb5bb':'#d6dfe4',outside?'#4e5b64':osaka?'#9e9284':'#657486',188,400)
   ctx.fillRect(0,188,640,212)
-  for(let x=-hall;x<hall;x+=1)lengthwise('#40576533',x,0,x+.014,0,.2,45)
-  for(let z=distance+31;z>.15;z-=1)lengthwise('#29415a30',-hall,0,hall,0,z,z+.016)
+  if(part.kind==='crossing'){
+    const curb=distance+6.4
+    lengthwise('#65717b',-35,0,35,0,curb,42)
+    lengthwise('#bdc6cb',-35,.06,35,.06,curb,42)
+    lengthwise('#dde8ea',-35,.075,35,.075,curb,curb+.3)
+    for(let z=curb-1.2;z>.1;z-=1.2)lengthwise('#f0f1e9',-2,0,2,0,z,z+.64)
+  }else{
+    for(let x=-6;x<6;x+=.8)lengthwise('#26394f55',x,0,x+.008,0,.22,36)
+    for(let z=phase%.8;z<20;z+=.8){
+      lengthwise('#34404d55',-hall,0,hall,0,z,z+.009)
+      lengthwise('#ffffff45',-hall,0,hall,0,z+.01,z+.014)
+    }
+  }
   if(!outside){
-    lengthwise('#d2dce4',-hall,ceil,hall,ceil,.2,44)
+    const warm=osaka||station.en==='Tokyo'
+    lengthwise(gradient(warm?'#8b8379':'#8495a3','#cdd6da',0,180),-hall,ceil,hall,ceil,.2,42)
+    for(let x=-hall;x<=hall;x+=.32)lengthwise('#35455455',x,ceil,x+.018,ceil,.2,28)
     for(const side of [-1,1]){
       const wall=side*hall
-      lengthwise(airport?'#b7ddf1':platform?'#324550':'#dadfdc',wall,0,wall,ceil,.2,44)
-      lengthwise(color,wall,.95,wall,1.08,.2,44)
-      lengthwise('#f9ffff',side*1.25,ceil,side*1.6,ceil,.2,44)
-      for(let z=distance+33;z>.15;z-=3){
-        const x=side*(hall-.88)
-        lengthwise('#809197',wall,0,wall,ceil,z,z+.05)
-        if(platform){
-          lengthwise('#9fbac9',wall,.15,wall,1.98,z,z+2.98)
-          lengthwise('#384957',wall,.54,wall,1.75,z+.2,z+2.74)
-          lengthwise('#627780',wall,.15,wall,1.98,z+1.42,z+1.55)
-          lengthwise(color,wall,.28,wall,.4,z,z+2.98)
+      const column=side*(hall-.77)
+      const sky=gradient('#74acce','#f6ffff',35,225)
+      const wallColor=gradient(warm?'#fff2da':'#dce8ec',warm?'#ad9c88':'#7b909c',70,350)
+      lengthwise(bridge||airport?sky:wallColor,wall,0,wall,ceil,.2,42)
+      for(let j=0;j<6;j++){
+        const x=side*(hall-j*.105)
+        lengthwise('rgba(19,35,49,'+(.16-j*.024)+')',x,0,x-side*.12,0,.3,35)
+      }
+      lengthwise('#35485c',wall,0,wall,.18,.2,40)
+      if(!bridge)lengthwise(color,wall,1.03,wall,1.16,.2,40)
+      const rail=side*(bridge?1:1.5)
+      lengthwise('#34435b',rail,ceil-.03,rail+side*.38,ceil-.03,.2,37)
+      for(let n=0;n<5;n++){
+        lengthwise('#faffff19',rail-side*n*.115,ceil-.065,rail+side*(.38+n*.115),ceil-.065,.4,34)
+        lengthwise('#f9ffff09',rail-side*n*.17,0,rail+side*(.38+n*.17),0,.3,30)
+      }
+      for(let j=11;j>=0;j--){
+        const z=phase+j*3.2
+        const x=column
+        const lit=warm?'#fff6dd':'#f2ffff'
+        lengthwise(lit,rail+side*.035,ceil-.08,rail+side*.34,ceil-.08,z+.2,z+3.02)
+        lengthwise('#ffffff30',rail,0,rail+side*.38,0,z+.28,z+2.92)
+        lengthwise('#526576',wall,0,wall,ceil,z,z+.06)
+        if(platform||bridge||airport){
+          // Tinted translucent wall treatment, no inferred platform doors.
+          lengthwise(platform?'#34495b':'#a7d4e64d',wall,.18,wall,2.48,z+.06,z+3.18)
+          lengthwise('#d4f6ff38',wall,1.25,wall,2.24,z+.08,z+3.17)
+          lengthwise(color,wall,.56,wall,.73,z+.08,z+3.17)
+          if(z>.2)poly('#ffffff35',project(wall,.25,z+.3),project(wall,.25,z+.72),project(wall,2.22,z+1.46),project(wall,2.22,z+1.07))
+        }else{
+          for(let k=1;k<=5;k++)lengthwise('#36465740',wall,k*.55,wall,k*.55+.012,z,z+3.2)
         }
         if(osaka && platform){
           for(let k=0;k<9;k++){
             const rib = (n,depth) => project(side*hall*Math.sin(n*Math.PI/18),ceil-2.3+2.3*Math.cos(n*Math.PI/18),depth)
-            poly('#627582',rib(k,z),rib(k+1,z),rib(k+1,z+.17),rib(k,z+.17))
+            if(z>.17)poly('#627582',rib(k,z),rib(k+1,z),rib(k+1,z+.17),rib(k,z+.17))
           }
-        } else lengthwise('#899ba9',0,ceil,wall,ceil,z,z+.12)
-        lengthwise('#556670',x,0,x,ceil,z,z+.5)
-        face(osaka?'#e3d9c9':'#eef2f2',x-.18,0,.36,ceil,z)
-        face(color,x-.18,1.2,.36,.31,z)
-        face('#304457',x-.18,0,.36,.18,z)
+        } else lengthwise('#52616f',0,ceil,wall,ceil,z,z+.07)
+        if(bridge||airport){
+          lengthwise('#dbe5ed',wall-side*.12,0,wall-side*.12,ceil,z,z+.12)
+          face('#4d6474',wall-.09,0,.18,ceil,z)
+          continue
+        }
+        if((j-Math.floor(distance/3.2))%2)continue
+        for(let k=4;k>0;k--)lengthwise('#10263719',x-.21-k*.07,0,x+.21+k*.07,0,z-.07*k,z+.58+.09*k)
+        lengthwise('#586775',x-side*.23,0,x-side*.23,ceil,z,z+.58)
+        lengthwise(color,x-side*.23,1.25,x-side*.23,1.43,z,z+.58)
+        face(warm?'#f3ebe2':'#d4dee4',x-.23,0,.46,ceil,z)
+        face('#ffffffbb',x-.23,0,.028,ceil,z)
+        face(color,x-.23,1.25,.46,.18,z)
+        face('#324253',x-.23,0,.46,.24,z)
+        face('#627481',x-.245,ceil-.16,.49,.16,z)
       }
     }
   }
+  const fog=ctx.createRadialGradient(320,188,2,320,188,daylight?176:90)
+  fog.addColorStop(0,daylight?'#fffef9ee':'#e8f6ffb5');fog.addColorStop(1,'#d8efff00')
+  ctx.fillStyle=fog;ctx.fillRect(0,0,640,400)
   const d=distance
+  // A suspended context plate is an app annotation. Never infer a
+  // platform number from a station code or a floor from its neighbours.
+  if(!axis&&!outside&&!isLift&&!escalator&&d>0){
+    const z=d+3.5
+    const number=platform&&(label.match(/(\d+(?:[～･・]\d+)*)番(?:線|のりば)/)?.[1]||
+      label.match(/(?:Line|Airport Express) (\d+) · /)?.[1])
+    const title=[station.local,station.en].filter((v,n,a)=>v&&a.indexOf(v)===n).join('  ')
+    const marker=number||station.floors?.[i]||''
+    for(const x of [-1.39,1.39])face('#354754',x,2.91,.044,ceil-2.91,z)
+    face('#1b2531',-1.87,2.12,3.74,.81,z)
+    face('#607686',-1.87,2.91,3.74,.035,z)
+    face('#0b1827',-1.84,2.16,3.68,.72,z)
+    face(color,-1.84,2.16,3.68,.085,z)
+    if(marker){
+      face('#eff6fb',-1.77,2.31,.58,.51,z)
+      ctx.textAlign='center';ctx.fillStyle='#10283b'
+      ctx.font='bold '+(130/z)+'px system-ui'
+      ctx.fillText(marker,...project(-1.48,2.43,z),180/z)
+    }
+    ctx.textAlign='center';ctx.fillStyle='#fff'
+    ctx.font='bold '+(107/z)+'px system-ui'
+    ctx.fillText(title,...project(marker ? .31 : 0,2.46,z),(marker?967:1190)/z)
+  }
   if(axis){
     // A wayfinding marker, not a reproduction of the station facade.
     face('#164676',-2.8,1.67,5.6,.84,d)
@@ -98,11 +194,11 @@ function scene(ctx, station, i, t, clue) {
   }
   if(!isLift || d>1.85 || t>.93){
     // Blue app overlay shows checkpoint order. No surveyed floor markings.
-    const end=axis?d:isGate||isLift?Math.max(1.65,d+.3):25
+    const end=axis?d:isGate&&part.through&&t>.68?Math.min(25,1.65+(t-.68)*100):isGate||isLift?Math.max(1.65,d+.3):25
     const pt=(q,u=0)=>project(u,.032,q)
     lengthwise('#0068fd3d',-.4,.023,.4,.023,1,end)
     lengthwise('#136afa',-.27,.026,.27,.026,1,end)
-    const turn=clue.kind==='left'?-1:clue.kind==='right'?1:0
+    const turn=isGate&&part.through&&t<.72 ? 0 : part.turn
     if(!turn)for(let q=distance+28.2;q>2.4;q-=1.41){
       if(q+.326<end)poly('#fff',pt(q,-.214),pt(q+.326),pt(q,.214),pt(q-.135,.214),pt(q+.155),pt(q-.135,-.214))
     }
@@ -130,7 +226,12 @@ function scene(ctx, station, i, t, clue) {
       face('#26394b',-1.3,2.25,2.6,.4,z)
       for(const s of [-1,1]){
         const x=s>0?.81*open:-.81
-        face(gradient('#cfd7da','#7b909f',0,400),x,0,.81*(1-open),2.25,z)
+        if(z>.15&&open<1){
+          const width=.81*(1-open)
+          face(steel(project(x,0,z)[0],width*focal/z),x,0,width,2.25,z)
+          face('#ecfaff44',x,2.19,width,.034,z)
+          face('#203548aa',x,.025,width,.036,z)
+        }
         if(open<1)face('#455969',s*.81*open-.006,0,.012,2.25,z)
       }
       face('#0c2034',.89,1.07,.16,.39,z)
@@ -165,18 +266,21 @@ function scene(ctx, station, i, t, clue) {
       const x=s*.55
       lengthwise('#344955',x,0,x,1.03,d,d+1.36)
       lengthwise('#b2c2c7',x,1.03,x+s*.4,1.03,d,d+1.36)
-      face('#8ea2aa',s>0?x:x-.4,0,.4,1.03,d)
+      const left=s>0?x:x-.4
+      if(d>.15)face(steel(project(left,0,d)[0],.4*focal/d),left,0,.4,1.03,d)
+      lengthwise('#122b3e',x+s*.05,1.035,x+s*.35,1.035,d+.04,d+.48)
+      lengthwise('#56c4ff',x+s*.08,1.036,x+s*.32,1.036,d+.12,d+.41)
       face('#21394d',s>0?x:x-.4,.61,.4,.42,d)
-      face(t<.59?'#ffd84b':'#54ffb8',x+s*.2-.08,.75,.16,.05,d)
-      const wing=.55*(1-ease((t-.58)/.1))
+      face(t<.59||!part.through?'#ffd84b':'#54ffb8',x+s*.2-.08,.75,.16,.05,d)
+      const wing=.55*(part.through?1-ease((t-.58)/.1):1)
       face('#1da3b9',s>0?x-wing:x,.21,wing,.68,d+.33)
     }
-    tapCard(ctx,station.country||(station.city==='Hong Kong'?'HK':'JP'),t)
+    if(part.through)tapCard(ctx,station.country||(station.city==='Hong Kong'?'HK':'JP'),t)
   }
   // A schematic moving staircase only when the operator specifies up/down.
   // Camera and treads share the same vertical profile on the inclined section.
   if(escalator){
-    const up=/上へ/.test(label)?1:-1
+    const up=part.vertical
     const eye=-4+16*t
     const height=z=>up*3.2*clamp(z/8)
     const tilt=Math.atan(.4)*up*ease((eye+2)/3)*ease((10-eye)/3)
@@ -239,67 +343,10 @@ function scene(ctx, station, i, t, clue) {
   if(fade>0){ctx.fillStyle='rgba(233,243,255,'+clamp(fade)+')';ctx.fillRect(0,0,640,400)}
 }
 
-// The depth axis represents checkpoint order only. No inferred turns, walls,
-// walking lengths or facility positions. The card is stable while the path moves.
-function signSequence(ctx,cues,i,phase,lang){
- const c=cues[i],next=cues[i+1],accent=c.lines[0]?.color||'#478fff'
- const grad=ctx.createLinearGradient(0,0,0,400)
- grad.addColorStop(0,'#091d38');grad.addColorStop(1,'#163c60')
- ctx.fillStyle=grad;ctx.fillRect(0,0,640,400)
- function stroke(color,width,...points){
-  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath()
-  points.forEach(([x,y])=>ctx.lineTo(x,y));ctx.stroke()
- }
- const p=(x,z)=>[320+310*x/z,210+150/z]
- for(let x=-8;x<=8;x++)stroke('#36546f',1,p(x,.74),p(x,12))
- for(let j=11;j>0;j--){
-  const z=j+1-ease(phase)
-  stroke('#36546f',1,p(-9,z),p(9,z))
- }
- for(const [w,col] of [[.45,'#ffffff'],[.40,'#347aff']]){
-  ctx.fillStyle=col;ctx.beginPath()
-  for(const point of [p(-w,.7),p(-w,8),p(w,8),p(w,.7)])ctx.lineTo(...point)
-  ctx.fill()
- }
- for(let j=0;j<5;j++){
-  const z=1.05+j+ease(phase)
-  stroke('#eafaff',5/z,p(-.17,z),p(0,z+.15),p(.17,z))
- }
- const label=(text,x,y,size,max,color='white')=>{
-  ctx.fillStyle=color;ctx.font='700 '+size+'px system-ui,sans-serif'
-  ctx.textAlign='center';ctx.fillText(text,x,y,max)
- }
- ctx.fillStyle='#f7fbff';ctx.beginPath();ctx.roundRect(36,24,568,187,20);ctx.fill()
- ctx.fillStyle=accent;ctx.fillRect(54,47,8,140)
- label([c.arrow,c.title,c.floor].filter(Boolean).join('   '),325,73,31,495,'#163759')
- label(c.raw,325,126,34,490,'#0a1935')
- const translation=sign(c.raw,lang)
- label(translation!==c.raw?translation:c.lines.map(l=>l.name).join(' · '),325,172,25,490,'#1a548c')
- // A vertical level gauge is shown only for a known pair of floors.
- const levels=c.floor.split(' → ')
- if(levels.length===2){
-  const rank=f=>/^B/.test(f)?-parseInt(f.slice(1)):parseInt(f)
-  const dy=rank(levels[1])-rank(levels[0])
-  if(Number.isFinite(dy)&&dy){
-   const a=dy>0?338:253,b=591-a
-   stroke('#ccddee',5,[98,a],[98,b])
-   levels.forEach((f,k)=>label(f,152,k?b+9:a+9,24,70))
-   ctx.fillStyle='#ffe170';ctx.beginPath();ctx.arc(98,a+(b-a)*ease(phase),12,0,Math.PI*2);ctx.fill()
-  }
- }
- const width=510/cues.length
- for(let k=0;k<cues.length;k++){
-  ctx.fillStyle=k<i?'#8eecdb':k===i?'#ffdb74':'#6984a3'
-  ctx.fillRect(65+k*width,378,width-5,6)
- }
- label((i+1)+' / '+cues.length,517,280,30,130)
- if(next)label('›  '+next.title,517,328,23,165,'#d6eeff')
-}
-
 export function walk3d(container, station, step=0, lang=0) {
   if(!station.steps?.length)return
   const txt=(...a)=>a[lang]||a[0]
-  const warning=station.sequenceOnly?txt('Order only · Not a floor plan','표지 순서만 표시 · 실제 배치 미확인','順序のみ・実際の配置は未確認','仅示顺序，布局未核实','僅示次序，佈局未核實'):txt('C · Blue path is virtual','C등급 · 파란 선은 앱 표시','C等級 · 青い線はアプリの表示','C级 · 蓝线为应用示意','C級 · 藍線為應用程式示意')
+  const warning=txt('C · Synthetic scene and blue path','C등급 · 합성 공간과 파란 선은 예시입니다','C等級 · 空間と青い線はイメージ','C级 · 场景与蓝线均为示意','C級 · 場景與藍線均為示意')
   const play=txt('Play','재생','再生','播放','播放'), pause=txt('Pause','정지','一時停止','暂停','暫停')
   const node=tag=>document.createElement(tag)
   const canvas=node('canvas'), info=node('small'), text=node('div'), controls=node('div'), button=node('button'), slider=node('input')
@@ -320,14 +367,15 @@ export function walk3d(container, station, step=0, lang=0) {
   container.replaceChildren(info,canvas,text,controls)
   const limit=station.steps.length
   const cues=station.steps.map((_,i)=>cue(station,station,i,lang))
+  const parts=station.steps.map((_,i)=>segment(station,i))
   let pos=Math.max(0,Math.min(step,limit-1)), last=0, frame=0, previous=-1
   function render(){
     const i=Math.min(limit-1,Math.floor(pos))
     const phase=pos-i
-    if(station.sequenceOnly)signSequence(ctx,cues,i,phase,lang)
-    else scene(ctx,station,i,frame||kyotoLink(station) ? phase : .065+phase*.87,cues[i])
+    scene(ctx,station,i,frame||kyotoLink(station) ? phase : .065+phase*.87,cues[i],parts[i])
     if(i!==previous){
       const clue=cues[i]
+      canvas.dataset.segment=parts[i].kind
       text.className='scene-clue'
       text.innerHTML=cueBadge(clue)
       const translated=sign(clue.raw,lang)
@@ -345,8 +393,7 @@ export function walk3d(container, station, step=0, lang=0) {
   }
   function tick(time){
     if(!canvas.isConnected){stop();return}
-    const s=station.steps[Math.floor(pos)]
-    const duration=station.sequenceOnly?4500:kyotoLink(station)?[4000,8500,1600][Math.floor(pos)]:movingStairs(s)?12000:lift(s)?9200:gate(s)?6600:4800
+    const duration=kyotoLink(station)?[4000,8500,1600][Math.floor(pos)]:({escalator:12000,lift:9200,gate:6600})[parts[Math.floor(pos)].kind]||4800
     if(last)pos=Math.min(limit,pos+Math.min(80,time-last)/duration)
     last=time
     render()

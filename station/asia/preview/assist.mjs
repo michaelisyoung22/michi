@@ -115,9 +115,5 @@ export function cueBadge(c){
 }
 
 export function hasScene(r,destination){
- if(r.operator==='Kintetsu')return (r.routes?.[destination]||r).steps?.join('|')==='近鉄ホーム前方の改札口を出る|正面へ約10 m|JR新幹線中央口'
- if(['TST','ETS'].includes(r.code)&&(r.routes?.[destination]||r).steps?.length)return true
- return destination<0?!!r.steps?.length:r.country==='JP'&&
- ['Hakata','Shinjuku','Shibuya','Umeda','Osaka','Kyoto'].includes(r.en)&&
- !(r.routes?.[destination]||r).steps.some(x=>x.includes('徒歩'))
+ return r.country!=='KR'&&!!(r.routes?.[destination]||r).steps?.length
 }

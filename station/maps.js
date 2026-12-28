@@ -258,7 +258,7 @@ function trainMap(){
   const nodes=r.ids.length<=5?r.ids:r.ids.slice(0,2).concat([null,r.ids.at(-2),r.to]);
   nodes.forEach((id,j)=>{
    const p=x+dx*j*690/(nodes.length-1),q=j===0||j===nodes.length-1,z=id?nm(S[id]):'+'+(r.count-3);
-   g+=grp(p,y,(id?circ(0,0,q?17:11,'white',q?ink:col,q?5:4):rect(-30,-15,60,30,15,col))+txt(0,id?(q?39:-29):0,z,id?(q?22:17):17,id?ink:'white',q?820:650,'middle',z.length>14?'textLength="165" lengthAdjust="spacingAndGlyphs"':''),id?actionMap('select:'+id,z):'')
+   g+=grp(p,y,(id?circ(0,0,q?17:11,'white',j===nodes.length-1?col:q?ink:col,q?5:4)+(j===nodes.length-1?circ(0,0,8,col):''):rect(-30,-15,60,30,15,col))+txt(0,id?(q?39:-29):0,z,id?(q?22:17):17,id?ink:'white',q?820:650,'middle',z.length>14?'textLength="165" lengthAdjust="spacingAndGlyphs"':''),id?actionMap('select:'+id,z):'')
   });
   g+=grp(x,y-46,rect(-63,-17,126,34,17,col)+txt(0,0,lineName(r.l),16,'white',800));
   g+=grp(x+dx*57,y,curve([[-dx*6,-6],[dx*2,0],[-dx*6,6]],'white',4));
@@ -275,13 +275,13 @@ function mobileRoute(legs){
   focus['leg'+j]=[195,y+31];
   const lineTag=/^\d$/.test(k)?circ(x,y+row*.5,16,c,'white',3)+txt(x,y+row*.5,k,17,'white',820):'';
   g+=path(`M${x} ${y}v${row}`,'white',16)+path(`M${x} ${y}v${row}`,c,10)+lineTag+
-  grp(x,y,circ(0,0,12,'white',ink,4)+txt(30,0,from,20,ink,780,'start',from.length>17?'textLength="226" lengthAdjust="spacingAndGlyphs"':''),actionMap('select:'+leg.from,from));
+  grp(x,y,circ(0,0,12,'white',j?L[legs[j-1].l][2]:ink,4)+(j?circ(0,0,6,L[legs[j-1].l][2]):'')+txt(30,0,from,20,ink,780,'start',from.length>17?'textLength="226" lengthAdjust="spacingAndGlyphs"':''),actionMap('select:'+leg.from,from));
   const sub=label+' · '+leg.count+t('stops'),title=t('nextstop')+'  '+next;
   g+=grp(x+30,y+row*.5,rect(-1,-29,253,59,13,'white',shadow)+txt(12,-11,sub,13,'#5d718c',620,'start')+
     txt(12,11,title,17,blue,780,'start',title.length>21?'textLength="209" lengthAdjust="spacingAndGlyphs"':'')+svgIcon('chevron-right',233,0,17,'#647b95'),actionMap('ride:'+j,sub));
   if(j===legs.length-1){
    const label=nm(S[leg.to]);
-   g+=grp(x,y+row,circ(0,0,12,'white',ink,4)+circ(0,0,5,blue)+txt(30,0,label,20,ink,780,'start',label.length>18?'textLength="215" lengthAdjust="spacingAndGlyphs"':''),actionMap('select:'+leg.to,label));
+   g+=grp(x,y+row,circ(0,0,12,'white',c,4)+circ(0,0,6,c)+txt(30,0,label,20,ink,780,'start',label.length>18?'textLength="215" lengthAdjust="spacingAndGlyphs"':''),actionMap('select:'+leg.to,label));
   }
  });
  return {html:canvas(w,h,g,t('lineMap')),w,h,focus}

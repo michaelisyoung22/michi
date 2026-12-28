@@ -10,7 +10,20 @@ const hintApprox=()=>tr('구조 재현 · 실측 아님','3D preview','イメー
 // Geometry is illustrative. Do not infer platform-door numbers, turns or shops.
 function interchangeView(steps,index,origin){
  const s=steps[index]
- if(state.tab!=='transfer'||!s?.at12||state.streetOnly)return null
+ if(state.tab!=='transfer'||state.streetOnly)return null
+ if(s?.symbol==='flag'){
+  const cue=transferCue(steps,index)
+  if(!cue?.alight)return null
+  return {line:cue.leg.l,city:cue.station,color:cue.color,role:'alight',step:{...s,stage:'alight'},floor:cue.floor,label:cue.direction,at:cue.leg.to,dir:''}
+ }
+ if(s?.symbol==='train-front'&&!s.anchor12&&s.leg!=null){
+  const leg=rides()?.[s.leg]
+  if(!leg||!S[leg.ids[1]])return null
+  const floor=localDetail(floor12(leg.from,leg.l))
+  const label=[nm(S[leg.from]),floor,t('platform')].filter(Boolean).join(' · ')
+  return {line:leg.l,city:nm(S[leg.ids[1]]),color:L[leg.l][2],role:'boarding',step:{...s,stage:'boarding'},floor,label,at:leg.from,dir:leg.ids[1]}
+ }
+ if(!s?.at12)return null
  const leg=rides()?.[s.leg]
  if(!leg||!leg.ids[1]||!L[leg.l]||leg.l===origin.l||!['junction','gate','rise',undefined].includes(s.stage))return null
  const previous=steps[index-1],next=steps[index+1]
@@ -33,7 +46,8 @@ function indoorView(){
  const steps=buildSteps(),rawStep=state.guiding?steps[state.step]:null,origin=mapOrigin12(calcOrigin(),rawStep);
  const transfer=rawStep?interchangeView(steps,state.step,origin):null
  const s=transfer?.step||rawStep
- const o=transfer?{...origin,l:transfer.line,k:dKey(transfer.line,origin.id),dir:transfer.dir,key:[origin.id,transfer.line,transfer.dir].join(':'),record:DOOR[[origin.id,transfer.line,transfer.dir].join(':')],index:-1,end:-1,sign:0,relative:0,target:'',start:'',floor:transfer.floor}:origin
+ const at=transfer?.at||origin.id,key=transfer?[at,transfer.line,transfer.dir].join(':'):''
+ const o=transfer?{...origin,id:at,l:transfer.line,k:dKey(transfer.line,at),dir:transfer.dir,key,record:DOOR[key],index:-1,end:-1,sign:0,relative:0,target:'',start:'',floor:transfer.floor}:origin
  const stage=state.streetOnly?'finish':s?.stage||(s?.passage?'passage':s?.card?'gate':s&&state.tab==='exits'&&state.step===steps.length-1?'finish':s?.symbol==='exit'?'corridor':!onPlatform()?'junction':s?.symbol==='train-front'?'board':'platform');
  const platform=['platform','unknown','board'].includes(stage)&&o.id===state.id;
  const id=[lang,state.streetOnly,s?.from,s?.to,s?.kind,o.key,o.start,o.target,o.facing,o.kind,state.reduce,state.tab,stage,state.step,state.guiding,state.exit,state.altLift,state.hub,s?.title].join('/');
@@ -194,7 +208,8 @@ function paintStation(c,w,h,env,now,train){
  const glass=vgrad('#141e2c','#41556b','#2c465d','#77879a','#203b53');
  const floorCol=struct.metal?vgrad('#7e8791','#b5c3cb','#d1d8dd','#a9b5ba','#aab3bd'):vgrad('#cac9c5','#d9dcdb','#ece9e1','#e1dbcf','#d1cbbe');
  const lamp=vgrad('#fffff5','#fffdea','#dff0ff');
- const isRail=boarding||platform
+ const alighting=transfer?.role==='alight'
+ const isRail=boarding||platform||alighting
  const passage=transfer?.role==='passage'
  const base=isRail?-2:passage?-1.85:-4.4,right=isRail?(island?7.5:5.95):passage?1.85:4.4,top=passage?3.04:3.66;
  const off=-offset*scale;
@@ -495,6 +510,10 @@ function paintStation(c,w,h,env,now,train){
  }
  function marker(z){
   const path=(r,y,col)=>poly(Array.from({length:44},(_,i)=>[Math.cos(i*.1428)*r,y,z+Math.sin(i*.1428)*r]),col);
+  if(alighting){
+   path(.74,.051,accent);path(.57,.055,white);path(.38,.058,accent)
+   return
+  }
   const g=.529;path(g*1.4,.051,'#005aff26');path(g,.055,white);path(g*.88,.058,blue);
   poly([[-g*.506,.063,z-g*.45],[0,.064,z+g*.69],[g*.506,.064,z-g*.45],[0,.064,z-g*.222]],white)
  }
@@ -529,7 +548,7 @@ function paintStation(c,w,h,env,now,train){
   const left=cx+radius+11,available=x+width-left-9
   const toward=tr(city+' 방면','To '+city,city+' 方面','往'+city)
   c.font='800 '+(compact?16:20)+'px Pretendard,sans-serif'
-  c.fillText(lineName(line)+'  ·  '+toward,left,cy-(compact?8:11),available)
+  c.fillText(alighting?city+' · '+t('alight'):lineName(line)+'  ·  '+toward,left,cy-(compact?8:11),available)
   c.fillStyle='#ffe268';c.font='700 '+(compact?13:16)+'px Pretendard,sans-serif'
   c.fillText(role==='lift'?t('lift')+'   '+label:label,left,cy+(compact?9:13),available)
   c.restore()
@@ -537,11 +556,11 @@ function paintStation(c,w,h,env,now,train){
  function interchange(){
   const {role,line,city}=transfer
   const nextLine=lineName(line)
-  if(boarding){
+  if(boarding||alighting){
    platformSide(base,false)
    if(island)platformSide(right,true)
    for(let j=6;j>=0;j--)post(2.12,1.8+j*4.55)
-   sign(.1,4.3,nm(a)+'  '+(o.record?.code||''),city,'●',false,4.05)
+   sign(.1,4.3,nm(a)+'  '+(o.record?.code||''),alighting?t('alight'):city,'●',false,4.05)
    marker(.04)
    return
   }

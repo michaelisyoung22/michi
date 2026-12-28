@@ -13,6 +13,7 @@ with sync_playwright() as p:
     page.wait_for_function('navigator.serviceWorker.controller?.scriptURL === new URL("sw.js",location.href).href')
     assert page.evaluate('(async()=> (await navigator.serviceWorker.ready).scope)()') == url
     assert not page.evaluate('navigator.serviceWorker.getRegistration("../").then(Boolean)')
+    assert page.evaluate("Promise.all(['directions','jp-lines','sg-lines','hk-lines'].map(n=>caches.match(n+'.mjs'))).then(a=>a.every(Boolean))")
     assert all(key.startswith('michi-preview:' + url + ':') for key in page.evaluate('caches.keys()'))
     assert page.evaluate('caches.match("signs.mjs").then(Boolean)')
     page.locator('[data-act=lang0]').click()

@@ -1,0 +1,33 @@
+import {segment} from './walk3d.mjs'
+import {readFileSync} from 'node:fs'
+import assert from 'node:assert/strict'
+const data=c=>JSON.parse(readFileSync(new URL(c+'.json',import.meta.url)))
+const parts=label=>segment({steps:[label]},0)
+for(const label of ['この千日前線入口は通過（EVなし）','東改札外 B1F','西改札前 B1F','改札内連絡通路','左側の階段の右脇を約20 m進む','エレベーター専用口','Unpaid area']){
+  assert.equal(parts(label).kind,'hall',label)
+}
+assert.equal(parts('新幹線改札前へのエレベーターで 1F へ').kind,'lift')
+assert.equal(parts('右手のJR在来線西改札口').through,false)
+assert.equal(parts('東京メトロ中央改札を出る').through,true)
+assert.equal(parts('エスカレーター').kind,'hall')
+const tokyo=data('jp').find(r=>r.en==='Tokyo'&&r.operator==='Tokyo Metro')
+for(const p of tokyo.routes.slice(1,5)){
+  assert.deepEqual(p.steps.map((_,i)=>segment(p,i).kind),
+    ['platform','lift','gate','hall','hall','gate','hall','lift','platform'])
+  assert.equal(segment(p,1).vertical,1)
+  assert.equal(segment(p,7).vertical,1)
+}
+const totals={}
+let routes=0
+for(const c of ['jp','hk','sg'])for(const r of data(c)){
+  for(const p of [r,...r.routes||[]])if(p.steps?.length){
+    routes++
+    p.steps.forEach((_,i)=>{
+      const s=segment(p,i)
+      totals[s.kind]=(totals[s.kind]||0)+1
+      assert.ok(!s.through||s.kind==='gate')
+      assert.ok(s.kind!=='escalator'||s.vertical)
+    })
+  }
+}
+console.log({routes,totals})
