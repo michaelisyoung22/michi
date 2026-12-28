@@ -287,13 +287,17 @@ function draw(){
  html+=`<p>${kr?t(27):caution(r)}</p>${!kr||selected(r).destination_operator?staff():''}${button('start',t(9),'primary')}${save}</article>`
  }else if(screen==='walk'){
  const last=step+1===list.length
+ const page=selected(r).photo_pages?.[step]
+ const photo=Number.isInteger(page)&&page>0?
+  `<a class="referencePhoto" target="_blank" rel="noopener noreferrer" href="${selected(r).source_url}#page=${page}">${['Compare official photo','공식 사진과 비교','公式写真と照合','查看官方照片','查看官方相片'][lang]} · PDF p.${page} ↗</a>`:''
+
  html+=`<section class="directions">
  ${modelButton()}
- ${model?'<div id="scene"></div>':''}
+ ${model?'<div id="scene"></div>'+photo:''}
  <div class="controls"><button data-act="speak" aria-pressed="${voice}">${t(74)} ${voice?'●':'○'}</button>${button('repeat',t(75))}</div><small id="voiceStatus" role="status"></small>
  <progress max="${list.length}" value="${step+1}" aria-label="${t(42)}"></progress>
  <article aria-live="polite"><span class="cue-count">${position(step)}</span>${badge(step)}
- <h2>${point(step)}</h2>${door?'<small>'+t(8)+' · '+door+'</small>':''}</article>
+ <h2>${point(step)}</h2>${!model?photo:''}${door?'<small>'+t(8)+' · '+door+'</small>':''}</article>
  ${button('blocked',blockedLabel,'row')}
  ${last?'':'<section class="upcoming"><small>'+[t(43),kr?list[step+1][0]:clue(step+1).floor].filter(Boolean).join(' · ')+'</small>'+badge(step+1)+point(step+1)+'</section>'}
  <details><summary>${t(42)}</summary>${timeline()}</details>
@@ -331,7 +335,7 @@ function draw(){
  if($('#rotation'))stopRotation=rotation($('#rotation'),$('#angle'),t)
  const scene=$('#scene')
  if(scene)import('./walk3d.mjs').then(({walk3d})=>{
-  if(scene.isConnected)stopModel=walk3d(scene,{...r,sequenceOnly:!canModel(r),steps:selected(r).steps,floors:selected(r).floors},step,lang)
+  if(scene.isConnected)stopModel=walk3d(scene,{...r,sequenceOnly:!canModel(r),steps:selected(r).steps,floors:selected(r).floors,photo_pages:selected(r).photo_pages,source_url:selected(r).source_url},step,lang)
  }).catch(()=>{scene.textContent=t(32)})
 
  if(home){

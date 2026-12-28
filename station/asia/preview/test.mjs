@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {index,search,route,seoul} from './engine.mjs'
 const rows=['kr','jp','hk'].flatMap(country=>JSON.parse(readFileSync(new URL(country+'.json',import.meta.url))).map(r=>index({...r,country})))
-assert.ok(rows.length===711)
+assert.ok(rows.length===712)
 for(const r of rows){
  for(const k of 'source_url source_provider source_type license retrieved_at verified_at effective_date confidence_level verification_status limitations'.split(' '))assert.ok(k in r,k)
  assert.ok(!JSON.stringify(r).includes('<'))

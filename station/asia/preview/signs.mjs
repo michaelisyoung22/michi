@@ -52,9 +52,6 @@ signs.set('Exit C', ['Exit C', 'C 출구', 'C出口', 'C 出口', 'C 出口'])
 signs.set('High Speed Rail 高速鐵路 · Hong Kong West Kowloon 香港西九龍站', ['High Speed Rail · Hong Kong West Kowloon', '고속철도 · 홍콩 서구룡역', '高速鉄道 · 香港西九龍駅', '高速铁路 · 香港西九龙站', '高速鐵路 · 香港西九龍站'])
 signs.set('Terminal 2 · Level 3', ['Terminal 2 · Level 3', '제2터미널 3층', '第2ターミナル 3階', '2 号航站楼 3 层', '2 號航廈 3 樓'])
 signs.set('Link bridge', ['Link bridge', '연결 보행교', '連絡橋', '连接天桥', '連接天橋'])
-signs.set('Jewel', ['Jewel', '주얼 창이', 'ジュエル', '星耀樟宜', '星耀樟宜'])
-signs.set('Tanah Merah EW4', ['Tanah Merah EW4', '타나메라 EW4', 'タナ・メラ EW4', '丹那美拉 EW4', '丹那美拉 EW4'])
-signs.set('East-West Line → Tuas Link EW33', ['East-West Line → Tuas Link EW33', '동서선 → 투아스 링크 EW33 방면', '東西線 → トゥアス・リンク EW33 方面', '东西线 → 往大士连路 EW33', '東西線 → 往大士連路 EW33'])
 
 export function sign(raw, lang) {
   return signs.get(raw)?.[lang] ?? raw
@@ -233,7 +230,7 @@ for(const row of `近鉄西改札口を出る|Exit through the Kintetsu West gat
 右側の通路を約50 m直進|Take the passage on the right for about 50 m|오른쪽 통로로 약 50 m 직진|沿右侧通道直行约 50 米|沿右側通道直行約 50 米
 右側のJR鶴橋駅入口へ|Use the JR Tsuruhashi entrance on your right|오른쪽 JR 쓰루하시역 입구로 이동|前往右侧 JR 鹤桥站入口|前往右側 JR 鶴橋站入口
 JR大阪環状線改札口|JR Osaka Loop Line gate|JR 오사카 순환선 개찰구|JR 大阪环状线检票口|JR 大阪環狀線閘口
-この千日前線入口は通過（EVなし）|Walk past this Sennichimae Line entrance. There is no elevator here.|이 센니치마에선 입구에는 엘리베이터가 없어요. 이 입구를 지나가세요.|此千日前线入口没有电梯，请继续往前走。|此千日前線入口沒有升降機，請繼續往前走。
+この千日前線入口は通過（EVなし）|Go past this Sennichimae Line entrance. There is no elevator here.|이 센니치마에선 입구에는 엘리베이터가 없어요. 이 입구를 지나가세요.|此千日前线入口没有电梯，请经过这个入口。|此千日前線入口沒有升降機，請經過這個入口。
 JR鶴橋駅コンコースを通り抜ける|Walk through the JR Tsuruhashi concourse|JR 쓰루하시역 대합실 통과|穿过 JR 鹤桥站站厅|穿過 JR 鶴橋站大堂
 駅を出て左へ|Turn left outside the station|역에서 나와 왼쪽으로|出站后左转|出站後左轉
 交差点を渡る|Cross the intersection|교차로 건너기|穿过路口|穿過路口
@@ -292,3 +289,27 @@ Tung Chung Line 1 · Tung Chung 東涌|퉁충선 1번 · 퉁충 방면|東涌線
 }
 for(const s of ['B4','D4','1','B','C / D','E'])signs.set('Exit '+s,['Exit '+s,s+' 출구',s+' 出口',s+' 出口',s+' 出口'])
 for(const i of [1,2])signs.set('Terminal '+i+' · L5',['Terminal '+i+' · L5',i+'터미널 · L5','第'+i+'ターミナル · L5',i+'号客运大楼 · L5',i+'號客運大樓 · L5'])
+
+for(const row of `後方のエレベーターで西改札口へ上がる|Take the rear lift up to West Gate|승강장 뒤쪽 승강기로 서쪽 개찰구 층까지 올라가세요|乘后方电梯上楼至西检票口|搭後方升降機上樓至西閘口
+阪神なんば線方面 3番のりば|Platform 3 toward Hanshin Namba Line|한신 난바선 방면 3번 승강장|阪神难波线方向 3号站台|阪神難波線方向 3號月台
+前方のエレベーターで西改札口へ上がる|Take the front lift up to West Gate|승강장 앞쪽 승강기로 서쪽 개찰구 층까지 올라가세요|乘前方电梯上楼至西检票口|搭前方升降機上樓至西閘口
+西改札口を出て約10 m直進|Leave West Gate and continue straight about 10 m|서쪽 개찰구를 나와 약 10 m 직진하세요|出西检票口直行约10米|出西閘口直行約10米
+右手の大阪メトロなんば駅改札口|Osaka Metro Namba gates on your right|오른쪽 오사카메트로 난바역 개찰구|右侧大阪地铁难波站检票口|右側大阪地鐵難波站閘口
+エスカレーター右のエレベーターで1階分上がる|Go up one level in the lift right of the escalator|에스컬레이터 오른쪽 승강기로 한 층 올라가세요|乘扶梯右侧电梯上一层|搭扶手梯右側升降機上一層
+正面のなんばウォークを突き当たりまで直進|Walk straight through Namba Walk to the end|정면 난바워크를 따라 끝까지 직진하세요|沿前方难波地下街直行到底|沿前方難波地下街直行到底
+右斜め前の通路を直進|Continue along the passage ahead on the right|오른쪽 앞 대각선 통로로 직진하세요|沿右前方通道直行|沿右前方通道直行
+北西・北東改札口を通過し頭上の案内板で右折|Pass Northwest and Northeast gates. Turn right at the overhead sign|북서·북동 개찰구를 지나 머리 위 표지판에서 오른쪽으로 도세요|经过西北、东北检票口，在上方指示牌处右转|經過西北、東北閘口，在上方指示牌處右轉
+右側の南北・南南改札を通り過ぎ直進|Walk past both gates on the right marked 南北 and 南南|오른쪽 南北·南南 개찰구를 지나 직진하세요|直行经过右侧南北、南南检票口|直行經過右側南北、南南閘口
+左斜め前のスロープを上がる|Go up the ramp ahead on the left|왼쪽 앞 경사로로 올라가세요|沿左前方坡道上行|沿左前方斜路上行
+正面の階段右のエレベーターで1階分上がる|Go up one level in the lift right of the stairs ahead|정면 계단 오른쪽 승강기로 한 층 올라가세요|乘前方楼梯右侧电梯上一层|搭前方樓梯右側升降機上一層
+南海コンコースでエスカレーター右のエレベーターで3階へ上がる|In Nankai concourse take the lift right of the escalator up to 3F|난카이 대합실 에스컬레이터 오른쪽 승강기로 3층까지 올라가세요|在南海大厅乘扶梯右侧电梯上3楼|在南海大堂搭扶手梯右側升降機上3樓
+南海なんば駅 3F 改札口|Nankai Namba gates · 3F|난카이 난바역 3층 개찰구|南海难波站3楼检票口|南海難波站3樓閘口
+降りたら背後に回り右側の通路を約5 m進む|After exiting, double back and take the passage on the right for about 5 m|내린 뒤 승강기 뒤로 돌아 오른쪽 통로를 약 5 m 가세요|出电梯后绕到后面沿右侧通道走约5米|出升降機後繞到後方沿右側通道走約5米
+地下鉄きっぷうりば右の通路を約50 m直進|Continue about 50 m to the right of the metro ticket office|지하철 매표소 오른쪽 통로로 약 50 m 직진하세요|沿地铁售票处右侧通道直行约50米|沿地鐵售票處右側通道直行約50米
+動く歩道を抜ける|Continue past the moving walkway|무빙워크 구간을 지나세요|通过自动步道区|經過自動行人道區
+通路奥のエレベーターで B1F へ上がる|Take the lift at the far end up to B1|통로 끝 승강기로 지하 1층까지 올라가세요|乘通道尽头电梯上至地下1层|搭通道盡頭升降機上至地下1樓
+左斜め前方へ約20 m進む|Continue about 20 m diagonally left|왼쪽 앞 대각선으로 약 20 m 가세요|向左前方走约20米|向左前方走約20米
+JR難波駅改札口|JR Namba gates|JR 난바역 개찰구|JR难波站检票口|JR難波站閘口`.split('\n')){
+ const [ja,en,ko,cn,tw]=row.split('|')
+ signs.set(ja,[en,ko,ja,cn,tw])
+}

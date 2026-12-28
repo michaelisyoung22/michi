@@ -14,8 +14,8 @@ export function segment(station,i){
   const vertical=Number.isFinite(delta)?Math.sign(delta):/上へ|上がる/.test(s)?1:/下へ|下りる|下る/.test(s)?-1:0
   const turn=/左折|左へ/.test(s)?-1:/右折|右へ/.test(s)?1:0
   const lift=/エレベーター|リフト/.test(s)&&!/なし|専用口|階段[（(]|階段\(/.test(s)
-  const moving=/エスカレーター/.test(s)&&!!vertical
-  const gate=/改札|乗車券を確認して入場|のりかえ口/.test(s)&&!/改札(?:口)?(?:前|外|内連絡|への)|方面改札口前|エレベーター/.test(s)
+  const moving=!lift&&/エスカレーター/.test(s)&&!!vertical
+  const gate=!/通過|通り過ぎ/.test(s)&&/改札|乗車券を確認して入場|のりかえ口/.test(s)&&!/改札(?:口)?(?:前|外|内連絡|への)|方面改札口前|エレベーター/.test(s)
   const crossing=/横断歩道を渡る|信号を渡る|交差点を渡る/.test(s)
   const bridge=/連絡橋/i.test(s)
   const platform=/番線|ホーム|番のりば|Line [1-9] · |Airport Express [1-9] · /.test(s)&&!/側へ|経由/.test(s)
@@ -32,7 +32,9 @@ export function segment(station,i){
   const deck=pair&&pair[0]&&pair[1]&&pair[0][1]===pair[1][1]&&
     ['L234','L312'].includes(pair[0][1]+pair[0][2]+pair[1][2])?
     {level:pair[0][1],platforms:pair.map(m=>m[2])}:null
-  return {kind,vertical,from,to,turn,west,deck,through:gate&&/改札(?:口)?を出|乗車券を確認して入場|乗換改札口/.test(s)}
+  const namba=station.operator==='Kintetsu'&&station.en==='Osaka-Namba'
+  const bearing=namba?(/背後/.test(s)?'↶':/右斜め/.test(s)?'↗':/左斜め/.test(s)?'↖':/右手の大阪/.test(s)?'→':''):''
+  return {namba,bearing,kind,vertical,from,to,turn,west,deck,through:gate&&/改札(?:口)?を出|乗車券を確認して入場|乗換改札口/.test(s)}
 }
 // Kintetsu Kyoto BF-01 gives only the axis and approximate walk length.
 // Camera ranges include standoff for the signs. No fare transaction is simulated.
@@ -234,7 +236,7 @@ function scene(ctx, station, i, t, clue, part) {
     lengthwise('#0068fd3d',-.4,.023,.4,.023,1,end)
     lengthwise('#136afa',-.27,.026,.27,.026,1,end)
     const turn=isGate&&part.through&&t<.72 ? 0 : part.turn
-    if(!turn)for(let q=distance+28.2;q>2.4;q-=1.41){
+    if(!turn&&!part.bearing)for(let q=distance+28.2;q>2.4;q-=1.41){
       if(q+.326<end)poly('#fff',pt(q,-.214),pt(q+.326),pt(q,.214),pt(q-.135,.214),pt(q+.155),pt(q-.135,-.214))
     }
     if(end>3.4){
@@ -242,12 +244,15 @@ function scene(ctx, station, i, t, clue, part) {
       for(const [r,col] of [[1.4,'#005aff26'],[1,'#fff'],[.88,'#076dff']]){
         poly(col,...Array.from({length:44},(_,i)=>pt(z+Math.sin(i*.1428)*g*r,Math.cos(i*.1428)*g*r)))
       }
-      if(turn)poly('#fff',pt(z-g*.46,-turn*g*.48),pt(z,turn*g*.69),pt(z+g*.46,-turn*g*.48),pt(z,-turn*g*.22))
+      if(part.bearing){
+        ctx.save();ctx.fillStyle='#fff';ctx.font='bold 42px system-ui'
+        ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(part.bearing,...pt(z));ctx.restore()
+      }else if(turn)poly('#fff',pt(z-g*.46,-turn*g*.48),pt(z,turn*g*.69),pt(z+g*.46,-turn*g*.48),pt(z,-turn*g*.22))
       else poly('#fff',pt(z-g*.45,-g*.506),pt(z+g*.69),pt(z-g*.45,g*.506),pt(z-g*.222))
     }
   }
   if(isLift){
-    if(part.west&&d>.18){
+    if((part.west||part.namba&&label.includes('階段右'))&&d>.18){
       // The lift is on the right of the stair bank. Counts and geometry
       // are illustrative, and the approach stays on the lift axis.
       for(let j=15;j>=0;j--){
@@ -265,6 +270,19 @@ function scene(ctx, station, i, t, clue, part) {
         face('#26303b',x,0,.41,.19,d-.51)
       }
       for(let j=0;j<5;j++)lengthwise('#ebbc37',.59+j*.052,.014,.63+j*.052,.014,.2,d)
+    }
+    // Osaka-Namba BF-03/04: the lift and escalator are separate facilities.
+    if(part.namba&&label.includes('エスカレーター右')&&d>.18){
+      for(let j=17;j>=0;j--){
+        const q=d+j*.26,y=j*.136
+        lengthwise('#626970',-2.92,y+.136,-1.54,y+.136,q,q+.26)
+        face('#283138',-2.92,y,1.38,.136,q)
+        face('#e8c55e',-2.92,y+.12,1.38,.016,q)
+      }
+      for(const x of [-2.95,-1.52]){
+        poly('#21252b',project(x,.92,d),project(x,3.37,d+4.68),project(x,3.46,d+4.68),project(x,1.01,d))
+        for(let k=0;k<18;k+=2)face('#a7b3bd',x,k*.136,.042,.96,d+k*.26)
+      }
     }
     // Two thresholds hide the transition while the cabin moves.
     const sideWall=gradient('#566572','#cbd6da',0,400)
@@ -418,7 +436,9 @@ export function walk3d(container, station, step=0, lang=0) {
   slider.type='range';slider.min=0;slider.step='.01';slider.max=station.steps.length
   slider.setAttribute('aria-label',txt('Preview position','재생 위치','再生位置','播放位置','播放位置'))
   controls.append(button,slider)
+  const reference=container.nextElementSibling?.matches('.referencePhoto')?container.nextElementSibling:null
   container.replaceChildren(info,canvas,text,controls)
+  if(reference)container.insertBefore(reference,controls)
   const limit=station.steps.length
   const cues=station.steps.map((_,i)=>cue(station,station,i,lang))
   const parts=station.steps.map((_,i)=>segment(station,i))
@@ -429,6 +449,14 @@ export function walk3d(container, station, step=0, lang=0) {
     scene(ctx,station,i,frame||kyotoLink(station) ? phase : .065+phase*.87,cues[i],parts[i])
     if(i!==previous){
       const clue=cues[i]
+      if(reference){
+        const page=station.photo_pages?.[i]
+        reference.hidden=!Number.isInteger(page)
+        if(!reference.hidden){
+          reference.href=station.source_url+'#page='+page
+          reference.textContent=reference.textContent.replace(/PDF p\.\d+/, 'PDF p.'+page)
+        }
+      }
       canvas.dataset.segment=parts[i].kind
       text.className='scene-clue'
       text.innerHTML=cueBadge(clue)

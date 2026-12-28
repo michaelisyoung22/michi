@@ -122,3 +122,11 @@
 ## 후속 검증
 
 한큐·한신·난카이·게이오·오다큐의 개찰구 간 이동과 상업시설 운영 시간, 각사 운행 공지의 재이용 조건을 확인한다. 실시간 시설 가동, 정확한 거리, 휠체어 전 구간 연결을 보증하지 않는다.
+
+## 大阪難波 A01
+[긴테쓰 공식 역 안내](https://www.kintetsu.co.jp/soukatsu/kounai/nanba.html)와 2026-01-20 기준 공식 무단차 경로 사진 안내도를 대조했다.
+- [오사카메트로](https://www.kintetsu.co.jp/station/station_info/pdf/Osaka-Namba_BF_01.pdf) 서쪽 개찰구 밖 약 10 m 오른쪽에 있는 지하철 개찰구까지.
+- [난카이](https://www.kintetsu.co.jp/station/station_info/pdf/Osaka-Namba_BF_03.pdf) 난바워크, 북동 개찰구 너머 표지, 경사로와 승강기를 거쳐 3층까지.
+- [JR](https://www.kintetsu.co.jp/station/station_info/pdf/Osaka-Namba_BF_04.pdf) 승강기 뒤로 돌아 매표소 오른쪽으로 진입한다. 무빙워크 구간의 우회로는 미확인이다.
+
+나라 방면과 한신 방면을 별개 경로로 유지한다. 역방향이나 다른 운영사 승강장까지 연장하지 않는다. 사진 원본은 재배포하지 않는다. photo_pages는 각 단계의 근거가 있는 PDF 페이지 번호이며 독립적인 실측 또는 운영 상태 확인을 의미하지 않는다.

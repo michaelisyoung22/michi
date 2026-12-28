@@ -41,3 +41,20 @@ const kyoto=data('jp').find(r=>r.en==='Kyoto'&&r.operator==='Kintetsu')
 assert.equal(segment({...kyoto,...kyoto.routes[1]},2).west,true)
 assert.equal(segment({...kyoto,...kyoto.routes[2]},2).west,false)
 assert.equal(segment({...kyoto,...kyoto.routes[1]},2).vertical,1)
+const namba=data('jp').find(r=>r.en==='Osaka-Namba')
+assert.equal(namba.routes.length,6)
+for(const [idx,path] of namba.routes.entries()){
+ assert.equal(path.steps.length,path.photo_pages.length)
+ const station={...namba,...path}
+ assert.equal(segment(station,1).kind,'lift')
+ assert.equal(segment(station,1).vertical,1)
+ assert.match(path.steps[1],idx%2?/前方/:/後方/)
+ if(idx>=2)assert.equal(segment(station,3).kind,'lift')
+ if(idx===2||idx===3){
+  assert.equal(segment(station,6).turn,1)
+  assert.equal(segment(station,7).kind,'hall')
+  assert.equal(segment(station,8).kind,'ramp')
+  assert.equal(segment(station,10).kind,'lift')
+ }
+ if(idx>=4)assert.equal(segment(station,4).bearing,'↶')
+}

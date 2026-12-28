@@ -1,23 +1,21 @@
 {
   "engine": "9eb28f9e1041b45232a43f983259c40f0831aeb34f816fbc730784b22d516ff2",
-  "signs": "17c7d847e5b99165d062ce7810c1a6b01c802d57cadab73f8aef577eb8654f18",
+  "signs": "eabd6b7cb2871f1508b50ab425445f26406ad701054e6914f163119528a95b0d",
   "countries": {
     "JP": {
-      "sha256": "00b51a304f7495ca5078099d91db10046d37174a7a991389343d09534fea75d7",
-      "rows": 36,
-      "guidedRows": 34,
-      "names": 30,
-      "routes": 83,
-      "edges": 367,
-      "nodes": 442,
-      "starts": 459,
-      "pairs": 13124,
-      "rejections": 332,
-      "simulations": 6135,
-      "safetyWords": 288,
-      "review": [
-        "この千日前線入口は通過（EVなし）"
-      ],
+      "sha256": "e4519aa1fe776a6f6957283f3921113dc58c523bbc19509af212cf56937db9c8",
+      "rows": 37,
+      "guidedRows": 35,
+      "names": 31,
+      "routes": 89,
+      "edges": 413,
+      "nodes": 494,
+      "starts": 511,
+      "pairs": 15776,
+      "rejections": 356,
+      "simulations": 6963,
+      "safetyWords": 384,
+      "review": [],
       "original": [],
       "hours": [
         [

@@ -3201,7 +3201,12 @@
         "effective_date": "2026-01-20",
         "confidence_level": "high",
         "verification_status": "official",
-        "limitations": "From Kintetsu only. Distances are approximate. Check fares, tickets, lift service and temporary closures."
+        "limitations": "From Kintetsu only. Distances are approximate. Check fares, tickets, lift service and temporary closures.",
+        "photo_pages": [
+          1,
+          2,
+          2
+        ]
       },
       {
         "purpose": "transfer",
@@ -3222,7 +3227,14 @@
         "effective_date": "2026-01-20",
         "confidence_level": "high",
         "verification_status": "official",
-        "limitations": "From Kintetsu only. Distances are approximate. Check fares, tickets, lift service and temporary closures."
+        "limitations": "From Kintetsu only. Distances are approximate. Check fares, tickets, lift service and temporary closures.",
+        "photo_pages": [
+          1,
+          1,
+          2,
+          2,
+          2
+        ]
       },
       {
         "purpose": "transfer",
@@ -3247,7 +3259,18 @@
         "effective_date": "2026-01-20",
         "confidence_level": "high",
         "verification_status": "official",
-        "limitations": "From Kintetsu only. Distances are approximate. Check fares, tickets, lift service and temporary closures."
+        "limitations": "From Kintetsu only. Distances are approximate. Check fares, tickets, lift service and temporary closures.",
+        "photo_pages": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ]
       }
     ],
     "source_provider": "Kintetsu",
@@ -3305,7 +3328,14 @@
         "license": "No redistribution rights assumed; facts and links only",
         "verification_status": "official",
         "confidence_level": "high",
-        "limitations": "Outbound from Kintetsu only. Distances are approximate. Check gates, fares, building access and lift status on site."
+        "limitations": "Outbound from Kintetsu only. Distances are approximate. Check gates, fares, building access and lift status on site.",
+        "photo_pages": [
+          1,
+          1,
+          2,
+          2,
+          2
+        ]
       },
       {
         "steps": [
@@ -3329,7 +3359,17 @@
         "license": "No redistribution rights assumed; facts and links only",
         "verification_status": "official",
         "confidence_level": "high",
-        "limitations": "Outbound from Kintetsu only. Distances are approximate. Check gates, fares, building access and lift status on site."
+        "limitations": "Outbound from Kintetsu only. Distances are approximate. Check gates, fares, building access and lift status on site.",
+        "photo_pages": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3
+        ]
       },
       {
         "steps": [
@@ -3352,7 +3392,16 @@
         "license": "No redistribution rights assumed; facts and links only",
         "verification_status": "official",
         "confidence_level": "high",
-        "limitations": "Outbound from Kintetsu only. Distances are approximate. Check gates, fares, building access and lift status on site."
+        "limitations": "Outbound from Kintetsu only. Distances are approximate. Check gates, fares, building access and lift status on site.",
+        "photo_pages": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          3,
+          3
+        ]
       },
       {
         "steps": [
@@ -3377,7 +3426,18 @@
         "license": "No redistribution rights assumed; facts and links only",
         "verification_status": "official",
         "confidence_level": "high",
-        "limitations": "Outbound from Kintetsu only. Distances are approximate. Check gates, fares, building access and lift status on site."
+        "limitations": "Outbound from Kintetsu only. Distances are approximate. Check gates, fares, building access and lift status on site.",
+        "photo_pages": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          4
+        ]
       }
     ],
     "source_url": "https://www.kintetsu.co.jp/soukatsu/kounai/abenobashi.html",
@@ -3433,7 +3493,16 @@
         "license": "No redistribution rights assumed; facts and links only",
         "verification_status": "official",
         "confidence_level": "high",
-        "limitations": "Outbound from Kintetsu only. Distances are approximate. Check gates, fares, building access and lift status on site."
+        "limitations": "Outbound from Kintetsu only. Distances are approximate. Check gates, fares, building access and lift status on site.",
+        "photo_pages": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          3,
+          3
+        ]
       },
       {
         "steps": [
@@ -3460,7 +3529,20 @@
         "license": "No redistribution rights assumed; facts and links only",
         "verification_status": "official",
         "confidence_level": "high",
-        "limitations": "Outbound from Kintetsu only. Distances are approximate. Check gates, fares, building access and lift status on site."
+        "limitations": "Outbound from Kintetsu only. Distances are approximate. Check gates, fares, building access and lift status on site.",
+        "photo_pages": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4
+        ]
       },
       {
         "steps": [
@@ -3483,7 +3565,16 @@
         "license": "No redistribution rights assumed; facts and links only",
         "verification_status": "official",
         "confidence_level": "high",
-        "limitations": "Outbound from Kintetsu only. Distances are approximate. Check gates, fares, building access and lift status on site."
+        "limitations": "Outbound from Kintetsu only. Distances are approximate. Check gates, fares, building access and lift status on site.",
+        "photo_pages": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          3,
+          3
+        ]
       },
       {
         "steps": [
@@ -3510,7 +3601,20 @@
         "license": "No redistribution rights assumed; facts and links only",
         "verification_status": "official",
         "confidence_level": "high",
-        "limitations": "Outbound from Kintetsu only. Distances are approximate. Check gates, fares, building access and lift status on site."
+        "limitations": "Outbound from Kintetsu only. Distances are approximate. Check gates, fares, building access and lift status on site.",
+        "photo_pages": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4
+        ]
       }
     ],
     "source_url": "https://www.kintetsu.co.jp/soukatsu/kounai/tsuruhashi.html",
@@ -3523,5 +3627,248 @@
     "verification_status": "official",
     "confidence_level": "high",
     "limitations": "Outbound from Kintetsu only. Distances are approximate. Check gates, fares, building access and lift status on site."
+  },
+  {
+    "city": "Osaka",
+    "en": "Osaka-Namba",
+    "local": "大阪難波",
+    "ko": "오사카난바",
+    "operator": "Kintetsu",
+    "line": "Nara / Hanshin Namba",
+    "code": "A01",
+    "aliases": [
+      "긴테쓰 난바",
+      "한신 난바",
+      "난카이 난바 환승",
+      "JR 난바 환승",
+      "Namba Walk",
+      "Nankai transfer",
+      "なんばウォーク"
+    ],
+    "steps": [],
+    "source_url": "https://www.kintetsu.co.jp/soukatsu/kounai/nanba.html",
+    "source_type": "official_station_map",
+    "routes": [
+      {
+        "steps": [
+          "奈良方面 1・2番のりば",
+          "後方のエレベーターで西改札口へ上がる",
+          "西改札口を出て約10 m直進",
+          "右手の大阪メトロなんば駅改札口"
+        ],
+        "purpose": "transfer",
+        "photo_pages": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "station_source": "https://www.kintetsu.co.jp/soukatsu/kounai/nanba.html",
+        "source_type": "official_transfer_guide",
+        "source_url": "https://www.kintetsu.co.jp/station/station_info/pdf/Osaka-Namba_BF_01.pdf",
+        "source_provider": "Kintetsu",
+        "license": "Facts and links only. No image redistribution.",
+        "effective_date": "2026-01-20",
+        "retrieved_at": "2026-12-28",
+        "verified_at": "2026-12-28",
+        "confidence_level": "high",
+        "verification_status": "official",
+        "limitations": "Outbound only. Recheck lift availability and fares. Moving walkway bypass and tactile continuity unverified."
+      },
+      {
+        "steps": [
+          "阪神なんば線方面 3番のりば",
+          "前方のエレベーターで西改札口へ上がる",
+          "西改札口を出て約10 m直進",
+          "右手の大阪メトロなんば駅改札口"
+        ],
+        "purpose": "transfer",
+        "photo_pages": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "station_source": "https://www.kintetsu.co.jp/soukatsu/kounai/nanba.html",
+        "source_type": "official_transfer_guide",
+        "source_url": "https://www.kintetsu.co.jp/station/station_info/pdf/Osaka-Namba_BF_01.pdf",
+        "source_provider": "Kintetsu",
+        "license": "Facts and links only. No image redistribution.",
+        "effective_date": "2026-01-20",
+        "retrieved_at": "2026-12-28",
+        "verified_at": "2026-12-28",
+        "confidence_level": "high",
+        "verification_status": "official",
+        "limitations": "Outbound only. Recheck lift availability and fares. Moving walkway bypass and tactile continuity unverified."
+      },
+      {
+        "steps": [
+          "奈良方面 1・2番のりば",
+          "後方のエレベーターで西改札口へ上がる",
+          "西改札口を出て約10 m直進",
+          "エスカレーター右のエレベーターで1階分上がる",
+          "正面のなんばウォークを突き当たりまで直進",
+          "右斜め前の通路を直進",
+          "北西・北東改札口を通過し頭上の案内板で右折",
+          "右側の南北・南南改札を通り過ぎ直進",
+          "左斜め前のスロープを上がる",
+          "正面の階段右のエレベーターで1階分上がる",
+          "南海コンコースでエスカレーター右のエレベーターで3階へ上がる",
+          "南海なんば駅 3F 改札口"
+        ],
+        "purpose": "transfer",
+        "photo_pages": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5
+        ],
+        "station_source": "https://www.kintetsu.co.jp/soukatsu/kounai/nanba.html",
+        "source_type": "official_transfer_guide",
+        "source_url": "https://www.kintetsu.co.jp/station/station_info/pdf/Osaka-Namba_BF_03.pdf",
+        "source_provider": "Kintetsu",
+        "license": "Facts and links only. No image redistribution.",
+        "effective_date": "2026-01-20",
+        "retrieved_at": "2026-12-28",
+        "verified_at": "2026-12-28",
+        "confidence_level": "high",
+        "verification_status": "official",
+        "limitations": "Outbound only. Recheck lift availability and fares. Moving walkway bypass and tactile continuity unverified."
+      },
+      {
+        "steps": [
+          "阪神なんば線方面 3番のりば",
+          "前方のエレベーターで西改札口へ上がる",
+          "西改札口を出て約10 m直進",
+          "エスカレーター右のエレベーターで1階分上がる",
+          "正面のなんばウォークを突き当たりまで直進",
+          "右斜め前の通路を直進",
+          "北西・北東改札口を通過し頭上の案内板で右折",
+          "右側の南北・南南改札を通り過ぎ直進",
+          "左斜め前のスロープを上がる",
+          "正面の階段右のエレベーターで1階分上がる",
+          "南海コンコースでエスカレーター右のエレベーターで3階へ上がる",
+          "南海なんば駅 3F 改札口"
+        ],
+        "purpose": "transfer",
+        "photo_pages": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5
+        ],
+        "station_source": "https://www.kintetsu.co.jp/soukatsu/kounai/nanba.html",
+        "source_type": "official_transfer_guide",
+        "source_url": "https://www.kintetsu.co.jp/station/station_info/pdf/Osaka-Namba_BF_03.pdf",
+        "source_provider": "Kintetsu",
+        "license": "Facts and links only. No image redistribution.",
+        "effective_date": "2026-01-20",
+        "retrieved_at": "2026-12-28",
+        "verified_at": "2026-12-28",
+        "confidence_level": "high",
+        "verification_status": "official",
+        "limitations": "Outbound only. Recheck lift availability and fares. Moving walkway bypass and tactile continuity unverified."
+      },
+      {
+        "steps": [
+          "奈良方面 1・2番のりば",
+          "後方のエレベーターで西改札口へ上がる",
+          "西改札口を出て約10 m直進",
+          "エスカレーター右のエレベーターで1階分上がる",
+          "降りたら背後に回り右側の通路を約5 m進む",
+          "地下鉄きっぷうりば右の通路を約50 m直進",
+          "動く歩道を抜ける",
+          "通路奥のエレベーターで B1F へ上がる",
+          "左斜め前方へ約20 m進む",
+          "JR難波駅改札口"
+        ],
+        "purpose": "transfer",
+        "photo_pages": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4
+        ],
+        "station_source": "https://www.kintetsu.co.jp/soukatsu/kounai/nanba.html",
+        "source_type": "official_transfer_guide",
+        "source_url": "https://www.kintetsu.co.jp/station/station_info/pdf/Osaka-Namba_BF_04.pdf",
+        "source_provider": "Kintetsu",
+        "license": "Facts and links only. No image redistribution.",
+        "effective_date": "2026-01-20",
+        "retrieved_at": "2026-12-28",
+        "verified_at": "2026-12-28",
+        "confidence_level": "high",
+        "verification_status": "official",
+        "limitations": "Outbound only. Recheck lift availability and fares. Moving walkway bypass and tactile continuity unverified."
+      },
+      {
+        "steps": [
+          "阪神なんば線方面 3番のりば",
+          "前方のエレベーターで西改札口へ上がる",
+          "西改札口を出て約10 m直進",
+          "エスカレーター右のエレベーターで1階分上がる",
+          "降りたら背後に回り右側の通路を約5 m進む",
+          "地下鉄きっぷうりば右の通路を約50 m直進",
+          "動く歩道を抜ける",
+          "通路奥のエレベーターで B1F へ上がる",
+          "左斜め前方へ約20 m進む",
+          "JR難波駅改札口"
+        ],
+        "purpose": "transfer",
+        "photo_pages": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4
+        ],
+        "station_source": "https://www.kintetsu.co.jp/soukatsu/kounai/nanba.html",
+        "source_type": "official_transfer_guide",
+        "source_url": "https://www.kintetsu.co.jp/station/station_info/pdf/Osaka-Namba_BF_04.pdf",
+        "source_provider": "Kintetsu",
+        "license": "Facts and links only. No image redistribution.",
+        "effective_date": "2026-01-20",
+        "retrieved_at": "2026-12-28",
+        "verified_at": "2026-12-28",
+        "confidence_level": "high",
+        "verification_status": "official",
+        "limitations": "Outbound only. Recheck lift availability and fares. Moving walkway bypass and tactile continuity unverified."
+      }
+    ],
+    "source_provider": "Kintetsu",
+    "license": "Facts and links only. No image redistribution.",
+    "effective_date": "2026-01-20",
+    "retrieved_at": "2026-12-28",
+    "verified_at": "2026-12-28",
+    "confidence_level": "high",
+    "verification_status": "official",
+    "limitations": "Outbound only. Recheck lift availability and fares. Moving walkway bypass and tactile continuity unverified."
   }
 ]
