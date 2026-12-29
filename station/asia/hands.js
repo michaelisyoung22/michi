@@ -103,11 +103,11 @@ const aliases=[
  ['home','홈|home|ホーム|首页|首頁']
 ]
 const words=[
- ['Hands-free','For this session your browser may send speech to its provider. Listening resumes after each reply. Say “stop listening” to end.','Enable','Cancel','Listening in 3 seconds.','Listening','Say a station name, or say help.','Say a label or select one, select two. Say more, repeat, or stop listening.','Say confirm or cancel.','Check the location before confirming.','No match.','More','Stopped','Check microphone and speech permissions.','Repeat','Stop','Say type, then the value.','Voice unavailable. Use touch or the keyboard.','Start voice control'],
- ['핸즈프리','이용 중 브라우저가 음성을 외부 서비스로 보낼 수 있어요. 응답 후 다시 듣습니다. “핸즈프리 종료”라고 말하면 멈춥니다.','켜기','취소','3초 후 듣기 시작합니다.','듣고 있어요','역 이름을 말하세요. 사용법은 도움말이라고 말하세요.','버튼 이름이나 선택 일, 선택 이처럼 말하세요. 다음 목록, 다시 듣기, 핸즈프리 종료도 가능합니다.','확인 또는 취소라고 말하세요.','위치와 방면을 확인한 뒤 진행하세요.','일치하는 항목이 없어요.','다음 목록','중지됨','마이크와 음성 권한을 확인하세요.','다시 듣기','종료','입력이라고 말한 뒤 값을 말하세요.','음성을 사용할 수 없어요. 터치나 키보드를 이용하세요.','음성 명령 시작'],
- ['音声操作','ブラウザが外部に音声を送信する場合があります。応答後も聞き取ります。停止で終了します。','開始','キャンセル','3秒後に聞き取ります。','聞き取り中','駅名をどうぞ。','ボタン名、選択 1、次の一覧、もう一度、停止と言えます。','確認またはキャンセル。','現在地と方向を確かめてください。','一致しません。','次の一覧','停止','マイクの許可を確認してください。','もう一度','停止','入力に続けて話してください。','音声非対応です。直接入力してください。','音声操作開始'],
- ['语音操作','浏览器可能发送语音至外部服务。回答后继续听取。说停止即可结束。','开启','取消','3秒后开始听取。','正在听','请说站名。','请说按钮名、选择一、下一组、重读或停止。','请说确认或取消。','请核对位置和方向。','未匹配。','下一组','已停止','请检查麦克风权限。','重读','停止','请说输入和值。','不支持语音，请手动输入。','开始语音操作'],
- ['語音操作','瀏覽器可能傳送語音至外部服務。回答後繼續聆聽。說停止即可結束。','開啟','取消','3秒後開始聆聽。','聆聽中','請說站名。','請說按鈕名稱、選擇一、下一組、重讀或停止。','請說確認或取消。','請核對位置和方向。','未匹配。','下一組','已停止','請檢查麥克風權限。','重讀','停止','請說輸入和值。','不支援語音，請手動輸入。','開始語音操作']
+ ['Hands-free','For this session your browser may send speech to its provider. On supported devices the microphone listens during prompts. Say “stop listening” to end.','Enable','Cancel','Listening in 3 seconds.','Listening','Say a station name, or say help.','Say a label or select one, select two. Say more, repeat, or stop listening.','Say confirm or cancel.','Check the location before confirming.','No match.','More','Stopped','Check microphone and speech permissions.','Repeat','Stop','Say type, then the value.','Voice unavailable. Use touch or the keyboard.','Start voice control'],
+ ['핸즈프리','이용 중 브라우저가 음성을 외부 서비스로 보낼 수 있어요. 지원 기기에서는 안내 중에도 마이크가 켜져요. “핸즈프리 종료”라고 말하면 멈춥니다.','켜기','취소','3초 후 듣기 시작합니다.','듣고 있어요','역 이름을 말하세요. 사용법은 도움말이라고 말하세요.','버튼 이름이나 선택 일, 선택 이처럼 말하세요. 다음 목록, 다시 듣기, 핸즈프리 종료도 가능합니다.','확인 또는 취소라고 말하세요.','위치와 방면을 확인한 뒤 진행하세요.','일치하는 항목이 없어요.','다음 목록','중지됨','마이크와 음성 권한을 확인하세요.','다시 듣기','종료','입력이라고 말한 뒤 값을 말하세요.','음성을 사용할 수 없어요. 터치나 키보드를 이용하세요.','음성 명령 시작'],
+ ['音声操作','ブラウザが外部に音声を送信する場合があります。対応端末では案内中も聞き取ります。停止で終了します。','開始','キャンセル','3秒後に聞き取ります。','聞き取り中','駅名をどうぞ。','ボタン名、選択 1、次の一覧、もう一度、停止と言えます。','確認またはキャンセル。','現在地と方向を確かめてください。','一致しません。','次の一覧','停止','マイクの許可を確認してください。','もう一度','停止','入力に続けて話してください。','音声非対応です。直接入力してください。','音声操作開始'],
+ ['语音操作','浏览器可能发送语音至外部服务。支持的设备在播报时也会听取。说停止即可结束。','开启','取消','3秒后开始听取。','正在听','请说站名。','请说按钮名、选择一、下一组、重读或停止。','请说确认或取消。','请核对位置和方向。','未匹配。','下一组','已停止','请检查麦克风权限。','重读','停止','请说输入和值。','不支持语音，请手动输入。','开始语音操作'],
+ ['語音操作','瀏覽器可能傳送語音至外部服務。支援的裝置在播報時也會聆聽。說停止即可結束。','開啟','取消','3秒後開始聆聽。','聆聽中','請說站名。','請說按鈕名稱、選擇一、下一組、重讀或停止。','請說確認或取消。','請核對位置和方向。','未匹配。','下一組','已停止','請檢查麥克風權限。','重讀','停止','請說輸入和值。','不支援語音，請手動輸入。','開始語音操作']
 ]
 const api=window.MichiFields
 if(!api)return
@@ -116,7 +116,7 @@ const clean=t=>String(t||'').replace(/\s+/g,' ').trim()
 const norm=s=>clean(s).normalize('NFKC').toLowerCase().replace(/[\s.?!。！？,，·]/g,'')
 const ordinal=input=>{
  const s=norm(input).replace(/^(?:번호|number|option|第)/,'').replace(/(?:번째선택|번째|번선택|번|番目|番|ばん|号|號|个|個)$/,'')
- return ['1|일|하나|한|첫|one|first|一|いち|壱','2|이|둘|두|two|second|二|に|两|兩','3|삼|셋|세|three|third|三|さん','4|사|넷|네|four|fourth|四|よん|し'].findIndex(v=>v.split('|').includes(s))
+ return ['1|일|하나|한|첫|one|first|一|いち|壱','2|이|둘|두|two|second|二|に|两|兩','3|삼|셋|세|three|third|三|さん','4|사|넷|네|four|fourth|四|よん|し','5|오|다섯|five|五|ご','6|육|여섯|six|六|ろく'].findIndex(v=>v.split('|').includes(s))
 }
 const resultTitle=b=>b.dataset.hfStation||((b.closest('#results,.stationrow,#matches'))?clean(b.querySelector('b,strong')?.textContent):'')
 const marked=()=>document.querySelectorAll('[data-hf-number]').forEach(b=>delete b.dataset.hfNumber)
@@ -138,7 +138,10 @@ function buttons(){
   /^(qlift|next|start|dapply|qconfirm|qline:.*|qout:.*|dline:.*|ddir:.*)$/.test(act(b))?1:2
  return items.sort((a,b)=>weight(a)-weight(b))
 }
-let offered=[]
+let offered=[],more=false,serial=false,listenWatch,echoRetry=0,firstTimer
+const confirmHint=()=>['1, confirm. 2, cancel.','1번 확인. 2번 취소.','1番、確認。2番、キャンセル。','1号确认，2号取消。','1號確認，2號取消。'][api.lang()]
+const pageHint=()=>[more?'5 '+tr(11):'',page?['6 previous list','6 이전 목록','6 前の一覧','6 上一组','6 上一組'][api.lang()]:''].filter(Boolean).join('. ')
+
 let running=false,seq=0,rec,timer,watch,spoken,pending=null,page=0,miss=0
 const bar=document.createElement('section')
 bar.className='hf'
@@ -156,7 +159,7 @@ function attach(){
  if(bar.parentElement!==host)host.append(bar)
 }
 function cancel(){
- seq++;clearTimeout(timer);clearTimeout(watch)
+ seq++;clearTimeout(firstTimer);clearTimeout(listenWatch);clearTimeout(timer);clearTimeout(watch)
  const r=rec;rec=null
  if(r){r.onresult=r.onerror=r.onend=r.onstart=null;try{r.abort()}catch{}}
  if(spoken){spoken=null;window.speechSynthesis?.cancel()}
@@ -179,14 +182,14 @@ function start(){
  if(!window.isSecureContext||!(window.SpeechRecognition||window.webkitSpeechRecognition)||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return halt(tr(17))
  api.disable()
  document.dispatchEvent(new Event('michiVoiceTakeover'))
- running=true;document.documentElement.classList.add('hf-active')
+ serial=false;running=true;document.documentElement.classList.add('hf-active')
  left.removeAttribute('aria-describedby');left.textContent=tr(14);right.textContent=tr(15)
  right.onclick=()=>halt();left.onclick=()=>cycle(describe())
  cycle(describe(),true)
 }
 function describe(){
- if(pending)return pending.label+'. '+tr(8)
- marked()
+ if(pending)return pending.label+'. '+confirmHint()
+ marked();more=false
  quietResults()
  const scope=root()
  const cue=scope.querySelector('.liftCues section,.directions article,.quickGuide section,.guide,.railLeg,.steptext,#halt')
@@ -201,13 +204,14 @@ function describe(){
  }
  const list=hits.length?hits:all
  if(page*4>=list.length)page=0
+ more=list.length>(page+1)*4
  const group=list.slice(page*4,page*4+4)
- if(page&&hits.length)group[0]?.scrollIntoView({block:'center',behavior:'instant'})
+ if(page)group[0]?.scrollIntoView({block:'center',behavior:'instant'})
  offered=group.map((b,i)=>{
   const title=caption(b)
   let label=title
+  b.dataset.hfNumber=i+1
   if(hits.length){
-   b.dataset.hfNumber=i+1
    if(hits.some(x=>x!==b&&caption(x)===title)){
     const detail=b.dataset.hfDetail||clean(b.querySelector('small')?.textContent).split(' · ')[0]
     if(detail)label+=' '+detail
@@ -218,10 +222,10 @@ function describe(){
  const entries=offered.map(({label},i)=>(i+1)+['. ','번, ','番、','号，','號，'][api.lang()]+label.slice(0,64))
  if(hits.length){
   const hint=['Say a number.','번호를 말하세요.','番号をどうぞ。','请说编号。','請說編號。'][api.lang()]
-  return [...entries,hint].join('. ')
+  return [...entries,pageHint(),hint].filter(Boolean).join('. ')
  }
  const prompt=f&&!f.value?(caption(f)+' '+tr(16)):''
- return [summary.slice(0,220),prompt,...entries,list.length>(page+1)*4?tr(11):''].filter(Boolean).join('. ')||tr(7)
+ return [summary.slice(0,220),prompt,...entries,pageHint()].filter(Boolean).join('. ')||tr(7)
 }
 function cycle(message,first=false){
  cancel()
@@ -229,8 +233,16 @@ function cycle(message,first=false){
  attach()
  const token=seq,locale=['en-US','ko-KR','ja-JP','zh-CN','zh-HK'][api.lang()]
  const verbal=message.replace(/\bB(\d+)F?\b/g,(_,n)=>['basement level '+n,'지하 '+n+'층','地下'+n+'階','地下'+n+'层','地下'+n+'層'][api.lang()]).replace(/\b(\d{1,2})-(\d)\b/g,(_,a,b)=>a+[' dash ',' 다시 ',' の ',' 杠 ',' 槓 '][api.lang()]+b)
- const msg=verbal+(first?' '+tr(4):'')
+ const msg=(first?tr(4)+' ':'')+verbal
+ echoRetry=0
  status.textContent=msg;status.scrollTop=0
+ const ready=()=>{
+  if(token!==seq)return
+  if(rec){
+   status.textContent=tr(5)+(pending?' · '+confirmHint():pageHint()?' · '+pageHint():'')
+   arm(token)
+  }else if(!first||firstTimer===null)timer=setTimeout(()=>listen(token,locale,''),250)
+ }
  try{
   window.MichiAccess?.cancelPending?.()
   speechSynthesis.cancel()
@@ -242,40 +254,87 @@ function cycle(message,first=false){
    if(!running||token!==seq||spoken!==u)return
    spoken=null;clearTimeout(watch)
    if(chunks.length)return play()
-   timer=setTimeout(()=>listen(token,locale),first?3000:450)
+   ready()
   }
-  u.onerror=()=>{if(token===seq&&spoken===u)halt(tr(17))}
+  u.onerror=()=>{
+   if(token!==seq||spoken!==u)return
+   spoken=null;clearTimeout(watch)
+   if(rec){serial=true;return ready()}
+   halt(tr(17))
+  }
   watch=setTimeout(()=>halt(tr(17)),50000)
   speechSynthesis.speak(u)
   }
+  if(first)firstTimer=setTimeout(()=>{
+   firstTimer=null
+   if(token===seq)listen(token,locale,spoken?msg:'')
+  },3000)
   play()
+  if(!first&&!serial&&spoken)listen(token,locale,msg)
  }catch{halt(tr(17))}
 }
-function listen(token,locale){
- if(!running||token!==seq||document.hidden)return
- try{
-  const r=rec=new (window.SpeechRecognition||window.webkitSpeechRecognition)()
-  const current=()=>running&&token===seq&&rec===r&&!document.hidden
-  r.lang=locale;r.continuous=false;r.interimResults=false;r.maxAlternatives=3
-  r.onstart=()=>{if(current())status.textContent=tr(5)}
-  r.onresult=e=>{
-   if(!current())return
-   const result=e.results?.[e.resultIndex||0]
-   if(result?.isFinal===false)return
-   let raw=clean(result?.[0]?.transcript)
-   // A short number may be transcribed as a homophone. Never override a valid name or command.
-   if(!pending&&offered.some(x=>x.b.dataset.hfNumber)&&/^(?:이리|원|won|too|to|for|いっ)$/i.test(norm(raw))){
-    const alternative=Array.from(result).slice(1).find(a=>offered[ordinal(a.transcript)])
-    if(alternative)raw=clean(alternative.transcript)
+function arm(token){
+ clearTimeout(listenWatch)
+ listenWatch=setTimeout(()=>{if(token===seq)halt(tr(12))},16000)
+}
+function listen(token,locale,prompt){
+ if(!running||token!==seq||document.hidden||rec)return
+ let r
+ try{r=rec=new (window.SpeechRecognition||window.webkitSpeechRecognition)()}
+ catch{return halt(tr(17))}
+ const current=()=>running&&token===seq&&rec===r&&!document.hidden
+ const release=()=>{
+  rec=null;clearTimeout(listenWatch)
+  r.onresult=r.onend=r.onerror=r.onstart=null
+  try{r.abort()}catch{}
+ }
+ // Keep reading on browsers that cannot capture during speech.
+ function fallback(){
+  release();serial=true
+  if(!spoken)timer=setTimeout(()=>listen(token,locale,''),300)
+ }
+ function interrupt(){
+  if(!spoken)return
+  spoken=null;clearTimeout(watch)
+  speechSynthesis.cancel()
+  status.textContent=tr(5)
+  arm(token)
+ }
+ r.lang=locale;r.continuous=false;r.interimResults=true;r.maxAlternatives=3
+ r.onstart=()=>{if(current()&&!spoken){status.textContent=tr(5)+(pending?' · '+confirmHint():pageHint()?' · '+pageHint():'');arm(token)}}
+ r.onresult=e=>{
+  if(!current())return
+  const result=e.results?.[e.resultIndex||0]
+  let raw=clean(result?.[0]?.transcript)
+  const key=norm(raw)
+  // Drop prompt echoes. Short numbers may interrupt, but never execute interim results.
+  const echo=prompt&&key&&(key.length>=8||key===norm(prompt))&&ordinal(raw)<0&&norm(prompt).includes(key)&&
+    !commands.some(([,re])=>re.test(raw))&&!offered.some(x=>norm(x.label)===key||norm(x.label).split("방면")[0]===key)
+  if(echo){
+   if(result?.isFinal!==false){
+    release()
+    if(!spoken)timer=setTimeout(()=>listen(token,locale,''),200)
+    else if(++echoRetry<3)timer=setTimeout(()=>{if(spoken)listen(token,locale,prompt)},140)
    }
-   cancel()
-   if(!raw||raw.length>160)return fail()
-   handle(raw)
+   return
   }
-  r.onend=()=>{if(current())fail()}
-  r.onerror=e=>{if(current())e.error==='no-speech'?fail():halt(tr(13))}
-  watch=setTimeout(()=>halt(tr(12)),16000);r.start()
- }catch{halt(tr(13))}
+  if(result?.isFinal===false){if(key)interrupt();return}
+  if(!pending&&offered.length&&/^(?:이리|원|won|too|to|for|いっ)$/i.test(key)){
+   const alt=Array.from(result).slice(1).find(a=>offered[ordinal(a.transcript)])
+   if(alt)raw=clean(alt.transcript)
+  }
+  cancel()
+  if(!raw||raw.length>160)return fail()
+  handle(raw)
+ }
+ r.onend=()=>{if(current())spoken?fallback():fail()}
+ r.onerror=e=>{
+  if(!current())return
+  if(prompt&&(spoken||e.error!=='no-speech')&&['audio-capture','aborted','no-speech'].includes(e.error))return fallback()
+  if(e.error==='no-speech')fail()
+  else halt(tr(13))
+ }
+ try{if(!spoken)arm(token);r.start()}catch{prompt?fallback():halt(tr(13))}
 }
 function fail(){
  if(++miss>=3)return halt(tr(12)+' · '+tr(10))
@@ -290,10 +349,11 @@ function after(fn){
 }
 function suggest(b,value){
  const label=value===undefined?(offered.find(x=>x.b===b)?.label||caption(b)):caption(b)+' '+value.replace('-', [' dash ',' 다시 ',' の ',' 杠 ',' 槓 '][api.lang()])
+ marked()
  pending={b,value,label,host:root(),previous:b.value,action:act(b),title:caption(b)}
  miss=0
  b.scrollIntoView({block:'center',behavior:'instant'})
- cycle(label+'. '+(/^(qconfirm|dapply|start|next|go)$/.test(act(b))?tr(9)+' ':'')+tr(8))
+ cycle(label+'. '+(/^(qconfirm|dapply|start|next|go)$/.test(act(b))?tr(9)+' ':'')+confirmHint())
 }
 function accept(){
  const p=pending
@@ -316,10 +376,16 @@ function handle(raw){
   if(match){cmd=key;arg=match[1];break}
  }
  if(cmd==='stop')return halt()
- if(cmd==='help')return cycle(tr(7)+(pending?' '+tr(8):''))
- if(cmd==='no'){pending=null;page=0;return cycle(describe())}
+ if(cmd==='help')return cycle(tr(7)+(pending?' '+confirmHint():''))
+ if(cmd==='no'){if(!pending)page=0;pending=null;return cycle(describe())}
  if(cmd==='read')return cycle(describe())
- if(pending)return cmd==='yes'?accept():fail()
+ const number=ordinal(cmd==='pick'?arg:s)
+ if(pending){
+  if(number===1){pending=null;return cycle(describe())}
+  return cmd==='yes'||number===0?accept():fail()
+ }
+ if(number===4&&more)cmd='more'
+ if(number===5&&page)cmd='less'
  if(cmd==='yes')return fail()
  const all=buttons()
  if(cmd==='list'||cmd==='more'||cmd==='less'){
@@ -327,8 +393,8 @@ function handle(raw){
   return cycle(describe())
  }
  const pick=cmd==='pick'?ordinal(arg.replace(/번$/,'')):ordinal(s.replace(/번째$|번째선택$/,''))
- const numbered=offered.some(x=>x.b.dataset.hfNumber||x.b.closest('#matches'))
- if(cmd==='pick'||(pick>=0&&(numbered||(offered.length&&!visibleInputs().length)||/번째|first|second|third|fourth/i.test(raw)))){
+ const numbered=offered.length>0
+ if(cmd==='pick'||(pick>=0&&numbered)){
   const item=offered[pick]
   if(!item||!all.includes(item.b)||item.key!==act(item.b)||item.title!==caption(item.b))return fail()
   return suggest(item.b)
@@ -353,7 +419,7 @@ function handle(raw){
  if(matches.length>1||alias)return fail()
  const fs=visibleInputs()
  const f=fs.at(-1)
- if(!f||(!cmd&&f.value&&f.type==='search'&&numbered))return fail()
+ if(!f||(!cmd&&f.value&&f.type==='search'&&offered.some(x=>x.b.closest('#results'))))return fail()
  const v=api.parse(f,cmd==='type'?arg:raw)
  if(!v||(f.maxLength>0&&v.length>f.maxLength))return fail()
  if(f.type!=='search')return suggest(f,v)

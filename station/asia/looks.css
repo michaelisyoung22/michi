@@ -125,3 +125,10 @@ html.hf-active body[data-theme] main{padding-bottom:36dvh}
 html.hf-active body[data-theme] .panel:has([data-hf-number]) .michi-welcome{display:none}
 html.hf-active body[data-theme] .panel:has([data-hf-number]) .tools{margin:0}
 html.hf-active #launch .hf button:last-child{background:#ffd855;color:#18233a}
+/* Numbers refer to the current voice menu, independently of line or exit codes. */
+html.hf-active :is(button,summary,[role=button])[data-hf-number]:not(#results *){position:relative;overflow:visible;isolation:isolate}
+html.hf-active :is(button,summary,[role=button])[data-hf-number]:not(#results *)::before{
+ content:attr(data-hf-number);position:absolute;z-index:3;inset:-6px auto auto -4px;display:grid;place-items:center;
+ background:#ffda55;color:#0a1e40;border:2px solid #102749;border-radius:50%;font:800 14px/1 system-ui;width:21px;height:21px;pointer-events:none
+}
+html.hf-active [data-hf-number]{scroll-margin-block:50px 30dvh}
