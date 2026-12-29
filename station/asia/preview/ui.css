@@ -173,3 +173,29 @@ main header .beta{max-width:7em}
 .platformGroup{margin:8px 0}
 .platformGroup summary{min-height:48px;padding:12px 16px;font-weight:650;cursor:pointer;border-radius:16px;background:rgba(96,145,190,.14)}
 .platformGroup .row{font-size:1rem;line-height:1.55;white-space:normal;overflow-wrap:anywhere;min-height:48px}
+
+/* Overseas station layout B. Keep keyboard, reading and visual order identical. */
+[data-look] main:has(.stationBand){background:var(--surface);color:var(--fg)}
+.stationBand{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:#112f54;color:white;border-radius:18px;padding:20px;margin:0 0 18px;line-height:1.45}
+.stationBand>div:last-child{flex:1 1 9rem;min-width:0}
+.stationCodes{display:flex;flex-wrap:wrap;gap:4px}
+.stationBand .ring{margin:0;min-width:52px;border-width:5px}
+.stationBand small{color:#d5e4f7;font-size:.875rem}
+[data-look] main .stationBand h1{font-size:clamp(1.6rem,7vw,2rem);line-height:1.2;font-weight:750;letter-spacing:-.025em;text-transform:none;color:white;margin:3px 0}
+[data-look] main .stationBand+.intents{display:flex;gap:0;background:transparent;border:none;box-shadow:none;padding:0;margin:0}
+[data-look] main .stationBand+.intents button,#railDirections .railPicker>summary{
+ display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;text-align:start;padding:14px;min-height:60px;width:100%;margin:0;border:0;border-bottom:1px solid var(--edge);border-radius:0;background:transparent;color:var(--fg);font:650 1.0625rem/1.4 system-ui;cursor:pointer}
+.stationBand+.intents svg,#railDirections summary svg{flex:none}
+[data-look] main .stationBand+.intents button[aria-pressed=true]{background:var(--tint);border-radius:14px}
+[data-look] main .stationBand+.intents button[data-act=lifts]{background:#125de2;border-radius:16px;color:white;min-height:68px;font-size:1.18rem;margin-bottom:6px}
+[data-look] main .stationBand+.intents button[aria-pressed=true]:after{content:'✓';opacity:1;font-size:1.1rem}
+#railDirections .railPicker{margin:0;padding:0;border:0;box-shadow:none;background:transparent}
+#railDirections summary::-webkit-details-marker{display:none}
+#railDirections .railPicker>summary:after{content:'›';margin-left:auto;font:400 1.45rem system-ui;opacity:.65}
+#railDirections .railPicker[open]>summary:after{transform:rotate(90deg)}
+#railDirections form{padding:8px 4px}
+.stationInfo{margin-top:16px;padding:0;border:0;background:transparent}
+.stationInfo>summary{padding:14px 4px;font-weight:650;cursor:pointer;min-height:52px}
+.stationInfo>summary::marker{color:var(--action)}
+.stationInfo[open]>summary{border-bottom:1px solid var(--edge)}
+@media(prefers-color-scheme:dark){.stationBand{background:#183b66}.stationInfo>summary::marker{color:#9bc5ff}}

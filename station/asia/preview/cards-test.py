@@ -10,6 +10,7 @@ with sync_playwright() as pw:
   t.locator('[data-act=lang1]').tap()
   t.locator('input').fill(q)
   t.locator('#results .row').first.tap()
+  if q!='서울역':t.locator('.stationInfo > summary').click()
   s=t.locator('.demo summary')
   assert card in s.inner_text(),s.inner_text()
   s.tap()

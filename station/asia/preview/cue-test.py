@@ -13,6 +13,7 @@ with sync_playwright() as pw:
  t.locator('input[type=search]').fill('JR Shibuya Hachiko')
  t.locator('#results button').first.click()
  def tap(act):t.locator('[data-act="'+act+'"]').first.click()
+ t.locator('.stationInfo > summary').click()
  tap('model')
  t.locator('#scene .cue').wait_for()
  assert t.locator('#scene .cue').inner_text()==t.locator('.directions article .cue').inner_text()

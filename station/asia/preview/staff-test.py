@@ -12,6 +12,7 @@ with sync_playwright() as pw:
  for query,lang,term in [('CEN','zh-Hant','升降機')]:
   t.locator('input[type=search]').fill(query)
   t.locator('#results .row').first.click()
+  t.locator('.stationInfo > summary').click()
   tap('setup');tap('start')
   assert not t.locator('[data-ride=buzz]').count()
   assert t.locator('[data-ride=wake]').is_disabled()

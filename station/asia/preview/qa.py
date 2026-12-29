@@ -39,6 +39,7 @@ with sync_playwright() as p:
  for key in ['M08','M16','M20','Central']:
   t.locator('input').fill(key)
   t.locator('.row').first.evaluate('(el)=>el.click()')
+  t.locator('.stationInfo > summary').click()
   tap('setup')
   tap('start')
   check()

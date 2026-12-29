@@ -15,6 +15,7 @@ with sync_playwright() as p:
     tap('lang1')
     t.locator('input').fill('신주쿠 B12a')
     t.locator('#results .row').first.tap()
+    t.locator('.stationInfo > summary').click()
     tap('setup')
     tap('save')
     tap('start')

@@ -13,6 +13,7 @@ with sync_playwright() as pw:
  for code in ['M08','M17','G01','M25']:
   t.locator('input[type=search]').fill(code)
   t.locator('#results button').first.click()
+  t.locator('.stationInfo > summary').click()
   t.locator('#district summary').click()
   canvas=t.locator('#district canvas')
   canvas.wait_for()

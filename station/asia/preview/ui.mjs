@@ -212,7 +212,7 @@ function sayStep(){
 let intentForStation=''
 function showChoices(intent){
  intentForStation=intent
- const picker=document.querySelector('.railPicker');if(picker)picker.open=false
+ for(const picker of main.querySelectorAll('.railPicker,.stationInfo'))picker.open=false
  const r=station
  // Never leave another destination's start controls under a filtered result.
  $('#unfiltered').hidden=true
@@ -319,12 +319,20 @@ function draw(){
  const timeline=()=>'<ol>'+list.map(([floor],i)=>
   `<li class="${step===i?'active':''}">${button('point'+i,`<span><small>${position(i)}</small>${badge(i)}${point(i)}</span>` )}</li>`).join('')+'</ol>'
  if(['walk','lost','outside'].includes(screen))html+=`<div class="location"><b>${name(r)} · ${r.code||r.operator||(r.id==='0150'?'X106':'')}</b><small>${!kr&&list.length?clue(0).partial:t(13)}</small></div>`
+ else if(screen==='station'&&!kr){
+  const codes=rings(r)
+  html+=`<div class="stationBand">${codes?'<div class="stationCodes">'+codes+'</div>':''}<div><small>${r.city} · ${r.operator}</small><h1>${name(r)}</h1><div>${name(r)===r.local?r.en:r.local} · ${r.line}</div></div></div>`
+ }
  else html+=`<small>${r.country} / ${r.city} · ${r.operator||''}</small><h1>${rings(r)} ${name(r)}</h1><p>${name(r)===r.local?r.en:r.local} · ${r.line}</p>`
  if(screen==='station'){
- if(!kr)html+='<div id="railDirections"></div>'
- html+=district(r,lang)
+ if(kr)html+=district(r,lang)
  if(kr)html+=`<a class="fast" href="../?station=${r.id}&amp;quick=1">${t(73)} · ${t(81)} / ${t(82)} / ${t(77)}</a>`
- else if(list.length||r.transfers?.length||r.country==='HK'||r.country==='JP')html+=`<div class="intents">${button('transfer',t(81))}${button('out',t(82))}${button('lifts',t(77))}</div><div role="status" id="intent"></div>`
+ else {
+  const info=['Station info and maps','역 정보와 안내도','駅情報と構内図','车站信息与地图','車站資訊及地圖'][lang]
+  html+=`<div class="intents">${button('lifts',icon('lift')+t(77))}${button('transfer',icon('arrow-right-left')+t(81))}${button('out',icon('exit')+t(82))}</div>
+   <div id="railDirections"></div><div role="status" id="intent"></div>
+   <details class="stationInfo"><summary>${info}</summary>${district(r,lang)}`
+ }
  if(kr)html+=MichiAccess.visitor(lang,r.local)
  html+='<div id="unfiltered">'
  if(r.routes?.length&&((r.steps?.length?1:0)+r.routes.length)>1){
@@ -352,6 +360,7 @@ function draw(){
  html+=`<div id="live" ></div><details class="demo"><summary>${t(79)} · ${({JP:'Suica',HK:'Octopus',KR:'Tmoney'})[r.country]}</summary><canvas width="640" height="400"></canvas><button>${t(80)}</button></details>`
  html+=plans
  html+=`<a href="${selected(r).source_url}">${t(16)} ↗</a>`
+ if(!kr)html+='</details>'
  }else if(screen==='setup'){
  html+=`<article>${liftOnly?'<b>'+stopName[lang]+' · '+sign(selected(r).steps.at(-1),lang)+liftHint(selected(r),lang)+'</b><br>':complex(r)?'<b>'+routeLabel(selected(r),lang)+'</b><br>':''}${(boundary||selected(r).destination_operator)?'<b>'+sign(selected(r).steps.at(-1),lang)+'</b><br>':''}${t(60)}${badge(0)}<h2>${isSeoul?'X106 · GTX-A · B3':point(0)}</h2>`
  if(isSeoul)html+=`<label>${t(8)}<input id="door" maxlength="3" placeholder="4-2" value="${door}"></label><small>${t(20)}</small>${button('lift',(lift?'✓ ':'')+t(25),'row')}`
@@ -410,7 +419,21 @@ function draw(){
  }
  if($('#count'))stopCounting=pedometer($('#count'),lang)
  if($('.demo canvas'))demo($('.demo canvas'),r.country)
- if($('#railDirections'))attachRail($('#railDirections'),r,rows,lang,speak)
+ if($('#railDirections')){
+  const host=$('#railDirections'),info=$('.stationInfo')
+  attachRail(host,r,rows,lang,speak)
+  host.querySelector('summary').insertAdjacentHTML('afterbegin',icon('train-front'))
+  const pickers=[...host.querySelectorAll('.railPicker'),info]
+  for(const item of pickers)item.addEventListener('toggle',()=>{
+   if(!item.open)return
+   for(const other of pickers)if(other!==item)other.open=false
+   intentForStation=item===info?'info':''
+   $('#intent').replaceChildren()
+   $('#unfiltered').hidden=false
+   for(const b of main.querySelectorAll('.intents button'))b.setAttribute('aria-pressed','false')
+  })
+  if(intentForStation==='info')info.open=true
+ }
  if($('#live'))live($('#live'),r,lang)
  if($('#sign'))bindScan()
  if($('#rotation'))stopRotation=rotation($('#rotation'),$('#angle'),t)
@@ -430,12 +453,13 @@ function draw(){
  if($('#door'))$('#door').oninput=e=>{e.target.setCustomValidity('');door=e.target.value.replace(/[^0-9-]/g,'');e.target.value=door}
  if(screen==='walk'&&(voice)){MichiAccess.cancelPending?.();sayStep()}
  window.scrollTo(0,0)
- if(screen==='station'&&intentForStation&&$('#intent'))showChoices(intentForStation)
+ if(screen==='station'&&intentForStation&&intentForStation!=='info'&&$('#intent'))showChoices(intentForStation)
 }
 main.onclick=e=>{
  if(e.target.closest('a[href^="../?"]'))setKoreanLocale()
  const a=e.target.closest('[data-act]')?.dataset.act
  if(!a)return
+ if(e.target.closest('.stationInfo'))intentForStation='info'
  if(['transfer','out','lifts'].includes(a)){showChoices(a);return}
  if(a==='repeat'){sayStep();return}
  if(a==='speak'){
