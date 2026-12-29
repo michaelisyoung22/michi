@@ -15,7 +15,7 @@ with sync_playwright() as p:
   assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')
   assert not errors,errors
  t.goto(url+'?station=0151&line=2')
- t.wait_for_function("window.michiBuild==='17r'")
+ t.wait_for_function("window.michiBuild==='17s'")
  t.evaluate("""()=>{
  lang=0;Object.assign(state,{id:'0151',from:'2',tab:'exits',exit:'5',easy:true,preference:'elevator',streetOnly:false,guiding:true,step:0,voice:false,view:'indoor'})
  simpleMode=false;render(true)

@@ -12,3 +12,10 @@ main:has(.michi-welcome) .hero img{display:none}
 main:has(.michi-welcome) .hero .copy{width:100%}
 @media(max-width:370px){.michi-welcome{column-gap:6px}.michi-welcome button{padding-inline:7px}}
 @media(max-height:520px){.michi-welcome{margin:4px 0}.michi-welcome .welcome-dog{max-height:64px}.michi-welcome .welcome-question,#launch .michi-welcome .welcome-question{font-size:1rem}}
+body .voice-entry{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px auto;max-width:100%;grid-column:1/-1;font:inherit}
+body .voice-entry [hidden],body .voice-entry :empty{display:none!important}
+body .voice-entry button,#launch .voice-entry button,main .voice-entry button{min-height:44px;height:auto;width:auto;max-width:100%;padding:8px 13px;background:#124bbb;color:white;font:600 16px/1.35 system-ui;border:0;border-radius:16px;white-space:normal;cursor:pointer}
+body .voice-entry button:focus-visible{outline:3px solid #ed9410;outline-offset:2px}
+body .voice-entry [role=status]{width:100%;background:#eef5ff;color:#122449;padding:8px;border-radius:12px;font:500 16px/1.45 system-ui;overflow-wrap:anywhere;box-sizing:border-box}
+body .voice-entry span{font:bold 22px system-ui}
+html.auto-dictation .michi-welcome .welcome-mic{display:none!important}

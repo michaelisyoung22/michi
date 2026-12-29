@@ -1,5 +1,5 @@
-const RELEASE='16j',VERSION='michi-station-v'+RELEASE,ROOT=new URL('./',self.location).href;
-const files=['index.html','ride.js','ride.css','welcome.js','welcome.css','looks.css','compact.css','boot.js','style.css','indoor.css','plus.css','michi.svg','icons.js','destinations.js','app.js','plus.js','inventory.js','passages.js','hubs.js','field.js','connect.css','metro9.js','translations.js','data.js','doors.js','areas.js','anchors.js','times.js','routing.js','maps.js','arrivals.js','journey.js','street.js','where.js','model.js','plans.js','shiba0.webp','shiba2.webp','shiba3.webp','manifest.webmanifest','icon192.png','icon512.png'];
+const RELEASE='16k',VERSION='michi-station-v'+RELEASE,ROOT=new URL('./',self.location).href;
+const files=['index.html','ride.js','ride.css','voice.js','welcome.js','welcome.css','looks.css','compact.css','boot.js','style.css','indoor.css','plus.css','michi.svg','icons.js','destinations.js','app.js','plus.js','inventory.js','passages.js','hubs.js','field.js','connect.css','metro9.js','translations.js','data.js','doors.js','areas.js','anchors.js','times.js','routing.js','maps.js','arrivals.js','journey.js','street.js','where.js','model.js','plans.js','shiba0.webp','shiba2.webp','shiba3.webp','manifest.webmanifest','icon192.png','icon512.png'];
 // Install the shell, scripts, data and styles for one release atomically.
 const key=name=>new URL(name+'?v='+RELEASE,ROOT).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{

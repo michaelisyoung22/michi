@@ -107,6 +107,7 @@
   current=document.querySelector('#launch #query14, main .panel label input[type=search]')
   if(current)clean=attach(current)
  }
+ document.addEventListener('michiVoiceTakeover',()=>clean?.())
  addEventListener('pagehide',()=>clean?.())
  document.addEventListener('visibilitychange',()=>{if(document.hidden)clean?.()})
  // Watch direct replacements of the launch shell or the preview content, not search results.

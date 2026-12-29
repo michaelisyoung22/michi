@@ -2,9 +2,9 @@
 // Let old sessions finish before replacing a complete, compatible bundle.
 const root = self.registration.scope
 const prefix = 'michi-preview:' + root + ':'
-const version = prefix + '25'
+const version = prefix + '26'
 const shell = new Set([
-  'index.html','../access.js','../access.css','ride.js','ride.css','welcome.js','welcome.css','looks.css', 'ui.css', 'ui.mjs', 'engine.mjs', 'words.mjs', 'signs.mjs', 'live.mjs', 'scan.mjs', 'walk3d.mjs','lift.mjs','hk-lifts.mjs','relief.mjs','journey3d.mjs','floor-links.mjs','options.mjs','fare.mjs','assist.mjs','steps.mjs','PEDOMETER-LICENSE.txt',
+  'index.html','../access.js','../access.css','ride.js','ride.css','../voice.js','welcome.js','welcome.css','looks.css', 'ui.css', 'ui.mjs', 'engine.mjs', 'words.mjs', 'signs.mjs', 'live.mjs', 'scan.mjs', 'walk3d.mjs','lift.mjs','hk-lifts.mjs','relief.mjs','journey3d.mjs','floor-links.mjs','options.mjs','fare.mjs','assist.mjs','steps.mjs','PEDOMETER-LICENSE.txt',
   'ocr-worker.js','district.mjs','align.mjs','anchors.mjs','haruka.mjs','lines.svg','directions.mjs','jp-lines.mjs','hk-lines.mjs', '../icons.js', '../michi.svg', '../shiba0.webp',
   'kr.json', 'jp.json', 'hk.json'
 ].map(file => new URL(file, root).href))
