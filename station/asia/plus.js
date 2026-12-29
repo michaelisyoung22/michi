@@ -19,7 +19,7 @@ function announce(message,force=false){
   speech.cancel();
   const voiceList=speech.getVoices(),same=voiceList.filter(v=>v.lang.toLowerCase().split(/[-_]/)[0]===locales[lang].split('-')[0]);
   const voice=same.find(v=>v.lang.replace('_','-').toLowerCase()===locale.toLowerCase()&&v.localService)||same.find(v=>v.lang.replace('_','-').toLowerCase()===locale.toLowerCase())||same[0];
-  const text=String(message).replace(/B(\d+)\b/g,(_,n)=>tr('지하 '+n+'층','basement level '+n,'地下'+n+'階','地下'+n+'层')).replace(/(\d+)F\b/g,(_,n)=>tr(n+'층','floor '+n,n+'階',n+'楼')).replace(/\b(\d{1,2})-([1-4])\b/g,(_,n,m)=>n+tr(' 다시 ',' dash ','の','杠')+m).replace(/→/g,tr('에서 ',' to ','から','到')).replace(/E\/S/g,devName('escalator')).replace(/ · /g,', ');
+  const text=MichiAccess.words(message,[1,0,2,3,4][lang])
   const u=new SpeechSynthesisUtterance(text);u.lang=locale;u.rate=[.96,.94,.94,.92,.92][lang];if(voice)u.voice=voice;
   u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))notify(t('silent'))};
   if(speech.paused)speech.resume();speech.speak(u)

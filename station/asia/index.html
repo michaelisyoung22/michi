@@ -9,8 +9,8 @@ if(!['station','install','gtx','michi','korea'].some(k=>entry.has(k))){
 </script>
 <meta name="theme-color" content="#ffffff"><title>Michi · Seoul Subway Guide</title>
 <meta name="description" content="Find exits, elevators and transfers in Seoul subway stations.">
-<link rel="icon" href="michi.svg"><link rel="stylesheet" href="style.css?v=17p">
-<link rel="stylesheet" href="indoor.css?v=17p"><link rel="stylesheet" href="plus.css?v=17p"><link rel="stylesheet" href="connect.css?v=17p"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="touch.png">
+<link rel="icon" href="michi.svg"><link rel="stylesheet" href="style.css?v=17q">
+<link rel="stylesheet" href="indoor.css?v=17q"><link rel="stylesheet" href="plus.css?v=17q"><link rel="stylesheet" href="connect.css?v=17q"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="touch.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script>
 // An older worker may still control this page. Preserve the URL and avoid resetting active guidance.
@@ -20,11 +20,11 @@ if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
   window.addEventListener('keydown',()=>{interacted=true},{once:true});
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
     const empty=!document.querySelector('#panel > *');
-    if(empty||(!interacted && window.michiBuild!=='17p'))location.reload();
+    if(empty||(!interacted && window.michiBuild!=='17q'))location.reload();
   },{once:true});
 }
 </script>
-<script src="boot.js?v=17p"></script><script>
+<script src="boot.js?v=17q"></script><script>
 let installEvent;
 window.addEventListener('beforeinstallprompt',e=>{if(new URLSearchParams(location.search).has('install')){e.preventDefault();installEvent=e;window.refreshInstall?.()}});
 </script>
@@ -34,7 +34,7 @@ body.launch #head,body.launch main{display:none!important}
 #launch article{max-width:520px;margin:auto;padding-top:clamp(36px,29svh,312px)}
 #launch article:has(input:focus),#launch article.typed,#launch article.install{padding-top:max(28px,env(safe-area-inset-top))}
 #launch .word{display:flex;justify-content:center;align-items:center;gap:11px;font-size:40px;letter-spacing:-2px;font-weight:850;margin:0 0 30px}
-#launch label{border:2px solid var(--blue);border-radius:19px;display:flex;align-items:center;gap:12px;padding:0 17px;color:var(--blue);box-shadow:0 8px 26px #2463ed16}
+#launch label{border:2px solid var(--blue);border-radius:19px;display:flex;align-items:center;gap:12px;padding:0 17qx;color:var(--blue);box-shadow:0 8px 26px #2463ed16}
 #launch input{font:inherit;font-size:18px;min-width:0;flex:1;height:60px;background:none;color:var(--ink);border:none;outline:0}
 #launch label:focus-within{box-shadow:0 0 0 4px #2164ff20}
 #launch #results{text-align:left;margin-top:14px}
@@ -46,7 +46,7 @@ body.launch #head,body.launch main{display:none!important}
 #launch .os{background:var(--gray);border-radius:15px;padding:5px;display:flex}
 #launch .os button{flex:1;padding:12px;border-radius:11px}
 #launch [aria-pressed=true]{color:var(--blue);box-shadow:var(--shade);background:var(--white)}
-#launch a,#launch .cta{display:block;background:#2064f5;color:white;font-weight:700;padding:17px;border-radius:15px;width:100%;text-decoration:none;margin:12px 0}
+#launch a,#launch .cta{display:block;background:#2064f5;color:white;font-weight:700;padding:17qx;border-radius:15px;width:100%;text-decoration:none;margin:12px 0}
 #launch .quiet{background:var(--light);color:var(--blue)}
 #launch p{color:var(--sub);line-height:1.5;font-size:15px}
 
@@ -66,7 +66,7 @@ body.launch #head,body.launch main{display:none!important}
 #launch .install #change15{margin-top:0}
 #launch .install h1{margin:8px 0;font-size:24px}#launch .install li{padding:10px 0;line-height:1.38}#launch .install ol{margin:10px 0}#launch .install .word{font-size:32px;margin:0}#launch .install .word img{width:40px}</style>
 <script>{const mode=new URLSearchParams(location.search).get('look');document.documentElement.dataset.look=['wallet','drive'].includes(mode)?mode:'glass'}</script>
-<link rel="stylesheet" href="welcome.css?v=17p"><link rel="stylesheet" href="compact.css?v=17p"><link rel="stylesheet" href="ride.css?v=17p"><link rel="stylesheet" href="looks.css?v=17p"><script defer src="welcome.js?v=17p"></script>
+<link rel="stylesheet" href="welcome.css?v=17q"><link rel="stylesheet" href="compact.css?v=17q"><link rel="stylesheet" href="ride.css?v=17q"><link rel="stylesheet" href="looks.css?v=17q"><script defer src="welcome.js?v=17q"></script>
 </head><body>
 <div id="splash" role="status" aria-label="Michi"><img src="michi.svg" width="72" height="72" alt=""><b>Michi</b><div><i></i></div></div>
 <header id="head"></header>
@@ -80,11 +80,11 @@ body.launch #head,body.launch main{display:none!important}
 </main>
 <dialog id="modal" aria-labelledby="modalTitle"></dialog>
 <div id="toast" role="status" aria-live="polite" hidden></div>
-<script src="ride.js?v=17p"></script><script src="icons.js?v=17p"></script><script src="data.js?v=17p"></script><script src="translations.js?v=17p"></script><script src="routing.js?v=17p"></script><script src="maps.js?v=17p"></script><script src="anchors.js?v=17p"></script><script src="times.js?v=17p"></script><script src="doors.js?v=17p"></script><script src="plans.js?v=17p"></script><script src="metro9.js?v=17p"></script><script src="where.js?v=17p"></script><script src="arrivals.js?v=17p"></script><script src="journey.js?v=17p"></script><script src="areas.js?v=17p"></script><script src="street.js?v=17p"></script><script src="model.js?v=17p"></script><script src="plus.js?v=17p"></script><script src="inventory.js?v=17p"></script>
+<link rel="stylesheet" href="access.css?v=17q"><script src="access.js?v=17q"></script><script src="ride.js?v=17q"></script><script src="icons.js?v=17q"></script><script src="data.js?v=17q"></script><script src="translations.js?v=17q"></script><script src="routing.js?v=17q"></script><script src="maps.js?v=17q"></script><script src="anchors.js?v=17q"></script><script src="times.js?v=17q"></script><script src="doors.js?v=17q"></script><script src="plans.js?v=17q"></script><script src="metro9.js?v=17q"></script><script src="where.js?v=17q"></script><script src="arrivals.js?v=17q"></script><script src="journey.js?v=17q"></script><script src="areas.js?v=17q"></script><script src="street.js?v=17q"></script><script src="model.js?v=17q"></script><script src="plus.js?v=17q"></script><script src="inventory.js?v=17q"></script>
 <script>
 if(typeof V12!=='undefined'){
   if(!V12.levels)V12.levels={};
   if(!V12.pfdir)V12.pfdir={};
 }
-</script><script src="passages.js?v=17p"></script><script src="hubs.js?v=17p"></script><script src="field.js?v=17p"></script><script src="destinations.js?v=17p"></script><script src="app.js?v=17p"></script>
+</script><script src="passages.js?v=17q"></script><script src="hubs.js?v=17q"></script><script src="field.js?v=17q"></script><script src="destinations.js?v=17q"></script><script src="app.js?v=17q"></script>
 </body></html>

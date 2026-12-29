@@ -80,6 +80,7 @@ function indoorView(){
  ${platform&&!have&&o.l!=='GTX'&&!building()?bt(state.tab==='exits'&&state.exit?'readSign':'equipment',state.tab==='exits'&&state.exit?signPrompt():subrow,'emptyhint'):''}
  <div class="modelbottom">${info}${playable?rideToolbar():''}<div>
  ${street?streetCredit(space):stage==='outside'?bt('sources',icon('info',14)+tr('재현','Model','再現','示意')+' · © OpenStreetMap'+(extraGeo[o.id]?' · GBA Zhu et al.':''),'proof creditRide'):bt('sources',icon('info',14)+hintApprox(),'proof')}
+ ${state.guiding&&!simpleMode?tourButton(steps):''}
  ${!state.guiding?bt('tip','<img src="shiba2.webp" alt="">','doghelp',t('open')):''}</div></div>`;
  bindRideControls();
  const newCard=$('.tapdemo');if(newCard&&smallScreen()&&!state.expanded)$('#indoorUI').append(newCard);

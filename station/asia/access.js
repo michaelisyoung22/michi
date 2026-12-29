@@ -1,0 +1,102 @@
+// Locale order follows the global preview. Speak user-confirmed steps only.
+;(function(root){
+ const phrase=(l,...a)=>a[l]||a[0]
+ function words(input,l){
+  const tr=(...a)=>phrase(l,...a)
+  return String(input)
+   .replace(/\bB(\d+)F?\b/g,(_,n)=>tr('basement level '+n,'지하 '+n+'층','地下'+n+'階','地下'+n+'层','地下'+n+'層'))
+   .replace(/\b(\d+)F\b/g,(_,n)=>tr('floor '+n,n+'층',n+'階',n+'楼',n+'樓'))
+   .replace(/\bL(\d+)\b/g,(_,n)=>tr('level '+n,n+'층',n+'階',n+'层',n+'層'))
+   .replace(/\b(\d{1,2})-([1-6])\b/g,(_,a,b)=>a+tr(' dash ',' 다시 ','の','杠','杠')+b)
+   .replace(/E\/S/g,tr('escalator','에스컬레이터','エスカレーター','自动扶梯','扶手電梯'))
+   .replace(/→/g,tr(' to ','에서 ','から','到','到')).replace(/[·•\n]|…/g,', ').replace(/\s+/g,' ').trim()
+ }
+ function instruction(l,{index,total,preview,title,body,from,to,lift,door,stop,uncertain,unit}){
+  const tr=(...a)=>phrase(l,...a)
+  const n=index+1
+  const step=tr('Step '+n+' of '+total,total+'단계 중 '+n+'번째',total+'段階の'+n+'番目','共'+total+'步，第'+n+'步','共'+total+'步，第'+n+'步')
+  const warning=tr('Preview. Start not confirmed.','출발 위치가 확인되지 않은 예시입니다.','出発位置が未確認の例です。','起点未确认，仅供预览。','起點未確認，僅供預覽。')
+  const ask=tr('If unsure, stop somewhere safe and ask staff.','위치가 불확실하면 안전한 곳에서 멈추고 직원에게 도움을 요청하세요.','位置が不明な時は安全な場所で止まり、係員にお尋ねください。','位置不明时请在安全处停下，向工作人员求助。','位置不明時請在安全處停下，向職員求助。')
+  let action=title,detail=body
+  if(lift&&from&&to&&from!==to&&!stop){
+   action=tr('At '+from+', check the lift serves '+to+'. Get off at '+to,from+'에서 승강기가 '+to+'에 서는지 확인하고, '+to+'에서 내리세요',from+'で停止階を確認し、エレベーターで'+to+'まで移動してください','在'+from+'确认电梯停靠'+to+'，在'+to+'下电梯','在'+from+'確認升降機停靠'+to+'，在'+to+'離開升降機')
+  }
+  if(door){action=door;detail=''}
+  return [...new Set([preview&&warning,step,action,unit,detail,stop,(uncertain||index===0)&&ask].filter(Boolean).map(x=>words(x,l).replace(/[.。]+$/,'')))].join(l>1?'。':'. ')
+ }
+ const transit=[
+ ['Korea · Maps and fares','한국 교통카드와 길 찾기','韓国の交通カードと地図','韩国交通卡与地图','韓國交通卡與地圖'],
+ ['Subway · Tap a funded transit card when entering and leaving. Single-use tickets are sold at station machines.','지하철은 잔액이 있는 교통카드를 들어갈 때와 나올 때 모두 찍으세요. 역 발매기에서 1회용 승차권도 살 수 있어요.','地下鉄は入場時と出場時に交通カードをタッチ。券売機で1回券も購入できます。','地铁进出站均需刷交通卡，也可在售票机购买单程票。','地鐵進出站均需拍交通卡，也可在售票機購買單程票。'],
+ ['Tmoney and EZL · Ask at a convenience store displaying the logo. Bring Korean won for top-ups. Foreign bank cards may not work.','Tmoney와 EZL은 로고가 있는 편의점에서 문의하세요. 충전할 때 해외카드가 안 될 수 있어 원화 현금을 준비하세요.','Tmoney・EZLはロゴのあるコンビニへ。海外発行カードが使えない場合に備え、チャージ用に韓国ウォンの現金を用意しましょう。','可向有标志的便利店咨询 Tmoney 和 EZL。境外银行卡可能无法充值，请备韩元现金。','可向有標誌的便利店查詢 Tmoney 和 EZL。海外銀行卡可能無法增值，請備韓元現金。'],
+ ['Bus · Some buses are cashless. Tap when boarding and leaving for eligible transfers.','버스는 현금을 받지 않는 노선도 있어요. 환승하려면 같은 교통카드를 승차와 하차 때 모두 찍으세요.','現金が使えないバスがあります。乗り継ぎには乗車時と降車時に同じカードをタッチ。','部分公交车不收现金。换乘时上下车均刷同一张卡。','部分巴士不收現金。轉乘時上下車均拍同一張卡。'],
+ ['Taxi · k.ride supports registration of overseas credit cards. Check the selected payment method before booking.','택시는 k.ride에서 해외 신용카드를 등록할 수 있어요. 호출 전에 결제 수단을 확인하세요.','タクシーはk.rideで海外のクレジットカードを登録できます。配車前に支払い方法を確認。','k.ride 可登记境外信用卡。叫车前请确认支付方式。','k.ride 可登記海外信用卡。叫車前請確認付款方式。'],
+ ['Open the local station name in a map and check the exit before walking.','현지 역명으로 지도를 열고 출구 번호를 대조하세요.','現地の駅名で地図を開き、出口番号を確認。','用当地站名打开地图，核对出口编号。','用當地站名開啟地圖，核對出口編號。'],
+ ['Listen','듣기','聞く','朗读','朗讀'],['Stop reading','읽기 중지','停止','停止','停止']
+ ]
+ function visitor(l,station=''){
+  const q=encodeURIComponent(station)
+  const link=(href,name)=>'<a target="_blank" rel="noopener noreferrer" href="'+href+'">'+name+' ↗</a>'
+  return '<details class="transitHelp"><summary>'+transit[0][l]+'</summary>'+
+  '<button type="button" data-narrate>'+transit[6][l]+'</button><button type="button" data-quiet>'+transit[7][l]+'</button>'+
+  (q?'<p>'+transit[5][l]+'</p>'+link('https://map.naver.com/p/search/'+q,'NAVER Map')+link('https://map.kakao.com/?q='+q,'KakaoMap'):'')+
+  transit.slice(1,5).map(a=>'<p>'+a[l]+'</p>').join('')+
+  link('https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1590034','VISITKOREA · Apps (EN)')+
+  link('https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140663','VISITKOREA · Tmoney (EN)')+'</details>'
+ }
+ root.MichiAccess={words,instruction,visitor}
+})(globalThis)
+if(typeof document!=='undefined'){
+ document.addEventListener('click',e=>{
+  const host=e.target.closest?.('.transitHelp')
+  if(!host||!e.target.closest('[data-narrate],[data-quiet]'))return
+  window.speechSynthesis?.cancel()
+  if(!e.target.closest('[data-narrate]')||!window.speechSynthesis)return
+  const u=new SpeechSynthesisUtterance([...host.querySelectorAll('p')].map(p=>p.textContent).join(' '))
+  u.lang=document.documentElement.lang;u.rate=.9
+  speechSynthesis.speak(u)
+ })
+ document.addEventListener('toggle',e=>{
+  if(e.target.matches('.transitHelp:not([open])'))window.speechSynthesis?.cancel()
+ },true)
+}
+
+// Decorate only the isolated previews. The shared production card stays intact.
+if(typeof document!=='undefined')document.addEventListener('click',event=>{
+ const trigger=event.target.closest?.('[data-ride=staff]')
+ if(!trigger)return
+ const {country,locale,station,target}=trigger.closest('.ride').dataset
+ setTimeout(()=>{
+  const dialog=document.querySelector('dialog.staffSheet')
+  if(!dialog||dialog.querySelector('.staffRead'))return
+  const t={6:['Voice unavailable','음성 지원 안 됨','音声は利用できません','语音不可用','語音不可用'][locale]}
+  function select(){
+   dialog.querySelector('p').textContent=assistance[country]
+   for(const b of dialog.querySelectorAll('footer button'))b.setAttribute('aria-pressed',String(b.value==='5'))
+  }
+  dialog.addEventListener('close',()=>window.speechSynthesis?.cancel(),{once:true})
+  dialog.querySelector('footer').addEventListener('click',()=>window.speechSynthesis?.cancel())
+  const assistance={
+   KR:'안내 표지를 읽기 어렵습니다. 안전한 곳까지 동행하고 다음 이동 방향을 말로 알려 주시겠어요?',
+   JP:'案内表示が読みにくいので、安全な場所まで付き添い、次に進む方向を言葉で教えていただけますか。',
+   HK:'我看不清指示牌。可否陪我到安全的地方，並口頭告訴我下一步怎麼走？'
+  }
+  const assist=document.createElement('button')
+  assist.textContent=['Ask for an escort','동행 요청','付き添いを依頼','请求陪同','請求陪同'][locale]
+  assist.value=5;assist.onclick=()=>select(5)
+  dialog.querySelector('footer').prepend(assist)
+  const read=document.createElement('button'),status=document.createElement('small')
+  read.textContent=['Read to staff','현지어로 들려주기','現地語で読み上げ','用当地语言朗读','用當地語言朗讀'][locale]
+  read.className='staffRead';status.setAttribute('role','status')
+  read.onclick=()=>{
+   const failed=()=>status.textContent=t[6]
+   if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return failed()
+   speechSynthesis.cancel()
+   const u=new SpeechSynthesisUtterance([station,target,dialog.querySelector('p').textContent].filter(Boolean).join('。'))
+   u.lang={KR:'ko-KR',JP:'ja-JP',HK:'zh-HK'}[country];u.rate=.87
+   u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))failed()}
+   speechSynthesis.speak(u)
+  }
+  dialog.firstElementChild.append(read,status)
+
+ })
+},true)

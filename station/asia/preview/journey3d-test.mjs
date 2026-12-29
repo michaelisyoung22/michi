@@ -31,7 +31,7 @@ for(const r of rows){
   if(r.code==='M08')assert.equal(route.mapped,p.steps.at(-1).includes('B12a')?3:4)
  }
 }
-assert.equal(paths,106)
+assert.equal(paths,146)
 assert.equal(projected,10)
-assert.equal(diagram,15)
+assert.equal(diagram,32)
 console.log({paths,projected,diagram})

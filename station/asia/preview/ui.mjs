@@ -188,8 +188,16 @@ function sayStep(){
  const [place,raw]=guide()[step]||[]
  if(!raw)return
  const c=station.country==='KR'?null:cue(station,selected(station),step,lang)
- const spoken=c?[...c.lines.map(l=>l.name),c.title,c.floor,sign(raw,lang)].filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i).join(' · '):place+' · '+sign(raw,lang)
- speak(spoken+(liftOnly&&step===guide().length-1?liftHint(selected(station),lang)+" · "+stopNote[lang]:""),lang,()=>{if($('#voiceStatus'))$('#voiceStatus').textContent=t(76)})
+ const plan=selected(station),last=step===guide().length-1
+ const label=sign(raw,lang)
+ const [from,to]=c?.floor?.split(' → ')||[]
+ const ride=c?.kind==='lift'&&!!to&&!liftOnly
+ const general=ride&&/^エレベーターで B?\d+F へ$/.test(raw)
+ const spoken=c?[!ride&&c.floor&&!label.includes(c.floor)&&c.floor,!general&&label].filter(Boolean).join('. '):place+' · '+label
+ const message=MichiAccess.instruction(lang,{index:step,total:guide().length,
+  title:step===0?name(station):'',lift:ride,from,to,body:spoken,uncertain:!liftOnly&&last,
+  stop:liftOnly&&last?liftHint(plan,lang)+' '+stopNote[lang]:''})
+ speak(message,lang,()=>{if($('#voiceStatus'))$('#voiceStatus').textContent=t(76)})
 }
 let intentForStation=''
 function showChoices(intent){
@@ -278,7 +286,7 @@ function draw(){
  if(screen==='scan')html+='<h1>'+t(49)+'</h1>'+scanUI()+'<div id="results"></div>'
  else if(home||screen==='language'){
  html+=`<section class="hero"><div class="art"></div><div class="copy"><strong>ASIA &nbsp; / &nbsp; TRANSIT</strong><h1>${t(home?0:31)}</h1></div>${theme==='C'?'<img src="../shiba0.webp" alt="">':''}</section>`
- if(home)html+=`<section class="panel"><div class="tools">${button('cities',(city||t(2))+' ⌄')}${button('gps',t(3))}</div><label>${icon('search')}<input type="search" aria-label="${t(1)}" placeholder="${t(1)}"></label>${failed.length?button('retry',failed.join(', ')+' '+t(32)):''}<div id="results" aria-live="polite"></div><div class="tools secondary">${button("scan",t(49))}<a class="korea" href="../?korea=1">${t(56)} ↗</a></div>${saved.length?button("library","★ "+t(38),"savedLink"):""}</section>`
+ if(home)html+=`<section class="panel"><div class="tools">${button('cities',(city||t(2))+' ⌄')}${button('gps',t(3))}</div><label>${icon('search')}<input type="search" aria-label="${t(1)}" placeholder="${t(1)}"></label>${failed.length?button('retry',failed.join(', ')+' '+t(32)):''}<div id="results" aria-live="polite"></div>${MichiAccess.visitor(lang)}<div class="tools secondary">${button("scan",t(49))}<a class="korea" href="../?korea=1">${t(56)} ↗</a></div>${saved.length?button("library","★ "+t(38),"savedLink"):""}</section>`
  else html+='<section class="panel">'+languages.map((s,i)=>button('lang'+i,s+' <span>→</span>','row')).join('')+'</section>'
  }else if(screen==='library')html+=library()
  else if(screen==='cities'){
@@ -307,6 +315,7 @@ function draw(){
  html+=district(r,lang)
  if(kr)html+=`<a class="fast" href="../?station=${r.id}&amp;quick=1">${t(73)} · ${t(81)} / ${t(82)} / ${t(77)}</a>`
  else if(list.length||r.transfers?.length||r.country==='HK'||r.country==='JP')html+=`<div class="intents">${button('transfer',t(81))}${button('out',t(82))}${button('lifts',t(77))}</div><div role="status" id="intent"></div>`
+ if(kr)html+=MichiAccess.visitor(lang,r.local)
  html+='<div id="unfiltered">'
  if(r.routes?.length&&((r.steps?.length?1:0)+r.routes.length)>1){
  const choices=[...(r.steps?.length?[-1]:[]),...r.routes.keys()]
@@ -350,7 +359,7 @@ function draw(){
  ${model?'<div id="scene"></div>'+photo:''}
  <div class="controls"><button data-act="speak" aria-pressed="${voice}">${t(74)} ${voice?'●':'○'}</button>${button('repeat',t(75))}</div><small id="voiceStatus" role="status"></small>
  <progress max="${list.length}" value="${step+1}" aria-label="${t(42)}"></progress>
- <article aria-live="polite"><span class="cue-count">${position(step)}</span>${badge(step)}
+ <article aria-live="${voice?'off':'polite'}" aria-atomic="true"><span class="cue-count">${position(step)}</span>${badge(step)}
  <h2>${point(step)}</h2>${!model?photo:''}${door?'<small>'+t(8)+' · '+door+'</small>':''}</article>
  ${button('blocked',blockedLabel,'row')}
  ${last?'':'<section class="upcoming"><small>'+[t(43),kr?list[step+1][0]:clue(step+1).floor].filter(Boolean).join(' · ')+'</small>'+badge(step+1)+point(step+1)+'</section>'}
@@ -416,6 +425,7 @@ main.onclick=e=>{
   voice=!voice
   e.target.setAttribute('aria-pressed',voice)
   e.target.textContent=t(74)+(voice?' ●':' ○')
+  $('.directions article[aria-live]')?.setAttribute('aria-live',voice?'off':'polite')
   if(voice)sayStep()
   else window.speechSynthesis?.cancel()
   return

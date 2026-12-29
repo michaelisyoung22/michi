@@ -3,13 +3,13 @@ import {floorLinks} from './floor-links.mjs'
 // a nearby, disconnected feature. The sign-only view uses an abstract axis.
 import anchors from './anchors.mjs'
 import {sign} from './signs.mjs'
-const dist=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]))
+
 const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t)
 const rise=(line,h)=>line.map(([x,y])=>[x,y,h])
 const smooth=t=>t*t*(3-2*t)
 export function trajectory(r,parts){
  const s=r.steps
- if(!s?.length||s.length<2||!r.stopAtLift&&!['東京','新宿','渋谷','池袋','大阪','梅田','なんば','大阪難波','京都','博多','中環','香港','金鐘','尖沙咀','尖東'].includes(r.local))return
+ if(!s?.length||s.length<2)return
  let runs=[],mapped=0
  const a=anchors
  // OSM footway nodes in the same ENU frame as the PLATEAU layer.
@@ -66,30 +66,9 @@ export function trajectory(r,parts){
    return line
   })
  }
- const path=[],stops=[0]
- let length=0
- for(const run of runs){
-  for(const xyz of run){
-   const last=path.at(-1)
-   if(last)length+=dist(last.xyz,xyz)
-   if(!last||last.d!==length)path.push({d:length,xyz})
-  }
-  stops.push(length)
- }
- function at(d){
-  if(d<=0)return path[0].xyz
-  const j=path.findIndex(v=>v.d>=d)
-  if(j===-1)return path.at(-1).xyz
-  const p=path[j-1],q=path[j]
-  return mix(p.xyz,q.xyz,(d-p.d)/(q.d-p.d))
- }
- function position(pos){
-  const i=Math.min(runs.length-1,Math.floor(pos))
-  return stops[i]+(stops[i+1]-stops[i])*smooth(Math.min(1,pos-i))
- }
- return {path,stops,at,position,length,mapped,diagram:!!diagram}
+ return routeFromRuns(runs,mapped,diagram)
 }
-
+import {routeFromRuns} from './relief.mjs'
 export {relief as ribbon} from './relief.mjs'
 
 // First-person projection. The camera travels along the polyline, including the

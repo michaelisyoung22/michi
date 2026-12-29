@@ -1,0 +1,16 @@
+.transitHelp{display:block;text-align:start;line-height:1.58;font-size:1rem;padding:6px 12px;margin:8px 0;border-radius:16px;background:color-mix(in srgb,currentColor 6%,transparent);overflow-wrap:anywhere}
+.transitHelp summary,.transitHelp a,.transitHelp button{cursor:pointer;min-height:44px;box-sizing:border-box;font:inherit;padding:10px 6px;color:inherit}
+.transitHelp a{display:block;text-decoration:underline}
+.transitHelp button{display:inline-flex;width:auto;margin-right:6px;background:transparent;border:1px solid;border-radius:14px;align-items:center}
+.transitHelp[open]{max-height:48dvh;overflow:auto;overscroll-behavior:contain}
+.transitHelp p{font:inherit;margin:10px 0}
+.typed .transitHelp,.typing .transitHelp{display:none}
+button.tourLaunch{display:flex;align-items:center;justify-content:center;padding:8px 12px;border-radius:14px;min-height:44px;background:#e9f2ff;color:#09459f;font-weight:700;font-size:16px;width:100%;margin-block:5px}
+#tour output,#tour small{display:block;margin:10px 0;font-size:16px;line-height:1.5}
+#tour input{min-width:0;width:100%}
+#tour .qtools{grid-template-columns:auto 1fr}
+#indoorUI .modelbottom button.tourLaunch{width:auto;max-width:46%;margin:0 auto 0 6px;padding:6px 10px;line-height:1.2;font-size:14px;box-shadow:0 2px 12px #162b4d30}
+#modal:has(#tour){max-width:min(94vw,740px);width:94vw}
+#tour .qtools{display:flex;align-items:center}
+#tour button{flex:none;min-height:44px;padding:10px 16px;border-radius:14px}
+dialog.staffSheet .staffRead{width:100%;margin-top:10px}

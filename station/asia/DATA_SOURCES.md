@@ -1,3 +1,8 @@
+# 17q · 프리뷰 캐시 23
+서울교통공사 역사 안내도 maps/m4-104.webp 및 m1-009.webp에서 서울역 대합실과 승강장 및 환승통로 상대 배치를 확인했다. [우메다](https://subway.osakametro.co.jp/station_guide/M/m16/index.php)와 [난바](https://subway.osakametro.co.jp/station_guide/M/m20/index.php)의 역 구내도, [서니베이](https://www.mtr.com.hk/archive/en/services/layouts/sun.pdf)의 승강장 위치를 대조했다. 원본 PDF는 추가 배포하지 않는다. 난바역 구도면의 공사 기간 경과와 난카이 환승 상충 정보는 현장 검증 필요. 약도 회전값과 높이는 보행 지시로 사용하지 않는다.
+
+[국제뉴스](https://www.gukjenews.com/news/articleView.html?idxno=3595633)에서 관광공사 교통 안내 콘텐츠의 형식을 확인했다. VISITKOREA의 [교통카드](https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140663), [교통 앱](https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1590034), [지하철](https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140660), [버스](https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140659), [택시](https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140661) 영문 안내를 대조해 자체 문장으로 요약했다. 해외카드 사용 여부는 수단과 결제 방법별로 다르다. 모든 결제수단의 사용 가능 여부를 확정하지 않는다. 원본 결제현황판과 공항 이동도 2종은 미확보. 기간권 유입 통계는 실내 동선의 근거로 사용하지 않는다.
+
 # 17p · 프리뷰 캐시 22
 일본은 기존 운영사별 경로에서 첫 승강기 앞까지 분리했다. 홍콩은 MTR 공개 Station layout PDF 19개에서 같은 층 승강기 기호와 표지를 대조했다. 도면은 링크만 제공한다. DIS 도면은 A 출구 부근 교체 공사를 표시하므로 직원 문의만 제공한다. 도면은 현재 공사 여부를 보장하지 않는다. 출처와 위치 단서는 LIFT_COVERAGE.csv, 생성 명령은 node preview/lift-coverage.mjs다. 홍콩 도면 열차 기호는 도면 안에서 대조하며 현장 표지로 단정하지 않는다.
 
