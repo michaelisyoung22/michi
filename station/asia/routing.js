@@ -66,7 +66,7 @@ function branchCheck(r){
  if(r.l==='2'&&r.branch!=='순환')note=tr(r.branch,'Branch line','支線','支线')+' · '+nm(S[r.terminal]);
  return note
 }
-function buildSteps(){return enhance12(passageSteps(doorSteps(basicSteps())))}
+function buildSteps(){return streetGuard(enhance12(passageSteps(doorSteps(basicSteps()))))}
 function basicSteps(){
  const a=S[state.id],n=state.exit,src=state.from,items=[],y=a.id===Y;
  const add=(symbol,title,body,target=null,extra={})=>items.push({symbol,title,body,target,...extra});
@@ -94,7 +94,7 @@ function basicSteps(){
  const lift=a.lift.includes(n);
  const near=Object.values(a.nearLift||{}).find(v=>v[0]===n);
  add('exit',tr(exitName(n)+' 방면','Follow Exit '+n+' signs',exitName(n)+'方面',exitName(n)+'方向'),[exitName(n),poiLabel(state.poi)].filter(Boolean).join(' · ')+' — '+seek,'e:'+n);
- add(lift&&state.easy?'lift':'flag',exitName(n)+(lift&&state.easy?' · '+t('lift'):''),state.easy?(lift?t('checkLift'):near?t('lift')+' · '+t('away')+' ≈ '+near[1]+' m. '+t('checkLift'):t('avoid')):t('notice'),'e:'+n);
+ add(lift&&state.easy?'lift':'flag',exitName(n)+(lift&&state.easy?' · '+t('lift'):''),state.easy?(lift?t('checkLift'):near?t('lift')+' · '+t('away')+' ≈ '+near[1]+' m. '+t('checkLift'):t('avoid')):t('notice'),'e:'+n,{streetUnknown:state.easy});
  return items
 }
 
@@ -149,4 +149,41 @@ function transferCue(steps,index){
   body=follow+' '+s.body
  }
  return {title,body,direction,color:L[leg.l][2],leg}
+}
+
+// Only compare like records. A nearby map POI can be an internal lift.
+function streetOptions(a,n){
+ const valid=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)
+ const origin=a.ex[n]
+ const rank=p=>valid(origin)&&valid(p)?distance(origin,p):null
+ const exits=a.lift.map(exit=>({exit,m:rank(a.ex[exit])}))
+ const points=(a.elev||[]).flatMap((p,i)=>valid(p)?[{i,m:rank(p),near:a.nearLift?.[i]?.[0]}]:[])
+ const order=(x,y)=>(x.m??Infinity)-(y.m??Infinity)
+ return {exits:exits.sort(order),points:points.sort(order)}
+}
+const streetWarning=()=>tr('개찰구를 나가기 전 직원에게 계단 없는 길을 확인하세요.','Ask staff for a step-free route before leaving the gates.','改札を出る前に段差のない経路を係員に確認してください。','出闸前请向工作人员确认无台阶路线。')
+const mapGap=m=>m==null?'':tr('출구 간 직선 약 ','Straight line between exits ≈ ','出口間の直線約 ','出口间直线约 ')+metres(m)
+const streetKey=()=>[state.id,state.exit,state.from,state.altLift].join('/')
+function streetGuard(steps){
+ if(!state.easy||state.tab!=='exits'||!state.exit||building()||!steps.length)return steps
+ const uncertain=steps.some(s=>s.stage==='check'||s.stage==='outside'&&s.kind!=='elevator'||s.streetUnknown||s.passage)
+ if(!uncertain){
+  if(steps.at(-1)?.stage==='finish'&&!state.preview&&state.streetConfirmed!==streetKey()){
+   return [...steps.slice(0,-1),{stage:'streetCheck',symbol:'lift',title:steps.at(-1).title,
+    body:tr('실제로 지상에 도착했나요? 아직 지하라면 승강기 위치를 확인하세요.','Are you at street level? If still below ground, check lift locations.','地上に着きましたか？地下ならエレベーターの位置を確認してください。','您已到地面吗？如仍在地下，请确认电梯位置。')}]
+  }
+  return steps
+ }
+ const a=S[state.id],n=state.exit,{exits,points}=streetOptions(a,n)
+ const override=state.guiding&&state.liftReview?.key===a.id+':'+n?state.liftReview.target:''
+ const best=override.startsWith('lift')?null:exits.find(x=>'e:'+x.exit===override)||exits.find(x=>x.exit===n)||exits[0]
+ const title=best?exitName(best.exit)+' · '+t('lift'):points.length?tr('승강기 위치 후보','Possible lift location','エレベーター候補','电梯位置参考'):tr('직원 도움 요청','Ask staff for help','係員に相談','请求工作人员帮助')
+ const city=a.id==='0151'&&best?best.exit==='6'?tr('B1 1호선 대합실 · 6번 쪽, 지상행','B1 Line 1 hall · near Exit 6, street lift','B1 1号線改札階・6番側、地上行き','B1 1号线站厅，6号口侧，往地面'):tr('B1 2호선 대합실 · 9번 쪽, 지상행','B1 Line 2 hall · near Exit 9, street lift','B1 2号線改札階・9番側、地上行き','B1 2号线站厅，9号口侧，往地面'):''
+ const point=points.find(x=>'lift'+x.i===override)||points[0]
+ const note=best?[city,best.exit!==n?exitName(n)+' · '+mapGap(best.m):''].filter(Boolean).join('. '):
+ point?[point.near?exitName(point.near):'',point.m!=null?tr('목표 출구에서 직선 약 ','Straight line from requested exit ≈ ','希望出口から直線約 ','距目标出口直线约 ')+metres(point.m):'',tr('지상 연결 미확인','Street access unknown','地上接続未確認','地面连接未确认')].filter(Boolean).join('. '):''
+ const cut=steps.findIndex(s=>s.card||s.passage||['gate','corridor','check','outside','finish'].includes(s.stage)||['exit','flag'].includes(s.symbol)||s.kind==='escalator'||s.kind==='stair'||s.symbol==='lift'&&!s.stage)
+ const prefix=originExit()?[]:steps.slice(0,cut<0?0:cut)
+ // A POI is a location to check, never an instruction to ascend.
+ return [...prefix,{stage:'liftStop',symbol:'lift',title,body:[note,streetWarning()].filter(Boolean).join('. '),target:best?'e:'+best.exit:point?'lift'+point.i:null}]
 }

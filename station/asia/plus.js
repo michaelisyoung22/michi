@@ -13,6 +13,7 @@ const normalizedID=s=>String(s??'').replace(/\D/g,'');
 const speechLocales=['ko-KR','en-US','ja-JP','zh-CN','zh-TW'];
 function announce(message,force=false){
  if(!force&&!state.voice)return;
+ MichiAccess.cancelPending?.();
  const speech=window.speechSynthesis,locale=speechLocales[lang];
  if(!speech||!window.SpeechSynthesisUtterance)return notify(t('silent'));
  try{

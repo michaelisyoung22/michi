@@ -100,3 +100,133 @@ if(typeof document!=='undefined')document.addEventListener('click',event=>{
 
  })
 },true)
+
+// One opt-in reader for the station and international shells.
+if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',()=>{
+ const doc=document, find=s=>doc.querySelector(s)
+ const labels=[
+ ['Accessibility','Read screens and controls','Highlight changes','Read this screen','Stop reading','Close','Speech unavailable','Results','No results','Find lifts, escalators, toilets and lockers where mapped. 3D is illustrative.'],
+ ['접근성','화면과 버튼 자동 읽기','변경된 정보 강조','현재 화면 읽기','읽기 중지','닫기','음성을 사용할 수 없습니다','검색 결과','검색 결과가 없습니다','등록된 승강기·에스컬레이터·화장실·물품보관함을 찾아드려요. 3D는 이해를 돕는 모형입니다.'],
+ ['アクセシビリティ','画面とボタンの読み上げ','変更を強調','画面を読む','読み上げ停止','閉じる','音声を利用できません','検索結果','該当なし','登録されたエレベーター、エスカレーター、トイレ、ロッカーを検索。3Dは模式図です。'],
+ ['无障碍','自动朗读屏幕和按钮','突出显示变更','朗读当前屏幕','停止朗读','关闭','无法播放语音','搜索结果','无结果','查找已标注的电梯、扶梯、洗手间和储物柜。三维图仅供参考。'],
+ ['無障礙','自動朗讀畫面和按鈕','突出顯示變更','朗讀目前畫面','停止朗讀','關閉','無法播放語音','搜尋結果','無結果','查找已標示的升降機、扶手電梯、洗手間和儲物櫃。立體圖僅供參考。']
+ ]
+ const locale=()=>({ko:1,ja:2,zh:3,'zh-Hans':3,'zh-Hant':4})[doc.documentElement.lang]||0
+ const word=i=>labels[locale()][i]
+ const speech=window.speechSynthesis
+ const pref=k=>{try{return localStorage.getItem('michi.access.'+k)==='1'}catch{return false}}
+ let auto=pref(1),visual=pref(2),timer,sequence=0
+ const panel=doc.createElement('dialog')
+ panel.id='accessSettings';panel.setAttribute('aria-labelledby','accessTitle')
+ doc.body.append(panel)
+ const root=()=>find('dialog[open]:not(#accessSettings)')||find('#launch')||find('#panel')||find('main')
+ const text=el=>el?.getAttribute('aria-label')||el?.innerText?.trim()||el?.placeholder||''
+ function stop(){clearTimeout(timer);sequence++;speech?.cancel()}
+ function read(value){
+  stop()
+  if(!value||!speech||!window.SpeechSynthesisUtterance)return
+  const l=locale(),id=sequence
+  const parts=MichiAccess.words(value,l).match(/.{1,145}(?:[。,.!? ]|$)|.{1,145}/gu)||[]
+  function play(){
+   if(sequence!==id||!parts.length)return
+   const u=new SpeechSynthesisUtterance(parts.shift())
+   u.lang=['en-US','ko-KR','ja-JP','zh-CN','zh-TW'][l];u.rate=.9
+   u.onend=play
+   u.onerror=e=>{if(id===sequence&&!['interrupted','canceled'].includes(e.error))panel.querySelector('output')?.replaceChildren(word(6))}
+   speech.speak(u)
+  }
+  play()
+ }
+ function feedback(el,message,delay=180){
+  if(visual&&el){find('.accessFocus')?.classList.remove('accessFocus');el.classList.add('accessFocus')}
+  if(!auto||panel.open)return
+  if(!message){clearTimeout(timer);return}
+  clearTimeout(timer);timer=setTimeout(()=>read(message),delay)
+ }
+ function sync(){
+  doc.documentElement.classList.toggle('accessVisual',visual)
+  for(const el of doc.querySelectorAll('.accessOpen'))el.setAttribute('aria-label',word(0))
+ }
+ function settings(){
+  const host=root()
+  stop()
+  panel.innerHTML='<h2 id="accessTitle">'+word(0)+'</h2>'+[1,2].map((i)=>'<label><input type="checkbox" data-opt="'+i+'">'+word(i)+'</label>').join('')+
+   '<button class="accessRead">'+word(3)+'</button><button class="accessStop">'+word(4)+'</button><output role="status"></output><p>'+word(9)+'</p><button class="accessClose">'+word(5)+'</button>'
+  const [a,v]=panel.querySelectorAll('input')
+  a.checked=auto;v.checked=visual
+  if(!speech||!window.SpeechSynthesisUtterance){
+   a.disabled=panel.querySelector('.accessRead').disabled=true
+   panel.querySelector('output').textContent=word(6)
+  }
+  panel.onchange=e=>{
+   auto=a.checked;visual=v.checked
+   try{localStorage.setItem('michi.access.'+e.target.dataset.opt,Number(e.target.checked))}catch{}
+   sync()
+   if(e.target===a)doc.dispatchEvent(new CustomEvent('michiNarration',{detail:auto}))
+   if(auto)read(e.target.parentElement.innerText)
+   else stop()
+  }
+  panel.querySelector('.accessRead').onclick=()=>{
+   const content=[host.innerText,...[...host.querySelectorAll('button[aria-label],input[aria-label]')].filter(b=>b.getClientRects().length&&!b.innerText?.trim()).map(text)]
+   read(content.join('. '))
+  }
+  panel.querySelector('.accessStop').onclick=stop
+  panel.querySelector('.accessClose').onclick=()=>panel.close()
+  panel.onclose=()=>{stop();if(auto)feedback(host.querySelector('h1,h2,.planTop'),text(host.querySelector('h1,h2,.planTop,.welcome-question')))}
+  panel.showModal()
+ }
+ function mount(el){
+  if(el.querySelector('.accessOpen'))return
+  const button=doc.createElement('button')
+  button.type='button';button.className='accessOpen';button.setAttribute('aria-label',word(0));button.setAttribute('aria-haspopup','dialog')
+  button.innerHTML='<svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="4" r="2"/><path d="M3 8Q12 11 21 8M12 10V14L7 22M12 14L17 22"/></svg>'
+  button.onclick=settings
+  el.append(button)
+ }
+ doc.addEventListener('click',e=>{
+  if(panel.open||!auto||e.target.closest('.accessOpen,[data-narrate],[data-quiet],.michi-welcome'))return
+  if(e.target.closest('[data-act],[data-ride],summary'))stop()
+ },true)
+ doc.addEventListener('focusin',e=>{
+  if(panel.open||e.target.closest('#accessSettings'))return
+  if(e.target.matches('button,a,summary,input,select,textarea')){
+   const label=text(e.target)||text(e.target.labels?.[0])
+   feedback(e.target,label)
+  }
+ })
+ doc.addEventListener('input',e=>{
+  if(!e.target.matches('input[type=search],#searchInput,#query14'))return
+  const field=e.target
+  queueMicrotask(()=>{
+   const results=find('#results')
+   if(!results||!field.value)return
+   const buttons=results.querySelectorAll('button')
+   feedback(buttons[0]||results,buttons.length?word(7)+' '+buttons.length+'. '+text(buttons[0]):text(results)||word(8),420)
+  })
+ })
+ const hooks='#launch .word,#head .headmenu,main>header,.modalhead'
+ function refresh(){
+  doc.querySelectorAll(hooks).forEach(mount)
+  sync()
+ }
+ refresh()
+ new MutationObserver(records=>{
+  if(!records.some(r=>r.type==='attributes'||r.target===doc.body||r.target.matches?.('main,#head,#panel,#modal,#intent,#toast,.welcome-status,.railPicker output,#matches,#voiceStatus')))return
+  refresh()
+  if(panel.open||!auto&&!visual)return
+  const host=root()
+  const expanded=records.find(r=>r.target.matches?.('details[open]'))?.target
+  if(expanded){feedback(expanded,text(expanded).slice(0,260));return}
+  const step=host.querySelector('.steptext,.quickGuide section,.directions article[aria-live],.liftCues')
+  const status=records.find(r=>r.target.matches?.('.railPicker output,#matches,#voiceStatus')&&text(r.target))?.target
+  const el=status||find('#toast:not([hidden])')||host.querySelector('#halt,#intent:not(:empty),.welcome-status:not(:empty)')||step||host.querySelector('h1,h2,.planTop,.welcome-question')
+  if(!el)return
+  const guide=el===step||el.id==='halt'
+  const intro=host.querySelector('.intents,.qactions,.planTop + .planField,.welcome-question')
+  const extra=host.querySelector('.streetHelp p,.helpko,.explain,article > h2')
+  feedback(el,guide?'':[...new Set([text(el),text(extra),text(intro)].filter(Boolean))].join('. ').slice(0,260))
+ }).observe(doc.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open']})
+ MichiAccess.auto=()=>auto
+ if(auto)doc.dispatchEvent(new CustomEvent('michiNarration',{detail:true}))
+ MichiAccess.cancelPending=()=>clearTimeout(timer)
+})

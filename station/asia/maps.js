@@ -182,7 +182,10 @@ function geographic(a){
  let g='',focus={},segs=a.walk.map(e=>e[3].map(P));
  const seg=(f,b)=>segs.map(ps=>curve(ps,f,b)).join('');
  g+=seg('#d1dcea',40)+seg('#fff',34)+seg('#adc0d7',2);
- const between=underground(a,originExit(),state.exit);
+ const stepHere=state.guiding?buildSteps()[state.step]:null
+ const pause=['liftStop','streetCheck'].includes(stepHere?.stage)
+ const highlight=pause?stepHere.target||state.liftReview?.target:'e:'+state.exit
+ const between=!pause&&underground(a,originExit(),state.exit);
  let bearing=0;
  if(state.tab==='exits'&&between){
   const pol=between.flatMap(v=>v.p.map(P)),first=pol[0],next=pol.find(v=>Math.hypot(v[0]-first[0],v[1]-first[1])>10);
@@ -202,32 +205,36 @@ function geographic(a){
   const v=P(a.p);g+=circ(...v,29,'white','#d1ddee',3)+svgIcon('train-front',...v,31,ink)+txt(v[0],v[1]+43,nm(a,true),20,ink,800,'middle','stroke="white" stroke-width="6" paint-order="stroke"');
  }
  for(let pt of a.pts.filter(v=>v[1]&&!Object.values(a.match||{}).includes(v[0])))g+=circ(...P(pt[3]),6.5,'#778fa9','white',2);
- for(let e of [...exits].sort((l,r)=>Number(r===state.exit)-Number(l===state.exit))){
-  const pos=P(a.ex[e]),selected=state.tab==='exits'&&e===state.exit;focus['e:'+e]=pos;
+ for(let e of [...exits].sort((l,r)=>Number('e:'+r===highlight)-Number('e:'+l===highlight))){
+  const pos=P(a.ex[e]),selected=state.tab==='exits'&&'e:'+e===highlight;focus['e:'+e]=pos;
   let pin=[pos[0],pos[1]-(e===originExit()?58:36)];
   for(let j=0;j<80&&!free(pin,selected||smallScreen()?99:83,smallScreen()?63:54);j++){
    const ang=j*Math.PI/6,dis=50+Math.floor(j/12)*19;
    pin=[pos[0]+dis*Math.sin(ang),pos[1]-dis*Math.cos(ang)];
    if(pin[1]<48||pin[1]>h-47||pin[0]<55||pin[0]>w-55)pin=pos
   }
+  if(selected&&pause)focus['e:'+e]=pin;
   placed.push(pin);g+=curve([pos,pin],'#859db6',2)+circ(...pos,6,selected?blue:ink,'white',2);
   const width=selected?123:e.length>2?60:48;
   g+=grp(...pin,`<g transform="scale(${smallScreen()?1.18:1})" ${shadow}>${rect(-width/2,-20,width,40,10,selected?blue:'#ffdb46','stroke="white" stroke-width="3"')}${txt(0,0,selected?exitName(e):e,selected?19:22,selected?'white':ink,800)}</g>`+
    (a.lift.includes(e)?circ(width/2,-17,14,teal,'white',2)+svgIcon('lift',width/2,-17,18):''),actionMap('exit:'+e,exitName(e)))
  }
  for(const [i,p] of (a.elev||[]).entries()){
+  if(pause&&highlight?.startsWith('e:'))continue
   const pos=P(p);focus['lift'+i]=pos;
   let tag=pos;
   for(let j=0;j<32&&!free(tag,51,41);j++)tag=[pos[0]+Math.sin(j*.83)*(32+j*3),pos[1]+Math.cos(j*.83)*(32+j*3)];
   if(tag!==pos)g+=curve([pos,tag],teal,1.5)+circ(...pos,4,teal);
-  placed.push(tag);g+=facility(tag,'lift',teal,smallScreen()?1.4:1.12)
+  const active=highlight==='lift'+i
+  if(active)focus[highlight]=tag
+  placed.push(tag);g+=facility(tag,'lift',active?blue:teal,active?2:smallScreen()?1.4:1.12)
  }
  if(originExit()&&focus[state.from])g+=between?markArrow(focus[state.from],bearing,1.08):circ(...focus[state.from],12,blue,'white',4);
  if(state.gps&&Date.now()-state.gps.at<45000&&distance(a.p,state.gps.point)<900){
   const p=P(state.gps.point);if(p[0]>24&&p[0]<w-24&&p[1]>24&&p[1]<h-24)g+=circ(...p,Math.min(140,scale*state.gps.err),'#006bff18','#1266f469',1)+circ(...p,10,'#106aff','white',4)
  }
  let m=[1,2,5,10,20,50,100,200,500].filter(k=>k*scale<128).pop()||1;
- if(a.pois?.length){
+ if(!pause&&a.pois?.length){
    const matches=a.pois.filter(p=>p[0]===state.exit),selected=matches.find(p=>p===state.poi)||matches[0];
    if(selected){
     const text=poiLabel(selected),w=Math.min(620,Math.max(240,text.length*20+92));

@@ -293,6 +293,7 @@ function routeWarning(){
  return `<div class="routealert">${seaAlt()?streetLift():tr('9-1은 지상까지 에스컬레이터로 연결돼요. 엘리베이터 직결은 확인되지 않았어요.','Exit 9-1 has an escalator. Direct lift not verified.','9-1はエスカレーター。直通EVは未確認。','9-1有扶梯，直达电梯未确认。')}${bt('alternative',seaAlt()?exitName('9-1'):streetLift()+' · '+tr('목적지 변경','Change','変更','更改'),'linktext')}</div>`
 }
 function startIndoor(){
+ state.streetConfirmed=null;state.liftReview=null;
  // An alternate marker alone does not verify an onward step-free route.
  if(onPlatform()&&state.easy&&unavailableLiftDoors.has(currentKey())){
   simpleMode=false;quickLift();return

@@ -9,7 +9,16 @@ import {attachRail} from './directions.mjs'
 import {rings,speak,purpose,cue,cueBadge,hasScene} from './assist.mjs'
 import {demo} from './fare.mjs'
 import {pedometer} from './steps.mjs'
-let stopCounting,voice=false
+let stopCounting,voice=!!MichiAccess.auto?.()
+document.addEventListener('michiNarration',e=>{
+ voice=e.detail
+ const b=document.querySelector('[data-act="speak"]')
+ if(b){
+  b.setAttribute('aria-pressed',voice)
+  b.textContent=t(74)+(voice?' ●':' ○')
+  document.querySelector('.directions article[aria-live]')?.setAttribute('aria-live',voice?'off':'polite')
+ }
+})
 import {alternateStarts,signCandidates,nearby,readPhoto,rotation} from './scan.mjs'
 import {live} from './live.mjs'
 let stopRotation
@@ -185,6 +194,7 @@ function bindScan(){
  }
 }
 function sayStep(){
+ MichiAccess.cancelPending?.()
  const [place,raw]=guide()[step]||[]
  if(!raw)return
  const c=station.country==='KR'?null:cue(station,selected(station),step,lang)
@@ -346,6 +356,13 @@ function draw(){
  html+=`<article>${liftOnly?'<b>'+stopName[lang]+' · '+sign(selected(r).steps.at(-1),lang)+liftHint(selected(r),lang)+'</b><br>':complex(r)?'<b>'+routeLabel(selected(r),lang)+'</b><br>':''}${(boundary||selected(r).destination_operator)?'<b>'+sign(selected(r).steps.at(-1),lang)+'</b><br>':''}${t(60)}${badge(0)}<h2>${isSeoul?'X106 · GTX-A · B3':point(0)}</h2>`
  if(isSeoul)html+=`<label>${t(8)}<input id="door" maxlength="3" placeholder="4-2" value="${door}"></label><small>${t(20)}</small>${button('lift',(lift?'✓ ':'')+t(25),'row')}`
  html+=`<p>${kr?t(27):caution(r)}</p>${liftOnly?'<a href="'+selected(r).source_url+'">'+t(16)+' ↗</a>':''}${!kr||selected(r).destination_operator?staff():''}${button('start',t(9),'primary')}${save}</article>`
+ if(!kr&&!liftOnly){
+  // Only offer a stop before the first lift on this exact origin path.
+  const first=stopPlan(r,destination)
+  if(first&&r.country==='JP'&&approaches(r).some(x=>x.d===destination)){
+   html+=button('approach'+destination,stopName[lang]+' · '+sign(first.steps[0],lang),'row')
+  }
+ }
  }else if(screen==='walk'){
  if(!model)anchors=alignment(r,selected(r))
  const last=step+1===list.length
@@ -411,7 +428,7 @@ function draw(){
  results()
  }
  if($('#door'))$('#door').oninput=e=>{e.target.setCustomValidity('');door=e.target.value.replace(/[^0-9-]/g,'');e.target.value=door}
- if(screen==='walk'&&voice)sayStep()
+ if(screen==='walk'&&(voice)){MichiAccess.cancelPending?.();sayStep()}
  window.scrollTo(0,0)
  if(screen==='station'&&intentForStation&&$('#intent'))showChoices(intentForStation)
 }

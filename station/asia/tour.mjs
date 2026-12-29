@@ -1,7 +1,7 @@
 import {relief,routeFromRuns} from './preview/relief.mjs'
 // A single walking leg only. Never join two stations across a train ride.
 export function leg(steps,step){
- const ride=s=>!s||s.stage==='unknown'||s.symbol==='flag'||s.symbol==='train-front'&&!s.anchor12
+ const ride=s=>!s||s.stage==='streetCheck'||s.stage==='liftStop'||s.stage==='unknown'||s.symbol==='flag'||s.symbol==='train-front'&&!s.anchor12
  if(ride(steps[step]))return []
  let start=step,end=step
  while(!ride(steps[start-1]))start--

@@ -49,6 +49,32 @@ for (const key of ['1953:SH','1953:K','1953:3','0150:GTX','0311:GTX','1917:1']) 
   const want={'1953:SH':'1F','1953:K':'1F','1953:3':'3F','0150:GTX':'B3','0311:GTX':'B8','1917:1':''};
   assert.equal(floor12(id,l),want[key]);
 }
+Object.assign(state,{id:'0151',from:'2',exit:'5',tab:'exits',easy:true,hub:null,guiding:true,preference:'elevator'})
+assert.deepEqual(streetOptions(S['0151'],'5').exits.map(x=>x.exit),['6','9'])
+assert.equal(buildSteps().at(-1).target,'e:6')
+assert.equal(buildSteps().at(-1).stage,'liftStop')
+assert(!buildSteps().some(s=>s.card||s.symbol==='flag'))
+state.liftReview={key:'0151:5',target:'e:9'}
+assert.equal(buildSteps().at(-1).target,'e:9')
+assert.equal(state.exit,'5')
+state.liftReview=null
+let pauses=0,checks=0
+for(const a of all)for(const from of [...a.l,'hall'])for(const exit of exitsOf(a)){
+ Object.assign(state,{id:a.id,from,exit,dir:'',anchorKey:'',door:'',observed:null,streetConfirmed:null})
+ const steps=buildSteps(),last=steps.at(-1)
+ assert(!steps.some(s=>s.symbol==='flag'||s.stage==='finish'))
+ if(last.stage==='streetCheck'){
+  checks++
+  state.streetConfirmed=streetKey()
+  assert.equal(buildSteps().at(-1).stage,'finish')
+ }else{
+  pauses++
+  assert.equal(last.stage,'liftStop')
+  assert(!steps.some(s=>s.card||s.kind==='escalator'||s.kind==='stair'))
+ }
+}
+console.log('Lift location stops / explicit surface checks',pauses,checks)
+Object.assign(state,{streetConfirmed:null,guiding:false})
 let runs13=0;
 for (const a of all) {
   Object.assign(state,{id:a.id,from:a.l[0],dir:'',anchorKey:'',door:'',tab:'exits',hub:'',exit:exitsOf(a)[0]||'',observed:null});

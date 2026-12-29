@@ -14,3 +14,24 @@ button.tourLaunch{display:flex;align-items:center;justify-content:center;padding
 #tour .qtools{display:flex;align-items:center}
 #tour button{flex:none;min-height:44px;padding:10px 16px;border-radius:14px}
 dialog.staffSheet .staffRead{width:100%;margin-top:10px}
+#accessSettings{position:fixed;inset:0;margin:auto;width:min(92vw,390px);max-height:88dvh;overflow:auto;border:0;padding:22px;border-radius:24px;background:white;color:#102038;box-shadow:0 15px 60px #0004;text-align:left}
+#accessSettings::backdrop{background:#08193299}
+#accessSettings :is(button,label){display:flex;align-items:center;justify-content:start;gap:12px;background:#edf3fe;color:#133e83;font:600 1rem/1.45 system-ui;width:100%;min-height:52px;border:0;border-radius:14px;padding:12px;margin:8px 0}
+#accessSettings input{appearance:auto;width:23px;height:23px;accent-color:#154fd0}
+#accessSettings .accessClose{background:#104bc5;color:white;justify-content:center}
+#accessSettings p,.streetHelp p{font:1rem/1.5 system-ui}
+body button.accessOpen,#launch button.accessOpen,#head button.accessOpen,dialog button.accessOpen{display:inline-flex;align-items:center;justify-content:center;min-width:44px;width:44px;min-height:44px;padding:0;background:transparent;color:inherit;border:0;margin:0;flex:none}
+#launch .word{flex-wrap:wrap}
+#modal .modalhead h2{min-width:0;overflow-wrap:anywhere}
+#head .headmenu{gap:0}
+.streetHelp :is(button,a,summary){display:flex;align-items:center;gap:6px;min-height:48px;width:100%;padding:10px;white-space:normal}
+.accessVisual :is(.accessFocus,:focus-visible){outline:3px solid #ffbf17!important;outline-offset:-3px;box-shadow:inset 0 0 0 5px #102038!important}
+.accessVisual :is(.steptext,.quickGuide section,.directions article[aria-live],#intent:not(:empty),[role=alert]){outline:3px solid #ffbf17!important;outline-offset:-3px;box-shadow:inset 0 0 0 5px #102038!important;border-radius:14px;padding:12px}
+.accessVisual :is(.steptext p,.directions article p,.quickGuide section p,#intent button){font-size:1.125rem!important;line-height:1.5!important}
+@media(max-width:760px){
+ body.guiding:not(.expanded):has(.streetPause){--sheet:min(54dvh,410px)!important}
+ .accessVisual body.guiding:not(.expanded):has(.steptext){--sheet:min(52dvh,395px)!important}
+}
+.streetPause .stepbuttons button{white-space:normal;line-height:1.35;min-height:48px;height:auto}
+.streetPause .steptext p{word-break:keep-all}
+.accessVisual button:focus-visible{scroll-margin:12px}
