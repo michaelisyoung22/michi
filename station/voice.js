@@ -58,6 +58,7 @@
   return raw.trim()
  }
  let nextId=0
+ window.MichiFields={lang,selector,parse,disable:()=>mode(false)}
  const controls=new Map()
  function reflectMode(){document.documentElement.classList.toggle('auto-dictation',enabled)}
  reflectMode()
