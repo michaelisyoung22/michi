@@ -9,6 +9,8 @@ with sync_playwright() as p:
  t.on('pageerror',lambda e:errors.append(str(e)))
  t.set_default_timeout(4000)
  t.goto(url)
+ from entry_test import open_search
+ open_search(t, choose_language=False)
  def tap(a):
   t.locator('[data-act="'+a+'"]').first.evaluate('(el)=>el.click()')
  def check():

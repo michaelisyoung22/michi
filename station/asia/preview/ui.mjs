@@ -1,3 +1,4 @@
+import {picker,preferredLanguage,regionName,changeName} from './country.mjs'
 import {layout} from "./hk-lifts.mjs"
 import {stopPlan,approaches,stopNote,stopName} from './lift.mjs'
 let liftOnly=false
@@ -38,8 +39,35 @@ const main=document.querySelector('main'),$=q=>main.querySelector(q)
 function read(key){
  try{return localStorage.getItem(key)}catch{return null}
 }
-const language=read('michiPreviewLang')
-let lang=Number(language)||0,screen=language?'home':'language',previous='home'
+let language=read('michiPreviewLang')
+if(language===null){
+ try{
+  const id=['en','ko','ja','zh','zh-Hant'].indexOf(JSON.parse(read('michi-asia-language')||read('michi-station-language')))
+  if(id>=0)language=String(id)
+ }catch{}
+}
+const entryCode=new URLSearchParams(location.search).get('country')
+let region=['JP','HK','all'].includes(entryCode)?entryCode:''
+let lang=preferredLanguage(language),screen=region?'home':'country',previous=screen
+const remember=()=>{try{localStorage.michiPreviewLang=String(lang)}catch{};setKoreanLocale()}
+function chooseRegion(code){
+ if(!['KR','JP','HK','all'].includes(code))return
+ remember()
+ if(code==='KR'){
+  location.assign('../?korea=1&ui='+lang)
+  return
+ }
+ const url=new URL(location.href)
+ url.searchParams.set('country',code)
+ history.pushState(null,'',url)
+ region=code
+ screen='home';city='';q='';near=null
+ draw()
+ prepare(code)
+}
+addEventListener('popstate',()=>{
+ if((new URLSearchParams(location.search).get('country')||'')!==region)location.reload()
+})
 const savedKey='michiAsia.routes.v1'
 let saved=[]
 try{saved=JSON.parse(read(savedKey)||'[]').filter(x=>typeof x==='string')}catch{}
@@ -63,6 +91,7 @@ function changeSaved(){
 function library(){
  const choices=[]
  for(const r of rows){
+  if(region!=='all'&&region!==r.country)continue
   for(const {d,plan} of approaches(r)){
    if(saved.includes(key(r,false,d,true)))
     choices.push(button('saved'+rows.indexOf(r)+':'+d+'P',name(r)+' · '+plan.steps.map(x=>sign(x,lang)).join(' → ')+liftHint(plan,lang),'row'))
@@ -91,7 +120,7 @@ async function load(country){
  }catch{failed.push(country)}
 }
 function results(){
- let found=search(rows,q,city)
+ let found=search(region==='all'?rows:rows.filter(r=>r.country===region),q,city)
  if(near)found=found.filter(r=>near(r)<=3000+near.error).sort((a,b)=>near(a)-near(b))
  const out=$('#results')
  out.innerHTML=''
@@ -291,17 +320,18 @@ function draw(){
 
  document.body.dataset.theme=theme
  document.documentElement.lang=['en','ko','ja','zh-Hans','zh-Hant'][lang]
- const home=screen==='home',r=station
+ const home=screen==='home',r=station,choosing=screen==='country'
  let html=`<nav>${['A','B','C'].map((a,i)=>button(a,a+' <span>'+['Minimal','Urban','Signature'][i]+'</span>',theme===a?'on':'')).join('')}</nav>
- <header>${!home?`<button class="back" data-act="back" aria-label="${t(28)}">‹</button>`:''}${button('home',logo,'brand')}<small class=beta>${t(48)}</small><button data-act="language" aria-label="${t(31)}">${icon('globe')}${['EN','KO','JA','简','繁'][lang]}</button></header>`
- if(screen==='scan')html+='<h1>'+t(49)+'</h1>'+scanUI()+'<div id="results"></div>'
+ <header>${!home&&!choosing?`<button class="back" data-act="back" aria-label="${t(28)}">‹</button>`:''}${button('home',logo,'brand')}<small class=beta>${t(48)}</small><button data-act="language" aria-label="${t(31)}">${icon('globe')}${['EN','KO','JA','简','繁'][lang]}</button></header>`
+ if(choosing)html+=picker(lang)
+ else if(screen==='scan')html+='<h1>'+t(49)+'</h1>'+scanUI()+'<div id="results"></div>'
  else if(home||screen==='language'){
  html+=`<section class="hero"><div class="art"></div><div class="copy"><strong>ASIA &nbsp; / &nbsp; TRANSIT</strong><h1>${t(home?0:31)}</h1></div>${theme==='C'?'<img src="../shiba0.webp" alt="">':''}</section>`
- if(home)html+=`<section class="panel"><div class="tools">${button('cities',(city||t(2))+' ⌄')}${button('gps',t(3))}</div><label>${icon('search')}<input type="search" aria-label="${t(1)}" placeholder="${t(1)}"></label>${failed.length?button('retry',failed.join(', ')+' '+t(32)):''}<div id="results" aria-live="polite"></div>${MichiAccess.visitor(lang)}<div class="tools secondary">${button("scan",t(49))}<a class="korea" href="../?korea=1">${t(56)} ↗</a></div>${saved.length?button("library","★ "+t(38),"savedLink"):""}</section>`
+ if(home)html+=`<section class="panel"><div class="tools">${button('countries',(region==='all'?changeName(lang):regionName(region,lang))+' ⌄')}${region!=='HK'?button('cities',(city||t(2))+' ⌄'):''}${region==='all'?button('gps',t(3)):''}</div><label>${icon('search')}<input type="search" aria-label="${t(1)}" placeholder="${t(1)}"></label>${failed.length?button('retry',failed.join(', ')+' '+t(32)):''}<div id="results" aria-live="polite"></div>${region==='all'?MichiAccess.visitor(lang):''}<div class="tools secondary">${button("scan",t(49))}</div>${saved.length?button("library","★ "+t(38),"savedLink"):""}</section>`
  else html+='<section class="panel">'+languages.map((s,i)=>button('lang'+i,s+' <span>→</span>','row')).join('')+'</section>'
  }else if(screen==='library')html+=library()
  else if(screen==='cities'){
- html+='<h1>'+t(19)+'</h1>'+button('all',t(2),'row')+[...new Set(rows.map(r=>r.city))].map(c=>button('city'+c,rows.find(r=>r.city===c).country+' · '+c+' <span>→</span>','row')).join('')
+ html+='<h1>'+t(19)+'</h1>'+button('all',t(2),'row')+[...new Set(rows.filter(r=>region==='all'||r.country===region).map(r=>r.city))].map(c=>button('city'+c,rows.find(r=>r.city===c).country+' · '+c+' <span>→</span>','row')).join('')
  }else{
  const list=guide(),kr=r.country==='KR',isSeoul=r.id==='0150'
  const save=button('save',saved.includes(key(r,lift))?'★ '+t(37):'☆ '+t(36),'save')
@@ -472,10 +502,12 @@ main.onclick=e=>{
   else window.speechSynthesis?.cancel()
   return
  }
+ if(a.startsWith('go-'))return chooseRegion(a.slice(3))
+ if(a==='countries'||(a==='home'&&!region)){location.assign('./');return}
  if(a==='retry')return location.reload()
  if(a.length===1){theme=a;history.replaceState(null,'','#'+a)}
  else if(a==='language'){if(screen!=='language')previous=screen;screen=a}
- else if(a.startsWith('lang')){lang=+a.slice(4);try{localStorage.michiPreviewLang=lang}catch{};screen=previous}
+ else if(a.startsWith('lang')){lang=+a.slice(4);remember();screen=previous}
  else if(a==='back')screen=screen==='language'?previous:({blocked:'station',outside:'lost',lost:'walk',walk:'setup',setup:'station',done:'station'})[screen]||'home'
  else if(a==='all'||a.startsWith('city')){city=a.slice(4);q='';near=null;screen='home'}
  else if(a==='model'){
@@ -529,8 +561,14 @@ main.onclick=e=>{
  }else screen=a
  draw()
 }
-await Promise.all(countries.map(load))
-rows.sort((a,b)=>countries.indexOf(a.country)-countries.indexOf(b.country))
+async function prepare(code){
+ await Promise.all((code==='all'?countries:[code]).map(load))
+ rows.sort((a,b)=>countries.indexOf(a.country)-countries.indexOf(b.country))
+ if(!main.dataset.screen)return
+ if(failed.length)draw()
+ else if(screen==='home')results()
+}
+if(region)await prepare(region)
 draw()
 
 addEventListener('hashchange',()=>{

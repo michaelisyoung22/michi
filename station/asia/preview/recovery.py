@@ -9,6 +9,8 @@ with sync_playwright() as p:
     errors=[]
     t.on('pageerror',lambda e:errors.append(str(e)))
     t.goto(url)
+    from entry_test import open_search
+    open_search(t)
     t.wait_for_function('navigator.serviceWorker.controller')
     def tap(name):
         t.locator(f'[data-act="{name}"]').first.tap()

@@ -1,6 +1,26 @@
 const locales=['ko','en','ja','zh','zh-Hant'],langNames=['한국어','English','日本語','简体中文','繁體中文'];
-const getLocal=(k,f)=>{try{return JSON.parse(localStorage.getItem('michi-asia-'+k))??f}catch{return f}},putLocal=(k,v)=>{try{localStorage.setItem('michi-asia-'+k,JSON.stringify(v))}catch{}};
+const getLocal=(k,f)=>{try{return JSON.parse(localStorage.getItem('michi-asia-'+k))??f}catch{return f}},putLocal=(k,v)=>{try{localStorage.setItem('michi-asia-'+k,JSON.stringify(v));if(k==='language'&&uiLocales.includes(v))localStorage.setItem('michiPreviewLang',String(uiLocales.indexOf(v)))}catch{}};
+// The integrated shell shares the UI language but keeps Korean preferences in its own namespace.
+const routeParams=typeof location==='undefined'?null:new URLSearchParams(location.search)
+const uiLocales=['en','ko','ja','zh','zh-Hant']
 let lang=locales.indexOf(getLocal('language','en')); if(lang<0)lang=1;
+if(routeParams?.has('install')||routeParams?.has('korea')){
+ let v=routeParams.get('ui')
+ try{v=v??localStorage.getItem('michiPreviewLang')}catch{}
+ if(/^[0-4]$/.test(v))lang=locales.indexOf(uiLocales[Number(v)])
+ else if(!getLocal('language','')){
+  const code=navigator.language
+  lang=/^ko/i.test(code)?0:/^ja/i.test(code)?2:/^zh/i.test(code)?(/Hant|TW|HK|MO/i.test(code)?4:3):1
+ }
+ if(routeParams.has('korea')&&routeParams.has('ui')){
+  putLocal('language',locales[lang])
+  if(getLocal('language','')===locales[lang]){
+   const url=new URL(location.href)
+   url.searchParams.delete('ui')
+   history.replaceState(history.state,'',url)
+  }
+ }
+}
 // Local fallback for the four-language data snapshot and dynamic messages.
 // Character pairs for this corpus generated using ICU 76. See ICU-LICENSE.txt.
 const hantChars=new Map('万萬 与與 专專 业業 东東 两兩 个個 丰豐 为為 丽麗 义義 乌烏 乐樂 乡鄉 书書 于於 云雲 亚亞 产產 仅僅 从從 仓倉 优優 会會 传傳 体體 侧側 储儲 儿兒 关關 兴興 养養 内內 写寫 农農 况況 凉涼 减減 凤鳳 凭憑 击擊 创創 别別 劝勸 办辦 务務 动動 区區 华華 协協 单單 卫衛 厅廳 历歷 厢廂 参參 双雙 发發 变變 叠疊 号號 后後 听聽 启啓 员員 团團 园園 围圍 国國 图圖 圣聖 场場 墙牆 声聲 处處 备備 头頭 奥奧 妆妝 学學 宝寶 实實 宫宮 对對 寻尋 导導 寿壽 将將 尔爾 层層 岘峴 岛島 岭嶺 带帶 帮幫 并並 广廣 库庫 应應 庙廟 开開 异異 张張 弥彌 弯彎 当當 录錄 忧憂 态態 总總 扫掃 报報 拨撥 择擇 换換 据據 携攜 摄攝 数數 斋齋 断斷 无無 旧舊 时時 显顯 暂暫 术術 机機 权權 杠槓 条條 来來 杨楊 构構 柜櫃 标標 栋棟 树樹 桥橋 梦夢 检檢 楼樓 横橫 残殘 汉漢 泽澤 测測 济濟 涟漣 渔漁 温溫 滩灘 灯燈 灵靈 点點 热熱 状狀 独獨 环環 现現 瓮甕 电電 画畫 盘盤 着著 码碼 确確 碍礙 礼禮 离離 称稱 稳穩 笃篤 筑築 签簽 简簡 红紅 约約 纸紙 线線 组組 细細 终終 经經 结結 给給 继繼 续續 综綜 绿綠 缆纜 编編 缩縮 缯繒 网網 罗羅 联聯 艺藝 节節 芦蘆 苏蘇 范範 药藥 莱萊 营營 蓝藍 薮藪 虑慮 蚕蠶 装裝 观觀 规規 视視 览覽 计計 认認 议議 记記 许許 论論 设設 识識 试試 诚誠 询詢 该該 详詳 语語 误誤 请請 读讀 贞貞 贤賢 货貨 购購 贴貼 费費 赁賃 资資 赛賽 车車 轨軌 转轉 轮輪 轻輕 载載 辅輔 输輸 辖轄 边邊 达達 过過 运運 这這 进進 远遠 连連 选選 遥遙 邻鄰 钟鐘 钮鈕 钵鉢 铁鐵 铜銅 铺鋪 链鏈 镇鎮 长長 门門 闭閉 问問 间間 闸閘 阁閣 阳陽 际際 随隨 韩韓 页頁 顺順 须須 预預 频頻 饮飲 饼餅 馆館 马馬 驶駛 驹駒 驿驛 骊驪 鱼魚 鸥鷗 鹊鵲 鹤鶴 鹭鷺 鹰鷹 龙龍 龟龜'.split(' ').map(pair=>[...pair]));

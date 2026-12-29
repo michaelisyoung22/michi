@@ -134,7 +134,7 @@ const visibleInputs=()=>[...root().querySelectorAll(api.selector)].filter(f=>sho
 function buttons(){
  const items=[...root().querySelectorAll('button,summary,input[type=checkbox],[role=button]')].filter(b=>shown(b)&&caption(b))
  const directional=items.some(b=>act(b).startsWith('ddir:')&&b.getAttribute('aria-pressed')==='true')
- const weight=b=>b.closest('#intent,#matches,.railPicker form')?-5:['next','start','dapply','qconfirm'].includes(act(b))?-3:act(b).startsWith('ddir:')&&!directional?-2:b.closest('#results,#matches,.railPicker form,#intent,.liftCues,.intents,.qactions')?0:
+ const weight=b=>act(b).startsWith('go-')?-8:b.closest('#intent,#matches,.railPicker form')?-5:['next','start','dapply','qconfirm'].includes(act(b))?-3:act(b).startsWith('ddir:')&&!directional?-2:b.closest('#results,#matches,.railPicker form,#intent,.liftCues,.intents,.qactions')?0:
   /^(qlift|next|start|dapply|qconfirm|qline:.*|qout:.*|dline:.*|ddir:.*)$/.test(act(b))?1:2
  return items.sort((a,b)=>weight(a)-weight(b))
 }

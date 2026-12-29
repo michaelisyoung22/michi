@@ -6,7 +6,10 @@ with sync_playwright() as p:
   t=b.new_page(viewport={'width':320 if lang else 390,'height':812},service_workers='block',color_scheme='dark' if lang%2==0 else 'light')
   t.set_default_timeout(15000)
   def tap(k):t.locator('[data-act="'+k+'"]:visible').first.click()
-  t.goto(sys.argv[1]);tap('lang'+str(lang))
+  t.goto(sys.argv[1])
+  from entry_test import open_search
+  open_search(t)
+  tap('lang'+str(lang))
   t.locator('input[type=search]').fill('M17');t.locator('#results button').first.click()
   tap('transfer')
   assert t.locator('#intent .transferList button').count()==7

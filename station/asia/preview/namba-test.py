@@ -7,7 +7,10 @@ with sync_playwright() as pw:
  t.on('pageerror',lambda e:errors.append(str(e)))
  t.set_default_timeout(16000)
  def tap(a):t.locator('[data-act="'+a+'"]:visible').first.click()
- t.goto(sys.argv[1]);tap('lang1')
+ t.goto(sys.argv[1])
+ from entry_test import open_search
+ open_search(t)
+ tap('lang1')
  t.locator('input[type=search]').fill('오사카난바')
  t.locator('#results button').filter(has_text='Kintetsu').first.click()
  tap('transfer')

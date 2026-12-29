@@ -8,7 +8,10 @@ with sync_playwright() as pw:
   errors=[]
   t.on('pageerror',lambda e:errors.append(str(e)))
   def tap(a):t.locator('[data-act="'+a+'"]:visible').first.click()
-  t.goto(sys.argv[1]);tap('lang'+str(lang))
+  t.goto(sys.argv[1])
+  from entry_test import open_search
+  open_search(t)
+  tap('lang'+str(lang))
   t.locator('input[type=search]').fill('M17');t.locator('#results button').first.click()
   tap('transfer');tap('plan2');tap('start')
   t.locator('#district summary').click()

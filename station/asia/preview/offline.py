@@ -10,6 +10,8 @@ with sync_playwright() as p:
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.goto(url)
+    from entry_test import open_search
+    open_search(page)
     page.wait_for_function('navigator.serviceWorker.controller?.scriptURL === new URL("sw.js",location.href).href')
     assert page.evaluate('(async()=> (await navigator.serviceWorker.ready).scope)()') == url
     assert not page.evaluate('navigator.serviceWorker.getRegistration("../").then(Boolean)')

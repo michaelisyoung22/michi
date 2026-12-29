@@ -11,7 +11,10 @@ with sync_playwright() as pw:
  def pick(name):
   page.locator('input[type=search]').fill(name)
   page.locator('#results button').first.tap()
- page.goto(sys.argv[1]);tap('lang1')
+ page.goto(sys.argv[1])
+ from entry_test import open_search
+ open_search(page)
+ tap('lang1')
  for code,intent,choice,kind in [('M08','out','plan0','projected'),('M17','transfer','plan2','projected'),('M16','out',None,'sequence'),('M20','transfer',None,'sequence'),('Hakata','transfer','plan1','diagram'),('ADM','transfer','plan0','diagram')]:
   pick(code);tap(intent)
   if code=='M20':

@@ -7,7 +7,10 @@ with sync_playwright() as p:
   t.set_default_timeout(12000)
   errors=[]
   t.on('pageerror',lambda e:errors.append(str(e)))
-  t.goto(sys.argv[1]);t.locator('[data-act=lang'+str(lang)+']').click()
+  t.goto(sys.argv[1])
+  from entry_test import open_search
+  open_search(t)
+  t.locator('[data-act=lang'+str(lang)+']').click()
   t.locator('input[type=search]').fill(key)
   t.locator('#results button').first.click()
   t.locator('.railPicker summary').first.click()

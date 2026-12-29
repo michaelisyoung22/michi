@@ -6,6 +6,8 @@ with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path='/usr/bin/chromium')
  t=b.new_page(viewport=dict(width=320,height=568),service_workers='block',reduced_motion='reduce')
  t.goto(base)
+ from entry_test import open_search
+ open_search(t)
  t.set_default_timeout(15000)
  errors=[]
  t.on('pageerror',lambda e: errors.append(str(e)))

@@ -7,6 +7,8 @@ with sync_playwright() as pw:
   t=b.new_page(viewport={'width':360,'height':800},has_touch=True)
   t.set_default_timeout(9000)
   t.goto(url)
+  from entry_test import open_search
+  open_search(t)
   t.locator('[data-act=lang1]').tap()
   t.locator('input').fill(q)
   t.locator('#results .row').first.tap()

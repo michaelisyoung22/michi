@@ -8,6 +8,8 @@ with sync_playwright() as pw:
  errors=[]
  t.on('pageerror',lambda e:errors.append(str(e)))
  t.goto(sys.argv[1])
+ from entry_test import open_search
+ open_search(t)
  def tap(a):t.locator('[data-act="'+a+'"]').first.click()
  tap('lang1')
  for code in ['M08','M17','G01','M25']:

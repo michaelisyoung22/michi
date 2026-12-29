@@ -5,6 +5,8 @@ with sync_playwright() as pw:
  t=b.new_page(viewport={'width':320,'height':700})
  t.set_default_timeout(20000)
  t.goto(sys.argv[1])
+ from entry_test import open_search
+ open_search(t)
  t.locator('[data-act=lang1]').click()
  field=t.locator('input[type=search]')
  for query in ['Singapore','Changi Airport','CG2','Marina Bay Sands']:

@@ -13,6 +13,8 @@ with sync_playwright() as p:
    d.accept()
   t.on('dialog',answer)
   t.goto(url)
+  from entry_test import open_search
+  open_search(t)
   t.locator('[data-act=lang1]').click()
   t.locator('[data-act=gps]').click()
   if valid:

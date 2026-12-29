@@ -16,6 +16,8 @@ with sync_playwright() as pw:
  t.on('pageerror',lambda e:errors.append(str(e)))
  t.on('request',lambda r:traffic.append((r.method,r.url)))
  t.goto(sys.argv[1])
+ from entry_test import open_search
+ open_search(t)
  t.wait_for_function('!!navigator.serviceWorker.controller')
  def tap(a):t.locator('[data-act="'+a+'"]').first.click()
  tap('lang1');tap('scan')

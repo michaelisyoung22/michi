@@ -1,5 +1,14 @@
 'use strict';
 const $=s=>document.querySelector(s),modal=$('#modal'),paper=$('#paper'),scene=$('#scene'),smallScreen=()=>matchMedia('(max-width:760px)').matches;
+// Seed only missing lists, without changing the standalone app's data.
+if(routeParams?.has('korea')){
+ for(const key of ['saved','recent']){
+  try{
+   const previous=JSON.parse(localStorage.getItem('michi-station-'+key))
+   if(Array.isArray(previous)&&getLocal(key,null)===null)putLocal(key,previous.filter(id=>typeof id==='string'&&Object.hasOwn(S,id)))
+  }catch{}
+ }
+}
 let state={id:Y,from:'6',exit:'6',tab:'exits',view:'indoor',img:0,easy:getLocal('easy',true),dest:'0317',poi:null,destinationPOI:null,full:false,expanded:false,night:getLocal('night',false),reduce:getLocal('reduce',matchMedia('(prefers-reduced-motion: reduce)').matches),voice:getLocal('voice',false),saved:getLocal('saved',[]),recent:getLocal('recent',[]),step:0,guiding:false,gps:null};
 let following=false;
 let timers={},currentModal='',searchKind='station',searchFilter='all',searchVal='',geoId=null,graphic,position={scale:1,x:0,y:0},mapSignature='';
@@ -1058,6 +1067,14 @@ function launch14(install){
  change.onclick=()=>{const val=$('#query14')?.value||'';root.remove();language15(install,val,true)};
  article.insertBefore(change,box);
  if(!install){
+  const switcher=document.createElement('button')
+  switcher.className='regionSwitch'
+  switcher.textContent=['한국','South Korea','韓国','韩国','韓國'][lang]+' ⌄'
+  switcher.setAttribute('aria-label',['나라 변경','Change country','国・地域を変更','切换国家或地区','切換國家或地區'][lang])
+  switcher.onclick=()=>location.assign('./preview/')
+  change.before(switcher)
+ }
+ if(!install){
   document.title='Michi · '+t('search');
   box.innerHTML='<label>'+icon('search',24)+'<input type="search" enterkeyhint="search" autocomplete="off" id="query14" aria-label="'+esc(t('search'))+'" placeholder="'+esc(t('search'))+'"></label><div hidden id="filters"></div><div id="results" aria-live="polite"></div>';
   box.insertAdjacentHTML('beforeend',MichiAccess.visitor([1,0,2,3,4][lang]))
@@ -1088,7 +1105,7 @@ if(p14.has('install'))launch14(true);
 else if(S[p14.get('gtx')||p14.get('station')]||/^(lift|stairs|escalator|turn|right|street|exit6|outside)$/.test(p14.get('michi'))){routeExample();render(true);
 if(p14.get('quick')==='1'&&!state.guiding)quickHome();
 if(p14.get('live')==='1'&&/^[1-8]$/.test(state.from))requestLive12()}
-else if(locales.includes(getLocal('language','')))launch14(false);
+else if(p14.has('ui')||locales.includes(getLocal('language','')))launch14(false);
 else language15();
 
 function streetCheckTitle(){

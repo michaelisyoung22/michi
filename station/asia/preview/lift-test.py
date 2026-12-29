@@ -7,7 +7,10 @@ with sync_playwright() as p:
  errors=[]
  t.on('pageerror',lambda e:errors.append(str(e)))
  def tap(a): t.locator('[data-act="'+a+'"]:visible').first.tap()
- t.goto(sys.argv[1]);tap('lang1')
+ t.goto(sys.argv[1])
+ from entry_test import open_search
+ open_search(t)
+ tap('lang1')
  for code in ['M17','M08','CEN','M16','ADM','DIS']:
   t.locator('input[type=search]').fill(code)
   t.locator('#results button').first.tap()

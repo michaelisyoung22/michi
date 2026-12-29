@@ -7,6 +7,8 @@ with sync_playwright() as pw:
  errors=[]
  t.on('pageerror',lambda err:errors.append(str(err)))
  t.goto(sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:3440/station/asia/preview/')
+ from entry_test import open_search
+ open_search(t)
  def tap(a):t.locator('[data-act="'+a+'"]').first.click()
  tap('lang1')
  t.locator('input[type=search]').fill('긴테쓰 교토')

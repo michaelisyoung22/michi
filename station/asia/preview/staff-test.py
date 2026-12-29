@@ -7,6 +7,8 @@ with sync_playwright() as pw:
  t.set_default_timeout(20000)
  t.add_init_script("Object.defineProperty(navigator,'wakeLock',{value:undefined});Object.defineProperty(navigator,'vibrate',{value:undefined})")
  t.goto(url)
+ from entry_test import open_search
+ open_search(t)
  def tap(a):t.locator('[data-act="'+a+'"]').first.click()
  tap('lang1')
  for query,lang,term in [('CEN','zh-Hant','升降機')]:

@@ -10,6 +10,8 @@ with sync_playwright() as p:
    errs=[]
    t.on('pageerror',lambda e:errs.append(str(e)))
    t.goto(base+('asia/preview/' if asia else '') + ('' if look=='glass' else '?look='+look))
+   from entry_test import open_search
+   if asia: open_search(t)
    assert t.locator('html').get_attribute('data-look')==look
    t.locator('[data-act=lang1]' if asia else '#pick0').click()
    def shot(n):

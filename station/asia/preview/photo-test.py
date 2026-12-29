@@ -11,6 +11,8 @@ with sync_playwright() as p:
  t=b.new_page()
  t.on('pageerror',lambda e:print('error',e))
  t.goto(sys.argv[1] if len(sys.argv)>1 else 'http://localhost:3000/asia/preview/')
+ from entry_test import open_search
+ open_search(t)
  t.locator('[data-act=lang1]').click()
  t.locator('[data-act=scan]').click()
  t.locator('input[type=file]').set_input_files({'name':'sign.png','mimeType':'image/png','buffer':buf.getvalue()})

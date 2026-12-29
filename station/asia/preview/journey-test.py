@@ -23,6 +23,8 @@ with sync_playwright() as p:
   t.screenshot(path='/tmp/asia'+str(k)+'.png')
   assert t.evaluate('document.documentElement.scrollWidth<=innerWidth'),k
  t.goto(base)
+ from entry_test import open_search
+ open_search(t)
  tap('lang1')
  photo(0)
  pick('M08')
