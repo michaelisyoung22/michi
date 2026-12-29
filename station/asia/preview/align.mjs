@@ -5,6 +5,11 @@ import {sign} from './signs.mjs'
 export function alignment(row,plan){
  if(row.country!=='JP'||!plan?.steps)return []
  const s=plan.steps
+ if(plan.stopAtLift&&row.operator==='Tokyo Metro'&&s.length===2){
+  const ids=row.code==='M17'&&s[0]==='丸ノ内線 ホーム（中央）'?['tokyoApproach','tLift']:
+    row.code==='M08'&&s[0]==='丸ノ内線 ホーム（池袋寄り）'?['shinjukuApproach','sLift']:[]
+  return ids.map((id,i)=>({i,id,label:s[i],lines:anchors[id].lines}))
+ }
  const labels={
   '東京/Tokyo Metro':{'丸ノ内線 ホーム（中央）':'tokyo','エレベーターで B1F へ':'tLift','東京メトロ中央改札を出る':'metroGate','JR線の案内に従う':'toJR','JR丸の内地下中央口':'jrGate','M10 出入口（オアゾ内 5:10～終車時）':'m10'},
   '新宿/Tokyo Metro':{'丸ノ内線 ホーム（池袋寄り）':'shinjuku','東改札':'mEast','B12a 出入口':'b12','メトロプロムナード 東改札付近':'promenade'},
@@ -44,15 +49,26 @@ export function overlay(canvas,points,step){
   const all=coords.map(p=>p[i])
   return (Math.max(...all)+Math.min(...all))/2
  })
- const radius=Math.max(58,...coords.map(([e,n])=>Math.hypot(e-center[0],n-center[1])))
+ const approach=points[0]?.id.endsWith("Approach")
+ const radius=Math.max(approach?9:58,...coords.map(([e,n])=>Math.hypot(e-center[0],n-center[1])))
  function draw(angle,k,x,y,overview){
   let direction
   const c=Math.cos(angle),s=Math.sin(angle)
   ctx.clearRect(0,0,760,680)
   ctx.lineCap=ctx.lineJoin='round'
+  if(approach){
+   const path=points[0].lines[0]
+   const pixels=path.map(([e,n])=>[380*(1+x+(e*c-n*s)*k),340*(1-y-1.117647*.70*(e*s+n*c)*k)])
+   ctx.save()
+   ctx.beginPath()
+   for(const p of pixels)ctx.lineTo(...p)
+   ctx.lineWidth=26;ctx.strokeStyle='white';ctx.stroke()
+   ctx.lineWidth=17;ctx.strokeStyle='#145ff1';ctx.stroke()
+   ctx.restore()
+  }
   for(const p of ordered){
    const active=p.i===step
-   const color=active?'#ffec59':'#54f4ff'
+   const color=active?'#ffec59':approach?'#1764ff':'#54f4ff'
    let mark
    for(const line of p.lines){
     ctx.beginPath()
@@ -76,6 +92,7 @@ export function overlay(canvas,points,step){
      }
      mark=projected.at(-1)
     }
+    if(approach&&line.length>1){mark=projected[0];continue}
     ctx.lineWidth=active?19:12;ctx.strokeStyle='#061b39';ctx.stroke()
     ctx.lineWidth=active?11:5;ctx.strokeStyle=color;ctx.stroke()
     if(line.length===1){ctx.fillStyle=color;ctx.fill()}

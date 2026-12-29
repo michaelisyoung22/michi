@@ -109,6 +109,46 @@ function changeLiftAvailability(restore){
  render(true)
  quickLift()
 }
+// Oblique door strip. Positions represent door order only, never a surveyed
+// distance or a sideways turn to a lift. Mirror only with confirmed facing.
+function quickDoorModel(canvas,start,here,end,facing){
+ const ctx=canvas.getContext('2d')
+ if(!ctx)return
+ const step=Math.sign(end-start)||1,span=Math.abs(end-start)
+ const index=Math.max(0,(here-start)*step)
+ const first=Math.max(0,Math.min(index-1,span-4)),last=Math.min(span,first+4)
+ const dx=Math.min(123,460/Math.max(1,last-first)),dir=facing*step||1
+ const pos=i=>[(i-(last+first)/2)*dx*dir+320,130-(i-(last+first)/2)*dx*.22*dir]
+ const shape=(p,color)=>{
+  ctx.beginPath();for(const q of p)ctx.lineTo(...q)
+  ctx.closePath();ctx.fillStyle=color;ctx.fill()
+ }
+ ctx.fillStyle='#eef0f3';ctx.fillRect(0,0,640,240)
+ for(let i=first;i<=last;i++){
+  const [x,y]=pos(i)
+  const active=i===index,goal=i===span
+  const shade=active?'#0958d7':goal?'#ffce49':'#fdfdff'
+  shape([[x-51,y+9],[x+51,y-13],[x+81,y+48],[x-21,y+71]],'#b8bfc9')
+  shape([[x-51,y],[x+51,y-22],[x+81,y+39],[x-21,y+62]],'#fff')
+  shape([[x-50,y],[x-50,y-54],[x-39,y-61],[x-39,y-6]],'#969eab')
+  shape([[x-39,y-6],[x-39,y-61],[x+48,y-80],[x+48,y-25]],shade)
+  ctx.save();ctx.translate(x+4,y-31);ctx.transform(1,-.22,0,1,0,0)
+  ctx.fillStyle=active?'white':'#162742';ctx.textAlign='center';ctx.font='bold 30px system-ui'
+  ctx.fillText(doorLabel(start+i*step),0,0);ctx.restore()
+ }
+ ctx.lineCap='round';ctx.lineWidth=12;ctx.strokeStyle='#1467ff'
+ ctx.beginPath()
+ for(let i=index;i<=last;i++){const [x,y]=pos(i);ctx.lineTo(x+12,y+23)}
+ ctx.stroke()
+ for(const i of [index,span]){
+  if(i>last)continue
+  const [x,y]=pos(i)
+  ctx.fillStyle=i===span?'#192d48':'#1764ff'
+  ctx.beginPath();ctx.arc(x+12,y+23,19,0,Math.PI*2);ctx.fill()
+  ctx.strokeStyle='white';ctx.lineWidth=4;ctx.stroke()
+  if(i===span){ctx.fillStyle='#ffdc58';ctx.font='bold 27px system-ui';ctx.textAlign='center';ctx.fillText('⇅',x+12,y+32)}
+ }
+}
 function quickLift(position=0,history=null){
  const o=calcOrigin(),valid=canFollowLift(o)
  const start=history?.start??o.index
@@ -160,6 +200,7 @@ function quickLift(position=0,history=null){
  <h3>${valid?esc(done?doorName(current):current+' → '+target):t('unconfirmed')}</h3>
  <p>${esc(review?reviewing:valid?action:doorSupport())}</p>
  ${omitted?'<small class="liftExcluded">'+esc(excluded)+'<br>'+esc(caution)+'</small>':''}
+ ${valid&&o.facing?'<canvas aria-hidden="true" class="quickDoors" width="640" height="240" style="display:block;width:100%;border-radius:16px"></canvas><small>'+tr('문 번호 순서 예시 · 실측 아님','Door order · not to scale','ドア番号順・縮尺は概略','门号顺序示意')+'</small>':''}
  ${sequence?'<div class="doorTrail">'+esc(sequence)+'</div>':''}
  ${valid&&done&&!omitted?'<p>'+esc([levels,o.equipment?.[2]?unitName()+' '+o.equipment[2]:''].filter(Boolean).join(' · '))+'</p><small>'+note+'</small>':''}</section>
  ${valid&&!done?bt('qconfirm',icon(review?'chevron-right':'check',20)+esc(review?t('next'):label),'qaction'):''}
@@ -169,6 +210,8 @@ function quickLift(position=0,history=null){
  ${liftCue?bt('qprevious',icon('chevron-left',18)+t('prev'),'qoption'):''}
  ${bt('equipment',t('lift')+' · '+tr('번호와 층','IDs and floors','番号・階','编号和楼层'),'qoption')}${bt('quick',tr('간편 안내','Quick guide','かんたん案内','简明指引'),'qoption')}</div>`)
  modal.querySelector('.liftCues').dataset.read=read
+ const strip=modal.querySelector(".quickDoors")
+ if(strip)quickDoorModel(strip,start,here,o.end,o.facing)
  announce(read)
 }
 function quickBegin(){

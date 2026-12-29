@@ -9,7 +9,7 @@ const rise=(line,h)=>line.map(([x,y])=>[x,y,h])
 const smooth=t=>t*t*(3-2*t)
 export function trajectory(r,parts){
  const s=r.steps
- if(!s?.length||s.length<2||!['東京','新宿','渋谷','池袋','大阪','梅田','なんば','大阪難波','京都','博多','中環','香港','金鐘','尖沙咀','尖東'].includes(r.local))return
+ if(!s?.length||s.length<2||!r.stopAtLift&&!['東京','新宿','渋谷','池袋','大阪','梅田','なんば','大阪難波','京都','博多','中環','香港','金鐘','尖沙咀','尖東'].includes(r.local))return
  let runs=[],mapped=0
  const a=anchors
  // OSM footway nodes in the same ENU frame as the PLATEAU layer.
@@ -27,8 +27,17 @@ export function trajectory(r,parts){
   mapped=2 // The west gate is disconnected. End at the last passage node.
  }
  // Unsurveyed itineraries show the operator's sequence. No invented turns.
- const diagram=floorLinks(r)
+ const diagram=!r.stopAtLift&&floorLinks(r)
  if(diagram)runs=diagram
+ if(r.stopAtLift&&r.operator==='Tokyo Metro'&&s.length===2){
+  const line=r.code==='M17'&&s[0]==='丸ノ内線 ホーム（中央）'?a.tokyoApproach:
+    r.code==='M08'&&s[0]==='丸ノ内線 ホーム（池袋寄り）'?a.shinjukuApproach:null
+  if(line){
+   const points=rise(line.lines[0],0),last=points.pop()
+   points.push(mix(points.at(-1),last,.45))
+   runs=[points,[last]];mapped=2
+  }
+ }
  if(!mapped&&!diagram){
   let x=0,y=-6,z=0,yaw=0
   runs=s.map((label,i)=>{
@@ -81,82 +90,7 @@ export function trajectory(r,parts){
  return {path,stops,at,position,length,mapped,diagram:!!diagram}
 }
 
-export function ribbon(ctx,route,r,parts,cues,pos,lang){
- const {at,length,stops,position}=route
- const d=position(pos),i=Math.min(stops.length-2,Math.floor(pos))
- const here=at(d),[cx,cy,cz]=here
- const before=at(d-4),after=at(d+6)
- const theta=Math.atan2(after[0]-before[0],after[1]-before[1])
- const c=Math.cos(theta),s=Math.sin(theta)
- const proj=([x,y,z])=>{
-  const side=(x-cx)*c-(y-cy)*s
-  const ahead=(x-cx)*s+(y-cy)*c
-  const k=410/Math.max(3,9+ahead)
-  return [320+side*k,107+(3.65+(cz-z)*.62)*k,k]
- }
- const grad=ctx.createLinearGradient(0,0,0,400)
- grad.addColorStop(0,'#101e37');grad.addColorStop(1,'#254868')
- ctx.fillStyle=grad;ctx.fillRect(0,0,640,400)
- function stroke(points,col,w){
-  ctx.beginPath()
-  points.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y))
-  ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke()
- }
- ctx.save();ctx.beginPath();ctx.rect(0,68,640,332);ctx.clip()
- ctx.lineCap=ctx.lineJoin='round'
- const ds=[Math.max(0,d-3),d,Math.min(length,d+42)]
- for(const p of route.path)if(p.d>ds[0]&&p.d<ds[2])ds.push(p.d)
- for(let u=ds[0];u<ds[2];u+=.45)ds.push(u)
- ds.sort((a,b)=>a-b)
- const vertices=ds.map(at),screen=vertices.map(proj)
- for(let layer=0;layer<4;layer++){
-  for(let j=ds.length-1;j>0;j--){
-   const p=screen[j-1],q=screen[j]
-   const vertical=vertices[j-1][2]!==vertices[j][2]
-   const size=Math.min(66,p[2])
-   const color=['#0b1e35','#92aabe',vertical?'#20476e':'#dae6ef',ds[j]<=d?'#7593ad':vertical?'#ffcf44':'#1261ef'][layer]
-   const dy=layer?0:size*.18
-   stroke([[p[0],p[1]+dy],[q[0],q[1]+dy]],color,size*[2.3,2.3,2.05,.61][layer])
-  }
- }
- for(let u=Math.ceil((d+1)/2)*2;u<Math.min(d+20,length);u+=2){
-  const p=proj(at(u)),q=proj(at(u+.1))
-  const a=Math.atan2(q[1]-p[1],q[0]-p[0]),k=p[2]*.17
-  ctx.save();ctx.translate(p[0],p[1]);ctx.rotate(a)
-  stroke([[-k,k],[0,0],[-k,-k]],'#fff',Math.max(1,k*.36));ctx.restore()
- }
- for(let j=stops.length-1;j>=1;j--){
-  if(stops[j]<d-1||stops[j]>d+40)continue
-  const [u,v,k]=proj(at(stops[j])),kind=parts[j-1].kind
-  if(kind==='gate'||kind==='platform'||kind==='lift'){
-   for(const side of [-1,1]){
-    const w=k*(kind==='platform'?.16:.32),h=k*(kind==='gate'?1:1.75)
-    const x=u+side*k*(kind==='platform'?1.08:.89)-w/2
-    ctx.fillStyle='#566f89';ctx.fillRect(x,v-h,w,h)
-    ctx.fillStyle=cues[j-1].lines[0]?.color||'#66e1ff';ctx.fillRect(x,v-h,w,h*.25)
-   }
-  }
-  if(j===i+1){
-   const yy=Math.max(93,v-48)
-   stroke([[u,v],[u,yy]],'#ffda51',3)
-   ctx.beginPath();ctx.arc(u,yy,18,0,Math.PI*2);ctx.fillStyle='#ffda51';ctx.fill()
-   ctx.fillStyle='#0e2240';ctx.font='bold 21px system-ui';ctx.textAlign='center';ctx.fillText(j,u,yy+7)
-  }
- }
- ctx.restore()
- const [x,y]=proj(here)
- ctx.beginPath();ctx.moveTo(x,y-21);ctx.lineTo(x+19,y+16);ctx.lineTo(x,y+9);ctx.lineTo(x-19,y+16);ctx.closePath()
- ctx.fillStyle='#1764ff';ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=4;ctx.stroke()
- ctx.textAlign='center';ctx.fillStyle='white';ctx.font='bold 23px system-ui'
- ctx.fillText([r.local,cues[i].floor,sign(r.steps[i],lang)].filter(Boolean).join(' · '),320,40,600)
- ctx.fillStyle='#101f35';ctx.fillRect(0,340,640,60)
- const gap=586/(stops.length-2)
- for(let j=0;j<stops.length-1;j++){
-  ctx.fillStyle=i===j?'#ffda51':j<i?'#60baff':'#70859e'
-  ctx.beginPath();ctx.arc(27+j*gap,370,15,0,Math.PI*2);ctx.fill()
-  ctx.fillStyle='#0c1f37';ctx.font='bold 17px system-ui';ctx.fillText(j+1,27+j*gap,376)
- }
-}
+export {relief as ribbon} from './relief.mjs'
 
 // First-person projection. The camera travels along the polyline, including the
 // vertical part of a lift. Render only one deck, with a cabin during the change.
@@ -301,6 +235,40 @@ export function travel(ctx,route,r,parts,cues,pos,lang){
   }
   rect('#14263b',x-.76,2.35,1.52,.29,z)
  }
+ if(r.stopAtLift){
+  // The camera stops outside the doors. The cabin never opens or changes level.
+  const [x,y,depth]=world(at(route.length))
+  const z=depth+3.98
+  if(depth>=0&&depth<22){
+   const metal=ctx.createLinearGradient(project([x-.8,0,z])[0],0,project([x+.8,0,z])[0],0)
+   for(const [k,col] of [[0,'#82919e'],[.23,'#dce3ec'],[.51,'#9daab6'],[.88,'#e9edf0'],[1,'#9ca9b8']])metal.addColorStop(k,col)
+   const back=ctx.createLinearGradient(0,48,0,350)
+   back.addColorStop(0,'#b2b9c1');back.addColorStop(.5,'#f6f6f4');back.addColorStop(1,'#b6bfc6')
+   rect(back,x-16,y,32,3.55,z+.25)
+   rect('#566270',x-16,y,32,.13,z+.18)
+   rect(color,x-16,y+2.36,32,.12,z+.18)
+   for(let k=-8;k<=8;k++)rect('#78899b50',x+k*1.32,y+.14,.014,3.32,z+.19)
+   for(const side of [-1,1]){
+    const u=x+side*2.65
+    rect('#8c97a3',u-.22,y,.48,3.52,z-.24)
+    rect('#e5e8ea',u-.18,y+.15,.34,3.34,z-.29)
+    rect(color,u-.22,y+2.31,.48,.2,z-.3)
+    rect('#fffefa',u-.52,y+3.06,1.04,.09,z-.3)
+   }
+   poly('#1b2e4330',[[x-1.27,y,z],[x+1.26,y,z],[x+1.03,y,z-.4],[x-1.62,y,z-.4]])
+   rect('#697683',x-1.26,y,2.52,2.85,z+.08)
+   rect('#f1f2f4',x-1.21,y+.04,2.42,2.81,z+.05)
+   rect('#273748',x-.88,y,1.76,2.35,z)
+   for(const side of [-1,1])rect(metal,x+(side<0?-.81:.01),y+.03,.80,2.23,z-.03)
+   rect('#18324b',x-.83,y+2.39,1.66,.35,z)
+   rect('#34495f',x+.97,y+.93,.16,.35,z)
+   const [u,v]=project([x,y+2.48,z])
+   ctx.textAlign='center';ctx.fillStyle='white';ctx.font='bold '+Math.max(9,72/z)+'px system-ui'
+   ctx.fillText('⇅  '+r.steps.at(-1),u,v,510/z)
+   const [bx,by]=project([x+1.05,y+1.1,z])
+   ctx.beginPath();ctx.arc(bx,by,13/z,0,Math.PI*2);ctx.fillStyle='#ffcb49';ctx.fill()
+  }
+ }
  if(lift){
   const [a,b]=lift,t=(d-a.d)/(b.d-a.d)
   const opacity=Math.min(1,t*6,(1-t)*6)
@@ -318,7 +286,7 @@ export function travel(ctx,route,r,parts,cues,pos,lang){
  ctx.fillStyle='#091831ed';ctx.fillRect(0,0,640,57)
  ctx.fillStyle=color;ctx.fillRect(0,53,640,4)
  ctx.fillStyle='#fff';ctx.font='bold 23px system-ui';ctx.textAlign='center'
- ctx.fillText([step+1,r.local,cues[step].floor,sign(r.steps[step],lang)].filter(Boolean).join(' · '),320,36,608)
+ ctx.fillText([step+1,r.local,r.steps[step].startsWith(cues[step].floor)?"":cues[step].floor,sign(r.steps[step],lang)].filter(Boolean).join(' · '),320,36,608)
  ctx.fillStyle='#0c2036';ctx.fillRect(0,391,640,9)
  ctx.fillStyle='#4da9ff';ctx.fillRect(0,391,640*d/route.length,9)
 }

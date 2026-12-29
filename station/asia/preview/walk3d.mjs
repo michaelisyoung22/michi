@@ -10,6 +10,7 @@ const ease = x => clamp(x)**2 * (3-2*clamp(x))
 const level=f=>/^B?\d+F$/.test(f)?parseInt(f.replace('B','-')):NaN
 export function segment(station,i){
   const s=station.steps[i], levels=station.floors||[]
+  if(station.stopAtLift&&i===station.steps.length-1)return {kind:"entrance",turn:0,vertical:0}
   const from=levels[i-1],to=levels[i]||levels[i+1]
   const delta=level(to)-level(from)
   const vertical=Number.isFinite(delta)?Math.sign(delta):/上へ|上がる/.test(s)?1:/下へ|下りる|下る/.test(s)?-1:0
@@ -312,7 +313,8 @@ function scene(ctx, station, i, t, clue, part) {
       face('#f8fdff',-.36,2.32,.72,.08,z)
       if(t>.58&&t<.76&&z>.15){
         const levels=station.floors||[]
-        const from=levels[i-1],to=levels[i]||levels[i+1]
+        if(station.stopAtLift&&i===station.steps.length-1)return {kind:"entrance",turn:0,vertical:0}
+  const from=levels[i-1],to=levels[i]||levels[i+1]
         const numeric=f=>/^B?\d+F$/.test(f)?parseInt(f.replace('B','-')):NaN
         const delta=numeric(to)-numeric(from)
         const direction=Math.sign(delta)||part.vertical
@@ -463,9 +465,9 @@ export function walk3d(container, station, step=0, lang=0) {
     mode.setAttribute('aria-label',txt('3D view','3D 보기 방식','3D表示','三维视图','立體檢視'))
     mode.add(new Option(txt('Continuous 3D preview','연속 3D 미리보기','連続3Dプレビュー','连续三维预览','連續立體預覽'),'travel'))
     mode.add(new Option(route.mapped?txt('3D path','연속 3D 경로','3D経路','三维路线','立體路線'):txt('3D sequence','연속 3D 순서도','3D順路図','三维顺序图','立體順序圖'),'path'))
-    mode.add(new Option(txt('Facility details','시설 상세 보기','設備の詳細','设施详情','設施詳情'),'detail'))
+    if(!station.stopAtLift)mode.add(new Option(txt('Facility details','시설 상세 보기','設備の詳細','设施详情','設施詳情'),'detail'))
     mode.style.cssText='width:100%;min-height:44px;font:inherit;border-radius:14px;padding:8px'
-    mode.value=continuous?(route.mapped||route.diagram?'travel':'path'):'detail'
+    mode.value=continuous?(station.stopAtLift?'path':route.mapped||route.diagram?'travel':'path'):'detail'
     container.insertBefore(mode,info)
     configure()
     mode.onchange=()=>{stop();configure();pos=Math.min(pos,limit);previous=-1;render()}

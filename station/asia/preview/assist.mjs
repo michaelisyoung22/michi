@@ -78,7 +78,7 @@ function cueKind(s,last){
  if(/右へ|右折/.test(s))return 'right'
  if(/直進/.test(s))return 'straight'
  if(/渡る/.test(s))return 'cross'
- if(/エレベーター|リフト/.test(s))return 'lift'
+ if(/エレベーター|リフト|升降機/.test(s))return 'lift'
  if(/エスカレーター/.test(s))return 'stairs'
  if(/Unpaid area|改札外/.test(s))return 'unpaid'
  if(/乗車券/.test(s))return 'ticket'

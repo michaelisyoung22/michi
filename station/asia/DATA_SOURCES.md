@@ -1,3 +1,6 @@
+# 17p · 프리뷰 캐시 22
+일본은 기존 운영사별 경로에서 첫 승강기 앞까지 분리했다. 홍콩은 MTR 공개 Station layout PDF 19개에서 같은 층 승강기 기호와 표지를 대조했다. 도면은 링크만 제공한다. DIS 도면은 A 출구 부근 교체 공사를 표시하므로 직원 문의만 제공한다. 도면은 현재 공사 여부를 보장하지 않는다. 출처와 위치 단서는 LIFT_COVERAGE.csv, 생성 명령은 node preview/lift-coverage.mjs다. 홍콩 도면 열차 기호는 도면 안에서 대조하며 현장 표지로 단정하지 않는다.
+
 # 해외 프리뷰 17
 [JR 서일본 하루카 시간표](https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/pdf/haruka_timetable.pdf) 2026-03-14 개정판에서 평일과 휴일의 교토~간사이공항 정차 순서만 수동 대조했다. 연장 구간과 실시간 운행은 포함하지 않는다.
 

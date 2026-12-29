@@ -54,7 +54,7 @@ signs.set('Terminal 2 · Level 3', ['Terminal 2 · Level 3', '제2터미널 3층
 signs.set('Link bridge', ['Link bridge', '연결 보행교', '連絡橋', '连接天桥', '連接天橋'])
 
 export function sign(raw, lang) {
-  return signs.get(raw)?.[lang] ?? raw
+  return signs.get(raw)?.[lang] ?? mtrSign(raw,lang)
 }
 
 // Additional operator and destination routes
@@ -343,3 +343,17 @@ jp('七隈線連絡通路 B4F','B4 · Nanakuma Line transfer passage','지하 4�
 jp('動く歩道 B4F','B4 · Moving walkway landmark','지하 4층 무빙워크 표지 확인','地下4层 留意自动步道','地庫4樓 留意自動行人道')
 jp('七隈線改札口付近 B4F','B4 · Near Nanakuma gate · stay inside','지하 4층 나나쿠마선 개찰구 부근 · 나가지 마세요','地下4层 七隈线检票口附近，不出站','地庫4樓 七隈線閘口附近，請勿出閘')
 jp('七隈線 ホーム B5F','B5 · Nanakuma Line platform','지하 5층 나나쿠마선 승강장','地下5层 七隈线站台','地庫5樓 七隈線月台')
+
+for(const letter of 'ABCDEFN')jp(letter+' エレベーター','Lift '+letter,letter+' 승강기',letter+' 电梯',letter+' 升降機')
+jp('階段右のエレベーター','Lift to the right of the stairs','계단 오른쪽 승강기','楼梯右侧电梯','樓梯右側升降機')
+jp('後方のエレベーター','Lift at the rear','뒤쪽 승강기','后方电梯','後方升降機')
+jp('前方のエレベーター','Lift at the front','앞쪽 승강기','前方电梯','前方升降機')
+const mtrWords=[
+ ['月台','Platform','승강장','ホーム','站台'],['大堂','Concourse','대합실','コンコース','站厅'],
+ ['客務中心','Customer service','고객센터','案内所','客服中心'],['列車圖示','Train icon on map','도면의 열차 기호','図面の列車記号','图中列车标志'],
+ ['洗手間','Toilets','화장실','トイレ','洗手间'],['出口','Exit','출구','出口','出口'],
+ ['升降機','Lift','승강기','エレベーター','电梯']]
+function mtrSign(raw,lang){
+ if(!/^(?:L\d+ · )?月台 |^大堂$|^L\d+$|升降機$/.test(raw)||lang===4)return raw
+ return mtrWords.reduce((s,words)=>s.replace(words[0],words[1+lang]),raw)
+}

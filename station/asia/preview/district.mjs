@@ -56,24 +56,32 @@ function viewer(canvas,buf,points,step){
   gl.deleteShader(shader)
  }
  add(gl.VERTEX_SHADER,`layout(location=0) in vec3 xyz;
- uniform vec4 camera;uniform float scale;out vec3 pos;
+ uniform vec4 camera;uniform float scale;uniform float shadow;out vec3 pos;
  void main(){
   vec3 p=xyz/40.0;
   vec2 v=mat2(camera.x,camera.y,-camera.y,camera.x)*p.xy;
   pos=vec3(v,p.z);
+  // Project contact shadow on a common display plane. Model elevations
+  // remain unchanged in the normal pass.
+  if(shadow>0.0){
+    vec2 offset=vec2(-1.,-1.117647)*clamp(scale*.75,.005,.042);
+    gl_Position=vec4(vec2(v.x,1.117647*(.70*v.y+.714*p.z))*scale+camera.zw+offset,.96,1.);
+    return;
+  }
   gl_Position=vec4(vec2(v.x,1.117647*(0.70*v.y+0.714*p.z))*scale+camera.zw,(v.y*0.714-p.z*0.70)/900.,1.);
  }`)
- add(gl.FRAGMENT_SHADER,`precision highp float;in vec3 pos;uniform vec3 tint;out vec4 color;
+ add(gl.FRAGMENT_SHADER,`precision highp float;in vec3 pos;uniform vec3 tint;uniform float shadow;out vec4 color;
  void main(){
+  if(shadow>0.0){color=vec4(.75,.77,.80,1.);return;}
   vec3 normal=normalize(cross(dFdx(pos),dFdy(pos)));
-  float light=0.59+0.41*abs(dot(normal,normalize(vec3(.35,-.52,.78))));
+  float light=0.55+0.45*abs(dot(normal,normalize(vec3(.35,-.52,.78))));
   color=vec4(light*tint,1.);
  }`)
  gl.linkProgram(program)
  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error()
  gl.useProgram(program)
  gl.enable(gl.DEPTH_TEST)
- gl.clearColor(.046,.093,.17,1)
+ gl.clearColor(.925,.928,.94,1)
  const buffer=gl.createBuffer()
  gl.bindBuffer(gl.ARRAY_BUFFER,buffer)
  gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW)
@@ -96,8 +104,13 @@ function viewer(canvas,buf,points,step){
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
   gl.uniform4f(camera,Math.cos(angle),Math.sin(angle),x,y)
   gl.uniform1f(scale,z*34/base)
+  const shadow=u('shadow')
+  gl.uniform1f(shadow,1)
+  gl.drawArrays(gl.TRIANGLES,0,data.length/3)
+  gl.uniform1f(shadow,0)
+  gl.clear(gl.DEPTH_BUFFER_BIT)
   let first=0
-  for(const [i,col] of [[.16,.65,1],[.82,.93,1],[1,.76,.13],[.39,.81,.81]].entries()){
+  for(const [i,col] of [[.97,.97,.98],[.79,.83,.9],[1,.68,.09],[.38,.61,.83]].entries()){
    gl.uniform3fv(tint,col);gl.drawArrays(gl.TRIANGLES,first,counts[i]);first+=counts[i]
   }
  }
