@@ -148,6 +148,7 @@ export async function attachRail(host,r,rows,lang,speak){
    const found=net.search(input.value)
    for(const s of found.slice(0,10)){
     const item=el('button',[name(s),name(s)!==s.local?s.local:'',[...s.codes].join(' / ')].filter(Boolean).join(' · '),'row')
+    item.dataset.hfStation=name(s);item.dataset.hfDetail=[...s.codes].join(" / ")
     item.type='button';item.onclick=()=>select(s);choices.append(item)
    }
    if(!found.length)info.textContent=missing

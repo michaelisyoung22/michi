@@ -41,6 +41,11 @@ export function search(rows,query,city){
   if(score>=3&&parts.length>1&&parts.every(k=>rank(r,k)<4))score=2
   if(score<4)found.push([r,score])
  }
+ // Keep shared codes across operators, without unrelated substring hits.
+ if(/^[a-z]{3}$|^[a-z]+[0-9]+$/.test(q)){
+  const hasCode=([r])=>norm(r.code||"").split("/").includes(q)
+  if(found.some(hasCode))return found.filter(pair=>hasCode(pair)||pair[0].names.includes(q)).sort((a,b)=>a[1]-b[1]).map(([r])=>r)
+ }
  return found.sort((a,b)=>a[1]-b[1]).map(([r])=>r)
 }
 // Directed graph. Missing proof never authorizes a step-free connection.

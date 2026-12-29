@@ -59,3 +59,75 @@ html.night[data-look]{--surface:#222831f7;--fg:#f5f8ff;--base:#10131a;--edge:#ff
 [data-look=drive] .quickGuide .qaction,[data-look=drive] main .primary{border-radius:14px;font-size:1.2rem}
 @media(max-height:640px){[data-look] #launch article:not(.typed):not(.install){padding-top:20px}}
 @media(prefers-reduced-transparency:reduce){[data-look] #modal:has(.qbox){background:var(--base);backdrop-filter:none}}
+
+/* A · blue glass. Keep station colours, emergency notices and maps independent. */
+html[data-look=glass] {
+ --a-sky:radial-gradient(ellipse at 100% 0,#477fbe,#153159 44%,#091128 82%);
+ --a-tile:linear-gradient(120deg,#ffffff20,#ffffff0e),#0a1c3b80;
+ --a-rim:inset 0 1px 1px #ffffff52,0 9px 22px #06183638;
+ --a-text:#f9fbff;--a-sub:#d1e6ff
+}
+html[data-look=glass] :is(#launch:not(:has(.install)),#modal:has(.qbox),body.simpleGuide #panel,body[data-theme] main){
+ --fg:var(--a-text);--surface:#142d50;--tint:#254873;--edge:#ffffff30;
+ color:var(--a-text);background:var(--a-sky)
+}
+html[data-look=glass] #launch:not(:has(.install)),html[data-look=glass] #modal:has(.qbox){
+ --ink:#fff;--sub:var(--a-sub);--gray:#213d62;--blue:#b9dcff;--light:#284a75;--white:#102749;--line:#ffffff26
+}
+html[data-look=glass] :is(#launch:not(:has(.install)),main .panel) label{
+ background:#091a37ba;border:1px solid #ffffff52;box-shadow:var(--a-rim);border-radius:23px
+}
+html[data-look=glass] :is(#launch,main .panel) input::placeholder{color:#c8dbf5}
+html[data-look=glass] :is(#launch,main) .michi-welcome{color:#fff}
+html[data-look=glass] :is(#launch,main) .michi-welcome .hf-launch{
+ background:#f7fbff;color:#122c50;border-radius:19px;min-height:52px;box-shadow:var(--a-rim);gap:12px
+}
+html[data-look=glass] .hf-launch:before{content:"";height:23px;width:25px;background:currentColor;clip-path:polygon(0 39%,10% 39%,10% 61%,0 61%,0 39%,22% 39%,22% 15%,32% 15%,32% 85%,22% 85%,22% 39%,44% 39%,44% 0,54% 0,54% 100%,44% 100%,44% 39%,66% 39%,66% 20%,76% 20%,76% 80%,66% 80%,66% 39%,88% 39%,88% 32%,100% 32%,100% 68%,88% 68%,88% 39%)}
+html[data-look=glass] :is(#launch .choice,#launch #results button),
+html[data-look=glass] body[data-theme] main .row,
+html[data-look=glass] main .stationBand+.intents button,
+html[data-look=glass] #modal .qbox :is(.qaction,.qdoor),
+html[data-look=glass] :is(.quickGuide section,main .directions article){
+ background:var(--a-tile);box-shadow:var(--a-rim);border-radius:18px;border:1px solid #ffffff20;color:white;padding:14px;margin:0;min-height:54px
+}
+html[data-look=glass] :is(#launch .choice){margin-top:10px}
+html[data-look=glass] :is(#launch,main .panel) #results:not(:empty){display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+html[data-look=glass] :is(#launch,main .panel) #results button{width:100%;min-width:0;gap:8px;overflow-wrap:anywhere}
+html[data-look=glass] #launch #results .badges{max-width:35%;flex-wrap:wrap}
+html[data-look=glass] :is(#launch,main .panel) #results small{color:var(--a-sub)}
+html[data-look=glass] #modal:has(.qbox) .modalhead{color:white;background:none}
+html[data-look=glass] #modal .qbox .qactions,html[data-look=glass] main .stationBand+.intents{gap:9px}
+html[data-look=glass] #modal .qbox{gap:9px}
+html[data-look=glass] #modal .qbox .qaction[data-act=qlift],
+html[data-look=glass] body[data-theme] main .stationBand+.intents button[aria-pressed=true],
+html[data-look=glass] .quickGuide [data-act=next]{background:#f7fbff;color:#102748}
+html[data-look=glass] body[data-theme]{background:#091128}
+html[data-look=glass] body[data-theme] main{--ink:white;--blue:#b9dcff}
+html[data-look=glass] main .stationBand{background:none;padding:14px 0}
+html[data-look=glass] body[data-theme] :is(header,.brand,.tools,header button,.beta,.stationInfo>summary,.railPicker>summary){color:var(--a-text)}
+html[data-look=glass] body[data-theme] main .row span:not(.ring):not(.cue-line):not(.cue-role){color:white}
+html[data-look=glass] body[data-theme] main .panel>.row{margin-top:9px}
+html[data-look=glass] body[data-theme] .ring{background:white;color:#102748}
+html[data-look=glass] .hf{background:#0b1e3af5;border:1px solid #ffffff35;box-shadow:var(--a-rim);backdrop-filter:blur(24px)}
+html.hf-active :is(#results,.railPicker) button[data-hf-number]::before{content:attr(data-hf-number);display:grid;place-items:center;background:#e5f5ff;color:#102748;border-radius:50%;height:28px;flex:0 0 28px;font:bold 16px system-ui}
+html.hf-active #results [data-hf-number] .opticon{display:none}
+html.hf-active #results{padding-bottom:32dvh}
+@media(prefers-reduced-motion:no-preference){
+ html[data-look=glass] :is(.qbox,.intents,#results:not(:empty),.hf){animation:a-in .24s ease-out}
+ @keyframes a-in{from{opacity:.3;translate:0 6px}to{opacity:1;translate:0 0}}
+}
+html[data-look=glass] body[data-theme] main :is(small,.stationBand small){color:#cfe3fb}
+html[data-look=glass] body[data-theme] main .row .ring{color:#102748}
+html[data-look=glass] body[data-theme] main :is(.primary,.fast){background:white;color:#102748}
+html[data-look=glass] body[data-theme] main :is(.photo,.cue-preview,.railPicker input){color:#122844}
+html[data-look=glass] body[data-theme] main .railPicker input{background:#fff}
+html[data-look=glass] body[data-theme] main .stationBand+.intents:not(:has([aria-pressed=true])) button[data-act=lifts]{background:white;color:#102748}
+/* Reserve listening controls in the sheet instead of covering its last actions. */
+html #modal[open]>.hf{position:static;transform:none;width:100%;flex:none;border-radius:16px;max-height:38dvh}
+html.hf-active #results button[data-hf-number]{min-height:48px;padding:9px 10px}
+html.hf-active #results button[data-hf-number] small{font-size:.85rem}
+html.hf-active #results button[data-hf-number] .badges{max-width:42%}
+html.hf-active body[data-theme] main{padding-bottom:36dvh}
+html.hf-active body[data-theme] .panel:has([data-hf-number]) .michi-welcome{display:none}
+html.hf-active body[data-theme] .panel:has([data-hf-number]) .tools{margin:0}
+html.hf-active #launch .hf button:last-child{background:#ffd855;color:#18233a}

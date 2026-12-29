@@ -113,6 +113,7 @@ function results(){
  const label=name(r)
  out.insertAdjacentHTML('beforeend',button('row'+rows.indexOf(r),
  `<span><b>${label}</b> ${label===r.local?r.en:r.local}<small>${[near?'≈ '+near(r)+' m':null,r.country,r.city,r.operator,r.line].filter(Boolean).join(' · ')}</small></span> ${rings(r)} ›`,'row'))
+ out.lastElementChild.dataset.hfDetail=lang===2?({"JR East":"JR東日本","Tokyo Metro":"東京メトロ","Osaka Metro":"大阪メトロ"}[r.operator]||r.operator||r.code||""):(r.operator||r.code||"")
  }
  i+=25
  if(i<found.length){

@@ -139,7 +139,7 @@ if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',()
  }
  function feedback(el,message,delay=180){
   if(visual&&el){find('.accessFocus')?.classList.remove('accessFocus');el.classList.add('accessFocus')}
-  if(!auto||panel.open)return
+  if(!auto||panel.open||doc.documentElement.classList.contains("hf-active"))return
   if(!message){clearTimeout(timer);return}
   clearTimeout(timer);timer=setTimeout(()=>read(message),delay)
  }
@@ -201,7 +201,7 @@ if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',()
    const results=find('#results')
    if(!results||!field.value)return
    const buttons=results.querySelectorAll('button')
-   feedback(buttons[0]||results,buttons.length?word(7)+' '+buttons.length+'. '+text(buttons[0]):text(results)||word(8),420)
+   feedback(buttons[0]||results,buttons.length?word(7)+' '+buttons.length+'. '+text(buttons[0].querySelector("b")||buttons[0]):text(results)||word(8),420)
   })
  })
  const hooks='#launch .word,#head .headmenu,main>header,.modalhead'

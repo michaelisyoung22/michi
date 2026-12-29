@@ -114,7 +114,12 @@ if(!api)return
 const tr=i=>words[api.lang()][i]
 const clean=t=>String(t||'').replace(/\s+/g,' ').trim()
 const norm=s=>clean(s).normalize('NFKC').toLowerCase().replace(/[\s.?!。！？,，·]/g,'')
-const ordinal=s=>['1|일|첫|일번|one|first|一','2|이|두|이번|two|second|二','3|삼|세|삼번|three|third|三','4|사|네|사번|four|fourth|四'].findIndex(v=>v.split('|').includes(s.toLowerCase()))
+const ordinal=input=>{
+ const s=norm(input).replace(/^(?:번호|number|option|第)/,'').replace(/(?:번째선택|번째|번선택|번|番目|番|ばん|号|號|个|個)$/,'')
+ return ['1|일|하나|한|첫|one|first|一|いち|壱','2|이|둘|두|two|second|二|に|两|兩','3|삼|셋|세|three|third|三|さん','4|사|넷|네|four|fourth|四|よん|し'].findIndex(v=>v.split('|').includes(s))
+}
+const resultTitle=b=>b.dataset.hfStation||((b.closest('#results,.stationrow,#matches'))?clean(b.querySelector('b,strong')?.textContent):'')
+const marked=()=>document.querySelectorAll('[data-hf-number]').forEach(b=>delete b.dataset.hfNumber)
 function expanded(b){
  for(let d=b.closest('details:not([open])');d;d=d.parentElement?.closest('details:not([open])')){
   if(!d.querySelector(':scope > summary')?.contains(b))return false
@@ -123,7 +128,7 @@ function expanded(b){
 }
 const shown=b=>!!b?.isConnected&&expanded(b)&&!b.disabled&&b.getAttribute('aria-disabled')!=='true'&&!b.closest('[hidden],[inert],[aria-hidden=true],.voice-entry,.hf,.michi-welcome,.hf-launch')&&!!b.getClientRects().length&&getComputedStyle(b).visibility==='visible'
 const root=()=>[...document.querySelectorAll('dialog[open]')].at(-1)||document.querySelector('#launch')||document.body
-const caption=b=>b.id==='dinput'?['Door number','승강장 문 번호','ドア番号','车门编号','車門編號'][api.lang()]:clean(b.getAttribute('aria-label')||b.innerText||b.title||b.labels?.[0]?.innerText||b.placeholder||b.id)
+const caption=b=>resultTitle(b)||(b.id==='dinput'?['Door number','승강장 문 번호','ドア番号','车门编号','車門編號'][api.lang()]:clean(b.getAttribute('aria-label')||b.innerText||b.title||b.labels?.[0]?.innerText||b.placeholder||b.id))
 const act=b=>b.dataset.act||b.dataset.ride||''
 const visibleInputs=()=>[...root().querySelectorAll(api.selector)].filter(f=>shown(f)&&!f.readOnly)
 function buttons(){
@@ -139,6 +144,13 @@ const bar=document.createElement('section')
 bar.className='hf'
 bar.innerHTML='<div role="status" aria-live="polite"></div><div><button type="button"></button><button type="button"></button></div>'
 const [status,tools]=bar.children,[left,right]=tools.children
+const muted=new Map()
+function quietResults(){
+ for(const el of root().querySelectorAll('#results[aria-live]')){
+  if(!muted.has(el))muted.set(el,el.getAttribute('aria-live'))
+  el.setAttribute('aria-live','off')
+ }
+}
 function attach(){
  const host=root()
  if(bar.parentElement!==host)host.append(bar)
@@ -150,7 +162,8 @@ function cancel(){
  if(spoken){spoken=null;window.speechSynthesis?.cancel()}
 }
 function halt(reason){
- cancel();running=false;pending=null;page=miss=0
+ for(const [el,value] of muted)el.setAttribute('aria-live',value)
+ muted.clear();marked();offered=[];cancel();running=false;pending=null;page=miss=0
  document.documentElement.classList.remove('hf-active')
  if(!reason){bar.remove();return}
  attach();status.textContent=reason;left.textContent=tr(18);right.textContent=tr(3)
@@ -173,18 +186,42 @@ function start(){
 }
 function describe(){
  if(pending)return pending.label+'. '+tr(8)
+ marked()
+ quietResults()
  const scope=root()
- const cue=scope.querySelector('.liftCues,.directions article,.quickGuide section,.guide,.railLeg,.steptext,#halt')
+ const cue=scope.querySelector('.liftCues section,.directions article,.quickGuide section,.guide,.railLeg,.steptext,#halt')
  const summary=clean(cue?.dataset.read||cue?.innerText||scope.querySelector('h2,h1')?.innerText)
  const f=visibleInputs().at(-1)
  if(f&&!f.value&&f.type==='search'&&!page&&!scope.querySelector('#results button')){offered=[];return tr(6)}
- const list=buttons()
+ const all=buttons()
+ const hits=all.filter(b=>b.dataset.hfStation||(b.closest('#results')&&resultTitle(b)))
+ if(!hits.length&&f?.type==='search'&&f.value&&scope.querySelector('#results')&&!all.some(b=>b.closest('#results'))){
+  offered=[]
+  return ['No results. Say another station.','검색 결과가 없어요. 다른 역을 말하세요.','該当なし。別の駅名をどうぞ。','未找到，请说其他站名。','找不到，請說其他站名。'][api.lang()]
+ }
+ const list=hits.length?hits:all
  if(page*4>=list.length)page=0
- offered=list.slice(page*4,page*4+4).map(b=>({b,title:caption(b),key:act(b)}))
- const entries=offered.map(x=>x.b).map((b,i)=>(i+1)+'. '+caption(b).slice(0,64))
+ const group=list.slice(page*4,page*4+4)
+ if(page&&hits.length)group[0]?.scrollIntoView({block:'center',behavior:'instant'})
+ offered=group.map((b,i)=>{
+  const title=caption(b)
+  let label=title
+  if(hits.length){
+   b.dataset.hfNumber=i+1
+   if(hits.some(x=>x!==b&&caption(x)===title)){
+    const detail=b.dataset.hfDetail||clean(b.querySelector('small')?.textContent).split(' · ')[0]
+    if(detail)label+=' '+detail
+   }
+  }
+  return {b,title,key:act(b),label}
+ })
+ const entries=offered.map(({label},i)=>(i+1)+['. ','번, ','番、','号，','號，'][api.lang()]+label.slice(0,64))
+ if(hits.length){
+  const hint=['Say a number.','번호를 말하세요.','番号をどうぞ。','请说编号。','請說編號。'][api.lang()]
+  return [...entries,hint].join('. ')
+ }
  const prompt=f&&!f.value?(caption(f)+' '+tr(16)):''
- const hint=scope.querySelector('#results button')&&page===0?['Say select and the number','선택 뒤에 번호를 말하세요','選択と番号をどうぞ','请说选择和编号','請說選擇和編號'][api.lang()]:''
- return [summary.slice(0,220),prompt,hint,...entries,list.length>(page+1)*4?tr(11):''].filter(Boolean).join('. ')||tr(7)
+ return [summary.slice(0,220),prompt,...entries,list.length>(page+1)*4?tr(11):''].filter(Boolean).join('. ')||tr(7)
 }
 function cycle(message,first=false){
  cancel()
@@ -219,13 +256,18 @@ function listen(token,locale){
  try{
   const r=rec=new (window.SpeechRecognition||window.webkitSpeechRecognition)()
   const current=()=>running&&token===seq&&rec===r&&!document.hidden
-  r.lang=locale;r.continuous=false;r.interimResults=false;r.maxAlternatives=1
+  r.lang=locale;r.continuous=false;r.interimResults=false;r.maxAlternatives=3
   r.onstart=()=>{if(current())status.textContent=tr(5)}
   r.onresult=e=>{
    if(!current())return
    const result=e.results?.[e.resultIndex||0]
    if(result?.isFinal===false)return
-   const raw=clean(result?.[0]?.transcript)
+   let raw=clean(result?.[0]?.transcript)
+   // A short number may be transcribed as a homophone. Never override a valid name or command.
+   if(!pending&&offered.some(x=>x.b.dataset.hfNumber)&&/^(?:이리|원|won|too|to|for|いっ)$/i.test(norm(raw))){
+    const alternative=Array.from(result).slice(1).find(a=>offered[ordinal(a.transcript)])
+    if(alternative)raw=clean(alternative.transcript)
+   }
    cancel()
    if(!raw||raw.length>160)return fail()
    handle(raw)
@@ -247,7 +289,7 @@ function after(fn){
  timer=setTimeout(()=>{if(running&&token===seq)cycle(describe())},520)
 }
 function suggest(b,value){
- const label=value===undefined?caption(b):caption(b)+' '+value.replace('-', [' dash ',' 다시 ',' の ',' 杠 ',' 槓 '][api.lang()])
+ const label=value===undefined?(offered.find(x=>x.b===b)?.label||caption(b)):caption(b)+' '+value.replace('-', [' dash ',' 다시 ',' の ',' 杠 ',' 槓 '][api.lang()])
  pending={b,value,label,host:root(),previous:b.value,action:act(b),title:caption(b)}
  miss=0
  b.scrollIntoView({block:'center',behavior:'instant'})
@@ -265,6 +307,7 @@ function accept(){
  })
 }
 function handle(raw){
+ raw=raw.replace(/[.。!?！？]+$/u,'').trim()
  const s=norm(raw)
  if(['핸즈프리종료','마이크끄기','그만듣기','stoplistening','stop','중지','정지','停止'].includes(s))return halt()
  let cmd,arg
@@ -284,7 +327,8 @@ function handle(raw){
   return cycle(describe())
  }
  const pick=cmd==='pick'?ordinal(arg.replace(/번$/,'')):ordinal(s.replace(/번째$|번째선택$/,''))
- if(cmd==='pick'||(pick>=0&&/번째|first|second|third|fourth/i.test(raw))){
+ const numbered=offered.some(x=>x.b.dataset.hfNumber||x.b.closest('#matches'))
+ if(cmd==='pick'||(pick>=0&&(numbered||(offered.length&&!visibleInputs().length)||/번째|first|second|third|fourth/i.test(raw)))){
   const item=offered[pick]
   if(!item||!all.includes(item.b)||item.key!==act(item.b)||item.title!==caption(item.b))return fail()
   return suggest(item.b)
@@ -293,7 +337,7 @@ function handle(raw){
  const alias=aliases.find(([,v])=>v.split('|').some(t=>norm(t)===s))
  const matches=all.filter(b=>{
   if(alias&&all.some(x=>alias[0].split(' ').includes(act(x))))return alias[0].split(' ').includes(act(b))
-  if(norm(caption(b))===s)return true
+  if(norm(caption(b))===s||offered.some(x=>x.b===b&&norm(x.label)===s))return true
   if(act(b).startsWith('qout:'))return koNumber(s)===act(b).slice(5)+'번출구'||s==='exit'+act(b).slice(5)
   if(act(b).startsWith('qline:')){
    const target=norm(b.innerText).split('방면')[0]
@@ -309,7 +353,7 @@ function handle(raw){
  if(matches.length>1||alias)return fail()
  const fs=visibleInputs()
  const f=fs.at(-1)
- if(!f||(!cmd&&f.value&&f.type==='search'&&root().querySelector('#results button')))return fail()
+ if(!f||(!cmd&&f.value&&f.type==='search'&&numbered))return fail()
  const v=api.parse(f,cmd==='type'?arg:raw)
  if(!v||(f.maxLength>0&&v.length>f.maxLength))return fail()
  if(f.type!=='search')return suggest(f,v)
