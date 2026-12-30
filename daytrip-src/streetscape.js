@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {model} from './streetmodels.js'
 
-// 도착 거리의 차, 사람, 전봇대와 전선, 1층 가게, 간판을 배치한다.
+// 도착 거리의 차, 전봇대와 전선, 1층 가게, 간판을 배치한다.
 // 도로선은 routes.js(지도), 벽은 화면에 실제로 그려지는 건물 메시의 단면에서 가져온다.
 // 물건의 종류와 자리는 추정이다. 상호는 쓰지 않고 업종 이름만 적는다.
 const CELL=4,REACH=84
@@ -41,7 +41,7 @@ const LEFT=/영국|호주/,lefty=d=>/jp|hk|in/.test(d.cult)||d.cult==='sea'&&!(d
 export function character(d,name){
  const lively=LIVELY.test(name)||/거리|시장|골목|로드|스퀘어|광장|상점가|타운|스트리트|소호|강남역|이태원|가로수길|시암|시먼딩|난징둥루|왕푸징|구시가|람블라|이스티클랄|비아$/.test(name)&&!QUIET.test(name),quiet=!lively&&(QUIET.test(name)||/신궁|대사|묘$|유적|해변|비치|곶|폭포|공원|산토리니|설악|성$|성당|사탑|신전|피라미드|스핑크스/.test(name))
  const poles=/kr|jp|tw|sea|in|la/.test(d.cult)
- return {n:d.n,cult:d.cult,tongue:tongue(d,name),market:/시장|압리우|마켓|야시장|바자르|수크|자갈치|요코초|레이디스|칼릴리|주말|구로몬/.test(name)&&!/센트럴 마켓|첼시/.test(name),left:lefty(d),lively,quiet,paved:PAVED.test(name),wires:poles&&!NOWIRE.test(name)&&!quiet&&!/마리나|오차드|래플스|첨성대|월정교|오도리|나고야역|사카에/.test(name)}
+ return {n:d.n,cult:d.cult,tongue:tongue(d,name),market:/시장|압리우|마켓|야시장|바자르|수크|자갈치|요코초|레이디스|칼릴리|주말|구로몬/.test(name)&&!/센트럴 마켓|첼시/.test(name),left:lefty(d),lively,quiet,paved:PAVED.test(name),wires:poles&&/kr|jp|tw|sea/.test(d.cult)&&!/머라이언|가든스|마리나|클라크|센토사|오차드|래플스|페트로나스|우붓|테갈랄|대불|해변|비치/.test(name)&&!NOWIRE.test(name)&&!quiet&&!/마리나|오차드|래플스|첨성대|월정교|오도리|나고야역|사카에/.test(name)}
 }
 export function random(seed){
  let s=Math.imul(seed+77,2654435761)>>>0
@@ -184,7 +184,7 @@ export function layout(e,info,roads,field,walls){
  // 실외기: 가게 위층
  for(const s of shops)if(s.H>7&&s.bay<.55){
   const floors=Math.min(country===2?6:3,Math.floor((s.H-4)/3.3))
-  for(let f=1;f<=floors;f++)if(rnd()<.6)items.push({type:'condenser',x:s.x-s.nz*(1.6-s.bay),z:s.z+s.nx*(1.6-s.bay),y:s.y+.9+f*3.35,yaw:Math.atan2(-s.nz,s.nx),color:0xd9d8d1})
+  if(/kr|jp|hk|tw|cn|sea|in/.test(kind.cult))for(let f=1;f<=floors;f++)if(rnd()<.6)items.push({type:'condenser',x:s.x-s.nz*(1.6-s.bay),z:s.z+s.nx*(1.6-s.bay),y:s.y+.9+f*3.35,yaw:Math.atan2(-s.nz,s.nx),color:0xd9d8d1})
  }
  // 3. 전봇대와 전선. 전선 지중화 구역과 홍콩은 뺀다.
  let poles=0
@@ -244,9 +244,10 @@ export function layout(e,info,roads,field,walls){
  // 광장과 공원: 시선 양옆에 화단, 벤치, 가로등을 놓아 앞마당이 비지 않게 한다.
  const pools=info.data.a.filter(a=>a[0]===2).map(([,r,...h])=>[r,...h]),flat=(r,x,z)=>{let c=false;for(let i=0,n=r.length,j=n-2;i<n;j=i,i+=2){const a=r[i]/10,b=r[i+1]/10,e=r[j]/10,f=r[j+1]/10;if(b>z!==f>z&&x<(e-a)*(z-b)/(f-b)+a)c=!c}return c},wading=(x,z)=>pools.some(([r,...h])=>flat(r,x,z)&&!h.some(q=>flat(q,x,z)))
  const drive=(x,z,m)=>lines.some(l=>!l.ped&&l.p.some(([a,b],i)=>{if(!i)return false;const [e,f]=l.p[i-1],dx=a-e,dz=b-f,t=Math.max(0,Math.min(1,((x-e)*dx+(z-f)*dz)/(dx*dx+dz*dz||1)));return Math.hypot(e+dx*t-x,f+dz*t-z)<l.w/2+m}))
+ const steep=(x,z)=>Math.hypot(ground(x+2.5,z)-ground(x-2.5,z),ground(x,z+2.5)-ground(x,z-2.5))/5
  if(/hero|open/.test(info.data.mode)&&!kind.market){
   const BLOOM=[0xd8453a,0xe9b23a,0xe7e2d6,0xc75a8a,0x8a62b0],bloom=pick(BLOOM),yaw=Math.atan2(-fz,fx)
-  const set=(type,u,v,a,color,r)=>{const X=cx+fx*u-fz*v,Z=cz+fz*u+fx*v;if(!clear(X,Z,r)||!open(X,Z,r)||wading(X,Z)||drive(X,Z,r+.3)||!near(X,Z,75))return false;add(type,X,Z,a,color,r);return true}
+  const set=(type,u,v,a,color,r)=>{const X=cx+fx*u-fz*v,Z=cz+fz*u+fx*v;if(!clear(X,Z,r)||!open(X,Z,r)||wading(X,Z)||drive(X,Z,r+.3)||!near(X,Z,75)||steep(X,Z)>(type==='bush'?.6:type==='lamp'?.4:.17))return false;add(type,X,Z,a,color,r);return true}
   for(const s of [1,-1])for(let i=0;i<8;i++){
    const u=6+i*8.2,v=s*(4.4+u*.13)
    set('bed',u,v,yaw,bloom,1.5);set('bench',u+4.1,v+s*.2,yaw+s*Math.PI/2,0xffffff,.8)
@@ -254,34 +255,12 @@ export function layout(e,info,roads,field,walls){
   }
   for(let i=0;i<46;i++){const u=5+rnd()*62,v=(rnd()<.5?1:-1)*(8+u*.2+rnd()*22);set('bush',u,v,rnd()*6.28,pick(BLOOM),1.2)}
  }
- // 5. 사람. 가게가 많은 거리일수록 촘촘하게, 둘씩 걷기도 한다.
- const COAT=[0x2b2e35,0x6f665a,0xb9a98d,0x3e4b3c,0x8b8f94,0x1c1d20,0xd9d3c6,0x59382c,0x31465f,0x7b2e2b,0xa48f6b,0x4e4a55]
- let people=0
- const limit=lively?150:quiet?60:80
- function pedestrian(x,z,dx,dz,still){
-  if(wading(x,z))return false
-  if(people>=limit||!near(x,z,72)||!clear(x,z,.3)||!open(x,z,.36)||!passable(x,z,.55,8))return false
-  people++;add(still?pick(['standA','standB','standC']):pick(['walkA','walkB','walkC','walkD']),x,z,Math.atan2(-dz,dx)+(rnd()-.5)*.3,pick(COAT),.3,{size:.94+rnd()*.12});return true
- }
- for(const line of lines){
-  const foot=line.w<3.4||paved||line.ped
-  walk(line,()=>(lively?1.5:quiet?5.5:4.6)+rnd()*(lively?3.4:9),(x,z,ux,uz)=>{
-   const s=rnd()<.5?1:-1,o=foot?(rnd()-.5)*Math.max(1.6,line.w):(line.w/2+.25+rnd()*1.25)*s,d=rnd()<.5?1:-1
-   const X=x-uz*o,Z=z+ux*o
-   if(pedestrian(X,Z,ux*d,uz*d,rnd()<.16)&&rnd()<.38)pedestrian(X-uz*.62,Z+ux*.62,ux*d,uz*d,false)
-  })
- }
- if([0,34,38].includes(n)||/hero|open/.test(info.data.mode))for(let i=0;i<70;i++){
-  const u=7+rnd()*46,v=(rnd()-.5)*(14+u*.75),X=cx+fx*u-fz*v,Z=cz+fz*u+fx*v,a=rnd()*6.28
-  if(pedestrian(X,Z,Math.cos(a),Math.sin(a),rnd()<.45)&&rnd()<.5)pedestrian(X+.62*Math.sin(a),Z-.62*Math.cos(a),Math.cos(a),Math.sin(a),false)
- }
  if(info.data.mode==='beach'){const sea=info.data.lev??-99
   const dry=(X,Z)=>floor(X,Z)>sea+.35&&floor(X,Z)<sea+7
   let shades=0
   for(let r=0;r<9;r++)for(let j=-9;j<=9;j++){const u=9+r*5.5,v=j*5+(r%2)*2.5,X=cx+fx*u-fz*v+(rnd()-.5)*1.4,Z=cz+fz*u+fx*v+(rnd()-.5)*1.4;if(shades>=70||rnd()<.3||Math.abs(v)<3||!dry(X,Z)||!clear(X,Z,1.5)||!open(X,Z,1.4))continue;shades++;add('parasol',X,Z,Math.atan2(-fz,fx)+(rnd()-.5)*.4,pick([0xc8392c,0x2f7fb8,0xe9b52f,0x2f8f6a,0xe07a35]),1.5)}
-  for(let i=0;i<110;i++){const u=6+rnd()*60,v=(rnd()-.5)*(16+u*1.2),X=cx+fx*u-fz*v,Z=cz+fz*u+fx*v,a=rnd()*6.28;if(floor(X,Z)>sea+.08&&floor(X,Z)<sea+7)pedestrian(X,Z,Math.cos(a),Math.sin(a),rnd()<.4)}
  }
- return {kind,items,shops,wires,counts:{cars,people,poles,shops:shops.length,wires:wires.length}}
+ return {kind,items,shops,wires,counts:{cars,poles,shops:shops.length,wires:wires.length}}
 }
 
 const lettering={}

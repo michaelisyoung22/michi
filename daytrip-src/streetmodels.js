@@ -1,6 +1,7 @@
 import * as T from 'three'
+import {cast} from './figures.js'
 
-// 거리에서 반복되는 부재(차, 사람, 전봇대, 화분 …)를 코드로 만든다. 단위 m, +X가 앞, +Y가 위.
+// 거리에서 반복되는 부재(차, 전봇대, 화분 …)를 코드로 만든다. 단위 m, +X가 앞, +Y가 위.
 // 각 부재는 인스턴스 색을 받는 paint와 고정 색 fixed로 나뉜다.
 export function builder(){
  const pos=[],nor=[],col=[]
@@ -146,26 +147,6 @@ function bicycle(){
  fixed.box(-.25,.87,0,.24,.05,.14,0x1a1a1a);fixed.box(.35,.97,0,.05,.04,.5,0x232323);fixed.box(.55,.74,0,.3,.2,.32,0x55585a)
  return {paint,fixed,length:1.7,width:.5}
 }
-// 걷거나 서 있는 사람. paint = 겉옷, 나머지는 고정 색.
-function person({stride=0,skirt=false,hair=0x1b1512,pants=0x23262d,bag=null,long=false,phone=false,h=1.7}={}){
- const {paint,fixed}=pair(),k=h/1.7,skin=0xc99a7c
- const S=(r)=>r.map(([x,y,z,a,b])=>[x*k,y*k,z*k,a*k,b*k])
- for(const s of [-1,1]){
-  const f=s*stride,back=f<0?-f*.32:0
-  fixed.tube(S([[f*.5,.05+back*.4,s*.085,.052,.05],[f*.36-back*.2,.27+back*.3,s*.086,.062,.058],[f*.22+.02,.5,s*.088,.072,.068],[0,.86,s*.082,.095,.088]]),skirt?0x2b2422:pants)
-  fixed.box((f*.5+.045)*k,back*.4*k,s*.085*k,.26*k,.085*k,.095*k,s>0&&skirt?0x33261f:0x1e1c1b)
-  const a=-f*.62
-  paint.tube(S([[0,1.4,s*.175,.058,.055],[a*.35,1.15,s*.225,.05,.048],[phone&&s>0?.16:a*.75+.02,.95+(phone&&s>0?.12:0),s*.215,.041,.04]]),0xe4e4e4,7)
-  fixed.tube(S([[phone&&s>0?.17:a*.76+.02,.96+(phone&&s>0?.12:0),s*.215,.034,.022],[phone&&s>0?.23:a*.9+.035,.86+(phone&&s>0?.24:0),s*.212,.03,.018]]),skin,6)
- }
- const coat=long||skirt?.52:.8
- paint.tube(S([[0,coat,0,long||skirt?.17:.125,long||skirt?.215:.16],[0,.98,0,.118,.158],[.008,1.16,0,.122,.168],[.004,1.34,0,.115,.19],[0,1.43,0,.085,.15],[0,1.475,0,.05,.06]]),0xffffff,12)
- fixed.tube(S([[.012,1.44,0,.044,.045],[.02,1.53,0,.045,.046]]),skin,8)
- fixed.tube(S([[.03,1.5,0,.045,.045],[.032,1.54,0,.075,.062],[.028,1.6,0,.088,.07],[.022,1.66,0,.084,.069],[.01,1.7,0,.05,.045]]),skin,10)
- fixed.tube(S([[-.045,long||skirt?1.38:1.53,0,.05,.075],[-.035,1.58,0,.076,.083],[-.012,1.655,0,.092,.084],[.002,1.705,0,.075,.066],[0,1.728,0,.03,.03]]),hair,10)
- if(bag)fixed.box(-.15*k,1.05*k,(skirt?.2:0)*k,.13*k,.36*k,(skirt?.1:.27)*k,bag)
- return {paint,fixed,length:.6,width:.6}
-}
 function pole(){
  const {paint,fixed}=pair()
  fixed.tube([[0,-.4,0,.17,.17],[0,9.4,0,.105,.105]],0x9d9a93,10)
@@ -186,11 +167,12 @@ function lamp(){
 }
 function planter(){
  const {paint,fixed}=pair()
- fixed.loft([[-.27,0],[.27,0],[.33,.46],[-.33,.46]],()=>.29,0x77706a);fixed.box(0,.44,0,.56,.02,.5,0x30251c)
- for(let i=0;i<62;i++){
-  const a=i*2.399,r=.09+.27*Math.sqrt((i*.618)%1),y=.5+.62*((i*.37)%1)*(1.2-r),c=[Math.cos(a)*r,y,Math.sin(a)*r],s=.1+.06*((i*.71)%1)
-  const u=[Math.cos(a+1.1)*s,.05,Math.sin(a+1.1)*s],v=[Math.cos(a)*s*.8,s*.9,Math.sin(a)*s*.8]
-  paint.tri([c[0]-u[0]*.5,c[1],c[2]-u[2]*.5],[c[0]+u[0]*.5,c[1],c[2]+u[2]*.5],[c[0]+v[0],c[1]+v[1],c[2]+v[2]],[0xffffff,0xd8dcc8,0xb5c2a0][i%3])
+ fixed.loft([[-.27,0],[.27,0],[.33,.46],[-.33,.46]],()=>.29,0x77706a);fixed.box(0,.4,0,.7,.07,.62,0x857e77);fixed.box(0,.46,0,.56,.02,.5,0x30251c)
+ leafy(paint,0,.48,0,.3,0xffffff,0x9aa88a,150)
+ for(let i=0;i<120;i++){
+  const a=i*2.399,t=(i*.618)%1,r=.06+.3*Math.sqrt(t),y=.62+.62*((i*.37)%1)*(1.15-r*1.6),c=[Math.cos(a)*r,y,Math.sin(a)*r],s=.055+.04*((i*.71)%1)
+  const u=[Math.cos(a+1.1)*s*.6,.02,Math.sin(a+1.1)*s*.6],v=[Math.cos(a)*s*1.3,s*.8,Math.sin(a)*s*1.3],n=[Math.cos(a)*.5,.85,Math.sin(a)*.5]
+  paint.tri([c[0]-u[0],c[1],c[2]-u[2]],[c[0]+u[0],c[1],c[2]+u[2]],[c[0]+v[0],c[1]+v[1],c[2]+v[2]],[0xffffff,0xd8dcc8,0xb5c2a0][i%3],[n,n,n])
  }
  return {paint,fixed}
 }
@@ -202,8 +184,14 @@ function vending(){
  return {paint,fixed}
 }
 function board(){
- const {paint,fixed}=pair()
- for(const s of [-1,1]){const x=s*.2;fixed.loft([[x,0],[x+.03*s,0],[s*.03,.95],[0,.95]],()=>.27,0x4d3524);paint.quad(...(s>0?[[.226,.12,.23],[.226,.12,-.23],[.058,.86,-.23],[.058,.86,.23]]:[[-.226,.12,-.23],[-.226,.12,.23],[-.058,.86,.23],[-.058,.86,-.23]]),0x26302b)}
+ // 입간판: 나무틀, 칠판, 분필 글씨와 그림
+ const {paint,fixed}=pair(),q=(s,u,v,U,V,c,d=.004)=>{const p=(a,b)=>[s*(.226-.168*b+d),.12+.74*b,-s*a];const P=[p(u,v),p(U,v),p(U,V),p(u,V)];fixed.quad(...P.reverse(),c)}
+ for(const s of [-1,1]){const x=s*.2;fixed.loft([[x,0],[x+.03*s,0],[s*.03,.95],[0,.95]],()=>.27,0x6b4a30);paint.quad(...(s>0?[[.226,.12,.23],[.226,.12,-.23],[.058,.86,-.23],[.058,.86,.23]]:[[-.226,.12,-.23],[-.226,.12,.23],[-.058,.86,.23],[-.058,.86,-.23]]),0x26302b)
+  const W=0xe9e6dc,Y=0xe8c65a,P=0xe59a8a
+  for(let i=0;i<7;i++)q(s,-.15+i*.045,.84+.012*(i%2),-.118+i*.045,.93,i%3?W:Y)
+  q(s,-.17,.79,.17,.796,Y);for(let r=0;r<5;r++){let u=-.18;for(let k=0;k<4;k++){const w=.03+.05*((r*3+k*5)%4)/3;if(u+w>.07)break;q(s,u,.7-r*.075,u+w,.725-r*.075,W);u+=w+.014}q(s,.11,.7-r*.075,.18,.725-r*.075,r%2?Y:P)}
+  for(let i=0;i<8;i++){const a=i/8*6.283,b=(i+1)/8*6.283,c=[.0,.17];const p=(t,r)=>[s*(.226-.168*(c[1]+Math.sin(t)*r*.6)+.004),.12+.74*(c[1]+Math.sin(t)*r*.6),-s*(c[0]+Math.cos(t)*r)];fixed.quad(p(a,.1),p(b,.1),p(b,.088),p(a,.088),W)}
+  q(s,-.05,.14,.05,.2,P);q(s,-.18,.06,.18,.065,Y)}
  return {paint,fixed}
 }
 function condenser(){
@@ -244,17 +232,20 @@ function bench(){
  return {paint,fixed}
 }
 // 돌을 두른 화단
-const leafy=(b,x,y,z,r,c,d)=>{const N=6,p=(j,i)=>{const t=j/3*Math.PI/2,a=(i+j*.5)/N*6.2832,q=r*(1+.13*Math.sin(i*5.1+j*3.7+x*9));return [x+Math.cos(a)*Math.cos(t)*q,y+Math.sin(t)*q*1.05,z+Math.sin(a)*Math.cos(t)*q]};for(let j=0;j<3;j++)for(let i=0;i<N;i++){const k=(i+j)%2?c:d;b.tri(p(j,i+1),p(j,i),p(j+1,i),k);if(j<2)b.tri(p(j,i+1),p(j+1,i),p(j+1,i+1),k)}}
+const leafy=(b,x,y,z,r,c,d,n=120)=>{const C=[c>>16,c>>8&255,c&255],D=[d>>16,d>>8&255,d&255];for(let i=0;i<n;i++){
+  const u=(i+.5)/n,t=i*2.39996,h=Math.sqrt(1-u*u),q=r*(.8+.28*((i*.618+x*3.1)%1)),N=[Math.cos(t)*h,u,Math.sin(t)*h],p=[x+N[0]*q,y+N[1]*q*1.05,z+N[2]*q],w=i*1.7+z*5,s=r*.17*(.8+.5*((i*.37)%1)),A=[Math.cos(w)*s*.55,s*.2,Math.sin(w)*s*.55],L=[N[0]*s*.9-Math.sin(w)*s*.5,s*(.75-.5*((i*.53)%1)),N[2]*s*.9+Math.cos(w)*s*.5],k=.55+.45*u+.25*((i*.71)%1)-.12,col=C.map((v,j)=>Math.min(255,(D[j]+(v-D[j])*Math.min(1,u+.35))*k)|0),hex=col[0]<<16|col[1]<<8|col[2],n0=[N[0]*.7,N[1]*.7+.45,N[2]*.7],l=Math.hypot(...n0),M=n0.map(v=>v/l)
+  b.tri([p[0]-A[0],p[1]-A[1],p[2]-A[2]],[p[0]+A[0],p[1]+A[1],p[2]+A[2]],[p[0]+L[0],p[1]+L[1],p[2]+L[2]],hex,[M,M,M])}}
+const bloom=(b,x,y,z,r,i)=>{const T0=i*1.3,tl=[.35*Math.cos(i*2.1),.35*Math.sin(i*2.1)];for(let k=0;k<5;k++){const a=T0+k*1.2566,p=(t,q)=>[x+Math.cos(t)*q,y+(Math.cos(t)*tl[0]+Math.sin(t)*tl[1])*q+q*.25,z+Math.sin(t)*q],N=[[0,1,0],[Math.cos(a)*.5,.86,Math.sin(a)*.5],[Math.cos(a)*.5,.86,Math.sin(a)*.5]];b.tri([x,y,z],p(a-.5,r),p(a+.5,r),k%2?0xffffff:0xe9e6e0,N)}}
 function bed(){
  const {paint,fixed}=pair()
  for(const z of [-.75,.75])fixed.box(0,0,z,4,.42,.16,0xb7b0a2);for(const x of [-1.92,1.92])fixed.box(x,0,0,.16,.42,1.4,0xaaa395);fixed.box(0,0,0,3.7,.34,1.36,0x4d4032)
  for(let i=0;i<7;i++)for(let j=0;j<2;j++)leafy(fixed,-1.55+i*.52,.34,-.36+j*.7,.33+.07*((i*3+j)%3),(i+j)%3?0x5d8a3a:0x6f9a45,0x47752f)
- for(let i=0;i<34;i++){const x=-1.7+(i*.618%1)*3.4,z=-.58+(i*.381%1)*1.16;paint.box(x,.62+(i%4)*.05,z,.1,.09,.1,i%3?0xffffff:0xf4e6c8)}
+ for(let i=0;i<52;i++){const x=-1.72+(i*.618%1)*3.44,z=-.6+(i*.381%1)*1.2;bloom(paint,x,.64+(i%5)*.045,z,.062+.02*(i%3),i)}
  return {paint,fixed}
 }
 function bush(){
  const {paint,fixed}=pair();for(const [x,z,r] of [[0,0,.72],[.75,.3,.52],[-.7,.35,.56],[.2,-.7,.5],[-.45,-.55,.44]])leafy(fixed,x,-.06,z,r,0x618c3c,0x4a7630)
- for(let i=0;i<16;i++){const a=i*2.4,r=.2+(i*.37%1)*.6;paint.box(Math.cos(a)*r,.72-r*.35,Math.sin(a)*r,.09,.08,.09,0xffffff)}
+ for(let i=0;i<22;i++){const a=i*2.4,r=.15+(i*.37%1)*.62;bloom(paint,Math.cos(a)*r,.74-r*.3,Math.sin(a)*r,.05+.012*(i%3),i)}
  return {paint,fixed}
 }
 
@@ -266,12 +257,23 @@ export const recipes={
  jpntaxi:()=>car({L:4.4,W:1.7,H:1.75,nose:.21,rear:.03,rakeF:.13,rakeR:.05,belt:.57,lamp:0xfff0bd}),
  van:()=>car({L:5.1,W:1.95,H:1.98,nose:.12,rear:.02,rakeF:.12,rakeR:.02,belt:.55}),
  truck,bus:()=>bus(),minibus:()=>bus({L:7,H:2.7}),decker:()=>bus({L:11.2,H:4.35,decks:2}),scooter,bicycle,
- walkA:()=>person({stride:.52}),walkB:()=>person({stride:-.46,skirt:true,h:1.62,bag:0x5b4030,hair:0x2a1b14}),walkC:()=>person({stride:.4,long:true,h:1.66,pants:0x3a3b42,hair:0x15110f}),
- walkD:()=>person({stride:-.5,bag:0x24282d,h:1.76,pants:0x3d4a5e}),standA:()=>person({h:1.72,phone:true,pants:0x2e3036}),standB:()=>person({skirt:true,h:1.6,bag:0xb9a68a,hair:0x3a261b}),standC:()=>person({long:true,h:1.65,pants:0x4b4640}),
  pole,lamp,planter,vending,board,condenser,bollard,stall,parasol,bench,bed,bush
 }
 const cache={}
+// 새겨 둔 차체(m/cars.bin). 종류마다 격자의 두 칸에 칠과 고정색이 들어 있다
+const KINDS=['sedan','hatch','suv','kei','van','jpntaxi','bus','minibus','decker','truck']
+function sculpted(name){
+ const c=cast('cars'),i=KINDS.indexOf(name==='taxi'?'sedan':name);if(!c||i<0)return null
+ const ox=i%3*16,oy=Math.floor(i/3)*8,part=j=>{const pos=[],nor=[],col=[]
+  for(let t=0;t<c.t*3;t+=3){const a=c.ix[t]*3;if(Math.round(c.pos[a]/16)!==i%3||Math.floor((c.pos[a+1]+1)/8)!==Math.floor(i/3)||Math.round(c.pos[a+2]/8)!==j)continue
+   for(let q=0;q<3;q++){const v=c.ix[t+q];pos.push(c.pos[v*3]-ox,c.pos[v*3+1]-oy,c.pos[v*3+2]-j*8);nor.push(c.nor[v*4]/127,c.nor[v*4+1]/127,c.nor[v*4+2]/127);col.push(c.col[v*4]/255,c.col[v*4+1]/255,c.col[v*4+2]/255)}}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));return g}
+ const old=recipes[name](),paint=part(0);let fixed=part(1)
+ if(/taxi/.test(name)){const b=builder(),[x,y]=name==='taxi'?[.1,1.44]:[.15,1.72];b.box(x,y,0,.17,.13,.46,name==='taxi'?0xffe9a8:0xfff0bd);b.box(x,y,0,.19,.03,.5,0x222222);const g=b.geometry(),m=new T.BufferGeometry();for(const k of ['position','normal','color']){const A=fixed.getAttribute(k).array,B=g.getAttribute(k).array,C=new Float32Array(A.length+B.length);C.set(A);C.set(B,A.length);m.setAttribute(k,new T.BufferAttribute(C,3))}fixed=m}
+ return {length:old.length,width:old.width,paint,fixed,triangles:(paint.getAttribute('position').count+fixed.getAttribute('position').count)/3}
+}
 export function model(name){
+ if(!cache[name])cache[name]=sculpted(name)
  if(!cache[name]){const m=recipes[name]();cache[name]={...m,paint:m.paint.size?m.paint.geometry():null,fixed:m.fixed.size?m.fixed.geometry():null,triangles:m.paint.size+m.fixed.size}}
  return cache[name]
 }

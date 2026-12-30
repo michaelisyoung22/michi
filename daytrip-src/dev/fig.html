@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><base href="/"><style>body{margin:0}</style><script type=module>
+import * as T from 'three'
+import {statue,fetchCast} from '/figures.js'
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);document.body.append(r.domElement);r.shadowMap.enabled=true
+window.__fig=async(k,yaw,fy,zoom,pitch=5)=>{await fetchCast([k]);const s=new T.Scene();s.background=new T.Color(0x9fb8c9);const m=statue(k);s.add(m);m.geometry.computeBoundingBox();const b=m.geometry.boundingBox,H=b.max.y-b.min.y
+ const l=new T.DirectionalLight(0xffecd3,2.9);l.position.set(-8,13,9).multiplyScalar(H);l.castShadow=true;Object.assign(l.shadow.camera,{left:-H,right:H,top:H,bottom:-H,near:1,far:H*40});l.shadow.mapSize.setScalar(2048);l.shadow.normalBias=H*.002;s.add(l,new T.HemisphereLight(0xfffaff,0xc1b5b3,1.2))
+ const c=new T.PerspectiveCamera(24,innerWidth/innerHeight,.01,H*60),d=H*2.6/zoom,a=yaw*Math.PI/180,p=pitch*Math.PI/180,y=b.min.y+H*fy;c.position.set(Math.sin(a)*d*Math.cos(p),y+Math.sin(p)*d,Math.cos(a)*d*Math.cos(p));c.lookAt(0,y,0);r.render(s,c);return r.domElement.toDataURL('image/png')}
+</script>

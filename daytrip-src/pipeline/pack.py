@@ -97,10 +97,12 @@ def topgrid(P,w=640,h=440):
         X,Z=np.meshgrid(np.arange(x0,x1+1)-w/2-A[0],np.arange(z0,z1+1)-h/2-A[2]);s=(X*V[2]-Z*V[0])/D;t=(Z*U[0]-X*U[2])/D;m=(s>=-.01)&(t>=-.01)&(s+t<=1.01)
         y=A[1]+s*U[1]+t*V[1];g=G[z0:z1+1,x0:x1+1];g[m]=np.maximum(g[m],y[m])
     return G
+# 처음 받은 좌표가 어긋나 있어 옮긴 지점: 옛 자료를 쓰지 않는다
+MOVED={34,54,216}
 def work(k):
-    src=json.load(open(f'geo/{k}.json'));old=k>=len(P)-220;n=k-(len(P)-220) if old else 220+k
+    src=json.load(open(f'geo/{k}.json'));old=k>=len(P)-220;n=k-(len(P)-220) if old else 220+k;old=old and n not in MOVED
     la,lo=src['lat'],src['lng'];mx=111320*math.cos(math.radians(la));xy=lambda p:((p['lon']-lo)*mx,-(p['lat']-la)*111320)
-    ci=src['city'];cult={'0':'kr','2':'hk'}.get(ci[1:],'jp') if old else ({'서울':'kr','홍콩':'hk'}.get(ci[1:].strip(),'jp') if ci[0]=='+' else ci.split('|')[-1])
+    ci=src['city'];cult={'0':'kr','2':'hk'}.get(ci[1:],'jp') if ci[0]=='=' else ({'서울':'kr','홍콩':'hk'}.get(ci[1:].strip(),'jp') if ci[0]=='+' else ci.split('|')[-1])
     if '시드니' in ci or '캐나다' in ci:cult='us'
     name=src['name'];rnd=np.random.default_rng(n)
     keep=json.load(open(f'{OLD}/{n}.json')) if old else {}
@@ -154,7 +156,7 @@ def work(k):
             continue
         if 'waterway' in t and e['type']=='way' and t['waterway'] in('river','canal','stream'):
             g=[xy(p) for p in e['geometry'] if p]
-            if len(g)>1 and t['waterway']!='river' and t.get('tunnel')is None:water.append(LineString(g).buffer((num(t.get('width')) or (9 if t['waterway']=='canal' else 3))/2,cap_style=2))
+            if len(g)>1 and t['waterway']!='river' and t.get('tunnel')is None:water.append(LineString(g).buffer((num(t.get('width')) or (22 if '小樽' in t.get('name','') else 9 if t['waterway']=='canal' else 3))/2,cap_style=2))
             continue
         if 'building' in t or 'building:part' in t:
             if t.get('building')=='no' or t.get('building:part')=='no' or t.get('location')=='underground' or (num(t.get('layer')) or 0)<-0.5:continue
@@ -162,6 +164,11 @@ def work(k):
                 c=p.representative_point()
                 if abs(c.x)<330 and abs(c.y)<230:fp.append((p,t,2 if 'building:part' in t else 0))
             continue
+        if 'waterway' in t:
+            # 물길은 선이다. 땅속 수로와 열린 선을 면으로 채우지 않는다
+            g=[xy(p) for p in (e.get('geometry') or []) if p]
+            if t.get('tunnel') not in(None,'no') or t.get('location')=='underground' or (num(t.get('layer')) or 0)<0 or t['waterway'] not in('riverbank','dock','drain','ditch','fairway','boatyard'):continue
+            if len(g)>1 and g[0]!=g[-1]:water.append(LineString(g).buffer(.8,cap_style=2));continue
         kind=2 if t.get('natural')=='water' or 'waterway' in t else 3 if t.get('natural')=='beach' else 5 if t.get('natural')in('wood','scrub') or t.get('landuse')=='forest' else 4 if t.get('leisure')=='pitch' else 1 if t.get('leisure')in('park','garden') or t.get('landuse')in('grass','recreation_ground') or t.get('natural')=='grassland' else 0
         if t.get('man_made') in ('bridge','pier'):kind=7 if t['man_made']=='bridge' else 8
         if t.get('barrier')=='city_wall' and e['type']=='way':
@@ -227,6 +234,10 @@ def work(k):
     def ground(x,z):
         u=np.clip((x+300)/cell,0,D.shape[1]-1.001);v=np.clip((z+200)/cell,0,D.shape[0]-1.001);i=int(v);j=int(u);a=u-j;b=v-i
         return D[i,j]*(1-a)*(1-b)+D[i,j+1]*a*(1-b)+D[i+1,j]*(1-a)*b+D[i+1,j+1]*a*b
+    if old and wp:
+        # 산을 통째로 덮는 물 면은 해안선이 잘못 닫힌 것
+        zz=np.array([[ground(x,z) for x in range(-295,296,10)] for z in range(-195,196,10)]);ii=np.ix_(range(25,416,10),range(25,616,10))
+        wp=[g for g in wp if not((m:=(raster([g])>0)[ii]).sum()>40 and np.percentile(zz[m],90)-np.percentile(zz[m],10)>14)]
     # 실측 메시
     M=None
     if 'b' in keep:
@@ -235,7 +246,14 @@ def work(k):
     # 부분(building:part)이 있으면 윤곽은 뺀다
     parts=[f for f in fp if f[2]==2];pt=STRtree([p[0] for p in parts]) if parts else None
     lev=[num(t.get('height')) or (num(t.get('building:levels')) or 0)*3.3 for p,t,_ in fp];lev=[v for v in lev if v and v>3];med=np.median(lev) if len(lev)>=12 else None
-    out=[];meta=[];kept=[];HER=re.compile('temple|shrine|pagoda|torii|gate|hanok|monastery');MON=re.compile('church|cathedral|chapel|basilica|palace|castle|mosque|museum|monument|temple|triumphal_arch|government|civic|public|train_station|theatre|fort|ruins|tower|synagogue|wall')
+    out=[];meta=[];kept=[];HER=re.compile('temple|shrine|pagoda|torii|gate|hanok|monastery');HANOKN=re.compile('은평한옥|익선동');BRICKN=re.compile('옛 도청사|맥주 박물관|가네모리|서대문형무소|스미스소니언 캐슬');TRAD=re.compile('오죽헌|삼퉁욱|호압사|길상사|웡타이신|만불사|용궁사|아마 사원|니조성|문묘$|우붓 왕궁|칭산 수도원|만모사원|황거|가쓰라 별궁|오쿠니타마|간다묘진|유센테이|가나자와성|나고야성|봉은사|신흥사|조계사|화엄사|송광사|창덕궁|동궁과 월지|월정교|제주목|경기전|니시아라이|도쿄 대불|시바마타|고토쿠지|진다이지|쇼후쿠지|다카하타|다카오산|난리안|후쿠시마 덴만|시텐노지|난바 야사카|히메코소|스미요시|다이넨부쓰지|기요미즈|교토 고쇼|기타노 덴만|은각사|난젠지|기후네|덴류지|료안지|비샤몬도|사이호지|도초지|아타고|가스가|호류지|야쿠시지|고후쿠지|고료카쿠|슈리성|구시다|하코자키|메이지 신궁|미타케산 신사|이나리|쓰루가오카|아쓰타|겐로쿠엔|도쿠가와엔|룽산사|자금성|톈안먼|이화원|조조지|산주산겐도|도후쿠지|니시혼간지|헤이안 신궁|뵤도인|다자이후|왓 프라|왓 아룬|왓 포|왓 사켓|에도 도쿄|하나하타');MON=re.compile('church|cathedral|chapel|basilica|palace|castle|mosque|museum|monument|temple|triumphal_arch|government|civic|public|train_station|theatre|fort|ruins|tower|synagogue|wall')
+    trad0=bool(TRAD.search(name) or PALACE.search(name)) and cult in('kr','jp','cn','tw','hk','sea') and not re.search('통일궁|통천|경복궁',name);HOLY=[];OLDH=set();AIM=None
+    if name in GRAND:g_x,g_z,g_b,g_d,g_t,g_c=GRAND[name][:6];CAM[name]=V(la-g_z/111320,lo+g_x/mx,g_b+GRAND[name][7],g_d,g_t);CLR[name]=g_c  # 전용 모형의 기본 카메라 (scripts/grand-cams.mjs)
+    if name in CAM:AIM=((CAM[name][3]-lo)*mx,-(CAM[name][2]-la)*111320)
+    if trad0:
+        for e in src['elements']:
+            t=e.get('tags') or {}
+            if (t.get('amenity')=='place_of_worship' or t.get('landuse')=='religious' or t.get('historic') in('castle','palace','monastery','temple')) and t.get('building') in(None,'no'):HOLY+=[p for p in poly(e,xy) if p.area>300]
     SACRED=[p.buffer(1) for p,t,typ in fp if typ==0 and p.area>150 and re.search('church|cathedral|chapel|basilica|mosque',' '.join([t.get('building',''),t.get('historic','')]) if t.get('building')!='yes' else ('church' if t.get('religion') in('christian','muslim') else ''))]
     for p,t,typ in fp:
         A=p.area
@@ -254,6 +272,15 @@ def work(k):
             for i in tree.query(p):
                 q,qh,ql=prev[i]
                 if q.contains(c) or q.intersection(p).area>.4*A:h=qh;low=low or ql;break
+        if trad0 and typ==2 and t.get('roof:shape')=='pyramidal' and A<450:
+            # 처마마다 나뉜 탑은 한 채로 합친다
+            me=[(num(u.get('height')) or 0,q.area) for q,u,y in fp if y==2 and q.distance(c)<3 and u.get('roof:shape')=='pyramidal']
+            if (num(t.get('height')) or 0)<max(v for v,_ in me):continue
+            p=max((q for q,u,y in fp if y==2 and q.distance(c)<3 and u.get('roof:shape')=='pyramidal'),key=lambda q:q.area);t={**t,'building':'pagoda','min_height':'0'};A=p.area;typ=0;b='pagoda';low=0
+        elif trad0 and typ==2 and any(y==2 and u.get('roof:shape')=='pyramidal' and q.distance(c)<3 for q,u,y in fp) and A<450:continue
+        far_=min(c.distance(Point(0,0)),c.distance(Point(*AIM)) if AIM else 1e9)
+        trad=trad0 and b=='pagoda' or name=='진다이지' and typ!=1 and A<900 and far_<190 and b not in('apartments',) or trad0 and (typ!=2 or name=='진다이지' or bool(re.search('[堂殿門塔院]$',t.get('name',''))) and lv in(None,1)) and A<(9000 if re.search('殿|전$|궁',t.get('name','')) else 2600) and (t.get('historic') in('manor','heritage','castle','building') and '정원' in name or far_<55 or far_<190 and any(q.contains(c) for q in HOLY) or far_<130 and bool(re.search('오죽헌|진다이지|니조성|황거|가쓰라|창덕궁|자금성|왓 |문묘|경기전|고료카쿠|호류지|야쿠시지|교토 고쇼|신흥사|용궁사|가나자와성|나고야성|메이지 신궁|톈안먼|이화원',name))) and not(lv and lv>3) and b in('yes','temple','shrine','gatehouse','pagoda','monastery','religious','hall','pavilion','castle','house','public','museum','roof') and t.get('amenity') not in('toilets','food_court') and not(b=='museum' and not t.get('historic') and '삼퉁욱' not in name) and not(b=='roof' and not t.get('name'))
+        if trad:typ=0;OLDH.add(p.wkb)
         surv=0
         if M is not None and typ!=1:
             r=raster([p])>0;g=M[r];ok=g>-500
@@ -263,26 +290,35 @@ def work(k):
                     rough=g.std()/max(hm,1);hero=math.hypot(c.x,c.y)<70 and A>700
                     if (A>500 and rough>.2) or hero or A>2600:surv=2
                     else:h=hm;low=0
+        if surv==2 and(trad or b in('temple','shrine') and cult in('jp','kr')):surv=1;h=float(np.median(g));low=0
         if surv==2:kept.append(p);meta.append((p,t,h or float(np.percentile(g,95))));continue
         kindt=' '.join(filter(None,[b,t.get('historic'),t.get('amenity'),t.get('tourism'),t.get('religion')]))
         her=bool(HER.search(kindt)) or (t.get('religion') in('buddhist','shinto') and b!='apartments')
+        if trad:her=True
         if h is None:
             a,b2,c2=LEV[cult];f=a if A<70 else b2 if A<420 else c2
             h=f*3.3+.6 if med is None else float(np.clip(med*(.55 if A<60 else .8+.35*rnd.random() if A<500 else 1),3.2,46))
             if b in('garage','garages','shed','kiosk','hut','toilets','service','guardhouse','ruins','roof'):h=3.4
-            if her and cult in('kr','jp','cn','tw'):h=min(12,4.6+math.sqrt(A)*.2)
-        if b in('roof','carport','canopy') or t.get('wall')=='no':flag|=8;low=max(low,h-.6)
+            if trad or her and cult in('kr','jp','cn','tw'):h=min(12,4.6+math.sqrt(A)*.2)
+        if not trad and b in('roof','carport','canopy') or t.get('wall')=='no':flag|=8;low=max(low,h-.6)
         if low>2.5 and typ==2 and FT is not None:
             sup=[FL[i][0] for i in FT.query(p) if FL[i][1]<low-1 and FL[i][2]>low-2 and FL[i][0].is_valid]
             if p.is_valid and (not sup or sum(q.intersection(p).area for q in sup)<.12*A) and A<900:low=0
+        dc_=c.distance(Point(0,0))
+        if HANOKN.search(name) and typ==0 and A<330 and not(lv and lv>2) and dc_<(330 if '마을' in name else 95):h=min(h,5.2);low=0
+        if trad and b!='pagoda' and not re.search('塔|탑|閣|楼',t.get('name','')) and A<190 and cult in('jp','kr'):h=min(h,9.)
+        if '서대문형무소' in name and typ==0 and dc_<150 and A<4500:h=min(h,9.5)
+        if name in('진다이지','삼퉁욱 박물관') and typ==0 and dc_<190:h=min(h,8.5 if A<330 else 11)
         if h<=low:h=low+.4
         if (h<90 or b in('tower','bell_tower','campanile')and h<130 and cult!='me') and MON.search(kindt) or t.get('historic') or (t.get('wikidata') and typ!=2 and A>400 and cult in('eu','us','la','me','in') and h<70):flag|=1
         if typ==2 or typ==1:flag|=32
         if b in('tower','wall','statue','chimney','ruins','column','obelisk','pillar','steps','base') or t.get('man_made') or low>.5 and h-low<2.4:flag|=2
         if b in('industrial','warehouse','hangar','manufacture','shed'):flag|=4
-        if her and cult in('kr','jp','cn','tw') and 'roof:shape' not in t and typ==0 and h<60:flag|=16
+        if her and cult in('kr','jp','cn','tw') and ('roof:shape' not in t or b in('temple','shrine','gatehouse')) and typ==0 and h<60:flag|=16
         if re.search('church|cathedral|chapel|basilica|mosque|synagogue',kindt) or t.get('religion') in('christian','muslim','jewish') and typ!=2 and not lv:flag|=129
         if typ==2 and any(q.contains(c) for q in SACRED):flag|=129
+        if trad:flag=(flag&~129&~32)|16
+        if BRICKN.search(name) and typ==0 and c.distance(Point(0,0))<130 and A>120 and h<32:flag|=1;t={**t,'building:colour':'#9b5140'}
         if PALACE.search(name) and cult in('kr','jp','cn','tw') and typ==0 and h<17 and A<2600 and c.distance(Point(0,0))<150 and not(lv and lv>2) and b not in('apartments','commercial','retail','office','house','residential','hotel','school','train_station','roof','toilets'):flag|=16
         rs=t.get('roof:shape','');rh=num(t.get('roof:height')) or 0
         col=colour(t.get('building:colour') or t.get('building:color'));col=col if col>=0 else colour(MAT.get(t.get('building:material') or t.get('building:facade:material') or '',''))
@@ -342,8 +378,9 @@ def work(k):
     heroes=[]
     for p,t,h in meta:
         d=p.distance(Point(0,0));b=t.get('building') or t.get('building:part') or ''
-        if d>75:continue
-        s=math.log(max(p.area,4))+1.2*math.log(max(h or 3,3))-d*.075+(2.5 if any(q in t for q in('wikidata','tourism','historic')) else 0)+(1.2 if t.get('name') else 0)+(1.5 if d==0 else 0);heroes.append((s,p,t,h or 5))
+        old_=p.wkb in OLDH
+        if d>(110 if old_ else 75):continue
+        s=math.log(max(p.area,4))+1.2*math.log(max(h or 3,3))-d*.075+(2.5 if any(q in t for q in('wikidata','tourism','historic')) else 0)+(1.2 if t.get('name') else 0)+(1.5 if d==0 else 0)+(4 if old_ else -4 if OLDH and not re.search('성$',name) else 0);heroes.append((s,p,t,h or 5))
     heroes.sort(key=lambda a:-a[0]);hero=None
     if heroes:
         _,p,t,h=heroes[0];x0,z0,x1,z1=p.bounds;tops=[hh or 0 for q,_,hh in meta if q.distance(p)<.5];hero=[round((x0+x1)/2,1),round((z0+z1)/2,1),round(x1-x0,1),round(z1-z0,1),round(max([h]+tops),1),t.get('name','')]
@@ -352,22 +389,53 @@ def work(k):
         street_=bool(STREET.search(name));cover=raster([p.buffer(4 if cult in('cn','jp','kr','tw') and not street_ else 2.5) for p,_,_ in fp if p.is_valid]+[LineString(g).buffer(max(w/2,1)+7) for w,c2,g,t in roads if c2>=8 and LineString(g).length>.5]+[LineString(g).buffer(9) for a_,g in rails if a_ and len(g)>1])>0;blk=np.maximum(occ,np.where(cover,3,0))
         if name in CAM:
             q=CAM[name];K=111320;mx2=K*math.cos(math.radians(la));x1,z1=(q[1]-lo)*mx2,-(q[0]-la)*K;x2,z2=(q[3]-lo)*mx2,-(q[2]-la)*K;best=None
-            for ox in range(-90,91,6):
-                for oz in range(-90,91,6):
+            tt=math.tan(math.radians(q[4]));gt_=ground(x2,z2)
+            for ox in range(-120,121,6):
+                for oz in range(-120,121,6):
                     x3,z3=x1+ox,z1+oz
                     if abs(x3)>285 or abs(z3)>185:continue
                     i3,j3=int(z3+220),int(x3+320)
                     if (blk[i3-2:i3+3,j3-2:j3+3]>2.4).any():continue
                     L=math.hypot(x2-x3,z2-z3)
                     if L<8:continue
-                    hit=next((d for d in range(4,int(L)-6,3) if blk[int(np.clip(z3+(z2-z3)/L*d+220,0,439)),int(np.clip(x3+(x2-x3)/L*d+320,0,639))]>4),None)
-                    sc=math.hypot(ox,oz)+(30+.25*(L-hit) if hit else 0)+(55 if len(wp) and wr[i3,j3]>0 and not wr[int(np.clip(z1+220,0,439)),int(np.clip(x1+320,0,639))]>0 else 0)+.8*abs(L-math.hypot(x2-x1,z2-z1))
+                    eye=ground(x3,z3)+1.7;hit=0;nx_,nz_=-(z2-z3)/L,(x2-x3)/L;aim=gt_+max(3,L*tt*.9)
+                    for d in range(3,int(L*.86),3):
+                        for sw_ in(-.1,0,.1):
+                            xx,zz=x3+(x2-x3)/L*d+nx_*sw_*L*d/L,z3+(z2-z3)/L*d+nz_*sw_*L*d/L;ii,jj=int(np.clip(zz+220,0,439)),int(np.clip(xx+320,0,639))
+                            if ground(xx,zz)+max(0,occ[ii,jj])+(.4 if occ[ii,jj]>0 else 0)>eye+(aim-eye)*d/L*.75+(1.2 if not occ[ii,jj] else 0) and math.hypot(xx-x2,zz-z2)>CLR.get(name,12):hit+=1
+                    sl=max(abs(ground(x3+5,z3)-ground(x3-5,z3)),abs(ground(x3,z3+5)-ground(x3,z3-5)))/10
+                    sc=160*max(0,sl-.12)+math.hypot(ox,oz)+(25+hit*5 if hit else 0)+(55 if len(wp) and wr[i3,j3]>0 and not wr[int(np.clip(z1+220,0,439)),int(np.clip(x1+320,0,639))]>0 else 0)+.8*abs(L-(L0:=math.hypot(x2-x1,z2-z1)))+(70 if L<.62*L0 else 0)
                     if best is None or sc<best[0]:best=(sc,x3,z3)
-            if best:x1,z1=best[1:]
+            if best and name not in FORCE:x1,z1=best[1:]
+            if name in GRAND and not GRAND[name][8]:
+                # 전용 모형: 정면 부채꼴에서, 건물에 가리지 않는 가장 먼 자리
+                g=GRAND[name];fb,d0,side,fw=g[2],g[3],g[7],g[9];pick=None
+                for da in dict.fromkeys([side,-side,side/2,-side/2,0,side*1.6,-side*1.6,55,-55,75,-75]):
+                    br=math.radians(fb+da);sx,sz=math.sin(br),-math.cos(br);pxx,pzz=-sz,sx
+                    for L in range(int(d0),int(max(18,min(d0*.22,fw*.3))),-3):
+                        x3,z3=x2+sx*L,z2+sz*L
+                        if abs(x3)>285 or abs(z3)>185:continue
+                        i3,j3=int(z3+220),int(x3+320)
+                        if (blk[i3-2:i3+3,j3-2:j3+3]>2.4).any():continue
+                        ok=0;eye=ground(x3,z3)+1.7
+                        for off in(0,-.3,.3):
+                            tx,tz=x2+pxx*fw*off,z2+pzz*fw*off;LL=math.hypot(tx-x3,tz-z3);free=True
+                            for d in range(3,int(LL-g[5]),2):
+                                xx,zz=x3+(tx-x3)*d/LL,z3+(tz-z3)*d/LL;ii,jj=int(np.clip(zz+220,0,439)),int(np.clip(xx+320,0,639))
+                                if occ[ii,jj]>2.4 or ground(xx,zz)>eye+1+(gt_+g[6]*.15-eye)*d/LL:free=False;break
+                            if free:ok+=1 if off else 3
+                            elif not off:break
+                        if os.environ.get('DBG') and L>=int(d0)-2:print('DBG',name,da,L,'ok',ok,'blocked at',d if ok<3 else '-',round(float(occ[ii,jj]),1) if ok<3 else '',round(xx),round(zz),flush=True)
+                        if ok<3:continue
+                        sc=100*L/d0+12*(ok-3)-.45*abs(da-side)-(18 if len(wp) and wr[i3,j3]>0 else 0)
+                        if pick is None or sc>pick[0]:pick=(sc,x3,z3)
+                        break
+                if pick:x1,z1=pick[1:]
             L=math.hypot(x2-x1,z2-z1);ux,uz=(x2-x1)/L,(z2-z1)/L
             back=1.
             while back<18 and blk[min(439,max(0,int(z1-uz*back+220))),min(639,max(0,int(x1-ux*back+320)))]<2.4:back+=1
             route,tilt,mode=(x1,z1,ux,uz,back,8),q[4],'hero'
+            if name in GRAND:tilt=round(max(q[4],min(40,math.degrees(math.atan(GRAND[name][6]*.5/L)))),1)
         else:route,tilt,mode=plan(name,hero,heroes,roads,occ,wr,wp,area,blk)
     RD=[]
     for w,c2,g,t in roads:
@@ -392,16 +460,91 @@ def work(k):
     json.dump(o,open(f'{OUT}/{n}.json','w'),separators=(',',':'),ensure_ascii=False,default=lambda o:o.item())
     return n,name,len(out),len(RD),len(T),hero,o.get('route'),o.get('mode'),os.path.getsize(f'{OUT}/{n}.json')
 # 이름난 구조물은 잘 보이는 자리를 직접 정한다: 서는 곳(위도,경도), 바라보는 곳, 고개 각도
+def V(la,lo,b,d,t):return(la+math.cos(math.radians(b))*d/111320,lo+math.sin(math.radians(b))*d/111320/math.cos(math.radians(la)),la,lo,t)
+GRAND=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'grand.json'),encoding='utf-8'))
 CAM={'금문교':(37.80905,-122.4736,37.818,-122.4784,3),'브루클린 브리지':(40.70735,-73.99985,40.70560,-73.9963,7),'세체니 다리':(47.49845,19.0408,47.499,19.044,5),'타워 브리지':(51.5044,-.0765,51.5055,-.07536,8),
  '시드니 하버 브리지':(-33.8557,151.2105,-33.852,151.2112,12),'시드니 오페라하우스':(-33.8579,151.2146,-33.8568,151.2153,10),'이쓰쿠시마 신사':(34.29665,132.3189,34.29733,132.31823,5),'머라이언 파크':(1.28665,103.85468,1.2868,103.8545,10),
  '가든스 바이 더 베이':(1.2814,103.86455,1.28197,103.86393,17),'런던 아이':(51.502,-.1213,51.50332,-.11953,15),'코스모월드':(35.4552,139.6384,35.45545,139.63675,19),'동방명주':(31.2383,121.4981,31.23969,121.49976,31),'용다리':(16.0604,108.2249,16.06112,108.2272,6),
  '부르즈 알 아랍':(25.14,55.1877,25.14122,55.18525,23),'에펠탑':(48.8568,2.2967,48.85837,2.29448,27),'자유의 여신상':(40.6881,-74.0434,40.68925,-74.0445,18),'구세주 그리스도상':(-22.95205,-43.21025,-22.95194,-43.21056,30),'콜로세움':(41.8911,12.4905,41.8902,12.4923,7),
  '클라우드 게이트':(41.88256,-87.62385,41.88266,-87.6233,4),'링컨 기념관':(38.8893,-77.0485,38.88927,-77.05018,5),'CN 타워':(43.6438,-79.3893,43.64257,-79.38706,32),'KL 타워':(3.1514,103.7,3.15283,103.7,30),'기자 대피라미드':(29.9774,31.1329,29.97917,31.13427,11),
  '스핑크스':(29.97515,31.1382,29.97527,31.13765,10),'치첸이트사':(20.6838,-88.5682,20.68299,-88.56865,8),'개선문':(48.873,2.2972,48.87379,2.29503,8),'브란덴부르크 문':(52.5163,13.3789,52.51628,13.37771,7),'파르테논 신전':(37.9721,23.7257,37.97153,23.72667,6),
- '천단공원 기년전':(39.8815,116.4066,39.8822,116.4066,13),'성 바울 성당 유적':(22.1968,113.54135,22.19751,113.54093,13),'타지마할':(27.1737,78.0421,27.17501,78.04216,13),'가마쿠라 대불':(35.3165,139.5356,35.31677,139.53572,10),'첨성대':(35.8344,129.2189,35.83467,129.21903,6),
+ '천단공원 기년전':(39.8815,116.4066,39.8822,116.4066,13),'성 바울 성당 유적':V(22.19751,113.54093,158,62,13),'타지마할':(27.1737,78.0421,27.17501,78.04216,13),'가마쿠라 대불':(35.3165,139.5356,35.31677,139.53572,10),'첨성대':(35.8344,129.2189,35.83467,129.21903,6),
  '잔세스칸스':(52.4744,4.8183,52.4752,4.8161,4),'빅 벤':(51.5009,-.1223,51.5007,-.1246,14),'와이탄':(31.24,121.4915,31.239,121.4894,6),'나고야성':(35.18475,136.89915,35.18559,136.89908,20),'히로시마성':(34.4020,132.4588,34.40271,132.45918,13),'워싱턴 기념탑':(38.8884,-77.0345,38.88948,-77.03524,22)}
 CAM.pop('KL 타워')
+CAM.update({'바이욘 사원':(13.44135,103.85985,13.44122,103.85891,13),'중정기념당':(25.03535,121.52045,25.03464,121.52182,16),'베르사유 궁전':(48.80448,2.1224,48.80485,2.1205,6),'부다 왕궁':(47.4966,19.0436,47.4962,19.0396,10),'돌마바흐체 궁전':(41.03895,29.0007,41.03975,29.0014,7),'웡타이신 사원':(22.34205,114.1936,22.3426,114.1935,8),'만불사':(22.38735,114.18485,22.38765,114.1846,9)})
+# 모형을 세우며 비우는 반경: 이 안의 건물은 시야를 막지 않는다
+CAM.update({'오타루 운하':(43.198126,141.002763,43.198674,141.002332,5),'가마쿠라 대불':V(35.31677,139.53572,200,21,15),'도쿄 대불':V(35.7820546,139.644631,180,17,16),'설악산 신흥사':V(38.174361,128.486986,115,25,17),'톈탄 대불':V(22.25396,113.90502,350,47,25),'광화문광장':V(37.57288,126.9769,188,19,17),'자유의 여신상':V(40.68925,-74.0445,146,92,27),'머라이언 파크':V(1.2868,103.8545,108,15,12),'스핑크스':V(29.97527,31.13765,68,50,11),'난바 야사카 신사':V(34.66137,135.49656,70,18,16),'트라팔가 광장':V(51.507759,-.12793,160,30,17)})
+FORCE={'오타루 운하','천지연폭포','엠파이어 스테이트 빌딩','가마쿠라 대불','도쿄 대불','설악산 신흥사','광화문광장','난바 야사카 신사','트라팔가 광장','머라이언 파크','스핑크스'}
+CLR={'스핑크스':56,'도쿄 대불':12,'설악산 신흥사':14,'트라팔가 광장':10,'기요미즈데라':34,'난바 야사카 신사':9,'월정교':46,'통일궁':58,'나고야성':50,'호칸지 야사카의 탑':10,'엠파이어 스테이트 빌딩':60,'니시아라이 다이시':16,'창덕궁':12,'톈탄 대불': 26, '덴포잔 대관람차': 10, '홍콩 디즈니랜드': 32, '올림픽 공원 냐오차오': 175, '왓 사켓': 60, '호치민 묘소': 75, '판테온 (로마)': 46, '퐁피두 센터': 86, '구겐하임 미술관': 33, '팰리스 오브 파인 아츠': 44, '그리피스 천문대': 48, '월트 디즈니 콘서트홀': 62, '파리스 라스베이거스': 34, '백악관': 36, '카르나크 신전': 70, '인디아 게이트': 20, '붉은 요새': 78, '하와 마할': 30, '게이트웨이 오브 인디아': 26, '앙코르와트': 230, '예술궁전': 64, '퀘벡 샤토 프롱트낙': 88, '몬트리올 노트르담 대성당': 52, '사이공 노트르담 대성당': 48, '다낭 대성당': 27, '명동성당': 32, '성 바실리 대성당': 32, '피의 구원 사원': 34, '숭례문': 26, '흥인지문': 30, '풍남문': 24, '동대문디자인플라자': 135, '고척스카이돔': 112, '빅토리아 피크': 36, '바투 동굴': 9, '갈라타 탑': 13, '교토 타워': 30, '쓰텐카쿠': 16, '서울 암사동 유적': 0, '아라시야마 대나무숲': 0, '유니버설 스튜디오 재팬': 0, '성 베드로 대성당': 112, '자금성 태화전': 62, '왓 프라깨우': 40, '왓 아룬': 40, '왓 포': 40, '산마르코 광장': 40, '광화문광장': 40, '포로 로마노': 40}
+# 정면 방위와 거리로 적은 자리
+CAM.update({
+ '니시아라이 다이시':V(35.7797,139.78003,180,70,8),
+ '창덕궁':V(37.57882,126.99117,180,42,9),
+ '아타고 신사':V(33.58555,130.33476,175,38,8),
+ '기요미즈데라':V(34.99483,135.78498,186,74,12),
+ '난바 야사카 신사':V(34.66137,135.49656,70,26,14),
+ '월정교':V(35.829257,129.218138,262,80,5),
+ '통일궁':V(10.777,106.6954,68,118,7),
+ '나고야성':V(35.18554,136.89905,150,92,17),
+ '엠파이어 스테이트 빌딩':(40.74684,-73.98557,40.74844,-73.98566,37),
+ '톈탄 대불':V(22.25396,113.90502,350,58,21),
+ '덴포잔 대관람차':V(34.65617,135.43095,225,150,17),
+ '홍콩 디즈니랜드':V(22.31263,114.04107,185,88,15),
+ '올림픽 공원 냐오차오':V(39.99294,116.3965,110,262,5),
+ '왓 프라깨우':V(13.75158,100.4923,300,64,16),
+ '왓 아룬':V(13.7437,100.48891,105,96,18),
+ '왓 포':V(13.7464,100.4924,60,62,17),
+ '왓 사켓':V(13.75385,100.5067,95,105,20),
+ '호치민 묘소':V(21.03678,105.83469,101,78,5),
+ '산마르코 광장':V(45.43425,12.33935,268,118,16),
+ '판테온 (로마)':V(41.89861,12.47683,356,92,9),
+ '성 베드로 대성당':V(41.90216,12.4543,89,215,12),
+ '퐁피두 센터':V(48.86054,2.35243,275,88,9),
+ '구겐하임 미술관':V(40.78299,-73.95889,290,58,10),
+ '팰리스 오브 파인 아츠':V(37.80292,-122.44839,75,92,10),
+ '그리피스 천문대':V(34.11825,-118.30036,5,82,5),
+ '월트 디즈니 콘서트홀':V(34.05542,-118.24991,140,82,9),
+ '파리스 라스베이거스':V(36.11247,-115.17215,285,150,26),
+ '백악관':V(38.89766,-77.03655,5,88,3),
+ '카르나크 신전':V(25.719,32.6569,297,100,6),
+ '인디아 게이트':V(28.61293,77.22949,90,78,12),
+ '붉은 요새':V(28.6559,77.23873,268,88,7),
+ '하와 마할':V(26.92394,75.82674,112,42,13),
+ '게이트웨이 오브 인디아':V(18.92196,72.83456,300,64,9),
+ '앙코르와트':V(13.41247,103.86697,270,185,9),
+ '예술궁전':V(19.4352,-99.14126,190,112,11),
+ '퀘벡 샤토 프롱트낙':V(46.81184,-71.20544,120,125,16),
+ '몬트리올 노트르담 대성당':V(45.50443,-73.556,298,95,17),
+ '사이공 노트르담 대성당':V(10.77975,106.69903,140,92,14),
+ '다낭 대성당':V(16.06668,108.22306,95,66,20),
+ '명동성당':V(37.56327,126.98733,245,66,16),
+ '성 바실리 대성당':V(55.75249,37.62309,325,92,15),
+ '피의 구원 사원':V(59.94006,30.3288,205,100,19),
+ '숭례문':V(37.55999,126.97536,185,56,8),
+ '흥인지문':V(37.57114,127.00972,62,62,7),
+ '풍남문':V(35.81372,127.14766,188,50,8),
+ '광화문광장':V(37.57288,126.9769,185,30,9),
+ '동대문디자인플라자':V(37.56684,127.00972,290,140,5),
+ '고척스카이돔':V(37.4982,126.86705,350,155,11),
+ '빅토리아 피크':V(22.27126,114.14999,170,72,13),
+ '바투 동굴':V(3.23735,101.68395,222,72,17),
+ '갈라타 탑':V(41.02563,28.97417,150,52,30),
+ '교토 타워':V(34.98756,135.75933,30,150,24),
+ '쓰텐카쿠':V(34.65254,135.50631,5,110,25),
+ '서울 암사동 유적':V(37.56005,127.1304,200,34,2),
+ '천지연폭포':V(33.24682,126.55468,155,60,10),
+ '정방폭포':V(33.2448,126.57165,170,44,9),
+ '포로 로마노':V(41.89275,12.4846,128,70,6),
+ '유니버설 스튜디오 재팬':V(34.66545,135.4329,70,34,8),
+ '호칸지 야사카의 탑':V(34.99856,135.77925,250,52,22),
+ '서대문형무소역사관':V(37.57442,126.95627,150,70,6),
+ '자금성 태화전':V(39.9159,116.3972,180,112,8),
+ '피렌체 두오모':V(43.77313,11.25659,250,150,16),
+ '베네시안 마카오':V(22.14819,113.56094,240,190,12),
+})
 CAM['빅 벤']=(51.5006,-.1264,51.5007,-.1246,18);CAM['런던 아이']=(51.50315,-.1176,51.50332,-.11953,24);CAM['자유의 여신상']=(40.6884,-74.0436,40.68925,-74.0445,27);CAM['도쿄 돔']=(35.70475,139.7535,35.7056,139.7519,9);CAM['톈안먼']=(39.9076,116.3975,39.9087,116.3975,5);CAM['금각사']=(35.03912,135.72908,35.03937,135.72922,9);CAM['구세주 그리스도상']=(-22.95202,-43.21022,-22.95194,-43.21056,30);CAM['기아 요새']=(22.1972,113.5493,22.1968,113.5497,8);CAM['도쿄역']=(35.68145,139.7649,35.6812,139.7664,5)
+# 골목 전체에서 한옥이 이어지는 구간
+STREETAT={'익선동 한옥거리':(30,-25,24)}
 def plan(name,hero,heroes,roads,occ,wr,wp,area,blk):
     solid=occ>2.4;H,W=solid.shape;near=nd.distance_transform_edt(~((blk>2.4)|(wr>0)))
     S=lambda x,z:solid[min(H-1,max(0,int(z+H/2))),min(W-1,max(0,int(x+W/2)))]
@@ -441,7 +584,7 @@ def plan(name,hero,heroes,roads,occ,wr,wp,area,blk):
         U=unary_union(wp)
         for x,z,ux,uz,w,c in pts:
             d=math.hypot(x,z);q=U.distance(Point(x,z))
-            if d>150 or C(x,z)<2 or not 4<q<60:continue
+            if d>250 or C(x,z)<2 or not 4<q<95:continue
             for a in np.arange(0,6.28,.35):
                 dx,dz=math.cos(a),math.sin(a);see=clear(x,z,dx,dz,120,3);wet=sum(wr[min(439,max(0,int(z+dz*r+220))),min(639,max(0,int(x+dx*r+320)))]>0 for r in range(15,130,9))/13
                 s=see/60-abs(wet-.55)*3-d/90-q/60+(1 if c==1 else 0)
@@ -451,8 +594,8 @@ def plan(name,hero,heroes,roads,occ,wr,wp,area,blk):
     if best is None and street:
         mode='street'
         for x,z,ux,uz,w,c in pts:
-            d=math.hypot(x,z)
-            if d>75 or C(x,z)<1.3 or not(ux or uz):continue
+            sx,sz,sr=STREETAT.get(name,(0,0,75));d=math.hypot(x-sx,z-sz)
+            if d>sr or C(x,z)<1.3 or not(ux or uz):continue
             for q in(1,-1):
                 dx,dz=ux*q,uz*q;see=clear(x,z,dx,dz,90);wall=0
                 for r in range(4,50,5):

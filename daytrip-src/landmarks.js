@@ -1,6 +1,9 @@
 import {K} from './arch.js'
+import {I} from './icons.js'
+import {L} from './grandlist.js'
+import {cast} from './figures.js'
 // 이름난 구조물의 코드 모형. 전체 높이와 폭은 공개된 치수를 따랐고 세부 형상은 단순화한 추정이다.
-const {sin,cos,PI,hypot,max,min,abs,round,sqrt,pow}=Math,TAU=PI*2
+const {sin,cos,atan2,PI,hypot,max,min,abs,round,sqrt,pow}=Math,TAU=PI*2
 const WHITE=0xeee9dd,LIME=0xdccdae,SAND=0xd3b98c,STEEL=0xb7bcbf,DARK=0x2b2f33,GOLD=0xc9a044
 export function kit(out,ground,X,Z,bearing=0,Y){
  const t=bearing*PI/180,fx=sin(t),fz=-cos(t),ux=cos(t),uz=sin(t),base=Y??ground(X,Z)
@@ -55,6 +58,8 @@ export function kit(out,ground,X,Z,bearing=0,Y){
   else for(const s of [1,-1]){tri([-w/2,y+h+E,s*(d/2)],[w/2,y+h+E,s*(d/2)],[0,y+h+E+w*ped,s*(d/2)],c,0,[0,0,s]);tri([-w/2,y+h+E,s*(d/2-1.4)],[w/2,y+h+E,s*(d/2-1.4)],[0,y+h+E+w*ped,s*(d/2-1.4)],c,0,[0,0,-s])}
   return y+h+E
  }
+ // 거리장으로 새긴 조각상. 자료가 없으면 false를 돌려 단순 모형을 그리게 한다
+ const statue=(k,u,y,v,s=1,yaw=0,tint)=>{if(!cast(k))return false;(out.casts??=[]).push({k,p:P(u,y,v),s,yaw:PI/2-atan2(fz,fx)+yaw*PI/180,tint});return true}
  // 격자 기둥: 네 모서리와 X자 가새
  function lattice(levels,c,r=.5,off=[0,0]){
   for(let i=0;i<levels.length-1;i++){const [y,w,ox=0,oz=0]=levels[i],[Y,W,Ox=0,Oz=0]=levels[i+1],p=(j,f)=>{const s=w+(W-w)*f,a=[[-1,-1],[1,-1],[1,1],[-1,1]][j%4];return [off[0]+ox+(Ox-ox)*f+a[0]*s,y+(Y-y)*f,off[1]+oz+(Oz-oz)*f+a[1]*s]},n=max(1,round((Y-y)/(w+W)*.9))
@@ -85,7 +90,7 @@ export function kit(out,ground,X,Z,bearing=0,Y){
    y=Y+rh*(last?1:.72);W=NW;D=ND}
   return y
  }
- return {P,q,tri,box,lathe,tube,chain,ball,arcade,column,gable,temple,lattice,wheel,torii,keep,base}
+ return {statue,out,P,q,tri,box,lathe,tube,chain,ball,arcade,column,gable,temple,lattice,wheel,torii,keep,base}
 }
 export const shade=(c,f)=>[16,8,0].reduce((s,b)=>s|max(0,min(255,round((c>>b&255)*f)))<<b,0)
 
@@ -117,15 +122,16 @@ M['에펠탑']=[48.85837,2.29448,45,72,G=>{
  for(const [y,w,h] of [[55,37,4.6],[59.6,35,3],[113,20.5,3.4],[116.4,19,2.6],[274,8.6,3],[277,6.5,4],[281,4.4,4]]){for(const s of [1,-1]){G.box(0,y,s*w,w*2+1.6,h,1.6,c,K.bars);G.box(s*w,y,0,1.6,h,w*2+1.6,c,K.bars)}G.box(0,y+h-.4,0,w*2,.4,w*2,shade(c,.8))}
  for(const s of [1,-1])for(const side of [0,1]){const o=[];for(let i=0;i<=18;i++){const t=i/18*PI,u=cos(t)*37,y=8+sin(t)*42,k=38+(50-y)*.36;o.push(side?[s*k,y,u]:[u,y,s*k])}G.chain(o,.9,c,4);const i2=o.map(p=>[p[0]*(side?1:.92),p[1]*.94,p[2]*(side?.92:1)]);G.chain(i2,.5,c,4);o.forEach((p,i)=>i<18&&G.tube(p,i2[i+1],.3,c,3))}
  G.lathe(0,0,[[285,3],[292,2.2],[300,1],[324,.35],[330,0]],c,8)},330]
-M['자유의 여신상']=[40.68925,-74.0445,148,16,G=>{const c=0x6fa694,g=0xcdbb9a
+M['자유의 여신상']=[40.68925,-74.0445,148,16,G=>{const c=0x6fa694,g=0xcdbb9a;const real=G.statue('liberty',0,47,0)
  G.box(0,0,0,38,9,38,g,K.stone,.92);G.box(0,9,0,24,30,24,g,K.stone,.78);for(const s of [1,-1]){for(let i=-1;i<2;i++){G.box(i*4,18,s*9.6,1.4,12,1,g)}}G.box(0,39,0,21,3,21,g,K.stone);G.box(0,42,0,16,5,16,g,K.stone,.9)
+ if(real)return
  const S={...G,q:(a,b,c2,d,...r)=>G.q(...[a,b,c2,d].map(p=>[p[0],p[1]+47,p[2]]),...r),tri:(a,b,c2,...r)=>G.tri(...[a,b,c2].map(p=>[p[0],p[1]+47,p[2]]),...r)}
  robe(S,40,c);G.ball(0,83,0,2.3,c,12,1.3);G.lathe(0,0,[[76,3.9],[80.5,1.4],[82,1.4]],c,12)
  for(let i=0;i<7;i++){const a=PI*(i/6)*.9+.16;G.tube([cos(a)*2,85,sin(a)*.6],[cos(a)*5,86.5+sin(a)*3.4,sin(a)*1],.28,c,4,.05)}G.lathe(0,0,[[84.4,2.5],[85.6,2.6]],c,14)
  G.tube([-3,76,0],[-5.5,83,1],1.5,c,8,1.2);G.tube([-5.5,83,1],[-6,90,1],1.2,c,8,.9);G.lathe(-6,1,[[89.6,.6],[91,1.7],[91.6,1.7],[91.6,.8]],c,10);G.lathe(-6,1,[[91.6,.7],[92.4,.9],[93.6,0]],GOLD,8)
  G.tube([3,75,0],[4.6,69,2.4],1.4,c,8);G.box(4.4,65.5,3.6,3.4,6,1,c)},93]
 M['구세주 그리스도상']=[-22.95194,-43.21056,95,42,G=>{const c=0xd9d6cb
- G.box(0,0,0,9,8,9,0x6d665d,K.stone,.9);const S={...G,q:(a,b,c2,d,...r)=>G.q(...[a,b,c2,d].map(p=>[p[0],p[1]+8,p[2]]),...r)};robe({...S,ball(){},lathe(){}},32,c)
+ G.box(0,0,0,9,8,9,0x6d665d,K.stone,.9);if(G.statue('christ',0,8,0))return;const S={...G,q:(a,b,c2,d,...r)=>G.q(...[a,b,c2,d].map(p=>[p[0],p[1]+8,p[2]]),...r)};robe({...S,ball(){},lathe(){}},32,c)
  G.lathe(0,0,[[33.5,2.9],[35,1.2],[35.6,1.1]],c,12);G.ball(0,37,0,1.55,c,12,1.25);for(const s of [1,-1]){G.tube([0,31.6,0],[s*8,32.4,.2],2.1,c,8,1.5);G.tube([s*8,32.4,.2],[s*12.4,32.4,.3],1.5,c,8,1);G.box(s*13.4,31.7,.4,2,1.3,.6,c)}},38]
 M['금문교']=[37.8198,-122.47855,264,0,(G)=>{},0]
 M['금문교'].draw=(d,out,ground,at)=>{const [x,z]=at(37.8198,-122.47855),c=0xb5452f,G=kit(out,ground,x,z,264.5,(d.lev??1)-1);const tower=u=>{for(const v of [-14,14]){for(const [y,w,dd] of [[0,11,16],[67,9.5,10],[110,8,8.6],[150,7,7.6],[190,6,6.6]])G.box(u,y,v,dd,y===0?67:y===67?43:40,w*.62,c);for(const s of [1,-1])G.box(u,67,v+s*2.2,5,160,.6,shade(c,.9))}for(const y of [104,144,184,221])G.box(u,y,0,6,6,30,c);G.box(u,8,0,24,9,46,0xa9a398)}
@@ -178,16 +184,16 @@ M['성 바울 성당 유적']=[22.19751,113.54093,155,14,G=>{const c=0xc9b896,ro
 M['이쓰쿠시마 신사']=[34.29733,132.31823,150,16,G=>{},0]
 M['이쓰쿠시마 신사'].draw=(d,out,ground,at)=>{const [x,z]=at(34.29733,132.31823),G=kit(out,ground,x,z,148,(d.lev??1)-1.2);G.torii(11,16.6,0xb84a30,0x4a3f36,.85);for(const s of [1,-1])for(const v of [-4.6,4.6]){G.lathe(s*5.5,v,[[-1,.5],[8.2,.42]],0xb84a30,8);G.box(s*5.5,6.6,0,.4,.6,11,0xb84a30);G.box(s*5.5,3,0,.4,.5,11,0xb84a30)}}
 M['금각사']=[35.03937,135.72922,180,14,G=>G.keep(11.6,8.6,12.6,3,{stone:.045,wall:0xd9a92c,roof:0x6b5844,gold:true}),13]
-M['나고야성']=[35.18559,136.89908,180,30,G=>G.keep(33,37,55,5,{gold:true,roof:0x5f8f7c}),55]
+M['나고야성']=[35.18559,136.89908,180,50,G=>G.keep(33,37,55,5,{gold:true,roof:0x5f8f7c}),55]
 M['히로시마성']=[34.40271,132.45918,180,22,G=>G.keep(23,18,39,5,{wall:0x6a5a48,roof:0x4f5558}),39]
-M['가마쿠라 대불']=[35.31677,139.53572,200,9,G=>{const c=0x5d8576;G.box(0,-1,0,13,2.9,11,0x9a948a,K.stone);G.lathe(0,0,[[1.9,5],[3,5.4],[4.2,4.7],[5,3]],c,24,0,1.05,.8);for(const s of [1,-1]){G.tube([s*3.8,3.5,.4],[-s*.8,3.1,3.4],1.25,c,10,.8);G.tube([s*2.6,8.6,0],[s*3.3,5.6,.9],1,c,10,.85);G.tube([s*3.3,5.6,.9],[s*.5,4.6,3],.85,c,10,.6)}G.lathe(0,0,[[4,3.2],[6,2.7],[7.6,2.9],[8.8,2.6],[9.5,1.2],[10,.95],[10.4,.95]],c,24,0,1,.72);G.ball(0,11.6,.25,1.3,c,18,1.2);G.ball(0,12.7,-.05,1.12,shade(c,.8),14,.72);G.ball(0,13.3,-.1,.6,shade(c,.8),10);for(const s of [1,-1])G.box(s*1.32,10.7,.1,.25,1.7,.5,c)},13.4]
+M['가마쿠라 대불']=[35.31677,139.53572,200,46,G=>{const c=0x5d8576;for(const [y,w,d,h] of [[-1,14.6,12.6,1.6],[.6,13.6,11.6,1.35],[1.85,14,12,.25]])G.box(0,y,0,w,h,d,0x9a948a,K.stone);if(G.statue('kamakura',0,2.1,-.4))return;G.lathe(0,0,[[1.9,5],[3,5.4],[4.2,4.7],[5,3]],c,24,0,1.05,.8);for(const s of [1,-1]){G.tube([s*3.8,3.5,.4],[-s*.8,3.1,3.4],1.25,c,10,.8);G.tube([s*2.6,8.6,0],[s*3.3,5.6,.9],1,c,10,.85);G.tube([s*3.3,5.6,.9],[s*.5,4.6,3],.85,c,10,.6)}G.lathe(0,0,[[4,3.2],[6,2.7],[7.6,2.9],[8.8,2.6],[9.5,1.2],[10,.95],[10.4,.95]],c,24,0,1,.72);G.ball(0,11.6,.25,1.3,c,18,1.2);G.ball(0,12.7,-.05,1.12,shade(c,.8),14,.72);G.ball(0,13.3,-.1,.6,shade(c,.8),10);for(const s of [1,-1])G.box(s*1.32,10.7,.1,.25,1.7,.5,c)},13.4]
 M['첨성대']=[35.83467,129.21903,200,6,G=>{const c=0xc3b493;G.box(0,-.5,0,5.7,.9,5.7,c,K.stone);for(let i=0;i<27;i++){const y=.4+i*.3,r=t=>2.6-1.15*pow(t,.8)+.18*sin(t*PI)+.0,a=r(i/27),n=26;G.lathe(0,0,[[y,a],[y+.27,r((i+.9)/27)],[y+.27,r((i+.9)/27)-.06],[y+.3,r((i+1)/27)-.06]],(j,k)=>shade(c,.9+.16*abs(sin(i*7.1+k*3.7))),n)}G.box(0,4.3,1.75,.95,.95,.5,0x2a2622);for(const [y,a] of [[8.5,0],[8.85,1]])for(const s of [1,-1])a?G.box(0,y,s*1.25,3,.35,.35,c):G.box(s*1.25,y,0,.35,.35,3,c)},9.2]
-M['머라이언 파크']=[1.28680,103.85450,80,5,G=>{const c=0xe6e2d8;G.lathe(0,0,[[-1.5,3.4],[.4,3.2],[1.2,2.6]],0x9fb0b8,16);for(let i=0;i<12;i++){const t=i/12,e=(i+1)/12,p=t=>[0,1+t*4.6,-1.1*sin(t*PI)*.9],r=t=>1.5-.55*t;G.tube(p(t),p(e),r(t),c,14,r(e))}G.tube([0,1.2,-1],[0,2.6,-2.6],.8,c,8,.3);for(const s of [1,-1])G.tri([0,2.4,-2.4],[s*1.7,4,-3],[0,3.2,-2.7],c);G.lathe(0,0,[[4.6,1],[5.6,1.7],[6.8,1.9],[8,1.5],[8.5,0]],i=>shade(c,i%2?.9:1),14);G.ball(0,6.9,1,1.15,c,12);G.ball(0,6.5,1.9,.55,c,10);for(const s of [1,-1])G.ball(s*1,8,.5,.35,c,8);const w=[];for(let i=0;i<=12;i++){const t=i/12;w.push([0,6.3+1.6*t-9.6*t*t,2.3+t*9])}G.chain(w,.22,0xe9f3f8,6)},8.6]
+M['머라이언 파크']=[1.28680,103.85450,80,5,G=>{const c=0xe6e2d8;if(G.statue('merlion',0,-.2,0)){for(const [r,o] of [[.2,0],[.13,.12],[.13,-.12]]){const w=[];for(let i=0;i<=16;i++){const t=i/16;w.push([o*(1+t*2),6.55+1.6*t-9.8*t*t,2.2+t*9.5])}G.chain(w,r,0xe9f3f8,6)}return}G.lathe(0,0,[[-1.5,3.4],[.4,3.2],[1.2,2.6]],0x9fb0b8,16);for(let i=0;i<12;i++){const t=i/12,e=(i+1)/12,p=t=>[0,1+t*4.6,-1.1*sin(t*PI)*.9],r=t=>1.5-.55*t;G.tube(p(t),p(e),r(t),c,14,r(e))}G.tube([0,1.2,-1],[0,2.6,-2.6],.8,c,8,.3);for(const s of [1,-1])G.tri([0,2.4,-2.4],[s*1.7,4,-3],[0,3.2,-2.7],c);G.lathe(0,0,[[4.6,1],[5.6,1.7],[6.8,1.9],[8,1.5],[8.5,0]],i=>shade(c,i%2?.9:1),14);G.ball(0,6.9,1,1.15,c,12);G.ball(0,6.5,1.9,.55,c,10);for(const s of [1,-1])G.ball(s*1,8,.5,.35,c,8);const w=[];for(let i=0;i<=12;i++){const t=i/12;w.push([0,6.3+1.6*t-9.6*t*t,2.3+t*9])}G.chain(w,.22,0xe9f3f8,6)},8.6]
 M['가든스 바이 더 베이']=[0,0,0,0,G=>{},0]
 M['가든스 바이 더 베이'].draw=(d,out,ground,at)=>{const [cx,cz]=at(1.28197,103.86393);[[0,0,50],[24,10,42],[-22,14,42],[12,-24,37],[-14,-22,37],[36,-14,30],[-36,-8,30],[4,32,30],[30,34,25],[-30,36,25],[-46,18,25],[48,20,25]].forEach(([x,z,h],i)=>{const G=kit(out,ground,cx+x,cz+z,i*30),R=h*.38,c=0x7a4a78;G.lathe(0,0,[[0,h*.075],[h*.1,h*.055],[h*.7,h*.045]],(j,k)=>(k+j)%3?0x4f7d3a:0x7a9a48,16);const n=26;for(let j=0;j<n;j++){const a=j/n*TAU,p=t=>{const r=h*.05+(R-h*.05)*pow(t,1.7);return [cos(a)*r,h*(.12+.86*pow(t,.62)),sin(a)*r]};for(let k=0;k<7;k++)G.tube(p(k/7),p((k+1)/7),.2,c,3);if(j%2){const b=(j+1)/n*TAU,e=p(1);G.tube(p(.8),[cos(b)*e[0]/cos(a||.001)*1,e[1],0].map((v,q)=>q===0?cos(b)*R:q===2?sin(b)*R:v),.14,c,3)}}for(const [f,y] of [[1,.98],[.72,.9],[.46,.8]])for(let j=0;j<n;j++){const a=j/n*TAU,b=(j+1)/n*TAU;G.tube([cos(a)*R*f,h*y,sin(a)*R*f],[cos(b)*R*f,h*y,sin(b)*R*f],.18,c,3)}G.lathe(0,0,[[h*.955,0],[h*.955,R*.42],[h*.97,R*.42],[h*.97,0]],0xb9c2bf,18)});const G=kit(out,ground,cx,cz,20);const o=[];for(let i=0;i<=16;i++){const a=i/16*PI*1.1;o.push([cos(a)*26,22,sin(a)*24-4])}for(let i=0;i<16;i++){const a=o[i],b=o[i+1];G.tube(a,b,1.1,0xd8b13a,4)}}
 M['클라우드 게이트']=[41.88266,-87.62330,90,14,G=>{const n=36,m=14;for(let j=0;j<m;j++)for(let i=0;i<n;i++){const f=(i,j)=>{const a=i/n*TAU,t=j/m*PI,r=sin(t),u=cos(a)*r*10,v=sin(a)*r*6.4;let y=5.2-cos(t)*4.8;const o=max(0,1-hypot(u/6.4,v/9));if(y<5.4)y+=o*4.4*(1-y/5.4);return [u,max(.05,y),v]},q=[f(i,j),f(i+1,j),f(i+1,j+1),f(i,j+1)],a=(i+.5)/n*TAU,t=(j+.5)/m*PI;G.q(...q,0xc3d0da,K.metal===undefined?0:K.glass,[cos(a)*sin(t),-cos(t),sin(a)*sin(t)*1.5])}},10]
 M['루체른 카펠교']=null
-M['스핑크스']=[29.97527,31.13765,90,34,G=>{const c=0xd2b07a,s=(n)=>shade(c,n);G.box(0,-1,-14,17,9,44,s(.95),K.stone,.86);G.ball(0,8,-12,8,c,16,.62,1,2.5);G.ball(0,6,-33,8,c,14,.8,1,.8);for(const x of [1,-1]){G.box(x*6,-1,20,4.4,4.6,34,s(1.04),K.stone,.94);G.tube([x*8,3,-33],[x*9,1,-18],3,c,8)}G.box(0,3,3,11,8,9,c,K.stone,.72);for(let i=0;i<6;i++)G.lathe(0,3.4,[[11+i*1.35,4.6-abs(i-2.4)*.35],[12.2+i*1.35,4.5-abs(i-1.8)*.35]],s(i%2?.86:1),18,0,1,.8);G.ball(0,19,3.4,3.7,s(.97),14,.5);G.ball(0,14.8,5.2,3,c,14,1.25,.95,.9);G.box(0,14,7.9,.9,1.6,.7,s(.85));for(const x of [1,-1])G.box(x*1.15,15.8,7.7,.9,.45,.4,s(.45));G.box(0,12.9,7.7,1.7,.35,.4,s(.5))},20]
+M['스핑크스']=[29.97527,31.13765,90,34,G=>{if(G.statue('sphinx',0,-.5,0))return;const c=0xd2b07a,s=(n)=>shade(c,n);G.box(0,-1,-14,17,9,44,s(.95),K.stone,.86);G.ball(0,8,-12,8,c,16,.62,1,2.5);G.ball(0,6,-33,8,c,14,.8,1,.8);for(const x of [1,-1]){G.box(x*6,-1,20,4.4,4.6,34,s(1.04),K.stone,.94);G.tube([x*8,3,-33],[x*9,1,-18],3,c,8)}G.box(0,3,3,11,8,9,c,K.stone,.72);for(let i=0;i<6;i++)G.lathe(0,3.4,[[11+i*1.35,4.6-abs(i-2.4)*.35],[12.2+i*1.35,4.5-abs(i-1.8)*.35]],s(i%2?.86:1),18,0,1,.8);G.ball(0,19,3.4,3.7,s(.97),14,.5);G.ball(0,14.8,5.2,3,c,14,1.25,.95,.9);G.box(0,14,7.9,.9,1.6,.7,s(.85));for(const x of [1,-1])G.box(x*1.15,15.8,7.7,.9,.45,.4,s(.45));G.box(0,12.9,7.7,1.7,.35,.4,s(.5))},20]
 M['기자 대피라미드']=[29.97917,31.13427,0,120,G=>{const c=0xd8b67e;for(let i=0;i<70;i++){const y=i*1.98,w=230.3*(1-i/70);G.box(0,y-(i?0:40),0,w,1.98+(i?0:40),w,shade(c,.93+.12*abs(sin(i*2.3))),K.stone)}G.box(0,16,109,6,7,8,0x6d573a)},139]
 M['치첸이트사']=[20.68299,-88.56865,16,32,G=>{const c=0xcfc3a4;for(let i=0;i<9;i++)G.box(0,i*2.67,0,55.3-i*4.1,2.67,55.3-i*4.1,shade(c,i%2?.95:1.02),K.stone,.965);for(let k=0;k<4;k++)for(let i=0;i<45;i++){const y=i*.533,v=28.4+3.4-i*.44,w=9;const r=[[0,1],[0,-1],[1,0],[-1,0]][k];r[1]?G.box(0,y,r[1]*v,w,.533,.9,shade(c,1.06)):G.box(r[0]*v,y,0,.9,.533,w,shade(c,1.06))}G.box(0,24,0,13.4,5.4,16,c,K.stone);G.box(0,29.4,0,14.2,.7,16.8,shade(c,1.05));for(const x of [-2.2,2.2])G.column(x,8.2,24,5.2,.5,c);G.box(0,24,8.05,5.8,4.4,.2,0x3a3226)},30]
 M['타지마할']=[27.17501,78.04216,180,75,G=>{const c=0xf0ebe0,s=(f)=>shade(c,f);G.box(0,-2,0,95,8.7,95,c,K.stone);for(const a of [1,-1])for(const b of [1,-1]){G.lathe(a*45,b*45,[[6.7,3],[18,2.6],[18.2,3.5],[19,3.5],[19,2.5],[29,2.2],[29.2,3.1],[30,3.1],[30,2.1],[40,1.9],[40.2,2.8],[41,2.8]],c,16);for(let i=0;i<8;i++){const t=i/8*TAU;G.box(a*45+cos(t)*1.7,41,b*45+sin(t)*1.7,.35,2.4,.35,c)}G.lathe(a*45,b*45,[[43.4,2.4],[44.6,2.3],[46,1.4],[47.4,0]],c,14)}
@@ -213,13 +219,31 @@ M['잔세스칸스']=[0,0,0,0,G=>{},0]
 M['잔세스칸스'].draw=(d,out,ground,at)=>{[[52.47455,4.81625],[52.4756,4.8156],[52.4766,4.8150],[52.4735,4.8171],[52.4746,4.8187]].forEach(([a,b],i)=>{const [x,z]=at(a,b),G=kit(out,ground,x,z,225+i*4);const c=[0x3f5a48,0x5a4632,0x4a5a50,0x6a4a36,0x3f5a48][i];G.box(0,-1,0,13,6,13,c,K.siding);G.lathe(0,0,[[5,7],[14,4.6]],c,8,K.siding);G.lathe(0,0,[[7.5,8.6],[7.9,8.6]],0xb9b0a0,16);G.lathe(0,0,[[14,3.6],[17.4,3.4],[20,0]],0x5b4a36,8);G.tube([0,16,0],[0,16.4,5],.4,0x3a3026,6);for(let k=0;k<4;k++){const t=k*PI/2+.5+i*.2,e=[cos(t),sin(t)],n=[-sin(t),cos(t)],p=(r,o)=>[e[0]*r+n[0]*o,16.4+e[1]*r+n[1]*o,5];G.tube(p(0,0),p(12,0),.2,0x4a3a2a);G.q(p(2,0),p(11.6,0),p(11.6,1.9),p(2,1.7),0xe6ddc8,K.bars,[0,0,1]);G.q(p(2,0),p(11.6,0),p(11.6,1.9),p(2,1.7),0xd0c6b0,K.bars,[0,0,-1])}for(const [u,v] of [[4,6.55],[-4,6.55]]){G.box(u,1.4,v,1,1.3,.1,0xe9e4d6)}})}
 M['용다리']=[16.06108,108.2272,0,0,G=>{},0]
 M['용다리'].draw=(d,out,ground,at)=>{const [x,z]=at(16.06108,108.2272),G=kit(out,ground,x,z,2,(d.lev??1)-1),c=0xd9a43a,y=u=>16+17*abs(cos((u+20)/62*PI/1.24))+(u<-215?(-215-u)*.45:0),o=[];for(let i=0;i<=90;i++){const u=250-i*5.4;o.push([u,y(u),0])}for(const v of [-1.3,0,1.3])G.chain(o.map(p=>[p[0],p[1]+(v?0:1.3),v]),1.05,c,7);o.forEach((p,i)=>{if(i%2&&i<84)G.tri([p[0]-1.2,p[1]+2,0],[p[0]+1.8,p[1]+2,0],[p[0]+2,p[1]+4.6,0],shade(c,.85));if(i%3===0&&p[1]>18)for(const v of [-3,3])G.tube([p[0],15,v],[p[0],p[1],0],.18,WHITE,3)});const h=o.at(-1);G.ball(h[0]-3,h[1]+1,0,4.2,c,14,.8,1.5);G.box(h[0]-10,h[1]-1.6,0,9,2,4.6,c,0,.7);G.box(h[0]-9,h[1]+1,0,8,2,4.4,c,0,.8);for(const v of [-2,2]){G.ball(h[0]-5,h[1]+3.6,v,1,0xe9e4d6,8);G.tube([h[0]-1,h[1]+4,v],[h[0]+6,h[1]+8,v*1.8],.5,shade(c,.8),5,.1)}}
+M['중정기념당']=[25.03464,121.52182,299,66,G=>{const c=0xf0ece2,b=0x2f5d92;for(const [y,w,h] of [[-3,112,6.5],[3.5,86,4],[7.5,62,4.5]]){G.box(0,y,0,w,h,w,shade(c,.96),K.stone,.985);for(const s of [1,-1]){G.box(0,y+h,s*(w/2-1),w-2,1.1,.6,c);G.box(s*(w/2-1),y+h,0,.6,1.1,w-2,c)}}
+ for(let i=0;i<22;i++)G.box(0,-1,56+22-i*2.4,20,1+i*.6,2.4,shade(c,i%2?.9:.98));for(const s of [1,-1])G.box(s*10.6,-1,52,1.2,9,52,c,K.stone)
+ G.box(0,12,0,40,25,40,c,K.stone);G.box(0,35,0,42,2.4,42,shade(c,.93));for(const s of [1,-1])for(const u of [-17,17]){G.box(u,12,s*20,4,24,1.6,shade(c,.97));G.box(s*20,12,u,1.6,24,4,shade(c,.97))}
+ G.arcade(15,1,12,22,1.6,{open:.8,spring:.72,top:.94,c:shade(c,.9),k:K.stone,map:(s,Y,d)=>[s-7.5,Y,20.1+d]});G.q([-5.8,12,20.3],[5.8,12,20.3],[5.8,30,20.3],[-5.8,30,20.3],0x4a3a2c,0,[0,0,1])
+ for(const s of [1,-1])for(const r of [-10,10]){G.q([s*20.2,18,r+2],[s*20.2,18,r-2],[s*20.2,30,r-2],[s*20.2,30,r+2],0x5f6d72,K.lattice,[s,0,0])}
+ G.lathe(0,0,[[37.2,29],[36.6,29.4],[37.6,29],[42,22.5],[45,19]],b,8,K.pantile,1,1,PI/8,TAU+PI/8);G.lathe(0,0,[[45,18],[48.6,18]],c,8,0,1,1,PI/8,TAU+PI/8);G.lathe(0,0,[[48,24.5],[49.4,23.6],[53,17],[59,9],[65,2.4],[66,1.6]],b,8,K.pantile,1,1,PI/8,TAU+PI/8);G.ball(0,68,0,1.9,GOLD,12,1.3)
+ for(let i=0;i<8;i++){const t=i/8*TAU+PI/8;G.chain([[cos(t)*24.5,48.8,sin(t)*24.5],[cos(t)*17,53.3,sin(t)*17],[cos(t)*9,59.3,sin(t)*9],[cos(t)*2.4,65.2,sin(t)*2.4]],.45,shade(b,.8),4)}},70]
+M['바이욘 사원']=[13.44122,103.85891,90,66,G=>{const c=0x9c9482,t=(k)=>shade(c,k),face=(p,y,r,a)=>{const m=(u,Y,v)=>[p[0]+cos(a)*v-sin(a)*u,Y,p[1]+sin(a)*v+cos(a)*u],n=[cos(a),0,sin(a)],Q=(u,Y,w,h,d,col)=>{const z=r+d,q=[m(u-w/2,Y,z),m(u+w/2,Y,z),m(u+w/2*.8,Y+h,z-d*.2),m(u-w/2*.8,Y+h,z-d*.2)],b=[m(u-w/2,Y,0),m(u+w/2,Y,0),m(u+w/2*.8,Y+h,0),m(u-w/2*.8,Y+h,0)];G.q(...q,col,0,n);G.q(b[0],q[0],q[3],b[3],shade(col,.85),0,[-n[2],0,n[0]].map(x=>-x));G.q(q[1],b[1],b[2],q[2],shade(col,.85),0,[-n[2],0,n[0]]);G.q(q[3],q[2],b[2],b[3],shade(col,1.05),0,[0,1,0]);G.q(q[0],q[1],b[1],b[0],shade(col,.6),0,[0,-1,0])}
+   const s=r*1.5;Q(0,y,s*.95,s*1.25,.15*r,t(1.02));Q(0,y+s*.12,s*.62,s*.09,.33*r,t(.86));Q(0,y+s*.22,s*.56,s*.07,.31*r,t(.96));Q(0,y+s*.38,s*.24,s*.34,.42*r,t(1.08));for(const e of [1,-1]){Q(e*s*.25,y+s*.66,s*.27,s*.09,.27*r,t(.8));Q(e*s*.25,y+s*.8,s*.34,s*.06,.32*r,t(1.05));Q(e*s*.54,y+s*.35,s*.12,s*.6,.02*r,t(.9))}Q(0,y+s*1.0,s*1.02,s*.12,.24*r,t(.92))}
+  const tower=(u,v,y,r,k)=>{G.lathe(u,v,[[0,r*1.25],[y*.7,r*1.2],[y,r]],t(.93),12,K.stone);G.lathe(u,v,[[y,r*.98],[y+r*1.9,r*.92],[y+r*2,r*1.12],[y+r*2.3,r*1.05],[y+r*2.35,r*.86],[y+r*2.7,r*.8],[y+r*2.75,r*.6],[y+r*3.1,r*.5],[y+r*3.4,.1]],t(k),12,K.stone);for(let i=0;i<4;i++)face([u,v],y+.1,r*.9,i*PI/2)}
+  G.box(0,-2,0,112,3,120,t(.9),K.stone,.99);for(const [w,d,y,h] of [[112,120,1,5.5],[66,74,1,10]]){for(const s of [1,-1]){G.box(0,y,s*(d/2-2),w,h,3.6,t(.95),K.stone,.97);G.box(s*(w/2-2),y,0,3.6,h,d-6,t(.95),K.stone,.97);const n=round(w/5);for(let i=0;i<n;i++)if(abs(i-n/2+.5)>1.6)G.column((i+.5)/n*w-w/2,s*(d/2+1.4),y-1,h*.8,.34,t(1.02));const e=round(d/5);for(let i=0;i<e;i++)if(abs(i-e/2+.5)>1.6)G.column(s*(w/2+1.4),(i+.5)/e*d-d/2,y-1,h*.8,.34,t(1.02))}}
+  G.box(0,1,0,50,11,56,t(.92),K.stone,.93)
+  for(const [u,v,y,r] of [[0,0,24,6.4],[-13,-13,16,3.3],[13,-13,16.5,3.3],[-13,13,16,3.4],[13,13,16.5,3.3],[0,20,16,3.6],[0,-20,16,3.6],[20,0,16,3.5],[-20,0,16,3.5],[-31,35,9,3],[31,35,9,3],[-31,-35,9,3],[31,-35,9,3],[0,35,10,3.4],[0,-35,10,3.4],[31,0,10,3.2],[-31,0,10,3.2],[-22,24,12,2.8],[22,24,12,2.8],[-22,-24,12,2.8],[22,-24,12,2.8],[9,27,13,2.7],[-9,27,13,2.7],[-54,58,4.5,2.4],[54,58,4.5,2.4],[0,58,5.5,3]])tower(u,v,y,r,.94+((u*7+v*3)%5)*.015)
+ },45]
 M['성산일출봉']=null
 M['라스베이거스']=null
+Object.assign(M,I,L)
 export const names=Object.keys(M).filter(k=>M[k])
 export function landmark(d,ground,out){
  const e=M[d.name];if(!e)return null
  const mx=111320*cos(d.lat*PI/180),at=(la,lo)=>[(lo-d.lng)*mx,-(la-d.lat)*111320]
  const probe=[];if(e.draw){e.draw(d,out,ground,at);const hero=d.hero;return {soft:true,skip:e[3]?(x,z)=>{const [a,b]=at(e[0],e[1]);return hypot(x-a,z-b)<e[3]}:d.name==='가든스 바이 더 베이'?(x,z,h,b)=>h>20&&b&&b.area<1300&&hypot(x-at(1.28197,103.86393)[0],z-at(1.28197,103.86393)[1])<110:null}}
- const [X,Z]=at(e[0],e[1]),G=kit(out,ground,X,Z,e[2]);e[4](G);e.extra?.(G)
+ const [X,Z]=e.xz||at(e[0],e[1]),G=kit(out,ground,X,Z,e[2]);e[4](G);e.extra?.(G)
+ for(const [x,z,b,f] of e.parts||[])f(kit(out,ground,x,z,b))
+ // 직사각형으로 비우는 구역: 모형과 같은 방향의 [폭, 길이]
+ if(Array.isArray(e[3])){const t=e[2]*PI/180,W=e[3][0]/2,D=e[3][1]/2;return {soft:!e[5],X,Z,height:e[5],top:ground(X,Z)+e[5],skip:(x,z)=>abs((x-X)*cos(t)+(z-Z)*sin(t)-(e[3][2]||0))<W&&abs((x-X)*sin(t)-(z-Z)*cos(t)-(e[3][3]||0))<D}}
  return {soft:!e[5]||e[6],X,Z,height:e[5],top:ground(X,Z)+e[5],skip:e[3]?(x,z,h)=>hypot(x-X,z-Z)<e[3]:null}
 }

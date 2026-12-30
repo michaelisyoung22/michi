@@ -6,6 +6,6 @@ const keep=async(name,req,res)=>{if(res.ok&&res.status===200)try{const c=await c
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return
  if(e.request.mode==='navigate')return e.respondWith(fetch(e.request).then(r=>keep(APP,'./',r)).catch(async()=>await caches.match('./')||Response.error()))
- const name=/\/d\//.test(u.pathname)?DATA:APP
+ const name=/\/[dm]\//.test(u.pathname)?DATA:APP
  e.respondWith(caches.open(name).then(c=>c.match(e.request)).then(r=>r||fetch(e.request).then(r=>keep(name,e.request,r))))
 })

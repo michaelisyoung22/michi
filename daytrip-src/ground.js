@@ -84,6 +84,8 @@ export function groundMaterial(d,origin,mask,map){
    float tarW=smoothstep(.35,.65,m.r)*fade,paveW=smoothstep(.35,.65,m.g)*(1.-smoothstep(.35,.65,m.r))*fade;
    float grain=mix(g1(floor(at*9.)),.5,smoothstep(.05,.2,max(fw.x,fw.y))),broad=g2(at*.22),mid=g2(at*1.3);
    vec3 c=diffuseColor.rgb*(.9+.2*broad)*(.95+.1*grain);
+   // 비탈에 걸친 물빛은 바위와 흙으로
+   float slope=fwidth(high)/max(fw.x+fw.y,1e-4),wet=smoothstep(.02,.07,c.b-c.r)*smoothstep(.10,.26,slope);c=mix(c,vec3(.27,.25,.2)*(.7+.6*broad)*(.8+.4*mid),wet);
    // 풀밭
    float grassy=smoothstep(.02,.07,c.g-max(c.r,c.b));c*=mix(1.,.72+.56*g2(at*vec2(7.,9.)),grassy*(1.-smoothstep(.1,.5,fw.x)));
    // 아스팔트: 보수 자국, 균열, 맨홀
@@ -137,11 +139,14 @@ export function water(d,ground,night,clock){
  mat.onBeforeCompile=s=>{s.uniforms.darkness=night;s.uniforms.tick=clock
   s.vertexShader='varying vec3 lake,toEye;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n lake=position;toEye=cameraPosition-(modelMatrix*vec4(transformed,1.)).xyz;')
   s.fragmentShader='varying vec3 lake,toEye;uniform float darkness,tick;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-   vec2 p=lake.xz;float f=1.-smoothstep(.15,1.2,max(fwidth(p.x),fwidth(p.y)));
-   vec2 n=vec2(sin(p.x*2.1+p.y*.7+tick*.9)+.6*sin(p.x*4.7-p.y*2.3-tick*1.3),sin(p.y*2.7-p.x*.9+tick*.7)+.6*sin(p.y*5.3+p.x*1.9+tick*1.1))*.045*f;
-   vec3 e=normalize(toEye),r=reflect(-e,normalize(vec3(n.x,1.,n.y)));float k=.06+.8*pow(1.-clamp(e.y,0.,1.),3.5);
-   vec3 sky=mix(vec3(.62,.78,.92),vec3(.2,.42,.72),pow(clamp(r.y,0.,1.),.55))*mix(1.,.1,darkness);
-   diffuseColor.rgb*=.8+.4*sin(p.x*.07)*sin(p.y*.09)*.5+.1;totalEmissiveRadiance+=sky*k*.72;`)}
+   vec2 p=lake.xz;float fw=max(fwidth(p.x),fwidth(p.y)),D=length(toEye);
+   vec2 n=vec2(0.);float A=.036,F=.62;vec2 q=p;
+   for(int i=0;i<6;i++){float a=float(i)*1.9+.4;vec2 dr=vec2(cos(a),sin(a));float ph=dot(q,dr)*F+tick*(.55+.35*float(i))+.7*sin(dot(q,dr.yx*vec2(1.,-1.))*F*.43+float(i));n+=dr*cos(ph)*A*(1.-smoothstep(.25,.9,fw*F*.35));q+=dr.yx*.22*sin(ph);A*=.8;F*=1.83;}
+   vec3 e=normalize(toEye),N=normalize(vec3(n.x,1.,n.y)),r=reflect(-e,N);r.y=abs(r.y);float cs=clamp(dot(e,N),0.,1.),k=.04+.86*pow(1.-cs,4.2);
+   vec3 sky=mix(vec3(.66,.76,.84),vec3(.17,.36,.62),pow(clamp(r.y,0.,1.),.5))*mix(1.,.1,darkness);
+   vec3 sun=normalize(vec3(.42,.5,.3));float gl=pow(max(dot(r,sun),0.),180.)*1.6*(1.-darkness);
+   float big=.5+.5*sin(p.x*.043+1.3*sin(p.y*.021))*sin(p.y*.051+sin(p.x*.017));
+   diffuseColor.rgb*=mix(vec3(.72,.86,.9),vec3(1.12,1.1,1.),big)*(.92+n.x*2.+n.y*1.5);totalEmissiveRadiance+=sky*k*.7+gl*vec3(1.,.92,.78);`)}
  mat.polygonOffset=false;const m=out.mesh(mat);m.name='water';m.castShadow=false;return m
 }
 const seg=(r,step,fn)=>{let s=0;for(let i=4;i<r.length;i+=2){const x=r[i-2]/10,z=r[i-1]/10,dx=r[i]/10-x,dz=r[i+1]/10-z,L=Math.hypot(dx,dz);if(L<.05)continue;const n=Math.max(1,Math.round(L/step));for(let j=0;j<n;j++)fn(x+dx*j/n,z+dz*j/n,x+dx*(j+1)/n,z+dz*(j+1)/n,dx/L,dz/L,s+L*j/n);s+=L}}

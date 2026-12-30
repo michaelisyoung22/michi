@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0}</style><script type=module>
+// 차량 모형 확인용. ?t=sedan,suv&yaw=40
+import * as T from 'three'
+import {fetchCast} from '../figures.js'
+import {model} from '../streetmodels.js'
+const q=new URLSearchParams(location.search),L=(q.get('t')||'sedan').split(',')
+globalThis.ROOT=location.origin+"/";await fetchCast(['cars'])
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);document.body.append(r.domElement)
+const s=new T.Scene();s.background=new T.Color(0xa9bccb);s.add(new T.HemisphereLight(0xdfeaf5,0x8a8478,2.2));const d=new T.DirectionalLight(0xfff0d8,2.6);d.position.set(4,7,5);s.add(d)
+const C=[0xc9ccd0,0x8f2a22,0x2c3e57,0xe8e6df,0x3a4036,0xd9a52a]
+L.forEach((k,i)=>{const m=model(k),g=new T.Group();for(const [geo,c] of [[m.paint,C[i%6]],[m.fixed,0xffffff]])if(geo)g.add(new T.Mesh(geo,new T.MeshPhongMaterial({vertexColors:true,color:c,specular:0x8a8a88,shininess:70,side:T.DoubleSide})));g.position.set((i%2)*6-3*(L.length>1),0,-Math.floor(i/2)*4.4);s.add(g)})
+const f=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshLambertMaterial({color:0x55575a}));f.rotation.x=-Math.PI/2;s.add(f)
+const c=new T.PerspectiveCamera(30,innerWidth/innerHeight,.1,100),a=(+q.get('yaw')||40)*Math.PI/180,D=+q.get('d')||20;c.position.set(Math.cos(a)*D,+q.get('h')||5,Math.sin(a)*D-4);c.lookAt(0,.6,-4);r.render(s,c);document.title='ok'
+</script>

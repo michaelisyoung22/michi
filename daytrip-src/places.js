@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {get,bytes} from './store.js'
 import {sheet,archMaterial,building,stylist,clean,area2,obb,K,FLOOR,inPoly} from './arch.js'
-import {hall} from './temple.js'
+import {hall,gallery} from './temple.js'
 import {flora} from './trees.js'
 import {tileMap,nearMask,groundMaterial,terrain,rim,water,curbs,markings,viaducts,segDist,junctions} from './ground.js'
 import {surroundings} from './surroundings.js'
@@ -23,7 +23,7 @@ export function makeGround(d){
 }
 // 장소의 성격에 맞춘 외피. 색과 재질은 그 거리의 일반적인 모습을 따른 추정이다.
 const LOOK=[
- [/북촌|한옥|익선동|민속마을|교촌|황리단|서촌|오목대|인사동/,'hanok'],
+ [/북촌|오죽헌|한옥|익선동|민속마을|교촌|황리단|서촌|오목대|인사동/,'hanok'],
  [/산넨자카|니넨자카|하나미코지|폰토초|기온|히가시 차야|나라마치|나가마치|쓰보야|야사카의 탑|가와고에|기요미즈|야나카|오모테산도;미야|사카이마치/,'machiya'],
  [/호이안/,{wall:[K.plaster],colors:[0xe0a93b,0xd99a2c,0xe6b750],roof:'gabled',tile:0x7a4634}],[/산토리니/,{wall:[K.plaster],colors:[0xf3f0e8,0xf6f3ec,0xece7da],frame:0x2f5f9a,flat:1}],
  [/부라노/,{wall:[K.plaster],colors:[0xd8412f,0x2f7fb8,0xe9b52f,0x4f9b5a,0xb04a8a,0xe07a35,0x6cb0c4],frame:0xf3efe4}],[/카미니토/,{wall:[K.siding],colors:[0xd8412f,0x2f7fb8,0xe9b52f,0x4f9b5a,0xe07a35],frame:0xf3e04c}],
@@ -32,10 +32,10 @@ const LOOK=[
  [/난뤄|스차하이|왕푸징|자금성|톈안먼/,{wall:[K.brick],colors:[0x8b8985,0x7c7a76,0x99968f],roof:'gabled',tile:0x5b5d5e,frame:0x8a2f22}],[/페인티드|롬바드/,{wall:[K.siding],colors:[0xd9c7a4,0xa9b9a0,0xc9a39a,0xb6c4cf,0xe6dcc4],roof:'gabled',tile:0x55575a,frame:0xf5f2ea}],
  [/퍼블릭|덤보|첼시|타임스|브루클린/,{wall:[K.brick,K.brick,K.stone],colors:[0x8a3f2e,0x9b4f39,0x74392c,0xa56347]}],[/바투|차이나타운 드래곤/,{wall:[K.plaster],colors:[0xe6c26a,0xd9775a,0xe9dcc2]}]
 ]
-const EAST=/kr|jp|cn|tw|hk/
+const EAST=/kr|jp|cn|tw|hk|sea/
 export function lookOf(name){return LOOK.find(([r])=>r.test(name))?.[1]}
-const LH=/가스가|후시미|이쓰쿠시마|헤이안|스미요시|미야지마|나미노우에|하치만구|간다묘진|야사카|센소지|이나리|시모가모|구시다|아쓰타/
-function hallLook(d){return d.cult==='jp'?(LH.test(d.name)?'vermilion':'jp'):d.cult==='kr'?'kr':d.cult==='tw'||d.cult==='hk'||/^마카오/.test(d.name)?'tw':'cn'}
+const LH=/슈리성|가스가|후시미|이쓰쿠시마|헤이안|스미요시|미야지마|나미노우에|하치만구|간다묘진|야사카|센소지|이나리|시모가모|구시다|아쓰타/
+function hallLook(d){return d.cult==='jp'?(LH.test(d.name)&&!/탑$/.test(d.name)?'vermilion':'jp'):d.cult==='kr'?'kr':d.cult==='tw'||d.cult==='hk'||/^마카오/.test(d.name)?'tw':/^왓/.test(d.name)?'thai':/우붓/.test(d.name)?'bali':'cn'}
 function parse(d,ground){
  if(d.list)return d.list
  return d.list=d.b.map(([h,low,roof,rh,color,rc,flag,...rings],i)=>{
@@ -46,18 +46,18 @@ function parse(d,ground){
 }
 const hash=(a,b)=>{const v=Math.sin(a*12.9898+b*78.233)*43758.5453;return v-Math.floor(v)}
 function erect(out,d,list,ground,{level=null,quiet=false,skip}={}){
+ const off=b=>level?Math.hypot(b.x-level.at[0],b.z-level.at[1])-b.r:1e9,foot=d.r.filter(r=>r[1]<8),lane={shop:/익선동|황리단|인사동|서촌|한옥마을$|전주/.test(d.name)&&!/은평|북촌/.test(d.name)?.6:.06,at:(x,z)=>foot.some(r=>segDist(r,x,z)<r[0]/20+2.4)}
  const look=lookOf(d.name),grid=d.grid??=indexed(d.list),wide=d.r.filter(r=>r[1]<3&&r[0]>=30)
  const blocked=(x,z,b)=>{for(const o of grid(x,z))if(o!==b&&o.low<3&&!(o.flag&8)&&o.base+o.height>=b.base+b.height*.8&&inPoly(o.rings[0],x,z))return true;return false}
  const street=(x,z)=>wide.some(r=>segDist(r,x,z)<r[0]/20+7)
  for(const b of list){
   if(skip?.(b.x,b.z,b.height,b))continue
   const seed=hash(b.x,b.z),env={blocked,street,level}
-  if((b.flag&16)&&EAST.test(d.cult)&&b.area>9&&!b.low){if(b.area/((o=>o?o.A:1e9)(obb(b.rings[0])))<.66||b.rings.length>1){
-   const S=stylist(d.cult,seed,{h:b.height,area:b.area,color:{kr:0x8a4630,jp:0xe6dfd0,cn:0xa8442f,tw:0xa8442f}[d.cult]??0xa8442f});Object.assign(S,{glass:false,tall:false,balcony:false,arch:false,wall:K.lattice,frame:0x3f6b54,corridor:true,tile:b.roofColor??(d.cult==='cn'?0xc08a35:0x4b5054),win:.7,ground:3.2});b.roof='mansard';b.roofHeight=Math.min(3,b.height*.4);b.quiet=true;b.solid=true;building(out,b,S,level?1:0,{blocked,level,street:null});continue}
-   const lv=/pagoda/.test(b.roof||'')||b.height>14&&b.area<190||/탑$/.test(d.name)&&b.height>17?5:b.height>15&&b.area>250&&!(d.cult==='jp'&&b.area>1500&&b.height<40)?2:1;hall(out,clean(b.rings[0])||b.rings[0],b.base,b.height,hallLook(d),{levels:lv,drop:Math.max(2,b.base-b.y0+.5),seed,near:!!level&&Math.hypot(b.x-level.at[0],b.z-level.at[1])<(hallLook(d)==='hanok'?46:75),tile:b.roofColor??-1});continue}
-  if(look==='hanok'&&b.area<330&&b.height<9&&!b.low&&b.area>14&&b.rings[0].length<14){hall(out,clean(b.rings[0])||b.rings[0],b.base,Math.min(5.4,Math.max(4.4,b.height)),'hanok',{seed,near:!!level});continue}
+  if((b.flag&16)&&EAST.test(d.cult)&&b.area>9&&!b.low){if(b.area/((o=>o?o.A:1e9)(obb(b.rings[0])))<.66||b.rings.length>1){gallery(out,b.rings.map(r=>clean(r)||r),b.base,Math.min(b.height,/성$/.test(d.name)?9:7.4),hallLook(d),{drop:Math.max(2,b.base-b.y0+.5),seed,near:!!level,tile:b.roofColor??-1});continue}
+   const lv=/pagoda/.test(b.roof||'')||b.roof==='pyramidal'&&b.height>14&&b.area<650||b.height>14&&b.area<190||/탑$/.test(d.name)&&b.height>17?5:b.height>15&&b.area>250&&!(d.cult==='jp'&&b.area>1500&&b.height<40)?2:1;hall(out,clean(b.rings[0])||b.rings[0],b.base,b.height,hallLook(d),{levels:lv,drop:Math.max(2,b.base-b.y0+.5),seed,near:!!level&&Math.hypot(b.x-level.at[0],b.z-level.at[1])<75+b.r,fine:!!level&&off(b)<62,tile:b.roofColor??-1});continue}
+  if(look==='hanok'&&b.area<330&&b.height<9&&!b.low&&b.area>14&&b.rings[0].length<14){hall(out,clean(b.rings[0])||b.rings[0],b.base,Math.min(5.4,Math.max(4.4,b.height)),'hanok',{seed,near:!!level&&off(b)<50,fine:!!level&&off(b)<34,lane,drop:Math.max(2,b.base-b.y0+.5)});continue}
   const S=stylist(d.cult,seed,{h:b.height,area:b.area,color:b.color,mono:b.flag&128?2:b.flag&1})
-  {const c=new T.Color(S.color),g=(c.r+c.g+c.b)/3;if(!S.glass&&c.b>c.r*1.05)S.color=c.lerp(new T.Color(g*1.25,g*1.22,g*1.12),.62).getHex()}
+  {const c=new T.Color(S.color),g=(c.r+c.g+c.b)/3;if(!S.glass&&c.r>c.g*2.4&&c.r>c.b*1.6)S.color=c.lerp(new T.Color(g,g*.92,g*.86),.24).getHex();if(!S.glass&&c.b>c.r*1.05)S.color=c.lerp(new T.Color(g*1.25,g*1.22,g*1.12),.62).getHex()}
   if(b.flag&64&&!(b.flag&1)&&!b.solid){S.glass=true}
   if(b.flag&32&&b.solid)S.glass=false
   if(look==='machiya'&&b.height<12&&b.area<420){Object.assign(S,{wall:seed<.6?K.siding:K.plaster,color:seed<.6?[0x4a382c,0x5c4636,0x3b2f28][seed*18%3|0]:0xe4dccb,glass:false,frame:0x3a2b21,tile:0x565b60,win:.7,balcony:false});b.roof??='gabled'}

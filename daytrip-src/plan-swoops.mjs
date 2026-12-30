@@ -1,6 +1,8 @@
 import fs from 'fs'
 import * as T from 'three'
 import {load,setReader} from './store.js'
+import {setCaster} from './figures.js'
+import {readFileSync as readBin} from 'node:fs'
 import {fly,viewEntry} from './flight.js'
 import {approach} from './panorama.js'
 import {place,dispose,slots} from './places.js'
@@ -9,6 +11,7 @@ import regions from './regions.json' with {type:'json'}
 // 화면에 올리는 메시를 1 m 격자의 최고 높이로 바꿔 비교한다. 사용: node plan-swoops.mjs 0/3
 const dir=new URL('./public/d/',import.meta.url),file=n=>new URL(n+'.json',dir),only=process.argv[3]?.split(',').map(Number)
 setReader(async n=>JSON.parse(fs.readFileSync(file(n))))
+setCaster(async k=>{const b=readBin(new URL('./public/m/'+k+'.bin',import.meta.url));return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)})
 const [part,of]=(process.argv[2]||'0/1').split('/').map(Number),W=640,H=440,stuck=[],heavy=[],bad=[];let count=0,total=0
 for(const [city,list] of regions.entries())for(const [j,item] of list.entries()){
  const n=item.n;if(n%of!==part||only&&!only.includes(n))continue

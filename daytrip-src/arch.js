@@ -3,7 +3,7 @@ import * as T from 'three'
 // 건물 윤곽과 높이에서 실제로 파인 창, 창틀, 창대, 층 띠, 코니스, 난간벽, 옥상 설비를 형상으로 만든다.
 // 윤곽·높이는 지도 자료이고 외피·창·설비의 모양은 도시별 양식에 따른 추정이다.
 // surf = (가로 m, 세로 m, 재질 번호, 난수). fen = (칸 폭, 창 폭 비율, 창 아래 비율, 창 위 비율) 은 형상 없이 셰이더로 창을 그리는 벽에만 쓴다.
-export const K={plain:0,brick:1,plaster:2,stone:3,metal:4,sheet:5,pantile:6,glass:7,siding:8,tile:9,curtain:10,shutter:11,bars:12,shop:13,timber:14,lattice:15,dancheong:16,pave:17,grid:20}
+export const K={plain:0,brick:1,plaster:2,stone:3,metal:4,sheet:5,pantile:6,glass:7,siding:8,tile:9,curtain:10,shutter:11,bars:12,shop:13,timber:14,lattice:15,dancheong:16,pave:17,ttisal:18,wanja:19,grid:20}
 export const FLOOR=3.3
 const GLSL_HEAD=`
 varying vec4 vSurf;varying vec4 vFen;varying vec3 vWorldN,vEyeLocal;
@@ -38,6 +38,8 @@ vec3 coat(vec3 c,float k,vec2 p,vec2 w,float seed,inout float bump){
  if(k<11.5&&k>10.5){float f=w.y/.11;return c*(.84+.24*mix(.5,fract(p.y/.11),1.-smoothstep(.4,1.,f)));}
  if(k>13.5&&k<14.5){float n=vn(vec2(p.x*18.,p.y*1.1)+seed*5.);return c*(.82+.3*n);}
  if(k>14.5&&k<15.5){vec2 q=p/vec2(.13,.13),f=w/.13;float m=max(line(q.x,.13,f.x),line(q.y,.13,f.y));return mix(vec3(.66,.60,.48),c,m);}
+ if(k>17.5&&k<18.5){vec2 q=vec2(p.x/.085,p.y/.05),f=w/vec2(.085,.05);float g=step(fract(p.y/.56),.27);float m=max(line(q.x,.16,f.x),g*line(q.y,.18,f.y));return mix(vec3(.70,.64,.52),c,m);}
+ if(k>18.5&&k<19.5){vec2 q=p/.115,f=w/.115,i=floor(q);float o=mod(i.x+2.*i.y,5.),a=line(q.x,.10,f.x)*step(.5,mod(i.x+floor(i.y*.5),3.)),b=line(q.y,.10,f.y)*step(.5,mod(i.y+floor(i.x*.5)+1.,3.));return mix(vec3(.70,.64,.52),c,max(a,b));}
  if(k>15.5&&k<16.5){vec2 q=p/vec2(.62,.62);float f=max(w.x,w.y)/.62;float a=fract(q.x+floor(q.y)*.5),b=fract(q.y);vec3 t=mix(vec3(.10,.30,.24),mix(vec3(.55,.13,.07),mix(vec3(.10,.16,.36),vec3(.72,.55,.25),step(.8,a)),step(.62,a)),step(.42,a));t*=.75+.5*step(.12,b)*step(b,.88);return mix(t,vec3(.18,.24,.2),smoothstep(.5,1.4,f));}
  if(k>16.5&&k<17.5){vec2 q=p/vec2(.3,.3),f=w/.3;float m=max(line(q.x,.022,f.x),line(q.y,.022,f.y));return c*(.9+.18*mix(.5,h2(floor(q)),1.-smoothstep(.3,1.,f.x)))*(1.-.34*m)*(.94+.1*broad);}
  return c;}
@@ -89,14 +91,32 @@ const BODY=`#include <color_fragment>
   emit+=inner*(1.-m)*(1.-sp)*.8;emit*=1.-m*.7;
  }else if(kind>6.5&&kind<7.5){vec3 inner=vec3(0.);diffuseColor.rgb=pane(P,nW,eyeW,sd,inner)*diffuseColor.rgb*1.6;emit+=inner;
  }else if(kind>12.5&&kind<13.5){
-  // 1층 유리 안쪽: 진열대와 조명
-  vec3 inner=vec3(0.);vec2 q=P*vec2(2.1,2.6);float it=h2(floor(q)+sd*50.);vec3 thing=mix(vec3(.34,.2,.1),mix(vec3(.6,.55,.45),vec3(.16,.24,.22),step(.6,it)),step(.35,it));
-  float shelf=step(.12,fract(q.y))*step(.1,fract(q.x));vec3 room=mix(vec3(.12,.09,.065),thing,shelf*step(P.y,1.9)*.75);
-  room+=vec3(.9,.62,.32)*smoothstep(.12,.0,abs(P.y-2.35))*step(.7,fract(P.x*.9+sd));
-  vec3 g=pane(P,nW,eyeW,.1,inner);diffuseColor.rgb=room;emit+=inner*.8+room*vec3(1.,.8,.55)*(.28+darkness*1.1);
+  // 1층 유리 안쪽: 시선을 안으로 연장해 바닥, 천장 조명, 안쪽 벽의 진열장을 그린다
+  vec3 inner=vec3(0.),tg=normalize(cross(vec3(0.,1.,0.),nW)+1e-5);vec2 dir=vec2(dot(eyeW,tg),-eyeW.y)/max(dot(eyeW,nW),.1);
+  float typ=fract(sd*7.13),D=1.7+fract(sd*3.7)*1.2,cl=2.55;vec2 q=P+dir*D;float t=D;vec3 room;float lit=.55;
+  vec3 wal=mix(vec3(.36,.27,.19),mix(vec3(.62,.58,.5),vec3(.16,.21,.2),step(.66,typ)),step(.33,typ));
+  if(q.y<-.25){t=(-.25-P.y)/dir.y;q=P+dir*t;vec2 fl=vec2(q.x,t);room=mix(vec3(.3,.2,.13),vec3(.42,.4,.37),step(.5,typ))*(.8+.3*h2(floor(fl*vec2(5.,1.2)))) ;lit=.4;}
+  else if(q.y>cl){t=(cl-P.y)/dir.y;q=P+dir*t;vec2 e=abs(fract(vec2(q.x,t)*vec2(.8,.9))-.5);float lamp=smoothstep(.16,.1,length(e));room=vec3(.4,.38,.34)*.6;emit+=lamp*vec3(1.,.8,.5)*(.8+darkness);}
+  else if(typ<.42){ // 선반에 놓인 물건: 병, 상자, 책
+   float sh=.4,row=floor(q.y/sh),fy=fract(q.y/sh)*sh,wd=.07+.13*h2(vec2(row,sd*9.)),c=floor(q.x/wd),fx=fract(q.x/wd),id=h2(vec2(c,row)+sd*31.),ht=sh*(.42+.42*id);
+   vec3 col=.5+.42*cos(6.2832*(id*3.+vec3(.0,.33,.6)));col=mix(col,vec3(dot(col,vec3(.33))),.35)*(.55+.5*sin(fx*3.1416));float label=step(.3,fy/ht)*step(fy/ht,.62);col=mix(col,vec3(.85,.8,.7),label*step(.4,fract(id*17.))*.8);
+   float bottle=step(.6,h2(vec2(row,sd)));float hw=mix(.44,mix(.4,.14,smoothstep(.55,.75,fy/ht)),bottle);float on=step(fy,ht)*step(abs(fx-.5),hw)*step(.1,fract(id*5.));
+   room=mix(wal*(.35+.5*fy/sh),col,on);room=mix(room,vec3(.5,.36,.22),step(sh-.03,fy)+step(abs(fract(q.x/1.3)-.5),.014));lit=.7+.35*smoothstep(sh*.5,sh,fy);}
+  else if(typ<.68){ // 옷걸이에 걸린 옷
+   float fy=q.y;vec2 g=vec2(q.x/.11,0.);float id=h2(vec2(floor(g.x),sd*13.)),fx=fract(g.x);float len=.85+.35*h2(vec2(floor(g.x/5.),sd));vec3 col=mix(vec3(.75,.7,.62),.42+.35*cos(6.2832*(floor(id*6.)/6.+vec3(.05,.3,.55))),step(.35,id));col*=.62+.5*sin(fx*3.1416)+.08*sin(q.x*140.);
+   float grp=step(.18,fract(q.x/1.9)),on=grp*step(1.72-len,fy)*step(fy,1.7);room=mix(wal*(.8+.1*step(fract(q.x/1.9),.17)),col,on);room=mix(room,vec3(.12),step(abs(fy-1.74),.018)*grp);
+   float sh2=step(abs(fy-2.12),.016);float bag=step(2.13,fy)*step(fy,2.36)*step(abs(fract(q.x/.42)-.5),.33);room=mix(room,.35+.3*cos(6.2832*(h2(vec2(floor(q.x/.42),sd))+vec3(.0,.2,.4))),bag);room=mix(room,vec3(.45,.33,.2),sh2);
+   float tab=step(fy,.42)*step(.3,fract(q.x/1.9));room=mix(room,vec3(.55,.42,.28)*(.8+.3*step(.36,fy)),tab);lit=.75;}
+  else{ // 카페: 카운터, 차림판, 등
+   float bk=step(mod(floor(q.y/.1),2.)*.5,1.);vec2 b=vec2(q.x/.24+.5*mod(floor(q.y/.08),2.),q.y/.08);float mj=max(step(fract(b.x),.05),step(fract(b.y),.1));room=mix(wal*(.8+.25*h2(floor(b))),wal*.55,mj*bk);
+   float cx=fract(q.x/2.4)*2.4;float menu=step(.3,cx)*step(cx,1.5)*step(1.5,q.y)*step(q.y,2.15);float txt=step(.5,fract(q.y/.085))*step(h2(vec2(floor(q.x/.035),floor(q.y/.085))+sd),.55)*step(.38,cx)*step(cx,1.4)*step(1.56,q.y)*step(q.y,2.08);room=mix(room,vec3(.05,.055,.05)+txt*vec3(.55,.52,.45),menu);
+   float ctr=step(q.y,.95);room=mix(room,mix(vec3(.38,.25,.15)*(.75+.3*step(.08,fract(q.x/.16))),vec3(.7,.66,.6),step(.89,q.y)),ctr);float cup=step(.95,q.y)*step(q.y,1.07+.18*h2(vec2(floor(q.x/.13),sd)))*step(abs(fract(q.x/.13)-.5),.3)*step(.45,h2(vec2(floor(q.x/.13),sd*3.)));room=mix(room,vec3(.75,.72,.66)*(.6+.4*h2(vec2(floor(q.x/.13),2.))),cup);
+   vec2 l=P+dir*(D*.55);vec2 e=vec2(fract(l.x/.95)-.5,(l.y-2.05)/.95);float cord=step(abs(e.x),.008)*step(0.,e.y);room=mix(room,vec3(.06),cord);float sd2=step(length(e*vec2(1.,1.4)),.13)*step(0.,e.y);room=mix(room,vec3(.1,.09,.08),sd2);emit+=smoothstep(.075,.05,length(e+vec2(0.,.02)))*vec3(1.,.78,.45)*(1.-sd2);emit+=exp(-dot(e,e)*26.)*vec3(.35,.22,.1)*.5;lit=.6;}
+  float fz=smoothstep(.15,.6,max(W.x,W.y));room=mix(room,wal*.6,fz*.7);
+  vec3 g=pane(P,nW,eyeW,.1,inner);diffuseColor.rgb=room*.5;emit+=inner*.62+room*vec3(1.,.86,.66)*lit*(.34+darkness*.75);
  }else if(kind>11.5&&kind<12.5){
   float x=abs(fract(P.x/.12-.5)-.5),f=W.x/.12;if(f<.5){if(x>.13+f*.35)discard;}else if(h21(floor(gl_FragCoord.xy))>.34)discard;
- }else diffuseColor.rgb=coat(diffuseColor.rgb,kind,P,W,sd,bump);
+ }else{vec3 c0=diffuseColor.rgb;diffuseColor.rgb=coat(c0,kind,P,W,sd,bump);if(kind>14.5&&kind<15.5||kind>17.5&&kind<19.5)emit+=darkness*max(diffuseColor.rgb-c0*1.1,0.)*vec3(1.1,.72,.36)*step(.35,fract(sd*13.7));}
  if(kind<6.5||kind>19.5)diffuseColor.rgb*=mix(.74,1.,smoothstep(-.3,1.1,P.y+step(3.5,kind)*step(kind,6.5)*9.));
  totalEmissiveRadiance+=emit;
 `
@@ -175,7 +195,7 @@ const FRAME={kr:[0x24282b,0xe6e4de,0x3b3f42],jp:[0x3a3d3f,0xb9bbba,0x57493d],hk:
 export function stylist(culture,seed,{h,area,color,mono,use}={}){
  const r=rng(seed+.137),table=WALLS[culture]||WALLS.jp
  let t=r()*table.reduce((s,w)=>s+w[2],0),w=table[0];for(const q of table){t-=q[2];if(t<=0){w=q;break}}
- const tall=h>38,glass=tall?r()<(/us|me|cn|sea/.test(culture)?.62:.45):h>18&&r()<.13
+ const tall=h>38,glass=tall?r()<(/us|me|cn|sea/.test(culture)?.62:.45):h>18&&r()<(/eu|la/.test(culture)?0:.13)
  const s={culture,seed:r(),wall:w[0],color:color??pick(r,w[1]),frame:pick(r,FRAME[culture]||FRAME.jp),roof:pick(r,ROOF[culture]||ROOF.jp),tile:pick(r,TILE[culture]||TILE.jp),glass,tall,mono,
   bay:2.4+r()*1.1,win:.5+r()*.16,lo:.27+r()*.07,hi:.8+r()*.06,ground:3.9,r}
  if(color!=null&&h>7){const c=new T.Color(color);if(c.b>c.r*1.12&&c.b>c.g*.9&&!mono)s.glass=true}
@@ -188,6 +208,9 @@ export function stylist(culture,seed,{h,area,color,mono,use}={}){
  s.balcony=!mono&&!glass&&h>9&&(culture==='jp'?r()<.42:culture==='hk'?r()<.25:culture==='kr'?r()<.2:/eu|sea|la|tw/.test(culture)?r()<.4:r()<.15)
  s.arch=mono>1||mono&&r()<.45||!mono&&/eu|us|la|in|me/.test(culture)&&r()<.25||culture==='kr'&&s.wall===K.brick&&r()<.22
  s.fen=[s.bay,s.win,s.lo,s.hi]
+ // 서양식 외벽 장식: 창 위 갓, 모서리돌, 1층 석재, 창가 화분, 현관
+ s.west=!glass&&/eu|us|la|in|me/.test(culture);s.orn={hood:Math.floor(r()*5),quoin:r()<.5,rust:r()<.55,box:r()<.45,jamb:r()<.6}
+ if(s.arch&&s.win*s.bay>1.7)s.win=1.7/s.bay
  return s
 }
 export const area2=r=>{let a=0;for(let i=0,j=r.length-1;i<r.length;j=i++)a+=r[j][0]*r[i][1]-r[i][0]*r[j][1];return a/2}
@@ -248,7 +271,8 @@ function opening(out,F,s0,s1,y0,y1,S,seed,kind,near){
  const w=s1-s0,h=y1-y0,g=-deep+.015
  if(kind==='shutter'){face(s0,s1,y0,y1,g+.05,shadeOf(0x9aa0a2,.8+seed*.3),K.shutter,seed);box(s0,s1,y1-.28,y1,g,g+.16,0x6d7274);return}
  if(kind==='door'){
-  const dw=Math.min(w,1.05),a=s0+(w-dw)/2;face(s0,a,y0,y1,g,c,S.wall,S.seed);face(a+dw,s1,y0,y1,g,c,S.wall,S.seed)
+  const grand=S.west&&near&&h>2.5,dw=Math.min(w,grand?1.5:1.05),a=s0+(w-dw)/2;if(grand){portal(out,F,a,a+dw,y0,y1,S,seed,g);face(s0,a,y0,y1,g,c,S.wall,S.seed);face(a+dw,s1,y0,y1,g,c,S.wall,S.seed);return}
+  face(s0,a,y0,y1,g,c,S.wall,S.seed);face(a+dw,s1,y0,y1,g,c,S.wall,S.seed)
   const col=pick(rng(seed),[0x3a3f3d,0x5b3c28,0x274038,0x6b6f70,0x7a2f22]);face(a,a+dw,y0,Math.min(y1,y0+2.2),g+.02,col,K.timber,seed)
   for(const [l,b] of [[.25,.35],[1.2,.8]])box(a+.16,a+dw-.16,y0+l,y0+l+b,g+.02,g+.045,shadeOf(col,1.25),0,0,'b')
   if(y1>y0+2.25)out.quad(p(a,y0+2.25,g),p(a+dw,y0+2.25,g),p(a+dw,y1,g),p(a,y1,g),0xffffff,K.glass,seed,[0,0],[1,0],[1,1],[0,1],null,N)
@@ -263,10 +287,38 @@ function opening(out,F,s0,s1,y0,y1,S,seed,kind,near){
  const cols=Math.max(1,Math.round(w/(kind==='shop'?1.35:.8)));for(let i=1;i<cols;i++)bar(s0+w*i/cols-t*.4,s0+w*i/cols+t*.4,y0+t,y1-t)
  if(kind==='shop'||seed>.4)bar(s0+t,s1-t,y0+h*(kind==='shop'?.78:.7)-t*.4,y0+h*(kind==='shop'?.78:.7)+t*.4)
  if(near&&S.wall===K.brick&&kind!=='shop'&&S.seed>.5)for(const f of [.25,.5])bar(s0+t,s1-t,y0+h*f-.014,y0+h*f+.014)
- // 열린 창 한 짝
- if(near&&seed>.86&&kind==='window'){const a=w/cols*.85;out.quad(p(s0+t,y0+t,D),p(s0+t+a*.5,y0+t,D+a*.8),p(s0+t+a*.5,y1-t,D+a*.8),p(s0+t,y1-t,D),0x9fb0b8,K.glass,seed,[0,0],[1,0],[1,1],[0,1])}
 }
 
+const LEAF=[0x3f6b33,0x55803c,0x6d9440,0x2f5a30],PETAL=[[0xc8323a,0xe05a5a],[0xd9478a,0xf0a0c0],[0xf2e9dc,0xe9c84a],[0x8a4fb0,0xc79be0]]
+// 현관: 돌 기둥과 처마돌, 양쪽 문짝, 부채꼴 채광창, 디딤돌, 벽등
+function portal(out,F,a,b,y0,y1,S,seed,g){
+ const {p,N,box,face}=F,m=(a+b)/2,st=shadeOf(S.wall===K.brick?0xcfc4ae:S.color,1.14),col=pick(rng(seed+.3),[0x23402f,0x3a1f18,0x1d2c42,0x5b3a22,0x6d1f1c,0x2a2c2d]),Y=y0+(y1-y0)*.76,hw=(b-a)/2
+ for(const e of [-1,1]){
+  const A=e<0?a:m+.012,B=e<0?m-.012:b;face(A,B,y0,Y,g+.02,col,K.timber,seed)
+  for(const [l,t] of [[.06,.3],[.35,.62],[.66,.95]]){const P=y0+(Y-y0)*l,Q=y0+(Y-y0)*t;box(A+.09,B-.09,P,Q,g+.02,g+.05,shadeOf(col,1.3),0,0,'');box(A+.14,B-.14,P+.05,Q-.05,g+.05,g+.062,shadeOf(col,.92),0,0,'')}
+  box(m+e*.07-.018,m+e*.07+.018,y0+1,y0+1.2,g+.05,g+.1,0xc2a35a,0,0,'')
+  const s0=e<0?a-.34:b+.06,s1=s0+.28;box(s0-.04,s1+.04,y0-.02,y0+.3,0,.2,st,0,0,'');box(s0,s1,y0+.3,y1-.1,0,.13,st,K.stone,S.seed,'');box(s0-.05,s1+.05,y1-.1,y1+.06,0,.2,st,0,0,'')
+  const L=e<0?a-.62:b+.62,q=y0+1.95;box(L-.02,L+.02,q+.1,q+.14,0,.2,0x1f2122);box(L-.09,L+.09,q-.22,q+.06,.12,.3,0xf3dfae);for(const u of [-.09,.09])for(const d of [.12,.3])box(L+u-.012,L+u+.012,q-.24,q+.08,d-.012,d+.012,0x1f2122);box(L-.12,L+.12,q+.06,q+.1,.09,.33,0x1f2122);box(L-.06,L+.06,q+.1,q+.16,.15,.27,0x1f2122)
+ }
+ box(a,b,Y,Y+.07,g,g+.1,shadeOf(col,.9),0,0,'');out.quad(p(a,Y+.07,g),p(b,Y+.07,g),p(b,y1,g),p(a,y1,g),0xffffff,K.glass,seed,[0,0],[1,0],[1,1],[0,1],null,N)
+ const R=Math.min(hw,y1-Y-.07);for(let i=0;i<=6;i++){const t=Math.PI*i/6,c=Math.cos(t),s=Math.sin(t),w=.014;out.quad(p(m+c*.12-s*w,Y+.08+s*.1+c*w,g+.02),p(m+c*.12+s*w,Y+.08+s*.1-c*w,g+.02),p(m+c*hw+s*w,Y+.08+s*R-c*w,g+.02),p(m+c*hw-s*w,Y+.08+s*R+c*w,g+.02),shadeOf(col,.9),0,0,null,null,null,null,null,N)}
+ const T=y1+.06;box(a-.4,b+.4,T,T+.24,0,.16,st);box(a-.48,b+.48,T+.24,T+.34,0,.32,st)
+ if(seed>.45)gable3(out,F,a-.48,b+.48,T+.34,.42,.3,st);for(let i=0;i<2;i++)box(a-.3-.12*i,b+.3+.12*i,y0-.16-.16*i,y0-.16*i,0,.3+.3*i,0xb8b1a4,0,0,'')
+}
+// 삼각 박공 갓
+function gable3(out,F,a,b,y,h,D,c){const {p,N}=F,m=(a+b)/2,i=.09
+ out.tri(p(a+.1,y,D*.45),p(b-.1,y,D*.45),p(m,y+h-.05,D*.45),shadeOf(c,.94),0,0,null,null,null,null,N)
+ for(const [e,f] of [[a,m],[m,b]]){const Y=e===a?[y,y+h]:[y+h,y];out.quad(p(e,Y[0],D),p(f,Y[1],D),p(f,Y[1]+i,D),p(e,Y[0]+i,D),c,0,0,null,null,null,null,null,N);out.quad(p(e,Y[0]+i,0),p(f,Y[1]+i,0),p(f,Y[1]+i,D),p(e,Y[0]+i,D),c,0,0,null,null,null,null,null,[0,1,0]);out.quad(p(e,Y[0],0),p(f,Y[1],0),p(f,Y[1],D),p(e,Y[0],D),shadeOf(c,.8),0,0,null,null,null,null,null,[0,-1,0])}}
+// 둥근 창머리: 네모 창 위쪽 귀를 벽으로 메우고 홍예돌을 두른다
+function archhead(out,F,a,b,hi,S,c,k,sd,base,st){const {p,N}=F,m=(a+b)/2,R=(b-a)/2,n=10,q=(t,r,d)=>p(m-Math.cos(t)*r,hi-R+Math.sin(t)*r,d)
+ for(let i=0;i<n;i++){const t=Math.PI*i/n,u=Math.PI*(i+1)/n,x=m-Math.cos(t)*R,X=m-Math.cos(u)*R
+  out.quad(q(t,R,0),q(u,R,0),p(X,hi+.001,0),p(x,hi+.001,0),c,k,sd,[x,hi-R+Math.sin(t)*R-base],[X,hi-R+Math.sin(u)*R-base],[X,hi-base],[x,hi-base],null,N)
+  out.quad(q(t,R,0),q(u,R,0),q(u,R,-.2),q(t,R,-.2),shadeOf(c,.8),0,sd)
+  const w=i===Math.floor(n/2)?.05:0,z=i%2?.055:.075;out.quad(q(t,R-.01,z),q(u,R-.01,z),q(u,R+.2,z),q(t,R+.2,z),shadeOf(st,i%2?.94:1.04),0,sd,null,null,null,null,null,N);out.quad(q(t,R+.2,0),q(u,R+.2,0),q(u,R+.2,z),q(t,R+.2,z),st,0,sd)}
+}
+function flowers(out,F,a,b,y,d,sd){const {p}=F,P=PETAL[Math.floor(sd*97)%4];F.box(a,b,y,y+.17,d,d+.2,0x8b4a30,0,0,'')
+ const n=Math.round((b-a)*26);for(let i=0;i<n;i++){const u=a+(b-a)*((i*.618+sd)%1),h=.06+.2*((i*.37)%1),e=d+.02+.24*((i*.71)%1),s=.035+.025*((i*.53)%1),t=i*2.4,x=Math.cos(t)*s,z=Math.sin(t)*s,f=i%3===0
+  out.tri(p(u-x,y+h,e-z),p(u+x,y+h+.02,e+z),p(u+z*.8,y+h+s*(f?1.1:1.6),e+x*.8),f?P[i%2]:LEAF[i%4],0,sd,null,null,null,null,[F.nx*.6,.8,F.nz*.6])}}
 // 창을 뚫은 한 면
 function wall(out,A,B,base,top,S,o){
  const L=Math.hypot(B[0]-A[0],B[1]-A[1]);if(L<.05)return
@@ -275,22 +327,30 @@ function wall(out,A,B,base,top,S,o){
  if(o.blind||L<1.5||H<2.3){face(0,L,low,top,0,c,S.glass?K.curtain:k,sd,base);if(!o.blind)trim();return}
  const G=low>base+1||S.church?0:Math.min(S.floor||S.ground,H),floors=Math.max(G?0:1,Math.round((H-G)/(S.floor||FLOOR))),fh=floors?(H-G)/floors:0
  const bays=Math.max(1,Math.round(L/S.bay)),bw=L/bays
- const strip=(y,Y)=>{if(Y-y>.01)face(0,L,y,Y,0,c,k,sd,base)}
+ const west=S.west&&!S.church,orn=S.orn,arched=S.arch&&!S.church&&(west||S.culture==='kr')&&near,stone=west||S.mono||S.seed>.6?shadeOf(c,k===K.brick?1.5:1.16):shadeOf(0xb9b2a5,.95),kg=near&&west&&orn.rust&&k===K.plaster?K.stone:k
+ let gap=null
+ const strip=(y,Y)=>{if(Y-y<=.01)return;if(gap&&y<gap[2]){face(0,gap[0],y,Y,0,c,k,sd,base);face(gap[1],L,y,Y,0,c,k,sd,base);face(gap[0],gap[1],y,gap[2],0,c,k,sd,base)}else face(0,L,y,Y,0,c,k,sd,base)}
  function row(y0,Y0,lo,hi,frac,kindOf){
-  // 띠 - 창 사이 기둥 - 띠
-  strip(y0,lo);strip(hi,Y0)
-  let x=0
+  // 띠 - 창 사이 기둥 - 띠. 현관은 바닥까지 내린다
+  const up=near&&y0===low&&G&&lo-low>.5;gap=null;if(up)for(let i=0;i<bays;i++)if(kindOf(i,1)==='door'){const w=bw*frac;gap=[i*bw+(bw-w)/2,i*bw+(bw+w)/2,low+.34]}
+  strip(y0,lo);gap=null;strip(hi,Y0)
+  let x=0;const up_box=y=>y>low+2&&/eu|la/.test(S.culture)&&!S.balcony
   for(let i=0;i<bays;i++){
    const kind=kindOf(i),w=bw*(typeof frac==='function'?frac(i):frac),a=i*bw+(bw-w)/2,b=a+w
    if(kind==='none')continue
    const lift=kind==='door'?0:0;face(x,a,lo,hi,0,c,k,sd,base);x=b
-   opening(out,F,a,b,lo+lift,hi,S,h01(i,y0,sd),kind,near)
+   opening(out,F,a,b,up&&kind==='door'?low+.34:lo+lift,hi,S,h01(i,y0,sd),kind,near)
    if(kind==='window'&&!S.glass){
-    const stone=S.culture==='eu'||S.mono||S.seed>.6?shadeOf(c,1.16):shadeOf(0xb9b2a5,.95)
-    box(a-.08,b+.08,lo-.1,lo,0,.11,stone,0,0,'')
+box(a-.08,b+.08,lo-.1,lo,0,.11,stone,0,0,'')
     if(near){
      if(k===K.brick)for(let j=0,m=Math.round((b-a+.24)/.1);j<m;j++){const u=a-.12+j*.1;if(j%2)face(u,u+.085,hi,hi+.23,.018,shadeOf(c,.84+.3*h01(j,i,sd)))}
-     else box(a-.06,b+.06,hi,hi+.16,0,.05,stone,0,0,'')
+     else if(!west&&!arched)box(a-.06,b+.06,hi,hi+.16,0,.05,stone,0,0,'')
+     if(arched)archhead(out,F,a,b,hi,S,c,k,sd,base,stone)
+     else if(west){const t=hi+(k===K.brick?.2:0),sh=S.seed>.42&&/eu|la/.test(S.culture)&&!S.mono,up_=y0>low+.5,h=up_?orn.hood:4;if(orn.jamb&&!sh)for(const e of [a-.15,b])box(e,e+.15,lo,hi,0,.055,stone,0,0,'')
+      box(a-.15,b+.15,t,t+.18,0,.06,stone,0,0,'')
+      if(h<3){box(a-.24,b+.24,t+.18,t+.27,0,.2,stone);for(const e of [a-.18,b+.06]){box(e,e+.12,t-.02,t+.18,.05,.15,stone,0,0,'');box(e+.02,e+.1,t-.12,t-.02,.05,.1,stone,0,0,'')}if(h===1&&hi+.8<Y0+.5)gable3(out,F,a-.24,b+.24,t+.27,.34,.18,stone)}
+      else if(h===3){const m=(a+b)/2;out.quad(p(m-.09,t-.12,.11),p(m+.09,t-.12,.11),p(m+.14,t+.26,.11),p(m-.14,t+.26,.11),shadeOf(stone,1.05),0,sd,null,null,null,null,null,F.N);box(m-.12,m+.12,t+.2,t+.26,0,.11,stone);out.quad(p(m-.09,t-.12,0),p(m-.09,t-.12,.11),p(m-.14,t+.26,.11),p(m-.14,t+.26,0),stone);out.quad(p(m+.09,t-.12,.11),p(m+.09,t-.12,0),p(m+.14,t+.26,0),p(m+.14,t+.26,.11),stone)}}
+     if(west&&up_box(y0)&&!S.mono&&orn.box&&h01(i,y0+5,sd)<.55)flowers(out,F,a+.02,b-.02,lo,.04,h01(i,y0+6,sd))
      if(/eu|sea|la/.test(S.culture)&&S.seed>.42&&!S.mono&&o.L>4){const sc=S.seed>.75?0x4f6f63:S.seed>.6?0x6b4a38:0xb9bdb8;for(const [e,f] of [[a-w*.46,a-.03],[b+.03,b+w*.46]])if(e>.05&&f<L-.05)box(e,f,lo+.02,hi-.02,.01,.055,sc,K.shutter,S.seed,'b')}
      if(S.culture==='hk'&&h01(i,y0+3,sd)>.45||/jp|kr|tw|sea|cn/.test(S.culture)&&h01(i,y0+3,sd)>.86){const m=Math.min(b,L-1),y=lo-.62;box(m-.85,m-.05,y,y+.55,.08,.42,0xd9d8d1,0,0,'');face(m-.7,m-.3,y+.08,y+.48,.425,0x4a4e50)}
      if(S.culture==='hk'&&h01(i,y0+9,sd)>.7){box(a-.05,b+.05,hi+.12,hi+.17,0,.62,shadeOf(0x9db0a6,1),0,0,'')}
@@ -312,7 +372,7 @@ function wall(out,A,B,base,top,S,o){
      const sign=shadeOf(pick(r,[0x26302b,0x2b2a28,0x5b2a20,0x1f2d3d,0xcfc7b5,0x6a4a2c]),1);box(.12,L-.12,hi+.1,hi+.52,0,.14,sign,0,0,'')
      if(r()<.5){const ac=pick(r,[0x8f3b22,0x2f4b3c,0xc9b48c,0x27364d,0xb5552b]),n=Math.max(1,Math.round(L/.45));for(let j=0;j<n;j++){const a=.15+(L-.3)*j/n,b=.15+(L-.3)*(j+1)/n,t=j%2&&S.seed>.5?0xe9e2d2:ac;out.quad(p(a,hi-.32,1.15),p(b,hi-.32,1.15),p(b,hi+.12,.08),p(a,hi+.12,.08),t,0,0,null,null,null,null,null,[0,1,0]);out.quad(p(a,hi-.5,1.16),p(b,hi-.5,1.16),p(b,hi-.32,1.15),p(a,hi-.32,1.15),t)}}
     }
-   }else row(low,low+G,lo,hi,S.win*.9,i=>i===doorAt?'door':r()<.12?'none':'window')
+   }else row(low,low+G,lo,hi,S.win*.9,i=>i===doorAt?'door':h01(i,7,sd)<.1?'none':'window')
    box(0,L,low-.6,low+.32,-.02,.05,shadeOf(0x8f8a82,.9),K.stone,sd,'b')
   }else strip(low,low+G)
   y+=G
@@ -334,6 +394,7 @@ function wall(out,A,B,base,top,S,o){
    if(single)for(let i=0;i<bays;i++)slab(i*bw+bw*.12,(i+1)*bw-bw*.12);else slab(.05,L-.05)
   }
  }
+ if(near&&west&&orn.quoin&&k!==K.brick&&L>4)for(let j=0,m=Math.floor((top-.6-low-.4)/.5);j<m;j++){const w=j%2?.62:.4,y=low+.4+j*.5;box(-.03,w,y+.015,y+.485,0,.045,stone,0,0,'');box(L-w,L+.03,y+.015,y+.485,0,.045,stone,0,0,'')}
  trim()
  function trim(){
   if(S.glass){box(-.03,L+.03,top-.25,top+.05,0,.08,0xb9bdbf,0,0,'e');return}
@@ -361,7 +422,7 @@ function crate(out,o,u,v,w,d,y,h,c,k=0,s=0){
  out.quad(...P.map(a=>[a[0],y+h,a[1]]),shadeOf(c,1.05),0,s,null,null,null,null,null,[0,1,0])
 }
 export const inPoly=(p,x,z)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++)if((p[i][1]>z)!==(p[j][1]>z)&&x<(p[j][0]-p[i][0])*(z-p[i][1])/(p[j][1]-p[i][1])+p[i][0])c=!c;return c}
-function cover(out,rings,y,c,k,s,o){
+export function cover(out,rings,y,c,k,s,o){
  const v=rings.map(r=>r.map(p=>new T.Vector2(p[0],p[1]))),all=rings.flat()
  const uv=o?p=>[p[0]*o.ux+p[1]*o.uz,-p[0]*o.uz+p[1]*o.ux]:p=>[p[0],p[1]]
  for(const [a,b,d] of T.ShapeUtils.triangulateShape(v[0],v.slice(1)))out.tri([all[a][0],y,all[a][1]],[all[b][0],y,all[b][1]],[all[d][0],y,all[d][1]],c,k,s,uv(all[a]),uv(all[b]),uv(all[d]),null,[0,1,0])
