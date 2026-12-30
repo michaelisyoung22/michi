@@ -1,0 +1,302 @@
+[
+{
+"name": "서울",
+"title": "SEOUL",
+"country": "대한민국"
+},
+{
+"name": "도쿄",
+"title": "TOKYO",
+"country": "일본"
+},
+{
+"name": "홍콩",
+"title": "HONG KONG",
+"country": "홍콩"
+},
+{
+"name": "오사카",
+"title": "OSAKA",
+"country": "일본"
+},
+{
+"name": "교토",
+"title": "KYOTO",
+"country": "일본"
+},
+{
+"name": "후쿠오카",
+"title": "FUKUOKA",
+"country": "일본"
+},
+{
+"name": "부산",
+"title": "BUSAN",
+"country": "대한민국"
+},
+{
+"name": "제주",
+"title": "JEJU",
+"country": "대한민국"
+},
+{
+"name": "경주",
+"title": "GYEONGJU",
+"country": "대한민국"
+},
+{
+"name": "전주",
+"title": "JEONJU",
+"country": "대한민국"
+},
+{
+"name": "강릉·속초",
+"title": "GANGWON",
+"country": "대한민국"
+},
+{
+"name": "나라",
+"title": "NARA",
+"country": "일본"
+},
+{
+"name": "삿포로·홋카이도",
+"title": "HOKKAIDO",
+"country": "일본"
+},
+{
+"name": "오키나와",
+"title": "OKINAWA",
+"country": "일본"
+},
+{
+"name": "요코하마·가마쿠라",
+"title": "YOKOHAMA",
+"country": "일본"
+},
+{
+"name": "나고야",
+"title": "NAGOYA",
+"country": "일본"
+},
+{
+"name": "히로시마",
+"title": "HIROSHIMA",
+"country": "일본"
+},
+{
+"name": "가나자와",
+"title": "KANAZAWA",
+"country": "일본"
+},
+{
+"name": "마카오",
+"title": "MACAU",
+"country": "마카오"
+},
+{
+"name": "타이베이",
+"title": "TAIPEI",
+"country": "대만"
+},
+{
+"name": "베이징",
+"title": "BEIJING",
+"country": "중국"
+},
+{
+"name": "상하이",
+"title": "SHANGHAI",
+"country": "중국"
+},
+{
+"name": "방콕",
+"title": "BANGKOK",
+"country": "태국"
+},
+{
+"name": "싱가포르",
+"title": "SINGAPORE",
+"country": "싱가포르"
+},
+{
+"name": "쿠알라룸푸르",
+"title": "KUALA LUMPUR",
+"country": "말레이시아"
+},
+{
+"name": "하노이",
+"title": "HANOI",
+"country": "베트남"
+},
+{
+"name": "다낭·호이안",
+"title": "DA NANG",
+"country": "베트남"
+},
+{
+"name": "호치민",
+"title": "HO CHI MINH",
+"country": "베트남"
+},
+{
+"name": "파리",
+"title": "PARIS",
+"country": "프랑스"
+},
+{
+"name": "런던",
+"title": "LONDON",
+"country": "영국"
+},
+{
+"name": "로마",
+"title": "ROME",
+"country": "이탈리아"
+},
+{
+"name": "피렌체·피사",
+"title": "FLORENCE",
+"country": "이탈리아"
+},
+{
+"name": "베네치아",
+"title": "VENICE",
+"country": "이탈리아"
+},
+{
+"name": "밀라노",
+"title": "MILAN",
+"country": "이탈리아"
+},
+{
+"name": "바르셀로나",
+"title": "BARCELONA",
+"country": "스페인"
+},
+{
+"name": "마드리드",
+"title": "MADRID",
+"country": "스페인"
+},
+{
+"name": "리스본·포르투",
+"title": "PORTUGAL",
+"country": "포르투갈"
+},
+{
+"name": "프라하",
+"title": "PRAGUE",
+"country": "체코"
+},
+{
+"name": "빈·잘츠부르크",
+"title": "VIENNA",
+"country": "오스트리아"
+},
+{
+"name": "부다페스트",
+"title": "BUDAPEST",
+"country": "헝가리"
+},
+{
+"name": "암스테르담",
+"title": "AMSTERDAM",
+"country": "네덜란드"
+},
+{
+"name": "베를린·뮌헨",
+"title": "GERMANY",
+"country": "독일"
+},
+{
+"name": "스위스",
+"title": "SWITZERLAND",
+"country": "스위스"
+},
+{
+"name": "아테네·산토리니",
+"title": "GREECE",
+"country": "그리스"
+},
+{
+"name": "이스탄불",
+"title": "ISTANBUL",
+"country": "튀르키예"
+},
+{
+"name": "두바이",
+"title": "DUBAI",
+"country": "아랍에미리트"
+},
+{
+"name": "뉴욕",
+"title": "NEW YORK",
+"country": "미국"
+},
+{
+"name": "샌프란시스코",
+"title": "SAN FRANCISCO",
+"country": "미국"
+},
+{
+"name": "로스앤젤레스",
+"title": "LOS ANGELES",
+"country": "미국"
+},
+{
+"name": "라스베이거스",
+"title": "LAS VEGAS",
+"country": "미국"
+},
+{
+"name": "시카고",
+"title": "CHICAGO",
+"country": "미국"
+},
+{
+"name": "워싱턴 D.C.",
+"title": "WASHINGTON",
+"country": "미국"
+},
+{
+"name": "호놀룰루",
+"title": "HONOLULU",
+"country": "미국"
+},
+{
+"name": "시드니·멜버른",
+"title": "AUSTRALIA",
+"country": "호주"
+},
+{
+"name": "카이로·룩소르",
+"title": "EGYPT",
+"country": "이집트"
+},
+{
+"name": "인도",
+"title": "INDIA",
+"country": "인도"
+},
+{
+"name": "시엠레아프·발리",
+"title": "SEA ISLANDS",
+"country": "캄보디아·인도네시아"
+},
+{
+"name": "중남미",
+"title": "LATIN AMERICA",
+"country": "중남미"
+},
+{
+"name": "캐나다",
+"title": "CANADA",
+"country": "캐나다"
+},
+{
+"name": "모스크바·상트페테르부르크",
+"title": "RUSSIA",
+"country": "러시아"
+}
+]

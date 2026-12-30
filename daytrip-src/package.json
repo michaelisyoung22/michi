@@ -1,0 +1,29 @@
+{
+ "name": "daytrip",
+ "version": "13.0.0",
+ "description": "Daytrip city travel planner",
+ "main": "index.js",
+ "scripts": {
+  "data": "node scripts/data.mjs",
+  "predev": "node scripts/data.mjs",
+  "dev": "vite",
+  "prebuild": "node scripts/data.mjs",
+  "build": "vite build",
+  "pretest": "node scripts/data.mjs",
+  "test": "node verify.mjs",
+  "test:app": "node verify-app.mjs"
+ },
+ "keywords": [],
+ "author": "",
+ "license": "ISC",
+ "type": "module",
+ "dependencies": {
+  "@fontsource-variable/inter": "^6.0.1",
+  "@fontsource/anton": "^6.0.1",
+  "fflate": "^0.8.4",
+  "leaflet": "^1.9.4",
+  "papaparse": "^5.7.2",
+  "three": "^0.179.1",
+  "vite": "^7.3.8"
+ }
+}

@@ -1,0 +1,53 @@
+#streetEntry,#explore{border-radius:25px;background:#25231f;color:#fffaf1;box-shadow:0 4px 12px #160a0028;font-size:13px;font-weight:750;gap:8px;padding:11px 17px}
+#streetEntry{position:absolute;bottom:24dvh;left:50%;transform:translateX(-50%);z-index:3}
+#streetEntry b{color:#ffbf22;font-size:16px}
+#explore{background:#ffbf22;color:#201c14;margin-bottom:15px;pointer-events:auto}
+#tour:not(.visible) #explore,.zooming #streetEntry{display:none}
+#walk{display:none}
+.walking :is(header,h1,footer,#pins,#shadow,#streetEntry,#sources){opacity:var(--flightBoard,0)!important;pointer-events:none!important}
+.walking :is(header,footer,#pins) *{pointer-events:none!important}
+.walking #tour{display:none}
+.walking #walk{opacity:var(--flightControls,1)}
+body.walking #world{pointer-events:auto}
+.walking #walk{display:block;position:absolute;inset:0;pointer-events:none;color:white;z-index:5;background:linear-gradient(#10101291,transparent 24%,transparent 69%,#0f0d0de8)}
+#walk button,#walk select{pointer-events:auto;color:white;font-size:14px;font-weight:700}
+#walk [hidden]{display:none}
+#walkTop{position:absolute;top:max(22px,env(safe-area-inset-top));left:5%;right:5%;display:flex;justify-content:space-between;align-items:center}
+#walkTop small{letter-spacing:1.6px;font-weight:700;font-size:12px;padding-left:3px}
+#walkPlace{display:block;max-width:71vw;background:transparent;border:none;cursor:pointer;margin-top:4px;outline-offset:3px;text-overflow:ellipsis}
+#walkPlace option{background:#222}
+#walk #walkPlace{font-size:clamp(16px,4.7vw,23px)}
+#walk #backWalk{border-radius:50%;background:#14131399;width:44px;height:44px;font-size:26px}
+#walkBottom{position:absolute;bottom:max(4dvh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92vw,430px);text-align:center}
+#lens{display:flex;background:#191817c9;border:1px solid #fff5;padding:4px;border-radius:30px;margin:15px auto 0;backdrop-filter:blur(8px)}
+#lens button{flex:1;padding:11px 1px;border-radius:26px;white-space:nowrap;font-size:13px}
+#lens button[aria-pressed=true]{background:#ffbd18;color:#201d18}
+#walkBottom>button{padding:8px 15px;margin:0 auto 10px;border-radius:20px;border:1px solid #fff8;background:#17181399;font-size:12px}
+#modeText{font-size:12px;text-shadow:1px 1px 5px #000}
+@media(min-width:741px){#streetEntry{left:auto;right:4vw;transform:none;bottom:24dvh}}
+@media(max-height:620px){#streetEntry{bottom:29dvh;padding:7px 12px;font-size:11px}#modeText{display:none}#lens{margin-top:7px}}
+#walk #lens button,#walk #backWalk,#walkBottom>button{justify-content:center;text-align:center}
+#walk #lens button{display:grid;place-items:center}
+#walk #backWalk{display:grid;place-items:center}
+#walkBottom>button:not([hidden]){display:flex}
+#walk #modeText{color:#fffdf5}
+#walk #walkPlace{font-weight:800}
+#walkTop{filter:drop-shadow(0 1px 3px #0005)}
+#walkTools{display:flex;gap:7px;justify-content:center;margin:0 auto 11px}
+#walkTools button{font-size:12px;background:#171813af;border-radius:18px;border:1px solid #fff8;padding:9px 13px}
+#steps{background:#201e1de3;text-align:left;padding:12px 18px;border-radius:18px;margin-bottom:10px;pointer-events:auto;font-weight:700;font-size:13px}
+#steps #assemble{accent-color:#ffbc23;width:100%;display:block;opacity:1;margin:8px 0 0;position:static;cursor:pointer;height:23px;appearance:auto}
+#walk #walkTools button{width:auto;justify-content:center;min-width:94px;padding:10px 16px}
+#walk #lens button{border:0}
+#walk #lens button[aria-pressed=true]{box-shadow:0 1px 5px #0002}
+#walk #backWalk{gap:0;padding:0;border:0}
+#walkBottom{transition:opacity .28s}
+.flying #walkBottom{opacity:0;visibility:hidden}
+.flying #walk #walkBottom *{pointer-events:none}
+.flying #walkTop>div{opacity:.84}
+#walk #walkTools button{min-width:0;padding:9px 13px}
+@media(max-width:360px){#walk #walkTools button{font-size:12px;padding:9px}}
+#streetGoogle{display:flex;align-items:center;pointer-events:auto;border-radius:22px;color:white;background:#191817bd;border:1px solid #fff6;font-size:12px;padding:8px 12px;font-weight:700;text-decoration:none}
+#walkTools{gap:4px}
+@media(max-width:390px){#walk #walkTools button,#streetGoogle{font-size:11px;padding:8px}}
+#walk #locationMode{position:absolute;right:auto;width:max-content;max-width:90%;box-sizing:border-box;top:calc(max(22px,env(safe-area-inset-top)) + 68px);left:5%;background:#102020ce;padding:11px 15px;border-radius:24px}

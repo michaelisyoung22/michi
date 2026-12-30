@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="icons/192.png"><link rel="apple-touch-icon" href="icons/180.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f7e9cc"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Daytrip"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="세계 도시를 하늘에서 거리까지 3D로 내려가 보는 여행 일정 앱"><title>Daytrip · 하루 여행</title></head>
+<body>
+<div id="sky"></div>
+<header>
+ <strong><svg viewBox="0 0 40 40"><circle cx="19" cy="21" r="15"/><ellipse cx="19" cy="21" rx="7" ry="15" transform="rotate(28 19 21)"/><path d="M5 15Q17 19 32 28M1 32Q23 34 38 4l-8 3 6 5 2-8" /></svg>Daytrip</strong>
+ <nav><select id="country" aria-label="국가 및 지역"></select><select id="city" aria-label="도시"></select></nav>
+ <div class="actions"><button id="atlas">지역 지도</button>
+ <button id="list"><svg viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></svg>여행 일정</button>
+</div></header>
+<h1></h1>
+<div id="world"><div id="shadow"></div></div>
+<div id="pins"></div>
+<div id="loading" role="status"></div>
+<button id="streetEntry"><b>◈</b> 거리 산책  ↗</button>
+
+<section id="walk" aria-label="거리 확대">
+ <div id="walkTop"><div><small id="walkName"></small><select id="walkPlace" aria-label="산책할 장소"></select></div><button id="backWalk" aria-label="거리 닫기">×</button></div>
+ <div id="walkBottom">
+  <div id="walkTools"><a id="streetGoogle" target="_blank" rel="noopener">스트리트 뷰 ↗</a><button id="replay">↻ 다시 확대</button><button id="mapModel">명소 정보</button></div>
+  <span id="modeText">지도 기반 모형 · 드래그로 둘러보기</span>
+  <div id="lens"><button>드론 30m</button><button>눈높이 1.7m</button><button>망원 85mm</button></div>
+ </div>
+</section>
+<footer>
+ <div id="row">
+ <div><div id="clock"></div><button id="caption"></button></div>
+ <div class="controls">
+ <button id="reset" aria-label="시점 초기화"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+ <button id="prev" aria-label="이전 장소">‹</button>
+ <button id="play" aria-label="자동 재생"></button>
+ <button id="next" aria-label="다음 장소">›</button></div>
+ </div>
+ <div id="track"><div id="ticks"></div><div id="hand"></div><input aria-label="하루 시간" type="range" min="0" max="1440" step="5"></div>
+</footer>
+<dialog id="agenda"><div class="bar"><h2></h2><button class="close" aria-label="일정 닫기">×</button></div><section></section></dialog>
+<button id="sources" aria-label="지도 자료 출처">© OpenStreetMap · OpenFreeMap · GSI</button><dialog id="credit"><button class="close" onclick="this.parentNode.close()">×</button><h3>자료 출처와 한계</h3><p>건물 윤곽·높이 일부·도로·수목은 지도 자료에서 가져왔고, 창·재질·색·간판·설비 등 외벽 세부는 대부분 추정해 만든 모형입니다. 간판의 가게 이름은 실제 가게가 아닙니다.</p><p>지도: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL 1.0) · 장소별 자료는 OpenStreetMap에서 발췌해 가공한 파생 데이터베이스이며 같은 조건(ODbL)으로 제공합니다. 전체 지도: OpenFreeMap · 국토지리원(GSI)</p><p>기존 220곳의 일부 건물 높이와 주변 건물: <a href="https://docs.overturemaps.org/attribution/">Overture Maps</a> · <a href="https://github.com/microsoft/GlobalMLBuildingFootprints">Microsoft ML Building Footprints</a> · Qian Shi 외, <a href="https://doi.org/10.5281/zenodo.8174931">East Asian Buildings</a> (CC BY 4.0). 노면 재질: Poly Haven (CC0)</p><p>지형: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a> (Mapzen/Tilezen, AWS Open Data) 및 원자료 제공 기관</p><p>일본 실측 건물: <a href="https://www.mlit.go.jp/plateau/">국토교통성 PLATEAU</a> 가공</p><p>홍콩 실측 건물: <a href="https://portal.csdi.gov.hk/">CSDI</a> © The Government of the Hong Kong SAR, Lands Department 가공 · <a href="https://portal.csdi.gov.hk/csdi-webpage/doc/TNC">이용 조건</a></p><p><a href="https://sketchfab.com/3d-models/3d-9aa9f785bb5a4972927e9401ebd7485c">3D東京ドーム(色付き、内部有)</a> · koshikawa · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. 내부 일부 제외 및 위치·비율·색상 조정</p><p>국가유산청(2023) 국보223 경복궁 근정전, 보물812 근정문 및 행각 · <a href="https://digital.khs.go.kr/">국가유산 디지털 서비스</a> · <a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a> · <a href="https://github.com/Hwanhui02/palace-of-time">Hwanhui02 웹 변환본</a>의 형상을 축소하고 재배치</p></dialog><div id="horizon"></div><div id="tour"><button id="exit" aria-label="도시로 돌아가기">×</button>
+<article><button id="explore">거리 확대  ↗</button><small></small><h2></h2><p></p><a>Google 지도에서 열기</a></article></div>
+<script type="module" src="/main.js"></script></body></html>
